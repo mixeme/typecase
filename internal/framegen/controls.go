@@ -767,6 +767,9 @@ func (g *gen) check(x *El) string {
 	if v := x.Attr("data-tc-autosave"); v != "" {
 		f = append(f, "AutoSave: "+q(v))
 	}
+	if v := x.Attr("form"); x.Tag == "button" && v != "" {
+		f = append(f, "Send: w.Send{Form: "+q(v)+", Name: "+q(x.Attr("name"))+", Value: "+q(x.Attr("value"))+"}")
+	}
 	return "w.Check{" + join(f, ", ") + "}"
 }
 

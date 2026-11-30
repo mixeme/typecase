@@ -2466,6 +2466,432 @@ func Mailbox22() Screen {
 	}
 }
 
+// Mailbox35 is frame «Подключить почтовый ящик · до адреса» (s-mailbox-35).
+func Mailbox35() Screen {
+	return w.Shell{
+		Top: &w.Top{
+			Brand:  w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}},
+			Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}},
+			Actions: []w.TopAction{
+				w.Split{
+					Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary},
+					More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+				},
+				w.Button{Label: "2 min ago", Icon: "refresh"},
+				w.UserMenu{Name: "mix"},
+			},
+		},
+		Body: w.ShellBody{
+			Rail: []w.RailPart{
+				w.Nav{Items: []w.NavItem{
+					{Icon: "back", Label: "Back to app", Href: "#"}}, Sections: true},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Settings"},
+						w.Nav{
+							Items: []w.NavItem{
+								{Icon: "user", Label: "Account", Href: "#"},
+								{Icon: "server", Label: "Connections", Count: &w.Num{Value: 6}, Href: "#"},
+								{Icon: "file", Label: "Attachments", Href: "#"},
+								{Icon: "device", Label: "New device", Href: "#"},
+								{Emblem: &w.Emblem{Symbol: "davloom"}, Label: "davloom", Count: &w.Num{Value: 3}, Href: "#"},
+								{Icon: "archive", Label: "Backup", Count: &w.Num{Value: 3}, Href: "#"},
+								{Icon: "link", Label: "Published links", Count: &w.Num{Value: 2}, Href: "#"},
+								{Icon: "theme", Label: "Appearance", Href: "#"},
+							},
+							On: 2,
+						},
+					},
+				},
+				w.RailFoot{
+					Items: []w.RailFootPart{
+						w.RailStatus{
+							Text:   "davloom · running · 3 devices",
+							Detail: w.Dim{Parts: []w.Inline{w.Text("Last response "), w.Mono{Text: "2026-08-16 09:41"}}, Size: w.Dim11},
+						},
+						w.RailStatus{
+							Text: "Backups are running",
+							Detail: w.Dim{
+								Parts: []w.Inline{
+									w.Text("Last backup "),
+									w.Mono{Text: "2026-08-16 03:10"},
+									w.Text(" · "),
+									w.Hint{Text: "verified", Title: "The archive was read back from the destination and the checksum matched"},
+								},
+								Size: w.Dim11,
+							},
+						},
+					},
+					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
+				},
+			},
+			Main: w.Main{
+				Items: []w.MainPart{
+					w.Dialog{
+						Items: []w.DialogPart{
+							w.Head{
+								Title: &w.HeadTitle{Text: "Connect a mailbox"},
+								Subs: []w.HeadSub{
+									w.HeadSub{
+										Parts: []w.HeadSubPart{w.Text("Read it and write from it over IMAP and SMTP. Letters stay on your mail server.")},
+									},
+								},
+							},
+							w.Form{
+								Items: []w.FormPart{
+									w.Field{
+										Label: "Email address",
+										Parts: []w.FieldPart{w.Input{Name: "address", Placeholder: "name@example.org", Label: "Email address", Focus: true}},
+										Width: w.FieldLG,
+									},
+									w.Field{
+										Label: "Label",
+										Parts: []w.FieldPart{
+											w.Input{Name: "label", Placeholder: "from the address", Label: "Label"},
+											w.FieldHint{Parts: []w.Inline{w.Text("How this mailbox is named in the rail.")}},
+										},
+										Width: w.FieldMD,
+									},
+									w.Field{
+										Label: "Colour",
+										Parts: []w.FieldPart{
+											w.Swatches{Colours: []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"}, Name: "colour"},
+										},
+										Width: w.FieldMD,
+									},
+									w.Field{
+										Label: "Password",
+										Parts: []w.FieldPart{w.Input{Kind: w.InputPassword, Name: "password", Label: "Password"}},
+										Width: w.FieldMD,
+									},
+								},
+								ID:      "mailbox",
+								Action:  "/app/settings/mailboxes/new",
+								Fields:  []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+								Variant: w.FormFlush,
+							},
+							w.FormFoot{
+								Items: []w.FormFootPart{
+									w.Button{Label: "Connect", Kind: w.ButtonPrimary, Form: "mailbox"},
+									w.Button{Label: "Test only", Form: "mailbox", To: "/app/settings/mailboxes/new/test"},
+									w.Button{Label: "Cancel", Href: "/app/settings/connections"},
+								},
+								Variant: w.FormFootFlush,
+							},
+						},
+						Variant: w.Dialog540,
+					},
+				},
+			},
+		},
+	}
+}
+
+// Mailbox36 is frame «Подключение · сервер отказал во входе» (s-mailbox-36).
+func Mailbox36() Screen {
+	return w.Shell{
+		Top: &w.Top{
+			Brand:  w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}},
+			Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}},
+			Actions: []w.TopAction{
+				w.Split{
+					Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary},
+					More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+				},
+				w.Button{Label: "2 min ago", Icon: "refresh"},
+				w.UserMenu{Name: "mix"},
+			},
+		},
+		Body: w.ShellBody{
+			Rail: []w.RailPart{
+				w.Nav{Items: []w.NavItem{
+					{Icon: "back", Label: "Back to app", Href: "#"}}, Sections: true},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Settings"},
+						w.Nav{
+							Items: []w.NavItem{
+								{Icon: "user", Label: "Account", Href: "#"},
+								{Icon: "server", Label: "Connections", Count: &w.Num{Value: 6}, Href: "#"},
+								{Icon: "file", Label: "Attachments", Href: "#"},
+								{Icon: "device", Label: "New device", Href: "#"},
+								{Emblem: &w.Emblem{Symbol: "davloom"}, Label: "davloom", Count: &w.Num{Value: 3}, Href: "#"},
+								{Icon: "archive", Label: "Backup", Count: &w.Num{Value: 3}, Href: "#"},
+								{Icon: "link", Label: "Published links", Count: &w.Num{Value: 2}, Href: "#"},
+								{Icon: "theme", Label: "Appearance", Href: "#"},
+							},
+							On: 2,
+						},
+					},
+				},
+				w.RailFoot{
+					Items: []w.RailFootPart{
+						w.RailStatus{
+							Text:   "davloom · running · 3 devices",
+							Detail: w.Dim{Parts: []w.Inline{w.Text("Last response "), w.Mono{Text: "2026-08-16 09:41"}}, Size: w.Dim11},
+						},
+						w.RailStatus{
+							Text: "Backups are running",
+							Detail: w.Dim{
+								Parts: []w.Inline{
+									w.Text("Last backup "),
+									w.Mono{Text: "2026-08-16 03:10"},
+									w.Text(" · "),
+									w.Hint{Text: "verified", Title: "The archive was read back from the destination and the checksum matched"},
+								},
+								Size: w.Dim11,
+							},
+						},
+					},
+					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
+				},
+			},
+			Main: w.Main{
+				Items: []w.MainPart{
+					w.Dialog{
+						Items: []w.DialogPart{
+							w.Head{
+								Title: &w.HeadTitle{Text: "Connect a mailbox"},
+								Subs: []w.HeadSub{
+									w.HeadSub{
+										Parts: []w.HeadSubPart{w.Text("Read it and write from it over IMAP and SMTP. Letters stay on your mail server.")},
+									},
+								},
+							},
+							w.Msg{
+								Parts: []w.MsgPart{w.Strong("Could not connect."), w.Text(" Nothing was saved.")},
+								Tone:  w.MsgAlert,
+								Space: w.MsgFlush,
+							},
+							w.Form{
+								Items: []w.FormPart{
+									w.Field{
+										Label: "Email address",
+										Parts: []w.FieldPart{w.Input{Name: "address", Value: "m.yenuchenko@office.example", Label: "Email address"}},
+										Width: w.FieldLG,
+									},
+									w.Field{
+										Label: "Label",
+										Parts: []w.FieldPart{
+											w.Input{Name: "label", Value: "office", Label: "Label"},
+											w.FieldHint{Parts: []w.Inline{w.Text("How this mailbox is named in the rail: «office · Inbox».")}},
+										},
+										Width: w.FieldMD,
+									},
+									w.Field{
+										Label: "Colour",
+										Parts: []w.FieldPart{
+											w.Swatches{
+												Colours: []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"},
+												On:      1,
+												Name:    "colour",
+											},
+										},
+										Width: w.FieldMD,
+									},
+									w.Field{
+										Label: "Password",
+										Parts: []w.FieldPart{
+											w.Input{Kind: w.InputPassword, Name: "password", Label: "Password", Focus: true, Error: true},
+											w.FieldHint{Parts: []w.Inline{w.Text("The server refused the login and password.")}, Variant: w.HintDanger},
+										},
+										Width: w.FieldMD,
+									},
+									w.FieldSet{
+										Rubric: w.Rubric{Text: "Servers", Items: []w.RubricPart{w.Badge{Label: "found", Tone: w.BadgeLinked}}},
+										Items: []w.FieldSetPart{
+											w.Diag{
+												Text:  "[srv]   _imaps._tcp.office.example  → mail.office.example:993\n[imap]  mail.office.example:993  TLS · certificate matches\n        LOGIN → NO [AUTHENTICATIONFAILED] Authentication failed\n[smtp]  not asked: the step before did not pass",
+												Place: w.Grown,
+											},
+											w.Button{Label: "Enter servers by hand", Small: true, Href: "/app/settings/mailboxes/new?servers=manual"},
+										},
+									},
+								},
+								ID:      "mailbox",
+								Action:  "/app/settings/mailboxes/new",
+								Fields:  []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+								Variant: w.FormFlush,
+							},
+							w.FormFoot{
+								Items: []w.FormFootPart{
+									w.Button{Label: "Connect", Kind: w.ButtonPrimary, Form: "mailbox"},
+									w.Button{Label: "Test only", Form: "mailbox", To: "/app/settings/mailboxes/new/test"},
+									w.Button{Label: "Cancel", Href: "/app/settings/connections"},
+								},
+								Variant: w.FormFootFlush,
+							},
+						},
+						Variant: w.Dialog540,
+					},
+				},
+			},
+		},
+	}
+}
+
+// Mailbox34 is frame «Подключить почтовый ящик · серверы руками» (s-mailbox-34).
+func Mailbox34() Screen {
+	return w.Shell{
+		Top: &w.Top{
+			Brand:  w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}},
+			Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}},
+			Actions: []w.TopAction{
+				w.Split{
+					Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary},
+					More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+				},
+				w.Button{Label: "2 min ago", Icon: "refresh"},
+				w.UserMenu{Name: "mix"},
+			},
+		},
+		Body: w.ShellBody{
+			Rail: []w.RailPart{
+				w.Nav{Items: []w.NavItem{
+					{Icon: "back", Label: "Back to app", Href: "#"}}, Sections: true},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Settings"},
+						w.Nav{
+							Items: []w.NavItem{
+								{Icon: "user", Label: "Account", Href: "#"},
+								{Icon: "server", Label: "Connections", Count: &w.Num{Value: 6}, Href: "#"},
+								{Icon: "file", Label: "Attachments", Href: "#"},
+								{Icon: "device", Label: "New device", Href: "#"},
+								{Emblem: &w.Emblem{Symbol: "davloom"}, Label: "davloom", Count: &w.Num{Value: 3}, Href: "#"},
+								{Icon: "archive", Label: "Backup", Count: &w.Num{Value: 3}, Href: "#"},
+								{Icon: "link", Label: "Published links", Count: &w.Num{Value: 2}, Href: "#"},
+								{Icon: "theme", Label: "Appearance", Href: "#"},
+							},
+							On: 2,
+						},
+					},
+				},
+				w.RailFoot{
+					Items: []w.RailFootPart{
+						w.RailStatus{
+							Text:   "davloom · running · 3 devices",
+							Detail: w.Dim{Parts: []w.Inline{w.Text("Last response "), w.Mono{Text: "2026-08-16 09:41"}}, Size: w.Dim11},
+						},
+						w.RailStatus{
+							Text: "Backups are running",
+							Detail: w.Dim{
+								Parts: []w.Inline{
+									w.Text("Last backup "),
+									w.Mono{Text: "2026-08-16 03:10"},
+									w.Text(" · "),
+									w.Hint{Text: "verified", Title: "The archive was read back from the destination and the checksum matched"},
+								},
+								Size: w.Dim11,
+							},
+						},
+					},
+					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
+				},
+			},
+			Main: w.Main{
+				Items: []w.MainPart{
+					w.Dialog{
+						Items: []w.DialogPart{
+							w.Head{
+								Title: &w.HeadTitle{Text: "Connect a mailbox"},
+								Subs: []w.HeadSub{
+									w.HeadSub{
+										Parts: []w.HeadSubPart{w.Text("Read it and write from it over IMAP and SMTP. Letters stay on your mail server.")},
+									},
+								},
+							},
+							w.Form{
+								Items: []w.FormPart{
+									w.Field{
+										Label: "Email address",
+										Parts: []w.FieldPart{w.Input{Name: "address", Value: "mix.letters@yandex.ru", Label: "Email address"}},
+										Width: w.FieldLG,
+									},
+									w.Field{
+										Label: "Label",
+										Parts: []w.FieldPart{
+											w.Input{Name: "label", Value: "yandex", Label: "Label"},
+											w.FieldHint{Parts: []w.Inline{w.Text("How this mailbox is named in the rail: «yandex · Inbox».")}},
+										},
+										Width: w.FieldMD,
+									},
+									w.Field{
+										Label: "Colour",
+										Parts: []w.FieldPart{
+											w.Swatches{
+												Colours: []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"},
+												On:      2,
+												Name:    "colour",
+											},
+										},
+										Width: w.FieldMD,
+									},
+									w.Field{
+										Label: "App password",
+										Parts: []w.FieldPart{w.Input{Kind: w.InputPassword, Name: "password", Value: "xxxxxxxxxxxxxxxx", Label: "App password"}},
+										Width: w.FieldMD,
+									},
+									w.FieldSet{
+										Rubric: w.Rubric{Text: "Servers"},
+										Items: []w.FieldSetPart{
+											w.Field{
+												Label: "IMAP server",
+												Parts: []w.FieldPart{w.Input{Name: "imap.host", Value: "imap.yandex.ru", Label: "IMAP server", Mono: true, Focus: true}},
+												Width: w.FieldLG,
+											},
+											w.Field{
+												Label: "Port",
+												Parts: []w.FieldPart{w.Input{Name: "imap.port", Value: "993", Label: "IMAP port", Mono: true}},
+												Width: w.FieldXS,
+											},
+											w.Field{
+												Label: "SMTP server",
+												Parts: []w.FieldPart{w.Input{Name: "smtp.host", Value: "smtp.yandex.ru", Label: "SMTP server", Mono: true}},
+												Width: w.FieldLG,
+											},
+											w.Field{
+												Label: "Port",
+												Parts: []w.FieldPart{w.Input{Name: "smtp.port", Value: "465", Label: "SMTP port", Mono: true}},
+												Width: w.FieldXS,
+											},
+											w.Field{
+												Parts: []w.FieldPart{
+													w.FieldHint{
+														Parts: []w.Inline{
+															w.Text("993 and 465 use TLS from the start; 143 and 587 turn to it by STARTTLS. Carrel does not connect without TLS."),
+														},
+														Variant: w.HintColumn,
+													},
+												},
+												Place: w.Grown,
+											},
+											w.Button{Label: "Find servers by the address", Small: true, Href: "/app/settings/mailboxes/new"},
+										},
+									},
+								},
+								ID:      "mailbox",
+								Action:  "/app/settings/mailboxes/new",
+								Fields:  []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+								Variant: w.FormFlush,
+							},
+							w.FormFoot{
+								Items: []w.FormFootPart{
+									w.Button{Label: "Connect", Kind: w.ButtonPrimary, Form: "mailbox"},
+									w.Button{Label: "Test only", Form: "mailbox", To: "/app/settings/mailboxes/new/test"},
+									w.Button{Label: "Cancel", Href: "/app/settings/connections"},
+								},
+								Variant: w.FormFootFlush,
+							},
+						},
+						Variant: w.Dialog540,
+					},
+				},
+			},
+		},
+	}
+}
+
 // Mailbox25 is frame «Подключение · чтение работает, отправка нет» (s-mailbox-25).
 func Mailbox25() Screen {
 	return w.Shell{
@@ -2638,7 +3064,7 @@ func Mailbox26() Screen {
 								Parts: []w.HeadSubPart{
 									w.Text("Signed in as "),
 									w.Strong("mix"),
-									w.Text(" · 4 servers · 2 mailboxes · 17 collections · 2 subscriptions"),
+									w.Text(" · 4 servers · 2 mailboxes · 16 collections · 2 subscriptions"),
 								},
 							},
 						},
@@ -2653,6 +3079,11 @@ func Mailbox26() Screen {
 					w.PostForm{
 						ID:     "conn-picks",
 						Action: "/app/settings/connections?op=pick",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+					},
+					w.PostForm{
+						ID:     "sentcopy-home",
+						Action: "/app/settings/mailboxes/home/sentcopy",
 						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
 					},
 					w.MainResults{
@@ -2689,6 +3120,339 @@ func Mailbox26() Screen {
 										Text:    "https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago",
 										Form:    w.MonoLine,
 										Variant: w.Mono11_5Dusty,
+									},
+									w.Table{
+										Cols: []w.TableCol{
+											{Width: w.ColTickSmall},
+											{Label: "Collection"},
+											{Label: "What is in it", Rank: w.Rank3},
+											{Label: "Objects", Width: w.ColNum, Rank: w.Rank4},
+											{Label: "Changed on the server", Width: w.ColChanged, Main: true},
+											{Width: w.ColMenu},
+										},
+										Rows: []w.TableRow{
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "nextcloud|lichnyj"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#4A6B52"}, Name: "Личный"}}},
+													{Parts: []w.CellPart{w.Text("calendar")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("5")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("3 h ago")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "nextcloud|dela"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#4A6B52"}, Name: "Дела"}}},
+													{Parts: []w.CellPart{w.Text("tasks")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("4")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("20 min ago")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "nextcloud|rabota"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#3F6E8C"}, Name: "Работа"}}},
+													{Parts: []w.CellPart{w.Text("calendar · tasks")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("6")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("yesterday")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+											{
+												Cells: []w.TableCell{
+													{
+														Pick: ptr(w.TickedOff),
+														Send: w.Send{Form: "conn-picks", Name: "pick", Value: "nextcloud|dni-rozhdeniya"},
+													},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#A05A2C"}, Name: "Дни рождения"}}},
+													{Parts: []w.CellPart{w.Text("calendar")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("1")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("12 August")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+												State: w.RowOff,
+											},
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "nextcloud|zapisi"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#4A6B52"}, Name: "Записи"}}},
+													{Parts: []w.CellPart{w.Text("journal")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("16")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("2 h ago")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "nextcloud|dnevnik"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#6B4E7A"}, Name: "Дневник"}}},
+													{Parts: []w.CellPart{w.Text("journal")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("3")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("5 d ago")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+											{
+												Cells: []w.TableCell{
+													{
+														Pick: ptr(w.TickedOff),
+														Send: w.Send{Form: "conn-picks", Name: "pick", Value: "nextcloud|zapiski-obshchie"},
+													},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#3F6E8C"}, Name: "Общие с семьёй"}}},
+													{Parts: []w.CellPart{w.Text("journal "), w.Badge{Label: "ro"}}, Mono: true},
+													{Parts: []w.CellPart{w.Text("2")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("10 August")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+												State: w.RowOff,
+											},
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "nextcloud|kontakty"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#4A6B52"}, Name: "Контакты"}}},
+													{Parts: []w.CellPart{w.Text("address book")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("6")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("4 d ago")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "nextcloud|arhiv"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#A05A2C"}, Name: "Архив"}}},
+													{Parts: []w.CellPart{w.Text("address book")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("2")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("28 July")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "nextcloud|files"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#3F6E8C"}, Name: "Files"}}},
+													{Parts: []w.CellPart{w.Text("files")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("1")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("6 d ago")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+							w.Card{
+								Items: []w.CardPart{
+									w.Rubric{
+										Text: "radicale · vps",
+										Items: []w.RubricPart{
+											w.Line{
+												Items: []w.LinePart{
+													w.Button{Label: "New collection", Icon: "plus", Small: true},
+													w.Button{Label: "Show password", Small: true},
+													w.Button{Label: "Test", Small: true},
+													w.Button{
+														Label: "Update collection list",
+														Small: true,
+														Form:  "conn-picks",
+														To:    "/app/settings/connections?op=rediscover&account=radicale",
+													},
+													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
+												},
+												Gap: w.LineGapNormal,
+											},
+										},
+									},
+									w.Mono{
+										Text:    "https://dav.vps.example/radicale/ · mix · last answer 4 min ago",
+										Form:    w.MonoLine,
+										Variant: w.Mono11_5Dusty,
+									},
+									w.Table{
+										Cols: []w.TableCol{
+											{Width: w.ColTickSmall},
+											{Label: "Collection"},
+											{Label: "What is in it", Rank: w.Rank3},
+											{Label: "Objects", Width: w.ColNum, Rank: w.Rank4},
+											{Label: "Changed on the server", Width: w.ColChanged, Main: true},
+											{Width: w.ColMenu},
+										},
+										Rows: []w.TableRow{
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "radicale|proekty"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#6B4E7A"}, Name: "Проекты"}}},
+													{Parts: []w.CellPart{w.Text("calendar")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("2")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("1 h ago")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "radicale|dezhurstva"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#8C6239"}, Name: "Дежурства"}}},
+													{Parts: []w.CellPart{w.Text("calendar")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("1")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("yesterday")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "radicale|komanda"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#6B4E7A"}, Name: "Команда"}}},
+													{Parts: []w.CellPart{w.Text("address book "), w.Badge{Label: "ro"}}, Mono: true},
+													{Parts: []w.CellPart{w.Text("2")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("6 d ago")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOff), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "radicale|rassylki"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#6B4E7A"}, Name: "Рассылки"}}},
+													{Parts: []w.CellPart{w.Text("address book")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("0")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("3 August")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+												State: w.RowOff,
+											},
+										},
+									},
+								},
+							},
+							w.Card{
+								Items: []w.CardPart{
+									w.Rubric{
+										Text: "baikal",
+										Items: []w.RubricPart{
+											w.Line{
+												Items: []w.LinePart{
+													w.Button{Label: "Show password", Small: true},
+													w.Button{Label: "Test again", Small: true},
+													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
+												},
+												Gap: w.LineGapNormal,
+											},
+										},
+										Variant: w.RubricDanger,
+									},
+									w.Mono{
+										Text:    "https://dav.office.example/dav.php/ · m.yenuchenko · last answer refused",
+										Form:    w.MonoLine,
+										Variant: w.Mono11_5DustyGap,
+									},
+									w.Diag{
+										Text: "[well-known]  GET /.well-known/caldav → 404\n[base]        PROPFIND /dav.php/ → 401 Unauthorized\n              WWW-Authenticate: Basic realm=\"BaikalDAV\"\n[principal]   не запрашивался: предыдущий шаг не прошёл",
+									},
+									w.CardText{
+										Kind: w.CardAlertText,
+										Parts: []w.CardTextPart{
+											w.Text("The server refused the password. It may have been changed on the server: the one Carrel saved no longer fits."),
+										},
+									},
+								},
+								Variant: w.CardAlert,
+							},
+							w.Card{
+								Items: []w.CardPart{
+									w.Rubric{
+										Text: "sftpgo · vps",
+										Items: []w.RubricPart{
+											w.Line{
+												Items: []w.LinePart{
+													w.Button{Label: "Show password", Small: true},
+													w.Button{Label: "Test", Small: true},
+													w.Button{
+														Label: "Update collection list",
+														Small: true,
+														Form:  "conn-picks",
+														To:    "/app/settings/connections?op=rediscover&account=sftpgo",
+													},
+													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
+												},
+												Gap: w.LineGapNormal,
+											},
+										},
+									},
+									w.Mono{
+										Text:    "https://files.example.org/dav/ · mix · plain WebDAV, no principal · last answer 5 min ago",
+										Form:    w.MonoLine,
+										Variant: w.Mono11_5Dusty,
+									},
+									w.Table{
+										Cols: []w.TableCol{
+											{Width: w.ColTickSmall},
+											{Label: "Collection"},
+											{Label: "What is in it", Rank: w.Rank3},
+											{Label: "Objects", Width: w.ColNum, Rank: w.Rank4},
+											{Label: "Changed on the server", Width: w.ColChanged, Main: true},
+											{Width: w.ColMenu},
+										},
+										Rows: []w.TableRow{
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "sftpgo|files"}},
+													{Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#4A6B52"}, Name: "Files"}}},
+													{Parts: []w.CellPart{w.Text("files")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("12")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("5 min ago")}, Mono: true},
+													{
+														Parts: []w.CellPart{w.Button{Icon: "dots", Small: true, Variant: w.ButtonPadX3, Title: "More"}},
+														Acts:  true,
+													},
+												},
+											},
+										},
 									},
 								},
 							},
@@ -2773,8 +3537,13 @@ func Mailbox26() Screen {
 										},
 									},
 									w.CardRow{
-										Kind:  w.CardFoot,
-										Items: []w.CardRowPart{w.Check{Parts: []w.CheckPart{w.Text("The server puts a copy of sent letters into Sent itself")}}},
+										Kind: w.CardFoot,
+										Items: []w.CardRowPart{
+											w.Check{
+												Parts: []w.CheckPart{w.Text("The server puts a copy of sent letters into Sent itself")},
+												Send:  w.Send{Form: "sentcopy-home", Name: "sentCopy", Value: "on"},
+											},
+										},
 									},
 								},
 							},
@@ -2837,11 +3606,76 @@ func Mailbox26() Screen {
 										},
 									},
 									w.Mono{
-										Text:    "https://feeds.example/ru-holidays.ics · no password · read 2 min ago",
+										Text:    "https://feeds.example/ru-holidays.ics · no password · read 2 min ago · 34 KB · 0.4 s",
 										Form:    w.MonoLine,
 										Variant: w.Mono11_5Dusty,
 									},
+									w.Table{
+										Cols: []w.TableCol{
+											{Width: w.ColTickSmall},
+											{Label: "Lands in"},
+											{Label: "Objects", Width: w.ColNum, Rank: w.Rank3, Main: true},
+											{Label: "Changed on the server", Width: w.ColChanged, Rank: w.Rank4},
+										},
+										Rows: []w.TableRow{
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOn), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "ru-holidays|calendar"}},
+													{
+														Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#8C6239", Kind: w.MarkExternal}, Name: "Calendar"}},
+													},
+													{Parts: []w.CellPart{w.Text("3")}, Mono: true},
+													{Parts: []w.CellPart{w.Text("yesterday")}, Mono: true, Rows: 2},
+												},
+											},
+											{
+												Cells: []w.TableCell{
+													{Pick: ptr(w.TickedOff), Send: w.Send{Form: "conn-picks", Name: "pick", Value: "ru-holidays|tasks"}},
+													{
+														Parts: []w.CellPart{w.TableFile{Mark: &w.Mark{Colour: "#8C6239", Kind: w.MarkExternal}, Name: "Tasks"}},
+													},
+													{Parts: []w.CellPart{w.Text("2")}, Mono: true},
+												},
+												State: w.RowOff,
+											},
+										},
+									},
 								},
+							},
+							w.Card{
+								Items: []w.CardPart{
+									w.Rubric{
+										Text: "Расписание лиги",
+										Items: []w.RubricPart{
+											w.Badge{Label: "feed"},
+											w.Line{
+												Items: []w.LinePart{
+													w.Button{Label: "Show password", Small: true},
+													w.Button{Label: "Check again", Small: true},
+													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Unsubscribe", Kind: w.ButtonDanger, Small: true},
+												},
+												Gap: w.LineGapNormal,
+											},
+										},
+										Variant: w.RubricDanger,
+									},
+									w.Mono{
+										Text:    "webcal://league.example/season.ics · password saved · last read yesterday",
+										Form:    w.MonoLine,
+										Variant: w.Mono11_5DustyGap,
+									},
+									w.Diag{
+										Text: "[fetch]   GET /season.ics → 401 Unauthorized\n              WWW-Authenticate: Basic realm=\"league\"\n[cache]   2 events from yesterday are still shown, marked stale",
+									},
+									w.CardText{
+										Kind: w.CardAlertText,
+										Parts: []w.CardTextPart{
+											w.Text("The feed asks for a password and the saved one no longer fits. A feed that stopped answering must not look like a feed with nothing in it."),
+										},
+									},
+								},
+								Variant: w.CardAlert,
 							},
 						},
 					},

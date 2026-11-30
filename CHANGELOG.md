@@ -37,6 +37,12 @@ do, not what the authors did.
 
 ### Added
 
+- **`Check.Send`: a check that sends a form it does not stand in** (Carrel's
+  task 300). Pressed, it sends the form by its ID with Name and Value — the
+  state it turns to — with the library's script and without it: «The server
+  puts a copy of sent letters into Sent itself» in a mailbox's card
+  (`s-mailbox-26`), as a row's `Tick` sends the collections' form.
+  `TestCheckSends`.
 - **`Button.Side`: the button that shows or hides a document's side column**
   (Carrel's task 297). On a phone the column stands under the text, there
   is no side to hide it from, and the button is not drawn (`tc-btn--side`).
@@ -277,6 +283,14 @@ do, not what the authors did.
 
 ### Mockup
 
+- **Connecting a mailbox, the missing states** (Carrel's task 300): the
+  dialog before the address (`s-mailbox-35`), the IMAP login refused
+  (`s-mailbox-36`, as `s-profile-24`), servers entered by hand — four fields
+  `imap.host`, `imap.port`, `smtp.host`, `smtp.port` (`s-mailbox-34`),
+  Change of one folder role (`s-mailbox-37`), the Disconnect sheet of a
+  mailbox (`s-mailbox-38`). `s-mailbox-26` draws the DAV and subscription
+  cards whole, as `s-profile-1`, and its foot check sends the mailbox's form.
+  595 frames.
 - **A file storage is one collection** (the owner, 27.11; Carrel's task 304;
   Р-85). The address of a connection without a principal is the collection,
   as «Files» of nextcloud: the `sftpgo · vps` card has one row «Files» and no

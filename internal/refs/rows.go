@@ -8,7 +8,7 @@ func rows(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-tickrow
-	rows("account-all", w.TickRow{Form: w.TickRowGroup, Mark: w.Mark{Kind: w.MarkMulti}, Label: "sftpgo · vps", Meta: "1 of 1"}, "s-backup-2", "tc-tickrow"),
+	rows("group-all", w.TickRow{Form: w.TickRowGroup, Mark: w.Mark{Kind: w.MarkMulti}, Label: "sftpgo · vps", Meta: "1 of 1"}, "s-backup-2", "tc-tickrow"),
 	rows("off", w.TickRow{Ticked: w.TickedOff, Mark: w.Mark{Colour: "#A05A2C"}, Label: "Дни рождения", Href: "/app/calendar/nextcloud/dni-rozhdeniya", Hidden: true, Trail: w.Skel{Width: w.Skel16}}, "states-3", "tc-tickrow"),
 	rows("plain", w.TickRow{Kind: w.TickRowExternal, Mark: w.Mark{Colour: "#8C6239"}, Label: "Праздники РФ", Href: "/app/calendar/prazdniki-rf/feed", Meta: "3", Trail: w.Badge{Label: "ro"}}, "s-agenda-1", "tc-tickrow"),
 	rows("plain", w.TickRow{Ticked: w.TickedOff, Kind: w.TickRowExternal, Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Расписание лиги", Meta: "—", Hidden: true, Trail: w.Badge{Label: "ro"}}, "s-contacts-7", "tc-tickrow"),

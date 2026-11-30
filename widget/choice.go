@@ -205,10 +205,10 @@ func (c Choice) html(mix) string {
 // Check — tc-check
 //
 // Роль. Флажок с подписью: включено или нет; или один из нескольких (Radio) — тогда кружок, выбранный с точкой.
-// Вход. Check{On, Parts, Label, Tertiary, Name, Value, Disables, Radio, Required, Of, Reason, AutoSave}.
+// Вход. Check{On, Parts, Label, Tertiary, Name, Value, Disables, Radio, Required, Of, Reason, AutoSave, Send}.
 // Состояния. on | off | rich | tertiary | box | radio | disabled.
 // Инварианты. Включено или нет — одно поле; флажок — кнопка с подписью или флажок формы (Name), у него есть доступное имя; флажок печатает фрагмент своего кадра.
-// Поведение. Нажатие переключает; пробел — тоже. Флажок формы с Reason выключен, причина — его подсказка.
+// Поведение. Нажатие переключает; пробел — тоже. Флажок формы с Reason выключен, причина — его подсказка. Флажок с Send — кнопка чужой формы: нажатие отправляет её с тем, во что он переключается, без сценария тоже.
 // Эталон. кадр `components-10`, фрагмент `.tc-check`.
 // Содержимое. Подпись: текст, приглушённое пояснение, моноширинный кусок, бейдж, число внутри фразы, сторона конфликта.
 // Чего нет. Третьего состояния: частичный выбор — у строки источника (tc-tickrow), не у флажка.
@@ -247,6 +247,12 @@ type Check struct {
 	// edit's form goes by itself after a pause in typing, as Save sends it,
 	// without leaving the page.
 	AutoSave string
+	// Send makes a check without a Name the button of a form it does not
+	// stand in: pressed, it sends the form by its ID with Name and Value —
+	// the state it turns to —, without scripts too. «The server puts a copy
+	// of sent letters into Sent itself» in a mailbox's card (Carrel's task
+	// 300), as a row's Tick sends the collections' form.
+	Send Send
 }
 
 // Render prints the check.
@@ -267,8 +273,12 @@ func (c Check) html(m mix) string {
 		s.WriteString(`</label>`)
 		return s.String()
 	}
-	s.WriteString(`<button` + class(m, "tc-check", rank3(c.Tertiary)) + ` type="button" role="checkbox"` + attr("aria-checked", boolText(c.On)) +
-		attr("aria-label", c.Label) + attr("data-tc-autosave", c.AutoSave) + `><span` + class(nil, "tc-tickrow__tick", pick(!c.On, "is-off")) + `></span>`)
+	typ := "button"
+	if c.Send.Form != "" {
+		typ = "submit"
+	}
+	s.WriteString(`<button` + class(m, "tc-check", rank3(c.Tertiary)) + ` type="` + typ + `" role="checkbox"` + attr("aria-checked", boolText(c.On)) +
+		attr("aria-label", c.Label) + attr("data-tc-autosave", c.AutoSave) + attr("form", c.Send.Form) + attr("name", c.Send.Name) + attr("value", c.Send.Value) + `><span` + class(nil, "tc-tickrow__tick", pick(!c.On, "is-off")) + `></span>`)
 	for _, p := range c.Parts {
 		s.WriteString(p.html(nil))
 	}
