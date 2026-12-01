@@ -1454,13 +1454,30 @@ func Io4() Screen {
 							w.Card{
 								Items: []w.CardPart{
 									w.Rubric{Text: "From a WebDAV folder"},
+									w.Line{
+										Items: []w.LinePart{
+											w.Drop{
+												Trigger: w.Pick{Value: "sftpgo · vps", Label: "Server", Variant: w.PickT12W240},
+												Menu: w.Menu{
+													Items: []w.MenuPart{
+														w.MenuItem{Label: "sftpgo · vps", On: true, Href: "/app/notes/nextcloud/zapisi/import?server=sftpgo"},
+														w.MenuItem{Label: "nextcloud", Href: "/app/notes/nextcloud/zapisi/import?server=nextcloud"},
+														w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"},
+													},
+													Width: w.MenuWidth290,
+													Pop:   w.MenuUnder,
+												},
+											},
+										},
+										Gap:   w.LineGapNormal,
+										Block: true,
+									},
 									w.Tree{
 										Rows: []w.TreeRow{
-											{Icon: "file", Label: "Files", Trail: w.Dim{Parts: []w.Inline{w.Text("sftpgo")}, Size: w.Dim11}},
-											{Icon: "file", Label: "Documents", Indent: w.TreeLevel22},
-											{Icon: "file", Label: "notes", Indent: w.TreeLevel36},
-											{Icon: "file", Label: "carrel", Indent: w.TreeLevel36},
-											{Icon: "file", Label: "Files", Trail: w.Dim{Parts: []w.Inline{w.Text("nextcloud")}, Size: w.Dim11}},
+											{Icon: "file", Label: "Documents"},
+											{Icon: "file", Label: "carrel", Indent: w.TreeLevel22},
+											{Icon: "file", Label: "notes", Indent: w.TreeLevel22},
+											{Icon: "file", Label: "Public"},
 										},
 										On: 3,
 									},

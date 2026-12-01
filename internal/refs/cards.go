@@ -738,11 +738,11 @@ var _ = add(
 	cards("flush", w.Card{Items: []w.CardPart{
 		w.Rubric{Text: "Where to put it", Items: []w.RubricPart{w.Button{Label: "New folder", Icon: "plus", Small: true}}},
 		w.Tree{Rows: []w.TreeRow{
-			{Icon: "file", Label: "Documents", Href: "/app/files/picker?to=sftpgo/documents", Swap: "upload-sheet"},
-			{Icon: "file", Label: "carrel", Indent: w.TreeLevel22, Href: "/app/files/picker?to=sftpgo/documents/carrel", Swap: "upload-sheet"},
-			{Icon: "file", Label: "attachments", Indent: w.TreeLevel40, Href: "/app/files/picker?to=sftpgo/documents/carrel/attachments", Swap: "upload-sheet", Trail: w.Badge{Label: "attachment folder"}},
-			{Icon: "file", Label: "2026-07", Indent: w.TreeLevel58, Href: "/app/files/picker?to=sftpgo/documents/carrel/attachments/2026-07", Swap: "upload-sheet"},
-			{Icon: "file", Label: "2026-08", Indent: w.TreeLevel58, Href: "/app/files/picker?to=sftpgo/documents/carrel/attachments/2026-08", Swap: "upload-sheet"},
+			{Icon: "file", Label: "Documents", Href: "/app/files/picker?to=sftpgo/files/documents", Swap: "upload-sheet"},
+			{Icon: "file", Label: "carrel", Indent: w.TreeLevel22, Href: "/app/files/picker?to=sftpgo/files/documents/carrel", Swap: "upload-sheet"},
+			{Icon: "file", Label: "attachments", Indent: w.TreeLevel40, Href: "/app/files/picker?to=sftpgo/files/documents/carrel/attachments", Swap: "upload-sheet", Trail: w.Badge{Label: "attachment folder"}},
+			{Icon: "file", Label: "2026-07", Indent: w.TreeLevel58, Href: "/app/files/picker?to=sftpgo/files/documents/carrel/attachments/2026-07", Swap: "upload-sheet"},
+			{Icon: "file", Label: "2026-08", Indent: w.TreeLevel58, Href: "/app/files/picker?to=sftpgo/files/documents/carrel/attachments/2026-08", Swap: "upload-sheet"},
 			{Icon: "file", Label: "Public", Unavailable: true, Trail: w.Badge{Label: "read-only"}}}, On: 5}}, Variant: w.CardFlush}, "s-notes-11", "tc-card"),
 	cards("plain", w.Card{Items: []w.CardPart{
 		w.Rubric{Text: "Лебедева Вера", Items: []w.RubricPart{w.RubricAside{Text: "", Items: []w.RubricAsidePart{w.Badge{Label: "candidate ×2"}, w.Mono{Text: "80 points · same phone, same name", Variant: w.MonoTightDusty}}}}},
@@ -787,12 +787,15 @@ var _ = add(
 		w.CardHint{Parts: []w.CardTextPart{w.Mono{Text: ".vcf"}, w.Text(" — vCard 2.1, 3.0 and 4.0, any number of cards in one file.")}, Line: true}}}, "s-io-3", "tc-card"),
 	cards("chosen", w.Card{Items: []w.CardPart{
 		w.Rubric{Text: "From a WebDAV folder"},
+		w.Line{Items: []w.LinePart{w.Drop{Trigger: w.Pick{Value: "sftpgo · vps", Label: "Server", Variant: w.PickT12W240}, Menu: w.Menu{Items: []w.MenuPart{
+			w.MenuItem{Label: "sftpgo · vps", On: true, Href: "/app/notes/nextcloud/zapisi/import?server=sftpgo"},
+			w.MenuItem{Label: "nextcloud", Href: "/app/notes/nextcloud/zapisi/import?server=nextcloud"},
+			w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"}}, Width: w.MenuWidth290, Pop: w.MenuUnder}}}, Gap: w.LineGapNormal, Block: true},
 		w.Tree{Rows: []w.TreeRow{
-			{Icon: "file", Label: "Files", Trail: w.Dim{Parts: []w.Inline{w.Text("sftpgo")}, Size: w.Dim11}},
-			{Icon: "file", Label: "Documents", Indent: w.TreeLevel22},
-			{Icon: "file", Label: "notes", Indent: w.TreeLevel36},
-			{Icon: "file", Label: "carrel", Indent: w.TreeLevel36},
-			{Icon: "file", Label: "Files", Trail: w.Dim{Parts: []w.Inline{w.Text("nextcloud")}, Size: w.Dim11}}}, On: 3},
+			{Icon: "file", Label: "Documents"},
+			{Icon: "file", Label: "carrel", Indent: w.TreeLevel22},
+			{Icon: "file", Label: "notes", Indent: w.TreeLevel22},
+			{Icon: "file", Label: "Public"}}, On: 3},
 		w.CardRow{Kind: w.CardTop8, Gap: w.LineGapNormal, Items: []w.CardRowPart{w.FillHint{Parts: []w.CardTextPart{w.Text("Every "), w.Mono{Text: ".md"}, w.Text(" directly in that folder, without subfolders. Nothing on the server is moved or deleted.")}}, w.Button{Label: "Preview folder", Kind: w.ButtonPrimary}}}}, Variant: w.CardChosen}, "s-io-4", "tc-card"),
 	cards("plain", w.Card{Items: []w.CardPart{
 		w.Rubric{Text: "Created"},

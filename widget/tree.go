@@ -9,7 +9,6 @@ const (
 	TreeLevel0  TreeIndent = iota
 	TreeLevel20            // 1.25 rem: a folder under a folder in a narrow tree
 	TreeLevel22            // one level down
-	TreeLevel36            // two levels down in a picker of folders
 	TreeLevel40            // two levels down
 	TreeLevel44            // two levels down, under a row with an icon
 	TreeLevel58            // three levels down
@@ -17,7 +16,7 @@ const (
 )
 
 func (i TreeIndent) class() string {
-	return [...]string{"", "tc-tree__row--padl1-25rem", "tc-tree__row--padl22", "tc-tree__row--padl36",
+	return [...]string{"", "tc-tree__row--padl1-25rem", "tc-tree__row--padl22",
 		"tc-tree__row--padl40", "tc-tree__row--padl44", "tc-tree__row--padl58", "tc-tree__row--padl76"}[i]
 }
 

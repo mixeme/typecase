@@ -655,7 +655,8 @@ label.tc-tree__row{cursor:pointer}
 /* Место листа над всей оболочкой (Shell.Sheet, задача Carrel 226): затемнение ложится на полосу, рейл и страницу. */
 .tc-shell:has(> .tc-scrim){position:relative}
 .tc-scrim[hidden]:target{display:flex}
-.tc-scrim{position:absolute;inset:0;z-index:7;background:rgba(23,33,28,.22);display:flex;align-items:flex-start;justify-content:center;padding-top:44px}
+/* Затемнение листа — выше раскрытого рейла (8) при любом его виде (задача Carrel 307). */
+.tc-scrim{position:absolute;inset:0;z-index:9;background:rgba(23,33,28,.22);display:flex;align-items:flex-start;justify-content:center;padding-top:44px}
 [data-tc-theme="dark"] .tc-scrim{background:rgba(0,0,0,.42)}
 .tc-sheet{--tc-page-gutter:var(--tc-page-gutter-narrow);width:560px;max-width:92%;background:var(--tc-surface);border:.5px solid var(--tc-edge);border-radius:5px;display:flex;flex-direction:column;position:relative;container:tcbox / inline-size}
 .tc-sheet__head{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:.5px solid var(--tc-hair);position:relative}
@@ -1239,7 +1240,9 @@ label.tc-menu__item{position:relative;cursor:pointer}
     padding:12px 0 0;align-items:stretch;overflow-y:auto;background:var(--tc-bg);box-shadow:6px 0 18px rgba(31,36,32,.14)}
   .tc-shell__body[data-tc-rail-open] > .tc-shell__rail :is(.tc-railsec,.tc-railfoot){display:flex}
   .tc-shell__body[data-tc-rail-open] > .tc-shell__rail .tc-nav{padding:0 8px;align-items:stretch}
-  .tc-shell__body[data-tc-rail-open] > .tc-shell__rail .tc-nav .tc-nav__item{width:auto;padding:0 8px;justify-content:flex-start;
+  /* Значок раскрытого рейла — на той же оси, что в рейле из значков (28 px от края; задача Carrel 308):
+     8 px списка и 12 px пункта, а не 8 и 8 — иначе значки съезжают на 4 px влево при каждом открытии. */
+  .tc-shell__body[data-tc-rail-open] > .tc-shell__rail .tc-nav .tc-nav__item{width:auto;padding:0 8px 0 12px;justify-content:flex-start;
     overflow:visible;font-size:13.5px;gap:9px}
   .tc-shell__body[data-tc-rail-open] > .tc-shell__rail .tc-nav .tc-num{display:inline}
   /* Крылья brand/actions остаются flex:1 1 0 — поиск по центру, сжимается. */
@@ -2118,7 +2121,6 @@ label.tc-field__swatch{position:relative;cursor:pointer}
 .tc-tree__row--padl58.tc-tree__row--padl58{padding-left:58px}
 .tc-tree__row--padl76.tc-tree__row--padl76{padding-left:76px}
 .tc-tree__row--padl44.tc-tree__row--padl44{padding-left:44px}
-.tc-tree__row--padl36.tc-tree__row--padl36{padding-left:36px}
 .tc-sec__list.tc-sec__list{font-size:12.5px}
 .tc-doc__list.tc-doc__list{font-size:14px}
 .tc-card__list.tc-card__list{font-size:13px}

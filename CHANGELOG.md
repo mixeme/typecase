@@ -8,6 +8,12 @@ do, not what the authors did.
 
 ### Breaking
 
+- **`TreeLevel36` is gone: a tree of folders steps 22, 40, 58** (the owner,
+  01.12; Carrel's task 309). Its only trees — the import's WebDAV folder and
+  the mail's file and folder sheets — lost their server row for a menu, so
+  their folders stand as in Move. Where `TreeLevel36` stood, take
+  `TreeLevel40`; under the mail's tree `TreeLevel44` becomes `TreeLevel40`
+  too, and a server's row leaves the tree for the sheet's menu.
 - **`FieldFlex3_340` is gone: «Related to» of a note's edit takes its own
   row, `FieldW100`** (the owner, 26.11: «Related to growing must leave no
   void» — its links wrapped onto a second line, and Link beside it stood at
@@ -37,6 +43,11 @@ do, not what the authors did.
 
 ### Added
 
+- **`ColumnRow.TitleBadge` and `ColumnCell.Hint`** (Carrel's task 305): a
+  row of chosen columns carries the name's badge as `FaceRow` does
+  («linked ×3» of a folded duplicate), and a cell says in its hint what it
+  says short («3 sources» names them all). `s-contacts-23` draws two
+  linked people.
 - **`Check.Send`: a check that sends a form it does not stand in** (Carrel's
   task 300). Pressed, it sends the form by its ID with Name and Value — the
   state it turns to — with the library's script and without it: «The server
@@ -173,6 +184,20 @@ do, not what the authors did.
 
 ### Fixed
 
+- **A sheet no longer lies under the rail opened as a panel** (Carrel's task
+  307): a sheet shown — by `Button.Opens`, an address or a zone's answer —
+  closes the open rail, and a scrim stands above the rail whatever opened
+  it (`z-index` 9). New calendar from the open rail's foot on a tablet was
+  half covered. `TestSheetOverOpenRail`.
+- **The open rail keeps its icons where the rail of icons has them**
+  (Carrel's task 308): a section's padding is 12 px on the left there, so
+  the icons no longer move 4 px left and back with each opening.
+  `TestRailIconsKeepAxis`.
+- **`ColumnRow.Page` is printed** (Carrel's task 305): a row of chosen
+  columns goes to its record's page where the width draws no panel, as
+  `FaceRow`, `TimeRow` and `ExcerptRow` do — the row when it is the link,
+  its name when a tick keeps it from being one. Nothing to change: rows
+  that set `Page` start to work. `TestColumnRowPage`.
 - **Marks no longer blink grey on a load or a zone's swap** (Carrel's task
   302). A mark's colour and a bar's share come from the attribute itself
   where the browser reads it by type (`attr()` with `type()`), so the page
@@ -292,6 +317,19 @@ do, not what the authors did.
 
 ### Mockup
 
+- **A sheet's tree holds folders, its menu the server** (the owner, 01.12;
+  Carrel's task 309). The storage's root is no row of its own: the server
+  chosen in the menu is the root, and while no folder is ticked the file
+  goes there. `s-io-4` takes its server from a menu over the tree, as Move
+  does, not from rows of every server; `s-mail-6`, `-13` and
+  `s-mailbox-10` lose the `sftpgo · vps` row for a menu in the head.
+  `s-files-28` is a storage with no folders: no tree, one line that the
+  items go to its root, Move on. 596 frames.
+- **A folder at a storage's root is deleted as any folder** (Carrel's task
+  306): `s-profile-19` is `s-files-27` with the attachment folder's link —
+  no backup job, archive or name to type, those look at the storage. Public
+  is a folder of `sftpgo · vps` in `s-io-4`, `s-mail-6` and `-13`; `s-io-4`
+  puts folders by name.
 - **«Timeline», one word for a person's chronology** (the owner, 27.11;
   Carrel's task 303): the contact's details panel says Timeline, not «All
   records», in `s-contacts-1` and `components-14`, as `mentions-2` and the

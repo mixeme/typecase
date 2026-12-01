@@ -661,6 +661,9 @@ func (c Column) class() string {
 type ColumnCell struct {
 	Column Column
 	Text   string
+	// Hint is the cell's words in full where it says less: the sources of a
+	// linked person, «3 sources» (Carrel's task 305).
+	Hint   string
 	Tags   []RowTag
 	Badges []Badge
 }
@@ -668,21 +671,24 @@ type ColumnCell struct {
 // ColumnRow — tc-row
 //
 // Роль. Строка списка со столбцами, которые выбрал человек (Columns): набор и порядок — его, ширина — рода столбца.
-// Вход. ColumnRow{Tick, Mark, Avatar, Cells, Strong, On, Overdue, Href, Page}.
-// Состояния. plain | on | overdue | done | link.
+// Вход. ColumnRow{Tick, Mark, Avatar, Cells, Strong, TitleBadge, On, Overdue, Href, Page}.
+// Состояния. plain | on | overdue | done | link | badge.
 // Инварианты. Столбцы ровны: у всех строк списка один набор в одном порядке; ширина столбца и ступень, на которой он уходит, — его рода; строка печатает фрагмент своего кадра.
 // Поведение. Нажатие выбирает строку; строка со ссылкой ведёт на запись; галка дела отмечает его сделанным; с Page, где ширина не рисует панель, нажатие ведёт на страницу записи (задача Carrel 290).
 // Эталон. кадр `s-contacts-23`, фрагмент `.tc-row--cols`.
-// Содержимое. Галка дела, метка источника, аватар, ячейки столбцов: слова, моноширинное, первый тег со счётчиком остальных, плашки события.
+// Содержимое. Галка дела, метка источника, аватар, ячейки столбцов: слова, моноширинное, первый тег со счётчиком остальных, плашки события; у имени — бейдж, как у соседних строк («linked ×3»).
 // Чего нет. Своих ширин: столбец задаёт род, а не данные строки.
 type ColumnRow struct {
-	Tick    *Tick // a task's tick, before the mark
-	Mark    Mark
-	Avatar  *Avatar
-	Cells   []ColumnCell
-	Strong  bool // the name in bold: the chosen row
-	On      bool
-	Overdue bool // a task past its due: the due in the alert colour
+	Tick   *Tick // a task's tick, before the mark
+	Mark   Mark
+	Avatar *Avatar
+	Cells  []ColumnCell
+	Strong bool // the name in bold: the chosen row
+	// TitleBadge stands after the name, as FaceRow's: «linked ×3» of a
+	// folded duplicate (Carrel's task 305).
+	TitleBadge *Badge
+	On         bool
+	Overdue    bool // a task past its due: the due in the alert colour
 	// Href makes the row a link to the record; a row with a Tick cannot be
 	// one, its name is the link then, as DueRow's title (Carrel's task 123).
 	Href string
@@ -698,7 +704,7 @@ func (r ColumnRow) html(m mix) string {
 	var s strings.Builder
 	done := r.Tick != nil && r.Tick.Done
 	row := pick(r.Tick == nil, r.Href) // a row with its own control is not a link
-	s.WriteString(`<` + rowTag(row) + class(m, "tc-row", "tc-row--cols", is("on", r.On), is("overdue", r.Overdue), is("done", done)) + attr("href", row) + `>`)
+	s.WriteString(`<` + rowTag(row) + class(m, "tc-row", "tc-row--cols", is("on", r.On), is("overdue", r.Overdue), is("done", done)) + attr("href", row) + attr("data-tc-page", pick(row != "", r.Page)) + `>`)
 	if r.Tick != nil {
 		s.WriteString(r.Tick.html(nil))
 	}
@@ -719,7 +725,7 @@ func (r ColumnRow) html(m mix) string {
 		if c.Column == ColumnName && row == "" && r.Href != "" {
 			tag = "a"
 		}
-		hint := ""
+		hint := c.Hint
 		if c.Column == ColumnTags && len(c.Tags) > 1 {
 			var all []string
 			for _, t := range c.Tags {
@@ -727,7 +733,7 @@ func (r ColumnRow) html(m mix) string {
 			}
 			hint = strings.Join(all, ", ")
 		}
-		s.WriteString(`<` + tag + ` class="` + cls + `"` + attr("href", pick(tag == "a", r.Href)) + attr("title", hint) + `>`)
+		s.WriteString(`<` + tag + ` class="` + cls + `"` + attr("href", pick(tag == "a", r.Href)) + attr("data-tc-page", pick(tag == "a", r.Page)) + attr("title", hint) + `>`)
 		if c.Column == ColumnTags {
 			if len(c.Tags) > 0 {
 				s.WriteString(rowTagHTML(c.Tags[0], row != ""))
@@ -735,6 +741,8 @@ func (r ColumnRow) html(m mix) string {
 			if n := len(c.Tags) - 1; n > 0 {
 				s.WriteString(`<span class="tc-row__more">+` + strconv.Itoa(n) + `</span>`)
 			}
+		} else if c.Column == ColumnName {
+			s.WriteString(titled([]Inline{Text(c.Text)}, r.TitleBadge))
 		} else {
 			s.WriteString(esc(c.Text))
 		}

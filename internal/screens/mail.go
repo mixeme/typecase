@@ -2652,6 +2652,18 @@ func Mail6() Screen {
 					Icon:   "doc",
 					Title:  "Attach a file",
 					Head: []w.SheetHeadPart{
+						w.Drop{
+							Trigger: w.Pick{Value: "sftpgo · vps", Label: "Server", Variant: w.PickT12W240},
+							Menu: w.Menu{
+								Items: []w.MenuPart{
+									w.MenuItem{Label: "sftpgo · vps", On: true, Href: "/app/mail/attach?what=file&server=sftpgo"},
+									w.MenuItem{Label: "nextcloud", Href: "/app/mail/attach?what=file&server=nextcloud"},
+									w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"},
+								},
+								Width: w.MenuWidth290,
+								Pop:   w.MenuUnder,
+							},
+						},
 						w.Crumbs{
 							Path:    []w.Crumb{{Label: "Files", Href: "#"}, {Label: "Documents", Href: "#"}, {Label: "Стройка", Href: "#"}},
 							Current: "Подряд",
@@ -2663,39 +2675,34 @@ func Mail6() Screen {
 							Rail: []w.SheetPickRail{
 								w.Tree{
 									Rows: []w.TreeRow{
-										{Icon: "server", Label: "sftpgo · vps", Href: "/app/mail/attach?what=file&dir=sftpgo/files"},
-										{
-											Icon:   "file",
-											Label:  "Documents",
-											Indent: w.TreeLevel22,
-											Href:   "/app/mail/attach?what=file&dir=sftpgo/files/documents",
-										},
+										{Icon: "file", Label: "Documents", Href: "/app/mail/attach?what=file&dir=sftpgo/files/documents"},
 										{
 											Icon:   "file",
 											Label:  "Стройка",
-											Indent: w.TreeLevel36,
+											Indent: w.TreeLevel22,
 											Href:   "/app/mail/attach?what=file&dir=sftpgo/files/documents/stroyka",
 										},
 										{
 											Icon:   "file",
 											Label:  "Договор подряда",
-											Indent: w.TreeLevel44,
+											Indent: w.TreeLevel40,
 											Href:   "/app/mail/attach?what=file&dir=sftpgo/files/documents/stroyka/dogovor-podryada",
 										},
 										{
 											Icon:   "file",
 											Label:  "Подряд",
-											Indent: w.TreeLevel44,
+											Indent: w.TreeLevel40,
 											Href:   "/app/mail/attach?what=file&dir=sftpgo/files/documents/stroyka/podryad",
 										},
 										{
 											Icon:   "file",
 											Label:  "Личное",
-											Indent: w.TreeLevel36,
+											Indent: w.TreeLevel22,
 											Href:   "/app/mail/attach?what=file&dir=sftpgo/files/documents/lichnoe",
 										},
+										{Icon: "file", Label: "Public", Href: "/app/mail/attach?what=file&dir=sftpgo/files/public"},
 									},
-									On:      5,
+									On:      4,
 									Variant: w.TreePadded,
 								},
 							},
@@ -3410,6 +3417,18 @@ func Mail13() Screen {
 					Icon:   "file",
 					Title:  "Attach a folder",
 					Head: []w.SheetHeadPart{
+						w.Drop{
+							Trigger: w.Pick{Value: "sftpgo · vps", Label: "Server", Variant: w.PickT12W240},
+							Menu: w.Menu{
+								Items: []w.MenuPart{
+									w.MenuItem{Label: "sftpgo · vps", On: true, Href: "/app/mail/attach?what=folder&server=sftpgo"},
+									w.MenuItem{Label: "nextcloud", Href: "/app/mail/attach?what=folder&server=nextcloud"},
+									w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"},
+								},
+								Width: w.MenuWidth290,
+								Pop:   w.MenuUnder,
+							},
+						},
 						w.Crumbs{
 							Path:    []w.Crumb{{Label: "Files", Href: "#"}, {Label: "Documents", Href: "#"}, {Label: "Стройка", Href: "#"}},
 							Current: "Договор подряда",
@@ -3421,23 +3440,17 @@ func Mail13() Screen {
 							Rail: []w.SheetPickRail{
 								w.Tree{
 									Rows: []w.TreeRow{
-										{Icon: "server", Label: "sftpgo · vps", Href: "/app/mail/attach?what=folder&dir=sftpgo/files"},
-										{
-											Icon:   "file",
-											Label:  "Documents",
-											Indent: w.TreeLevel22,
-											Href:   "/app/mail/attach?what=folder&dir=sftpgo/files/documents",
-										},
+										{Icon: "file", Label: "Documents", Href: "/app/mail/attach?what=folder&dir=sftpgo/files/documents"},
 										{
 											Icon:   "file",
 											Label:  "Стройка",
-											Indent: w.TreeLevel36,
+											Indent: w.TreeLevel22,
 											Href:   "/app/mail/attach?what=folder&dir=sftpgo/files/documents/stroyka",
 										},
 										{
 											Icon:   "file",
 											Label:  "Договор подряда",
-											Indent: w.TreeLevel44,
+											Indent: w.TreeLevel40,
 											Href:   "/app/mail/attach?what=folder&dir=sftpgo/files/documents/stroyka/dogovor-podryada",
 										},
 										{
@@ -3449,17 +3462,18 @@ func Mail13() Screen {
 										{
 											Icon:   "file",
 											Label:  "Подряд",
-											Indent: w.TreeLevel44,
+											Indent: w.TreeLevel40,
 											Href:   "/app/mail/attach?what=folder&dir=sftpgo/files/documents/stroyka/podryad",
 										},
 										{
 											Icon:   "file",
 											Label:  "Личное",
-											Indent: w.TreeLevel36,
+											Indent: w.TreeLevel22,
 											Href:   "/app/mail/attach?what=folder&dir=sftpgo/files/documents/lichnoe",
 										},
+										{Icon: "file", Label: "Public", Href: "/app/mail/attach?what=folder&dir=sftpgo/files/public"},
 									},
-									On:      4,
+									On:      3,
 									Variant: w.TreePadded,
 								},
 							},

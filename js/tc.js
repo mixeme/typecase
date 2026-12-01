@@ -259,7 +259,19 @@
 		}
 	}
 
+	// A sheet shown closes the rail opened as a panel (Carrel's task 307): a
+	// sheet from the open rail's footer — New calendar — lay under the rail.
+	function closeRailFor(layer) {
+		if (!layer.classList.contains("tc-scrim")) return;
+		var open = document.querySelector(".tc-shell__body[data-tc-rail-open]");
+		if (open) {
+			openRail(open, false, null);
+			railOpener = null;
+		}
+	}
+
 	function openLayer(layer, opener) {
+		closeRailFor(layer);
 		show(layer);
 		underOverlay(layer, true);
 		if (opener) openers.set(layer, opener);
@@ -297,6 +309,7 @@
 		root.querySelectorAll(".tc-scrim, .tc-side").forEach(function (layer) {
 			if (layer.hidden) hide(layer);
 			if (layer.classList.contains("tc-scrim")) trap(layer);
+			if (visible(layer)) closeRailFor(layer);
 		});
 	}
 

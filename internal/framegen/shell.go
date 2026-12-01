@@ -726,7 +726,7 @@ func (g *gen) tickrow(e *El) string {
 	return "w.TickRow{" + join(f, ", ") + "}"
 }
 
-var treeIndent = []kv{{"tc-tree__row--padl1-25rem", "TreeLevel20"}, {"tc-tree__row--padl22", "TreeLevel22"}, {"tc-tree__row--padl36", "TreeLevel36"},
+var treeIndent = []kv{{"tc-tree__row--padl1-25rem", "TreeLevel20"}, {"tc-tree__row--padl22", "TreeLevel22"},
 	{"tc-tree__row--padl40", "TreeLevel40"}, {"tc-tree__row--padl44", "TreeLevel44"}, {"tc-tree__row--padl58", "TreeLevel58"}, {"tc-tree__row--padl76", "TreeLevel76"}}
 
 func (g *gen) tree(e *El) string {
@@ -1966,6 +1966,13 @@ func (g *gen) columnRow(e *El) string {
 					bs = append(bs, g.badge(b))
 				}
 				cells = append(cells, "{Column: w.ColumnBadges, Badges: []w.Badge{"+join(bs, ", ")+"}}")
+			} else if c.v == "ColumnName" && k.Kid("tc-row__words") != nil {
+				cells = append(cells, "{Column: w.ColumnName, Text: "+q(k.Kid("tc-row__words").Text())+"}")
+				if b := k.Kid("tc-badge"); b != nil {
+					f = append(f, "TitleBadge: &"+g.badge(b))
+				}
+			} else if h := k.Attr("title"); h != "" {
+				cells = append(cells, "{Column: w."+c.v+", Text: "+q(k.Text())+", Hint: "+q(h)+"}")
 			} else {
 				cells = append(cells, "{Column: w."+c.v+", Text: "+q(k.Text())+"}")
 			}
@@ -1975,6 +1982,9 @@ func (g *gen) columnRow(e *El) string {
 		}
 	}
 	f = append(f, "Cells: []w.ColumnCell{"+join(cells, ", ")+"}")
+	if p := e.Attr("data-tc-page"); p != "" {
+		f = append(f, "Page: "+q(p))
+	}
 	if e.Has("is-on") {
 		f = append(f, "On: true")
 	}

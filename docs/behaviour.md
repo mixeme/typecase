@@ -33,7 +33,7 @@
 | `Check` | `tc-check` | Нажатие переключает; пробел — тоже. Флажок формы с Reason выключен, причина — его подсказка. Флажок с Send — кнопка чужой формы: нажатие отправляет её с тем, во что он переключается, без сценария тоже. | тест: `TestCheckSends`, `TestCheckFormInMenu`, `TestCheckFormSubmits`, `TestConflictForm`, `TestEndFollowsStart`, `TestFieldChanged`, `TestFormsWithoutScripts`, `TestNoScriptSheetAndChecks`, `TestSwap`, `TestTallyCount` |
 | `CheckForm` | `tc-checkform` | Смена отметки отправляет форму (сценарий); без сценария — Apply рядом. | тест: `TestCheckFormInMenu`, `TestCheckFormSubmits` |
 | `Close` | `tc-close` | Закрывает свой слой; Esc делает то же, фокус возвращается на вызвавший контрол. | тест: `TestShortcuts`, `TestZonePanel` |
-| `ColumnRow` | `tc-row` | Нажатие выбирает строку; строка со ссылкой ведёт на запись; галка дела отмечает его сделанным. | без сценария (ссылка, форма, `details`) |
+| `ColumnRow` | `tc-row` | Нажатие выбирает строку; строка со ссылкой ведёт на запись; галка дела отмечает его сделанным; с Page, где ширина не рисует панель, нажатие ведёт на страницу записи (задача Carrel 305). | тест: `TestColumnRowPage`, `TestRowOpensItsPage` |
 | `Crumbs` | `tc-crumbs` | Нажатие на шаг открывает ту папку. | без сценария (ссылка, форма, `details`) |
 | `Danger` | `tc-danger` | Нажатие спрашивает подтверждения листом. | тест: `TestDangerAsks` |
 | `Diag` | `tc-diag` | нет. | тест: `TestCopy`, `TestSaveAs`, `TestZonePanel` |
@@ -72,7 +72,7 @@
 | `Mono` | `tc-mono` | нет. | тест: `TestEditFile`, `TestPasteAndQueue` |
 | `Msg` | `tc-msg` | нет. | тест: `TestAppWorker`, `TestPageUnderStrictPolicy`, `TestScriptOnly`, `TestZonePanel` |
 | `Notices` | `tc-notices` | Пустой ответ живого слоя убирает сообщения и скрывает полосу; ответ с сообщениями её показывает. Полоса с потоком (`Stream`) слушает его, пока вкладка видна, и пустая тоже: событие `Changed` кладёт фрагмент, как ответ; вкладка скрыта — поток закрыт, снова видна — открыт заново. | тест: `TestNoticesWatch`, `TestZoneAnswerForms` |
-| `Nav` | `tc-nav` | Нажатие открывает раздел; на узкой ширине повторное нажатие на текущий раздел открывает рейл панелью (источники, у настроек — все разделы), его же нажатие, Esc и нажатие мимо закрывают; на телефоне у настроек внизу «← App», текущий раздел и «Sections». | тест: `TestZones`, `TestRailOpensAsPanel` |
+| `Nav` | `tc-nav` | Нажатие открывает раздел; на узкой ширине повторное нажатие на текущий раздел открывает рейл панелью (источники, у настроек — все разделы), его же нажатие, Esc и нажатие мимо закрывают; на телефоне у настроек внизу «← App», текущий раздел и «Sections»; лист из панели её закрывает; значки панели — на оси рейла из значков. | тест: `TestZones`, `TestRailOpensAsPanel`, `TestSheetOverOpenRail`, `TestRailIconsKeepAxis` |
 | `Num` | `tc-num` | нет. | — |
 | `Overlay` | `tc-overlay` | Пока лист открыт, фокус не уходит под затемнение и нажатие туда не доходит: то, что под ним, — inert, и без сценария. | тест: `TestOverlayKeepsFocus` |
 | `Pad` | `tc-pad` | нет. | — |
@@ -92,7 +92,7 @@
 | `Rubric` | `tc-rubric` | нет. | тест: `TestAddRowAndDrop`, `TestConflictForm`, `TestEndFollowsStart`, `TestPickShows`, `TestRemoveRow`, `TestSearchSuggest`, `TestTemplateShows`, `TestZonePick` |
 | `Runbar` | `tc-runbar` | «Stop» прерывает опрос; строка-область с адресом потока или опроса следит за ходом сама; скрытая строка (пустая, ждущая хода или опустевшая по концу) не следит. | тест: `TestEditFile`, `TestRunFollows`, `TestRunHiddenRests` |
 | `Say` | `tc-say` | нет: длину выбирает CSS по ширине. | — |
-| `Scrim` | `tc-scrim` | Нажатие на затемнение закрывает лист, как Esc; кнопка с Opens открывает закрытое затемнение на месте. | тест: `TestAddRowAndDrop`, `TestNoScriptSheetAndChecks`, `TestOpensInPlace`, `TestPasteAndQueue`, `TestShortcuts`, `TestSideDrop`, `TestZoneSheet` |
+| `Scrim` | `tc-scrim` | Нажатие на затемнение закрывает лист, как Esc; кнопка с Opens открывает закрытое затемнение на месте; показанный лист закрывает рейл, открытый панелью, и лежит выше него. | тест: `TestSheetOverOpenRail`, `TestAddRowAndDrop`, `TestNoScriptSheetAndChecks`, `TestOpensInPlace`, `TestPasteAndQueue`, `TestShortcuts`, `TestSideDrop`, `TestZoneSheet` |
 | `Search` | `tc-search` | Ввод ищет; Esc очищает запрос и закрывает подсказки. | тест: `TestSearchSuggest`, `TestShortcuts` |
 | `Sec` | `tc-sec` | нет. | — |
 | `Seg` | `tc-seg` | Нажатие выбирает вариант; стрелки ходят по вариантам внутри переключателя. | тест: `TestFormsWithoutScripts`, `TestNoScriptSheetAndChecks`, `TestSwap`, `TestThemeShowsKept`, `TestThemeFromServer` |
