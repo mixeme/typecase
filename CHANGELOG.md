@@ -173,6 +173,15 @@ do, not what the authors did.
 
 ### Fixed
 
+- **Marks no longer blink grey on a load or a zone's swap** (Carrel's task
+  302). A mark's colour and a bar's share come from the attribute itself
+  where the browser reads it by type (`attr()` with `type()`), so the page
+  draws them from the first frame; elsewhere the script sets them as before.
+  Nothing to change in code. `TestMarkColourWithoutScript`.
+- **A contact's avatar in a compact row is 22 px** (Carrel's task 301), as
+  the account menu's: in a row 30 px high it no longer touches the rule
+  above. On a phone, where a compact row is 52 px, it stays 28.
+  `components-41` draws compact contact rows.
 - **A phone in a browser without `@container style()` gets the phone's look**
   (Carrel's task 299: Firefox 132 on a phone kept the note's side column
   beside a one-word-wide text, rows as on a tablet). The drawer's block is
@@ -283,6 +292,10 @@ do, not what the authors did.
 
 ### Mockup
 
+- **«Timeline», one word for a person's chronology** (the owner, 27.11;
+  Carrel's task 303): the contact's details panel says Timeline, not «All
+  records», in `s-contacts-1` and `components-14`, as `mentions-2` and the
+  mail frames do.
 - **Connecting a mailbox, the missing states** (Carrel's task 300): the
   dialog before the address (`s-mailbox-35`), the IMAP login refused
   (`s-mailbox-36`, as `s-profile-24`), servers entered by hand — four fields

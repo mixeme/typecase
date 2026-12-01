@@ -253,7 +253,7 @@ func Contacts1() Screen {
 						Title: &w.HeadTitle{Text: "Анна Ковалёва", Size: w.HeadTitle19},
 						Tools: []w.HeadTool{
 							w.Button{Label: "Edit", Small: true, Href: "/app/contacts/linked/4f2b-9c31-a0e7/copies"},
-							w.Button{Label: "All records", Small: true},
+							w.Button{Label: "Timeline", Small: true},
 							w.Button{Icon: "dots", Small: true, Title: "More"},
 						},
 						Subs:   []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("in 3 books")}}},

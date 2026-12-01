@@ -51,7 +51,7 @@ var _ = add(
 	shell("aside", w.Crumbs{Current: "Материалы к релизу", Aside: &w.Dim{Parts: []w.Inline{w.Text("· 4 items · 6.6 MB")}}}, "s-publish-12", "tc-crumbs"),
 
 	// tc-acts
-	shell("row", w.Acts{Items: []w.ActsPart{w.Button{Label: "Edit", Small: true}, w.Button{Label: "All records", Small: true}}}, "components-14", "tc-acts"),
+	shell("row", w.Acts{Items: []w.ActsPart{w.Button{Label: "Edit", Small: true}, w.Button{Label: "Timeline", Small: true}}}, "components-14", "tc-acts"),
 	shell("stack", w.Acts{Items: []w.ActsPart{w.Seg{Options: []w.SegOption{{Label: "All 2", On: true}, {Label: "Contacts 1"}, {Label: "Events 1"}, {Label: "Tasks 0"}, {Label: "Notes 0"}}}, w.Field{Label: "Match threshold", Parts: []w.FieldPart{w.Input{Name: "value", Value: "60", Label: "Match threshold", Mono: true, Variant: w.InputW52}, w.Button{Label: "Weights", Small: true}}, Width: w.FieldInline, Action: "/app/duplicates/decide", Post: true, Sends: []w.Hidden{w.Hidden{Name: "csrf", Value: "7f3a91de"}, w.Hidden{Name: "do", Value: "threshold"}}}}, Stack: true}, "s-dup-1", "tc-acts"),
 
 	// tc-nav

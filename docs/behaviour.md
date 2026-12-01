@@ -66,7 +66,7 @@
 | `List` | `tc-list` | Одна остановка Tab: Tab приходит на одну строку (последнюю с фокусом, открытую или первую) и уходит за список; галки строк — не остановки. Стрелки ходят по строкам; Enter открывает строку; пробел нажимает её галку. | тест: `TestListOneStop`, `TestNoScriptSheetAndChecks`, `TestShortcuts`, `TestZonePanel` |
 | `MailRow` | `tc-row` | Галка выбирает письмо для действий полосы выбора; флажок отмечает важное сразу; нажатие на отправителя открывает письмо. | без сценария (ссылка, форма, `details`) |
 | `Main` | `tc-main` | нет: поведение у того, что в ней. | тест: `TestZonePanel` |
-| `Mark` | `tc-mark` | нет. | тест: `TestAttendeesSuggest`, `TestNoScriptSheetAndChecks`, `TestNotebookPick` |
+| `Mark` | `tc-mark` | Цвет — из атрибута, где браузер читает его типом: метка цветная с первого кадра, без сценария; иначе цвет ставит сценарий. | тест: `TestMarkColourWithoutScript`, `TestAttendeesSuggest`, `TestNoScriptSheetAndChecks`, `TestNotebookPick` |
 | `Menu` | `tc-menu` | Стрелки ходят по пунктам, Enter выбирает, Esc закрывает меню и возвращает фокус кнопке, которая его открыла; строка поиска оставляет пункты, где есть набранное (без сценария её нет). | тест: `TestAttendeesSuggest`, `TestCheckFormInMenu`, `TestClosedMenuWithoutScripts`, `TestColumnsMenu`, `TestEditFile`, `TestFileInForm`, `TestFilePick`, `TestFileSizes`, `TestNotebookPick`, `TestSearchSuggest`, `TestShortcuts`, `TestZonePick` |
 | `Meter` | `tc-meter` | нет. | тест: `TestEditFile`, `TestPasteAndQueue`, `TestRunFollows` |
 | `Mono` | `tc-mono` | нет. | тест: `TestEditFile`, `TestPasteAndQueue` |
