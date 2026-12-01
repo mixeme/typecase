@@ -157,6 +157,10 @@ var _ = add(
 	form("default", w.Push{Items: []w.PushPart{w.Text("Default")}}, "s-dup-3", "tc-push"),
 
 	// tc-rubric
+	form("row", w.Rubric{Text: "From a WebDAV folder", Items: []w.RubricPart{w.Drop{Trigger: w.Pick{Value: "sftpgo · vps", Mark: &w.Mark{Colour: "#3F6E8C"}, Label: "Server", Variant: w.PickT12W240}, Menu: w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Mark: &w.Mark{Colour: "#3F6E8C"}, Label: "sftpgo · vps", On: true, Href: "/app/notes/nextcloud/zapisi/import?server=sftpgo"},
+		w.MenuItem{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "nextcloud", Href: "/app/notes/nextcloud/zapisi/import?server=nextcloud"},
+		w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}, Place: w.Pushed}}, Variant: w.RubricRow}, "s-io-4", "tc-rubric"),
 	form("mail", w.Rubric{Text: "Attached", Items: []w.RubricPart{w.Num{Value: 2}}, Variant: w.RubricRow}, "s-mailbox-18", "tc-rubric"),
 	form("mail", w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Num{Value: 3}}, Variant: w.RubricBelow}, "s-mailbox-6", "tc-rubric"),
 	form("mail", w.Rubric{Text: "", Items: []w.RubricPart{w.Line{Items: []w.LinePart{w.Mark{Colour: "#3F6E8C", Size: w.MarkH11}, w.Text("office "), w.Badge{Label: "sending does not work", Tone: w.BadgeAlert}}, Gap: w.LineGapNormal}, w.Line{Items: []w.LinePart{w.Button{Label: "Show password", Small: true}, w.Button{Label: "Test again", Small: true}, w.Button{Label: "Edit", Small: true}, w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true}}, Gap: w.LineGapNormal}}, Variant: w.RubricDanger}, "s-mailbox-26", "tc-rubric"),

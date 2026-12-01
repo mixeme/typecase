@@ -786,11 +786,10 @@ var _ = add(
 		w.Field{Label: "vCard file", Parts: []w.FieldPart{w.Line{Items: []w.LinePart{w.Input{Placeholder: "Разное (mix).vcf", Label: "Разное (mix).vcf", Picked: true, Variant: w.InputFill}, w.Button{Label: "Browse", File: &w.FileField{Form: "", Name: "file", Accept: ".vcf", Label: "vCard file", Shows: "import-file"}}, w.Button{Label: "Preview file", Kind: w.ButtonPrimary, Submit: true}}, Gap: w.LineGapNormal}}, Width: w.FieldW100},
 		w.CardHint{Parts: []w.CardTextPart{w.Mono{Text: ".vcf"}, w.Text(" — vCard 2.1, 3.0 and 4.0, any number of cards in one file.")}, Line: true}}}, "s-io-3", "tc-card"),
 	cards("chosen", w.Card{Items: []w.CardPart{
-		w.Rubric{Text: "From a WebDAV folder"},
-		w.Line{Items: []w.LinePart{w.Drop{Trigger: w.Pick{Value: "sftpgo · vps", Label: "Server", Variant: w.PickT12W240}, Menu: w.Menu{Items: []w.MenuPart{
-			w.MenuItem{Label: "sftpgo · vps", On: true, Href: "/app/notes/nextcloud/zapisi/import?server=sftpgo"},
-			w.MenuItem{Label: "nextcloud", Href: "/app/notes/nextcloud/zapisi/import?server=nextcloud"},
-			w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"}}, Width: w.MenuWidth290, Pop: w.MenuUnder}}}, Gap: w.LineGapNormal, Block: true},
+		w.Rubric{Text: "From a WebDAV folder", Items: []w.RubricPart{w.Drop{Trigger: w.Pick{Value: "sftpgo · vps", Mark: &w.Mark{Colour: "#3F6E8C"}, Label: "Server", Variant: w.PickT12W240}, Menu: w.Menu{Items: []w.MenuPart{
+			w.MenuItem{Mark: &w.Mark{Colour: "#3F6E8C"}, Label: "sftpgo · vps", On: true, Href: "/app/notes/nextcloud/zapisi/import?server=sftpgo"},
+			w.MenuItem{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "nextcloud", Href: "/app/notes/nextcloud/zapisi/import?server=nextcloud"},
+			w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}, Place: w.Pushed}}, Variant: w.RubricRow},
 		w.Tree{Rows: []w.TreeRow{
 			{Icon: "file", Label: "Documents"},
 			{Icon: "file", Label: "carrel", Indent: w.TreeLevel22},

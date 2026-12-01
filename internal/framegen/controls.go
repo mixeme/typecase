@@ -1341,7 +1341,7 @@ func (g *gen) rubricItem(x *El) string {
 		return g.badge(x)
 	case x.Has("tc-num"):
 		return g.num(x)
-	case x.Has("tc-push"):
+	case x.Has("tc-push") && !x.Has("tc-drop"):
 		return g.push(x)
 	case x.Has("tc-rubric__aside"):
 		its := g.each(x.Els(), func(y *El) string {

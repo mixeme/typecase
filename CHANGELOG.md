@@ -8,6 +8,9 @@ do, not what the authors did.
 
 ### Breaking
 
+- **`DialogStep520` is gone: both import reports take `DialogStep560`**
+  (the owner, 02.12). Their content column is 520 px, the same as the
+  import's source steps; `s-io-9` and `s-io-14` were its only users.
 - **`TreeLevel36` is gone: a tree of folders steps 22, 40, 58** (the owner,
   01.12; Carrel's task 309). Its only trees — the import's WebDAV folder and
   the mail's file and folder sheets — lost their server row for a menu, so
@@ -184,6 +187,17 @@ do, not what the authors did.
 
 ### Fixed
 
+- **A WebDAV server's menu stands at the right of the import card's rubric**
+  (the owner, 01.12). `s-io-4` puts it beside «From a WebDAV folder», opens
+  its menu under the right end and keeps the sources' colour marks. The drop
+  shrinks to its content and stays in the rubric's first line at 390 px;
+  `RubricRow` keeps such a `Drop` a rubric part in generated screens too.
+- **The narrow steps of import and restore stand in the working area's
+  middle** (the owner, 02.12). `DialogStep560` and `DialogStep760` center
+  their children, including a notice with zero side margins. The import's
+  sources and reports share a content column 520 px wide, the restore's
+  sources 720 px. Table previews and the restore's match and report keep
+  their full-width `DialogWide` layout.
 - **A sheet no longer lies under the rail opened as a panel** (Carrel's task
   307): a sheet shown — by `Button.Opens`, an address or a zone's answer —
   closes the open rail, and a scrim stands above the rail whatever opened
@@ -324,9 +338,9 @@ do, not what the authors did.
 - **A sheet's tree holds folders, its menu the server** (the owner, 01.12;
   Carrel's task 309). The storage's root is no row of its own: the server
   chosen in the menu is the root, and while no folder is ticked the file
-  goes there. `s-io-4` takes its server from a menu over the tree, as Move
-  does, not from rows of every server; `s-mail-6`, `-13` and
-  `s-mailbox-10` lose the `sftpgo · vps` row for a menu in the head.
+  goes there. `s-io-4` takes its server from a menu at the right of the
+  «From a WebDAV folder» rubric, not from rows of every server; `s-mail-6`,
+  `-13` and `s-mailbox-10` lose the `sftpgo · vps` row for a menu in the head.
   `s-files-28` is a storage with no folders: no tree, one line that the
   items go to its root, Move on. 596 frames.
 - **A folder at a storage's root is deleted as any folder** (Carrel's task

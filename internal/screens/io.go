@@ -1453,24 +1453,33 @@ func Io4() Screen {
 							},
 							w.Card{
 								Items: []w.CardPart{
-									w.Rubric{Text: "From a WebDAV folder"},
-									w.Line{
-										Items: []w.LinePart{
+									w.Rubric{
+										Text: "From a WebDAV folder",
+										Items: []w.RubricPart{
 											w.Drop{
-												Trigger: w.Pick{Value: "sftpgo · vps", Label: "Server", Variant: w.PickT12W240},
+												Trigger: w.Pick{Value: "sftpgo · vps", Mark: &w.Mark{Colour: "#3F6E8C"}, Label: "Server", Variant: w.PickT12W240},
 												Menu: w.Menu{
 													Items: []w.MenuPart{
-														w.MenuItem{Label: "sftpgo · vps", On: true, Href: "/app/notes/nextcloud/zapisi/import?server=sftpgo"},
-														w.MenuItem{Label: "nextcloud", Href: "/app/notes/nextcloud/zapisi/import?server=nextcloud"},
+														w.MenuItem{
+															Mark:  &w.Mark{Colour: "#3F6E8C"},
+															Label: "sftpgo · vps",
+															On:    true,
+															Href:  "/app/notes/nextcloud/zapisi/import?server=sftpgo",
+														},
+														w.MenuItem{
+															Mark:  &w.Mark{Colour: "#4A6B52"},
+															Label: "nextcloud",
+															Href:  "/app/notes/nextcloud/zapisi/import?server=nextcloud",
+														},
 														w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"},
 													},
 													Width: w.MenuWidth290,
-													Pop:   w.MenuUnder,
+													Pop:   w.MenuUnderEnd,
 												},
+												Place: w.Pushed,
 											},
 										},
-										Gap:   w.LineGapNormal,
-										Block: true,
+										Variant: w.RubricRow,
 									},
 									w.Tree{
 										Rows: []w.TreeRow{
@@ -2267,7 +2276,7 @@ func Io9() Screen {
 								Variant: w.FormFootFlush,
 							},
 						},
-						Variant: w.DialogStep520,
+						Variant: w.DialogStep560,
 					},
 				},
 			},
@@ -2346,7 +2355,7 @@ func Io14() Screen {
 								Variant: w.FormFootFlush,
 							},
 						},
-						Variant: w.DialogStep520,
+						Variant: w.DialogStep560,
 					},
 				},
 			},

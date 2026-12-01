@@ -60,6 +60,7 @@ var _ = add(
 	form("variant", w.Input{Value: "https://carrel.example/invite/7f3a…", Mono: true, Variant: w.Input11Fill, Label: "Link"}, "s-admin-1", "tc-in"),
 	form("placeholder", w.Input{Placeholder: "Documents · sftpgo / carrel-backup/…", Variant: w.Input11Fill, Label: "Folder"}, "components-20", "tc-in"),
 	form("placeholder", w.Input{Kind: w.InputSearch, Placeholder: "Find a zone", Label: "Find a zone"}, "s-agenda-8", "tc-in"),
+	form("variant", w.Pick{Value: "sftpgo · vps", Mark: &w.Mark{Colour: "#3F6E8C"}, Label: "Server", Variant: w.PickT12W240}, "s-io-4", "tc-in"),
 	form("mail", w.Pick{Name: "from", Options: []w.PickOption{{Value: "home", Label: "Михаил Енученко · mix@home.example", On: true}}, Label: "From", Focus: true}, "s-mailbox-17", "tc-in"),
 	form("plain", w.Pick{Name: "label", Options: []w.PickOption{{Value: "mobile", Label: "mobile", On: true}}, Label: "Label"}, "s-contacts-15", "tc-in"),
 	form("plain", w.Pick{Value: "Write into", Unset: true, Variant: w.PickT12W200}, "s-notes-34", "tc-in"),

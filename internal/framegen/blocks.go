@@ -873,7 +873,7 @@ func (g *gen) card(e *El) string {
 				}
 				return "{Slot: " + q(slot.Text()) + ", Parts: " + g.tparts(rest, "[]w.CardTextPart{") + "}"
 			})+"}}")
-		case k.Has("tc-line") && !hasElementClass(k):
+		case k.Has("tc-line") && !k.Has("tc-rubric") && !hasElementClass(k):
 			items = append(items, g.line(k))
 		case k.Has("tc-mono") && k.Tag == "div":
 			items = append(items, g.mono(k))

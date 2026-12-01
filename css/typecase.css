@@ -94,6 +94,7 @@ body[data-tc-root]>.tc-overlay>.tc-shell__body{flex:1 0 auto}
 .tc-num.is-alert{color:var(--tc-danger)}
 .tc-rubric{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--tc-dusty);font-weight:600}
 .tc-rubric:has(> .tc-btn),.tc-rubric:has(> .tc-drop){display:flex;align-items:center;gap:4px}
+.tc-rubric .tc-in{letter-spacing:0;text-transform:none;font-weight:400}
 .tc-railsec{display:flex;flex-direction:column;gap:3px}
 .tc-railsec > .tc-rubric{padding:0 16px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
 /* Три фиксированные колонки, хвост (ro, Retry) раскладывается сам. */
@@ -725,11 +726,11 @@ label.tc-tree__row{cursor:pointer}
 [data-tc-noscript] .tc-menu > .tc-in[type=search]{display:none}
 /* Закрытая выпадашка — details: меню открывается и без сценария (U-8); кнопка — её summary. */
 details.tc-drop,details.tc-drop__anchor{display:inline-block;position:relative}
-/* Выпадашка в шапке листа сжимается, как поле на её месте: выбор подключения не выталкивает строку пути. */
-.tc-sheet__head > .tc-drop{display:flex;min-width:0;flex:0 1 auto}
-.tc-sheet__head > .tc-drop > .tc-in{flex:1 1 auto}
-/* «куда» листа, прижатое вправо, остаётся справа и когда шапка растягивает его */
-.tc-sheet__head > .tc-drop.tc-push{justify-content:flex-end}
+/* Выпадашка в шапке листа и рубрике карточки сжимается, как поле на её месте: выбор подключения не выталкивает соседей. */
+.tc-sheet__head > .tc-drop,.tc-card > .tc-rubric > .tc-drop{display:flex;min-width:0;flex:0 1 auto}
+.tc-sheet__head > .tc-drop > .tc-in,.tc-card > .tc-rubric > .tc-drop > .tc-in{flex:1 1 auto}
+/* «куда» листа и сервер рубрики, прижатые вправо, остаются справа и когда контейнер растягивает их */
+.tc-sheet__head > .tc-drop.tc-push,.tc-card > .tc-rubric > .tc-drop.tc-push{justify-content:flex-end}
 .tc-drop > summary,.tc-drop__anchor > summary{list-style:none;cursor:pointer}
 .tc-drop > summary::-webkit-details-marker,.tc-drop__anchor > summary::-webkit-details-marker{display:none}
 .tc-field:has(> .tc-menu.is-pop){position:relative}
@@ -1348,8 +1349,8 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-scrim,.tc-sheet,.tc-sheet__head,.tc-sheet__body,.tc-sheet__foot{min-width:0;max-width:100%}
   .tc-sheet{width:100%;margin:0}
   .tc-sheet__head{flex-wrap:wrap}
-  .tc-sheet__head .tc-in{width:auto;max-width:100%;flex:1 1 8em}
-  .tc-sheet__head > .tc-drop{flex:1 1 8em}
+  .tc-sheet__head .tc-in,.tc-card > .tc-rubric > .tc-drop > .tc-in{width:auto;max-width:100%;flex:1 1 8em}
+  .tc-sheet__head > .tc-drop,.tc-card > .tc-rubric > .tc-drop{flex:1 1 8em}
   .tc-scrim{padding:12px var(--tc-page-gutter-narrow);align-items:flex-start}
   .tc-dialog{padding:16px var(--tc-page-gutter-narrow) 20px;min-width:0;max-width:100%}
   label,.tc-msg,.tc-diag,.tc-field__hint,.tc-rubric,.tc-dim--wrap,.tc-sheet__head,.tc-sheet__title{
@@ -1427,8 +1428,8 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-scrim,.tc-sheet,.tc-sheet__head,.tc-sheet__body,.tc-sheet__foot{min-width:0;max-width:100%}
   .tc-sheet{width:100%;max-width:100%;margin:0}
   .tc-sheet__head{flex-wrap:wrap}
-  .tc-sheet__head .tc-in{width:auto;max-width:100%;flex:1 1 8em}
-  .tc-sheet__head > .tc-drop{flex:1 1 8em}
+  .tc-sheet__head .tc-in,.tc-card > .tc-rubric > .tc-drop > .tc-in{width:auto;max-width:100%;flex:1 1 8em}
+  .tc-sheet__head > .tc-drop,.tc-card > .tc-rubric > .tc-drop{flex:1 1 8em}
   .tc-scrim{padding:12px var(--tc-page-gutter-narrow);align-items:flex-start}
   .tc-dialog{padding:16px var(--tc-page-gutter-narrow) 20px;min-width:0;max-width:100%}
   .tc-doc__layout{grid-template-columns:minmax(0,1fr)}
@@ -1503,8 +1504,8 @@ label.tc-menu__item{position:relative;cursor:pointer}
   :where(.tc-shell,.tc-overlay) .tc-scrim,:where(.tc-shell,.tc-overlay) .tc-sheet,:where(.tc-shell,.tc-overlay) .tc-sheet__head,:where(.tc-shell,.tc-overlay) .tc-sheet__body,:where(.tc-shell,.tc-overlay) .tc-sheet__foot{min-width:0;max-width:100%}
   :where(.tc-shell,.tc-overlay) .tc-sheet{width:100%;max-width:100%;margin:0}
   :where(.tc-shell,.tc-overlay) .tc-sheet__head{flex-wrap:wrap}
-  :where(.tc-shell,.tc-overlay) .tc-sheet__head .tc-in{width:auto;max-width:100%;flex:1 1 8em}
-  :where(.tc-shell,.tc-overlay) .tc-sheet__head > .tc-drop{flex:1 1 8em}
+  :where(.tc-shell,.tc-overlay) .tc-sheet__head .tc-in,:where(.tc-shell,.tc-overlay) .tc-card > .tc-rubric > .tc-drop > .tc-in{width:auto;max-width:100%;flex:1 1 8em}
+  :where(.tc-shell,.tc-overlay) .tc-sheet__head > .tc-drop,:where(.tc-shell,.tc-overlay) .tc-card > .tc-rubric > .tc-drop{flex:1 1 8em}
   :where(.tc-shell,.tc-overlay) .tc-scrim{padding:12px var(--tc-page-gutter-narrow);align-items:flex-start}
   :where(.tc-shell,.tc-overlay) .tc-dialog{padding:16px var(--tc-page-gutter-narrow) 20px;min-width:0;max-width:100%}
   :where(.tc-shell,.tc-overlay) .tc-doc__layout{grid-template-columns:minmax(0,1fr)}
@@ -1610,9 +1611,12 @@ label.tc-menu__item{position:relative;cursor:pointer}
 .tc-dialog--max520.tc-dialog--max520{max-width:520px}
 .tc-dialog--max560.tc-dialog--max560{max-width:560px}
 .tc-dialog--max540.tc-dialog--max540{max-width:540px}
-.tc-dialog--step520 > *{max-width:calc(520px - 2*var(--tc-page-gutter))}
+/* Narrow wizard steps and reports share one centered column. */
+.tc-dialog--step560 > *,.tc-dialog--step760 > *{margin-left:auto;margin-right:auto}
 .tc-dialog--step560 > *{max-width:calc(560px - 2*var(--tc-page-gutter))}
 .tc-dialog--step760 > *{max-width:calc(760px - 2*var(--tc-page-gutter))}
+.tc-dialog.tc-dialog--step560 > .tc-msg--mr0-ml0,
+.tc-dialog.tc-dialog--step760 > .tc-msg--mr0-ml0{margin-left:auto;margin-right:auto}
 .tc-dialog--padt0-padb0.tc-dialog--padt0-padb0{padding-top:0;padding-bottom:0}
 .tc-dialog--max440-padt0-padb0.tc-dialog--max440-padt0-padb0{max-width:440px;padding-top:0;padding-bottom:0}
 .tc-zone.tc-zone{text-align:center}

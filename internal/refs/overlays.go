@@ -8,10 +8,14 @@ func overlay(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-menu
+	overlay("plain", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Label: "sftpgo · vps", On: true, Href: "/app/mail/attach?what=file&server=sftpgo"},
+		w.MenuItem{Label: "nextcloud", Href: "/app/mail/attach?what=file&server=nextcloud"},
+		w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"}}, Width: w.MenuWidth290, Pop: w.MenuUnder}, "s-mail-6", "tc-menu"),
 	overlay("server", w.Menu{Items: []w.MenuPart{
-		w.MenuItem{Label: "sftpgo · vps", On: true, Href: "/app/notes/nextcloud/zapisi/import?server=sftpgo"},
-		w.MenuItem{Label: "nextcloud", Href: "/app/notes/nextcloud/zapisi/import?server=nextcloud"},
-		w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"}}, Width: w.MenuWidth290, Pop: w.MenuUnder}, "s-io-4", "tc-menu"),
+		w.MenuItem{Mark: &w.Mark{Colour: "#3F6E8C"}, Label: "sftpgo · vps", On: true, Href: "/app/notes/nextcloud/zapisi/import?server=sftpgo"},
+		w.MenuItem{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "nextcloud", Href: "/app/notes/nextcloud/zapisi/import?server=nextcloud"},
+		w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}, "s-io-4", "tc-menu"),
 	overlay("picked-second", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Label: "sftpgo · vps", Href: "/app/files/sftpgo/files/op/documents/carrel/attachments/2026-08?op=move&server=sftpgo", Swap: "move-sheet-empty"},
 		w.MenuItem{Label: "nextcloud", On: true, Href: "/app/files/sftpgo/files/op/documents/carrel/attachments/2026-08?op=move&server=nextcloud", Swap: "move-sheet-empty"},
@@ -1704,7 +1708,7 @@ var _ = add(
 		w.Card{Items: []w.CardPart{
 			w.Rubric{Text: "Failed", Items: []w.RubricPart{w.Mono{Text: "3", Variant: w.MonoTight}}},
 			w.Diag{Text: "line 12: cannot decode quoted-printable", Variant: w.DiagDanger}}},
-		w.FormFoot{Items: []w.FormFootPart{w.Button{Label: "Back to list", Kind: w.ButtonPrimary}}, Variant: w.FormFootFlush}}, Variant: w.DialogStep520}, "s-io-9", "tc-dialog"),
+		w.FormFoot{Items: []w.FormFootPart{w.Button{Label: "Back to list", Kind: w.ButtonPrimary}}, Variant: w.FormFootFlush}}, Variant: w.DialogStep560}, "s-io-9", "tc-dialog"),
 	overlay("width", w.Dialog{Items: []w.DialogPart{
 		w.Steps{Items: []string{"1 · Source", "2 · Preview", "3 · Report"}, On: 1},
 		w.Head{Title: &w.HeadTitle{Text: "Import contacts"}},
