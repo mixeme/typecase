@@ -317,6 +317,10 @@ do, not what the authors did.
 
 ### Mockup
 
+- **A mailbox's Disconnect sheet is drawn as a connection's** (Carrel's task
+  310): `s-mailbox-38` takes the danger icon with the server and the first
+  line «Nothing is deleted on …», as `s-profile-26` has them — one sheet,
+  `ConnectionRemoveSheet`, drawn the same in both places. 596 frames.
 - **A sheet's tree holds folders, its menu the server** (the owner, 01.12;
   Carrel's task 309). The storage's root is no row of its own: the server
   chosen in the menu is the root, and while no folder is ticked the file
