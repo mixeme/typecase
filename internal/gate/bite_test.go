@@ -280,6 +280,15 @@ func TestBite_uniqueIDs(t *testing.T) {
 	}
 }
 
+func TestBite_clashingIDs(t *testing.T) {
+	// A form's and a template's id may repeat (the same element each time);
+	// every other id is counted for the gate and for the record tool.
+	got := gate.ClashingIDs(`<form id="f" class="tc-form"><template id="t"></template><div id="d" class="tc-main"></div></form>`)
+	if len(got) != 1 || got[0] != "d" {
+		t.Errorf("ClashingIDs: got %v, want [d]", got)
+	}
+}
+
 func TestBite_specL4(t *testing.T) {
 	p := brokenModule(t)
 	specDir := filepath.Join(p.Root, "docs", "spec")

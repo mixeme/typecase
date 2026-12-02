@@ -63,6 +63,7 @@ func main() {
 		if n, err = strconv.Atoi(args[2]); err == nil {
 			var expr string
 			if expr, err = framegen.Record(".", args[0], args[1], n); err == nil {
+				expr, _ = dropClaimedID(expr, claimIDs(nil))
 				fmt.Println(expr)
 			}
 		}
@@ -118,8 +119,14 @@ func redraft(frames []string, force bool) error {
 	}
 	ed := editor{}
 	var refused []string
+	skip := map[refs.Pos]bool{}
+	for _, r := range rs {
+		skip[r.e.Pos] = true
+	}
+	claims := claimIDs(skip)
 	for _, r := range rs {
 		if r.at.N == 0 {
+			claimOld(claims, r.e)
 			refused = append(refused, fmt.Sprintf("%s (%s): the frame has no such block — remove it (-remove)", r.e.Ref, where(r.e)))
 			continue
 		}
@@ -135,6 +142,7 @@ func redraft(frames []string, force bool) error {
 			slices.Sort(want)
 			slices.Sort(got)
 			if !slices.Equal(want, got) {
+				claimOld(claims, r.e)
 				refused = append(refused, fmt.Sprintf("%s (%s): the record %q is [%s], the nearest, #%d, is [%s] — redrafting would change what it stands for; add a record for it (add.py) or pass -force",
 					r.e.Ref, where(r.e), r.e.State, strings.Join(got, " "), r.at.N, strings.Join(want, " ")))
 				continue
@@ -142,11 +150,16 @@ func redraft(frames []string, force bool) error {
 		}
 		expr, err := framegen.Record(".", r.at.Frame, r.at.Class, r.at.N)
 		if err != nil {
+			claimOld(claims, r.e)
 			refused = append(refused, fmt.Sprintf("%s (%s): the generator cannot draft #%d: %v", r.e.Ref, where(r.e), r.at.N, err))
 			continue
 		}
+		expr, dropped := dropClaimedID(expr, claims)
 		if err := ed.fixture(r.e, expr); err != nil {
 			return err
+		}
+		for _, id := range dropped {
+			fmt.Printf("kept ID %q out of %s (%s): the first record holds it\n", id, r.e.Ref, where(r.e))
 		}
 		fmt.Printf("redrafted %s from #%d (%s)\n", r.e.Ref, r.at.N, where(r.e))
 	}

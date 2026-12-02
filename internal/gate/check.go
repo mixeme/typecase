@@ -193,24 +193,33 @@ func CheckVerifiable(p ModulePaths, catalog []CatalogEntry) error {
 // show alone and inside another record, the same element each time.
 var templateID = regexp.MustCompile(`<(?:template|form)\b[^>]*\sid="([^"]+)"`)
 
+// ClashingIDs returns the ids of one catalog row's HTML that the unique-ids
+// gate counts. A template (the row «Add …» adds) and a form are the same
+// element wherever it stands: the catalog shows a set of fields alone and in
+// its form, a form alone and in its dialog — their ids may repeat. Every
+// other id names one element of one row and is counted. The record tool
+// holds its drafts to the same list (internal/framegen/cmd/record).
+func ClashingIDs(html string) []string {
+	templates := map[string]bool{}
+	for _, m := range templateID.FindAllStringSubmatch(html, -1) {
+		templates[m[1]] = true
+	}
+	var out []string
+	for _, m := range idAttr.FindAllStringSubmatch(html, -1) {
+		if !templates[m[1]] {
+			out = append(out, m[1])
+		}
+	}
+	return out
+}
+
 // CheckUniqueIDs rejects duplicate id attributes in catalog HTML.
 
 func CheckUniqueIDs(catalog []CatalogEntry) error {
 	seen := make(map[string]string)
 	var dups []string
 	for _, e := range catalog {
-		templates := map[string]bool{}
-		for _, m := range templateID.FindAllStringSubmatch(e.HTML, -1) {
-			templates[m[1]] = true
-		}
-		for _, m := range idAttr.FindAllStringSubmatch(e.HTML, -1) {
-			id := m[1]
-			// A template (the row «Add …» adds) and a form are the same element
-			// wherever it stands: the catalog shows a set of fields alone and in
-			// its form, a form alone and in its dialog.
-			if templates[id] {
-				continue
-			}
+		for _, id := range ClashingIDs(e.HTML) {
 			if prev, ok := seen[id]; ok {
 				dups = append(dups, id+" in "+prev+" and "+e.Widget+"/"+e.State)
 				continue

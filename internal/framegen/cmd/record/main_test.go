@@ -40,3 +40,52 @@ func TestRemoveTakesOnlyTheRecord(t *testing.T) {
 		t.Error("a record on the line of add(…): removed; want a refusal")
 	}
 }
+
+// TestRefreshKeepsIDsUnique: a draft gives up an id another record holds —
+// the s-notes-3 pitfall, where a refresh put `ID: "note-main"` back and the
+// catalog page had it twice (unique-ids) until it was cut out by hand. The
+// first record in entry order keeps the id; a form's or a template's is
+// exempt, the same form showing alone and in its dialog.
+func TestRefreshKeepsIDsUnique(t *testing.T) {
+	claims := map[string]bool{"note-main": true}
+	out, dropped := dropClaimedID(`w.Main{ID: "note-main", Body: []w.MainPart{w.Text("x")}}`, claims)
+	if strings.Contains(out, "ID:") || len(dropped) != 1 || dropped[0] != "note-main" {
+		t.Errorf("a claimed id in a plain element: got %s dropped %v", out, dropped)
+	}
+	out, dropped = dropClaimedID(`w.Form{ID: "note-main", Action: "/x"}`, claims)
+	if !strings.Contains(out, `ID: "note-main"`) || len(dropped) != 0 {
+		t.Errorf("a form's id is exempt: got %s dropped %v", out, dropped)
+	}
+	claims = map[string]bool{}
+	out, _ = dropClaimedID(`w.Main{ID: "note-main"}`, claims)
+	if !strings.Contains(out, `ID: "note-main"`) || !claims["note-main"] {
+		t.Errorf("the first record keeps its id: got %s", out)
+	}
+	out, dropped = dropClaimedID(`w.Diag{Text: "t", ID: "note-main"}`, claims)
+	if strings.Contains(out, "ID:") || len(dropped) != 1 {
+		t.Errorf("a later record gives it up: got %s dropped %v", out, dropped)
+	}
+	out, dropped = dropClaimedID(`w.Card{ID: "card", Body: []w.CardPart{w.Form{ID: "note-main", Action: "/y"}}}`, map[string]bool{"card": true})
+	if strings.Contains(out, `ID: "card"`) || !strings.Contains(out, `ID: "note-main"`) {
+		t.Errorf("the record's own id goes, a nested form's stays: got %s dropped %v", out, dropped)
+	}
+	// The run's own records do not claim their ids from themselves: the
+	// record being redrafted keeps the first right to its id.
+	table := []refs.Entry{
+		{Pos: refs.Pos{File: "a.go", Line: 1}, Fixture: stub(`<div id="note-main" class="tc-main">`)},
+		{Pos: refs.Pos{File: "b.go", Line: 1}, Fixture: stub(`<form id="f" class="tc-form">`)},
+	}
+	claims = claimIDsOf(table, map[refs.Pos]bool{{File: "a.go", Line: 1}: true})
+	if claims["note-main"] {
+		t.Error("the redrafted record's own id is claimed from it")
+	}
+	claims = claimIDsOf(table, nil)
+	if !claims["note-main"] || claims["f"] {
+		t.Errorf("claims of both records: %v, want note-main and not the form's", claims)
+	}
+}
+
+// stub is a record's fixture of its own in the tests.
+type stub string
+
+func (s stub) Render() string { return string(s) }
