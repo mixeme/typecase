@@ -22,7 +22,12 @@
 // removes the records of that frame and block that no occurrence prints as
 // any more (and, with text, only those whose source holds it): after a frame
 // lost an element. Then TestShapesCovered says which shape needs a record
-// again (add.py).
+// again.
+//
+//	go run ./internal/framegen/cmd/record -add frame:class:n:state ...
+//
+// adds records drafted from the occurrences named, beside the first record
+// of the same widget type and with that record's helper.
 package main
 
 import (
@@ -50,6 +55,7 @@ func main() {
 	refresh := flag.Bool("refresh", false, "redraft the records no occurrence prints as")
 	force := flag.Bool("force", false, "with -refresh: redraft even when the record's state would change")
 	remove := flag.Bool("remove", false, "remove the records of frame:class[:text] no occurrence prints as")
+	add := flag.Bool("add", false, "add records of frame:class:n:state beside one of the same widget")
 	flag.Parse()
 	args := flag.Args()
 	var err error
@@ -58,6 +64,8 @@ func main() {
 		err = redraft(args, *force)
 	case *remove:
 		err = drop(args)
+	case *add:
+		err = addRecords(args)
 	case len(args) == 3:
 		var n int
 		if n, err = strconv.Atoi(args[2]); err == nil {
@@ -68,7 +76,7 @@ func main() {
 			}
 		}
 	default:
-		fmt.Fprintln(os.Stderr, "usage: record <data-frame> <block class> <n> | -refresh [-force] [frame ...] | -remove frame:class[:text] ...")
+		fmt.Fprintln(os.Stderr, "usage: record <data-frame> <block class> <n> | -refresh [-force] [frame ...] | -remove frame:class[:text] ... | -add frame:class:n:state ...")
 		os.Exit(2)
 	}
 	if err != nil {
