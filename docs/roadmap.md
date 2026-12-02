@@ -258,9 +258,9 @@ Carrel (`docs/plan/from-typecase.md` в Carrel); история этого фа�
   кадр:класс:N:состояние` — новая форма с N-го вхождения (имя состояния не
   должно звать предмет — шлюз domain-naming). `TestShapesCovered` называет форму без записи; повтор `ID`
   в записях (unique-ids) `record` держит сам: первый держит ID, следующие
-  отдают (формы и шаблоны — свои). Число кадров — в
-  `internal/gate/mockup_lint_test.go`, фрагментов — в
-  `internal/catalog/ladder_test.go`.
+  отдают (формы и шаблоны — свои). Числа кадров держит одно место —
+  `catalog.WantFrames` и `catalog.WantComponentFrames` в
+  `internal/catalog/frames.go`.
 - **Кадр маршрута листа** собирается из тела экрана-источника (`tc-top` +
   `tc-shell__body--minh560`, без `tc-side`) и формы листа в `tc-scrim
   tc-scrim--padt26`; дополнительный кадр — со словами «дополнительный кадр:

@@ -4,6 +4,8 @@ import (
 	"os"
 	"strings"
 	"testing"
+
+	"carrel.dev/typecase/internal/catalog"
 )
 
 func TestCheckMockupLint_live(t *testing.T) {
@@ -254,8 +256,8 @@ func TestParseMockupParts_live(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(p.Frames) != 596 {
-		t.Fatalf("frames: got %d, want 596", len(p.Frames))
+	if len(p.Frames) != catalog.WantFrames {
+		t.Fatalf("frames: got %d, want %d", len(p.Frames), catalog.WantFrames)
 	}
 	if p.Frames[0].ID != "shell-1" || !strings.Contains(p.Frames[0].HTML, "data-frame=\"shell-1\"") {
 		t.Fatalf("first frame: %+v", p.Frames[0].ID)

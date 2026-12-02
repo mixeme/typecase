@@ -15,6 +15,16 @@ import (
 // (browser.MockupLadderWidths; a test holds them equal).
 var Ladder = []int{1351, 1191, 1190, 1008, 1007, 820, 641, 640, 460, 390}
 
+// The counts of the mockup's frames, kept by hand: a frame's addition or
+// removal must meet them on purpose (Р-16) — one place to update, and both
+// count tests read it: gate's TestParseMockupParts_live (every frame of the
+// mockup) and TestFramesBesideWidgets (the component and fragment frames
+// below).
+const (
+	WantFrames          = 596
+	WantComponentFrames = 266
+)
+
 // Frame is a component or fragment frame of the mockup (Р-16, docs/development.md): not
 // a route, shown in the catalog next to the widget it is built around.
 type Frame struct {

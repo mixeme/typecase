@@ -81,8 +81,9 @@ Typecase — библиотека макета интерфейса Carrel: ка
 - `record -refresh` переписывает `internal/refs/*.go` из `internal/screens/*.go`:
   править **источник экрана**, затем refresh, затем generate. Правка прямо в
   `refs` откатывается молча.
-- Число кадров живёт в `internal/gate/mockup_lint_test.go`, фрагментов — в
-  `internal/catalog/ladder_test.go`.
+- Числа кадров живут в одном месте — `catalog.WantFrames` и
+  `catalog.WantComponentFrames` (`internal/catalog/frames.go`); оба
+  счётных теста читают их оттуда.
 - Прогоны с `TC_*_REPORT` зелёные по построению — перед коммитом повторить
   без переменной.
 - Браузерные прогоны — **по одному**, в фоне с `-timeout 40m`, выводом в
