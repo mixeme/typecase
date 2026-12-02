@@ -272,7 +272,8 @@ Carrel (`docs/plan/from-typecase.md` в Carrel); история этого фа�
   же отказывается гнать поверх `TC_*_REPORT` (отчёт зелёный по построению).
   Что она гоняет: весь набор без браузера (`go test $(go list ./... | grep
   -v internal/browser)`) и лестницу (`go test ./internal/browser -run
-  '^TestMockupLadder$' -timeout 40m -v`, ~5–11 минут); strays (Р-52) —
+  '^TestMockupLadder$' -timeout 40m -v`, ~2 минуты: кадр меряется одним
+  вызовом, все десять ширин внутри страницы); strays (Р-52) —
   правленые кадры названы, неправленые сверены с HEAD, кадры меряются
   вкладками по двадцать; поведение — `-skip 'Mockup|FramesLadder|Catalog'`,
   ~12 минут. Новый `\n` в JS — через Edit, не python-вставкой из bash.
