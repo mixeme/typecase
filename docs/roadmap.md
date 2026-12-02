@@ -266,14 +266,15 @@ Carrel (`docs/plan/from-typecase.md` в Carrel); история этого фа�
   tc-scrim--padt26`; дополнительный кадр — со словами «дополнительный кадр:
   …» в ярлыке. Мёртвое правило CSS после правки — убрать из `<style>`
   макета и вариант виджета, который его печатал.
-- **Перед коммитом:** весь набор без браузера (`go test $(go list ./... |
-  grep -v internal/browser)`) и лестница (`go test ./internal/browser -run
-  '^TestMockupLadder$' -timeout 40m -v`, ~5–11 минут). Правка CSS —
-  `TestMockupStrays` (Р-52): правленые кадры названы, неправленые сверены с
-  HEAD; общее правило меряет сотни кадров — делить `TC_STRAYS_ONLY` на
-  части. Правка JS — все тесты поведения (`-skip
-  'Mockup|FramesLadder|Catalog'`, ~12 минут). Новый `\n` в JS — через Edit,
-  не python-вставкой из bash.
+- **Перед коммитом:** одной командой — `go run ./cmd/check` (`-quick` без
+  браузера, `-strays кадр,…` после правки CSS, `-js` после правки JS); она
+  же отказывается гнать поверх `TC_*_REPORT` (отчёт зелёный по построению).
+  Что она гоняет: весь набор без браузера (`go test $(go list ./... | grep
+  -v internal/browser)`) и лестницу (`go test ./internal/browser -run
+  '^TestMockupLadder$' -timeout 40m -v`, ~5–11 минут); strays (Р-52) —
+  правленые кадры названы, неправленые сверены с HEAD, кадры меряются
+  вкладками по двадцать; поведение — `-skip 'Mockup|FramesLadder|Catalog'`,
+  ~12 минут. Новый `\n` в JS — через Edit, не python-вставкой из bash.
 - **Снимки:** `TC_FRAME_SHOTS=<кадр>[@ширина]` (несколько — через запятую),
   `TC_FRAME_SHOTS_DIR` — путь от `internal/browser`; «до» —
   `TC_FRAME_SHOTS_REV=HEAD`; сравнение — `python internal/browser/pixdiff.py
