@@ -530,7 +530,9 @@ a.tc-row__title:hover{text-decoration:underline}
 /* Сообщение полосы над страницей в строку с кнопками в конце («2 new letters · Show»,
    задача Carrel 293): значок, слова и кнопка — по одной середине, и на телефоне, где
    кнопка выше строки. Многострочное сообщение с кнопками (desktop-14) — как было. */
-.tc-notices > .tc-msg.is-row:has(> .tc-push){align-items:center}
+.tc-msg.is-row:has(> .tc-push){align-items:center}
+.tc-msg.is-row:has(> .tc-push) > svg{margin-top:0}
+.tc-msg.is-row:has(> .tc-push) .tc-btn{padding-bottom:2px !important}
 .tc-msg.is-alert{border-left-color:var(--tc-danger);color:var(--tc-danger);background:transparent;border:.5px solid var(--tc-danger);border-left-width:2px}
 .tc-msg.is-accent{border-left-color:var(--tc-accent)}
 /* кнопка после слов сообщения — с зазором */
@@ -1757,6 +1759,7 @@ label.tc-menu__item{position:relative;cursor:pointer}
 /* Пояснение поля на странице настроек и администрирования — не шире колонки чтения (владелец, 27.10). */
 .tc-field__hint--max580.tc-field__hint--max580{max-width:580px}
 .tc-msg--max580.tc-msg--max580{max-width:580px}
+.tc-empty--max580.tc-empty--max580{max-width:580px}
 .tc-field--fixauto.tc-field--fixauto{flex:0 1 auto;min-width:0;max-width:100%}
 .tc-field--w100.tc-field--w100{width:100%}
 .tc-field--flex2-280.tc-field--flex2-280{flex:2 1 280px}

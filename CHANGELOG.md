@@ -46,6 +46,10 @@ do, not what the authors did.
 
 ### Added
 
+- **`Empty.Column`: the empty state's words in the reading column** (the
+  owner, 02.12) — 580 px at most, as `Msg.Column` and the fields' hints
+  (`tc-empty--max580`). `s-mailbox-2` uses it.
+
 - **`ColumnRow.TitleBadge` and `ColumnCell.Hint`** (Carrel's task 305): a
   row of chosen columns carries the name's badge as `FaceRow` does
   («linked ×3» of a folded duplicate), and a cell says in its hint what it
@@ -330,6 +334,25 @@ do, not what the authors did.
   no page and do not change. Nothing to do.
 
 ### Mockup
+
+- **The mail frames against `MailFolderPage`, one batch** (Carrel's task
+  311, the owner, 02.12). The empty selection bar stands before the list in
+  `s-mailbox-1` (`tc-bar--sel tc-nojs`, «0 selected · Tick letters to act on
+  them»; without a script it stands from the first row — 09.10). `s-mailbox-2`
+  loses its Refresh — a page without a mailbox polls nothing — and its words
+  are two sentences in the 580 column. `s-mailbox-3` draws the same eight
+  rows as the folder, ticks on Анна, Пётр and Артём, the size of the
+  selection 9.5 MB, «Show 50 more» after the list. `s-mailbox-5` is the same
+  eight rows after Move to → Стройка — Анна and Пётр struck, Книжная
+  unread — and its notice calls **«Clean up Inbox now»**, the folder's own
+  clean-up (EXPUNGE takes one mailbox), naming that it also removes letters
+  deleted in other mail programs. Ordinary folders stand «Рассылки», then
+  «Стройка», in every rail and in Move to. 596 frames.
+- **A message's row with buttons at its end stands by its middle** (the
+  owner, 02.12): `align-items:center` for any `tc-msg.is-row` holding a
+  `tc-push`, the icon's 1 px top nudge is off there, and a button's label is
+  lifted 2 px inside its pill — its font's ink sits low in every pill.
+  `desktop-14`'s grid of buttons centres with the row.
 
 - **A mailbox's Disconnect sheet is drawn as a connection's** (Carrel's task
   310): `s-mailbox-38` takes the danger icon with the server and the first

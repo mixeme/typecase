@@ -39,8 +39,8 @@ var _ = add(
 		w.MenuItem{Icon: "file", Detail: &w.Mono{Text: ".eml", Variant: w.Mono11}, Label: "Save to files as"}}}, "s-mailbox-7", "tc-menu"),
 	overlay("mail", w.Menu{Items: []w.MenuPart{
 		w.Rubric{Text: "home"},
-		w.MenuItem{Icon: "file", Label: "Стройка"},
 		w.MenuItem{Icon: "file", Label: "Рассылки"},
+		w.MenuItem{Icon: "file", Label: "Стройка"},
 		w.MenuItem{Icon: "pencil", Label: "Drafts"},
 		w.MenuSep{},
 		w.MenuItem{Label: "Folders are made and renamed where the mailbox lives", Tone: w.MenuToneAside}}}, "s-mailbox-4", "tc-menu"),
@@ -850,7 +850,12 @@ var _ = add(
 		w.MenuItem{Icon: "search", Trail: w.Kbd{Keys: "?"}, Label: "Keyboard shortcuts", ScriptOnly: true, Href: "#keys", Key: "?"},
 		w.MenuSep{},
 		w.MenuItem{Label: "Sign out", Form: "post-signout"}}, Width: w.MenuWidth290}}}}, "account-5", "tc-top"),
-	overlay("mail", w.Bar{Items: []w.BarPart{w.Mono{Text: "6.8 MB", Variant: w.MonoMuted}, w.BarSep{}, w.Button{Folds: true, Label: "Read", Icon: "mailopen", Title: "Mark as read", Secondary: true}, w.Button{Folds: true, Label: "Unread", Icon: "mail", Title: "Mark as unread", Secondary: true}, w.Button{Folds: true, Label: "Important", Icon: "flag", Title: "Mark as important", Secondary: true}, w.Button{Folds: true, Label: "Move to", Menu: true, Icon: "move", Title: "Move to"}, w.Button{Folds: true, Label: "Archive", Icon: "archive", Title: "Archive"}, w.Button{Folds: true, Label: "Spam", Icon: "spam", Title: "Spam", Secondary: true}, w.Button{Folds: true, Label: "Trash", Icon: "trash", Title: "Move to Trash"}, w.Drop{Open: true, Trigger: w.Button{Icon: "dots", Title: "More"}, More: true, Menu: w.Menu{Items: []w.MenuPart{
+	overlay("noscript", w.Bar{Items: []w.BarPart{w.Mono{Text: "Tick letters to act on them", Variant: w.MonoMuted}, w.BarSep{}, w.Button{Folds: true, Label: "Read", Icon: "mailopen", Title: "Mark as read", Secondary: true}, w.Button{Folds: true, Label: "Unread", Icon: "mail", Title: "Mark as unread", Secondary: true}, w.Button{Folds: true, Label: "Important", Icon: "flag", Title: "Mark as important", Secondary: true}, w.Button{Folds: true, Label: "Move to", Menu: true, Icon: "move", Title: "Move to"}, w.Button{Folds: true, Label: "Archive", Icon: "archive", Title: "Archive"}, w.Button{Folds: true, Label: "Spam", Icon: "spam", Title: "Spam", Secondary: true}, w.Button{Folds: true, Label: "Trash", Icon: "trash", Title: "Move to Trash"}, w.Drop{Open: true, Trigger: w.Button{Icon: "dots", Title: "More"}, More: true, Menu: w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Icon: "mailopen", Label: "Mark as read"},
+		w.MenuItem{Icon: "mail", Label: "Mark as unread"},
+		w.MenuItem{Icon: "flag", Label: "Mark as important"},
+		w.MenuItem{Icon: "spam", Label: "Spam"}}, Width: w.MenuWidth212, Pop: w.MenuUnderEnd}}}, Count: &w.BarCount{Text: "0 selected"}, Right: &w.BarRight{Items: []w.BarPart{w.Button{Folds: true, Label: "Select all", Icon: "selectall", Small: true, Title: "Select all", ScriptOnly: true}}}, Variant: w.BarSelection}, "s-mailbox-1", "tc-bar"),
+	overlay("mail", w.Bar{Items: []w.BarPart{w.Mono{Text: "9.5 MB", Variant: w.MonoMuted}, w.BarSep{}, w.Button{Folds: true, Label: "Read", Icon: "mailopen", Title: "Mark as read", Secondary: true}, w.Button{Folds: true, Label: "Unread", Icon: "mail", Title: "Mark as unread", Secondary: true}, w.Button{Folds: true, Label: "Important", Icon: "flag", Title: "Mark as important", Secondary: true}, w.Button{Folds: true, Label: "Move to", Menu: true, Icon: "move", Title: "Move to"}, w.Button{Folds: true, Label: "Archive", Icon: "archive", Title: "Archive"}, w.Button{Folds: true, Label: "Spam", Icon: "spam", Title: "Spam", Secondary: true}, w.Button{Folds: true, Label: "Trash", Icon: "trash", Title: "Move to Trash"}, w.Drop{Open: true, Trigger: w.Button{Icon: "dots", Title: "More"}, More: true, Menu: w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Icon: "mailopen", Label: "Mark as read"},
 		w.MenuItem{Icon: "mail", Label: "Mark as unread"},
 		w.MenuItem{Icon: "flag", Label: "Mark as important"},

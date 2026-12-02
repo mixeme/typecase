@@ -693,7 +693,7 @@ func (r Refusal) html(on bool) string {
 // Empty — tc-empty
 //
 // Роль. Пусто: чего здесь нет и что сделать; место, куда бросить файл.
-// Вход. Empty{Icon, Lead, Parts, Refusals, Refused, Variant}.
+// Вход. Empty{Icon, Lead, Parts, Refusals, Refused, Variant, Column}.
 // Состояния. plain | small | dusty | action | drop | dashed | refused.
 // Инварианты. Пустое состояние говорит словами, что пусто; вид — перечисление; оно печатает фрагмент своего кадра.
 // Поведение. Бросок файла на зону загружает его; файл, которого форма листа не берёт (не то расширение, несколько вместо одного), лист отказывает сам — одной красной строкой отказа вместо всех слов, и ничего не уходит.
@@ -712,6 +712,9 @@ type Empty struct {
 	// state the script sets, for a frame to draw.
 	Refused string
 	Variant EmptyVariant
+	// Column keeps the words in the reading column, 580 px at most, as the
+	// fields' hints and a message's Column (the owner, 02.12).
+	Column bool
 }
 
 // Render prints the empty state.
@@ -719,7 +722,7 @@ func (e Empty) Render() string { return e.html(nil) }
 
 func (e Empty) html(m mix) string {
 	var s strings.Builder
-	s.WriteString(`<div` + class(m, "tc-empty", e.Variant.class(), is("refused", e.Refused != "")) + `>`)
+	s.WriteString(`<div` + class(m, "tc-empty", e.Variant.class(), pick(e.Column, "tc-empty--max580"), is("refused", e.Refused != "")) + `>`)
 	if e.Icon != "" {
 		s.WriteString(`<svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" class="tc-ico--accent">` + e.Icon.use() + `</svg>`)
 	}

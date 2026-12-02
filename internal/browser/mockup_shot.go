@@ -63,10 +63,18 @@ const mockupShotExtras = "body{margin:0;padding:0}\n" +
 
 // MockupShotShell is a page with mockup CSS and sprite, and an empty host for frames.
 // Style tags are flattened into one block so a split page/product stylesheet
-// paints like the single <style> of the step 1 baseline.
+// paints like the single <style> of the step 1 baseline. With
+// TC_SHOT_NOSCRIPT=1 the page says it has no script (data-tc-noscript, which
+// tc.js takes off on a live page): tc-js hides and tc-nojs shows — the
+// no-script look of the same frame (the empty selection bar, s-files-1's
+// twin lines).
 func MockupShotShell(styles, sprite string) string {
 	css := flattenStyleTags(styles)
-	return "<!DOCTYPE html>\n<html lang=\"ru\"><head>\n<meta charset=\"utf-8\">\n" +
+	noscript := ""
+	if os.Getenv("TC_SHOT_NOSCRIPT") != "" {
+		noscript = " data-tc-noscript"
+	}
+	return "<!DOCTYPE html>\n<html lang=\"ru\"" + noscript + "><head>\n<meta charset=\"utf-8\">\n" +
 		"<style>\n" + css + "\n" +
 		mockupShotExtras +
 		"</style>\n</head><body>\n" +

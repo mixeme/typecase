@@ -418,6 +418,9 @@ func (g *gen) empty(e *El) string {
 	if v := firstOf(e, emptyVariant); v != "" {
 		f = append(f, "Variant: w."+v)
 	}
+	if e.Has("tc-empty--max580") {
+		f = append(f, "Column: true")
+	}
 	return "w.Empty{" + join(f, ", ") + "}"
 }
 
