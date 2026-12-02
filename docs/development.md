@@ -108,7 +108,7 @@
 | Формы блока в макете | `go run ./internal/fragment/cmd/shapes tc-tickrow` |
 | Значение эталона из кадра | `go run ./internal/framegen/cmd/record s-contacts-6 tc-danger 1` |
 | Пересобрать красные эталоны из кадров | `go run ./internal/framegen/cmd/record -refresh [кадр …]` — с ближайшего вхождения; переписать запись с другим вариантом, тоном или состоянием отказывается (`-force` — когда вариант элемента в кадре изменён нарочно) |
-| Убрать эталоны, чьего блока нет | `go run ./internal/framegen/cmd/record -remove кадр:класс[:текст] …` |
+| Убрать эталоны, чьего блока нет (или кадр удалён целиком) | `go run ./internal/framegen/cmd/record -remove кадр:класс[:текст] …` |
 | Эталоны для новых форм | `go run ./internal/framegen/cmd/record -add s-dup-7:tc-btn:3:disabled …` (кадр:класс:номер:состояние) |
 | Контейнер кадра — формой (задача 149) | `MSYS_NO_PATHCONV=1 python internal/framegen/cmd/record/toform.py s-notes-9 tc-sheet /app/calendar/…/quick` |
 | Снимки кадров до и после, по пикселям | `bash internal/browser/pixpair.sh s-notes-9 s-notes-10` (1351, 820, 460; «до» — HEAD) |

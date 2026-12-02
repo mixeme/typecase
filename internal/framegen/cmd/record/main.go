@@ -21,8 +21,8 @@
 //
 // removes the records of that frame and block that no occurrence prints as
 // any more (and, with text, only those whose source holds it): after a frame
-// lost an element. Then TestShapesCovered says which shape needs a record
-// again.
+// lost an element, or the frame itself. Then TestShapesCovered says which
+// shape needs a record again.
 //
 //	go run ./internal/framegen/cmd/record -add frame:class:n:state ...
 //
@@ -93,8 +93,13 @@ type red struct {
 }
 
 func reds(m *fragment.Mockup, keep func(refs.Entry) bool) ([]red, error) {
+	return redsOf(refs.Entries, m, keep)
+}
+
+// redsOf is reds over a table of records of its own (the tests).
+func redsOf(entries []refs.Entry, m *fragment.Mockup, keep func(refs.Entry) bool) ([]red, error) {
 	var out []red
-	for _, e := range refs.Entries {
+	for _, e := range entries {
 		if !keep(e) {
 			continue
 		}
@@ -107,7 +112,11 @@ func reds(m *fragment.Mockup, keep func(refs.Entry) bool) ([]red, error) {
 			out = append(out, red{e, nf.At})
 			continue
 		}
-		if _, ok := m.Frame(e.Ref.Frame); ok && strings.Contains(err.Error(), "the frame has no .") {
+		// The frame is gone whole, or the frame has no block of the class:
+		// the record stands for nothing now. -remove takes it out and
+		// -refresh names it — before, one leftover of a deleted frame gave
+		// the whole run up.
+		if _, ok := m.Frame(e.Ref.Frame); !ok || strings.Contains(err.Error(), "the frame has no .") {
 			out = append(out, red{e: e})
 			continue
 		}

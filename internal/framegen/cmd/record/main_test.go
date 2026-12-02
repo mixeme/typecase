@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"carrel.dev/typecase/internal/fragment"
 	"carrel.dev/typecase/internal/refs"
 )
 
@@ -89,3 +90,31 @@ func TestRefreshKeepsIDsUnique(t *testing.T) {
 type stub string
 
 func (s stub) Render() string { return string(s) }
+
+// TestRedsGoWithDeletedFrames: a record of a deleted frame — or of a block
+// the frame lost — is red and goes on to be removed or named. Before, one
+// leftover of a deleted frame gave the whole -refresh or -remove up.
+func TestRedsGoWithDeletedFrames(t *testing.T) {
+	m, err := fragment.Parse(`<html><body><div class="frame" data-frame="s-a-1"><div class="tc-btn">x</div></div></body></html>`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries := []refs.Entry{
+		{Ref: fragment.Ref{Frame: "s-gone-1", Class: "tc-btn"}, Fixture: stub(`<div class="tc-btn">x</div>`)},
+		{Ref: fragment.Ref{Frame: "s-a-1", Class: "tc-danger"}, Fixture: stub(`<div class="tc-danger">x</div>`)},
+		{Ref: fragment.Ref{Frame: "s-a-1", Class: "tc-btn"}, Fixture: stub(`<div class="tc-btn">x</div>`)},
+	}
+	rs, err := redsOf(entries, m, func(refs.Entry) bool { return true })
+	if err != nil {
+		t.Fatalf("the run gave up: %v", err)
+	}
+	if len(rs) != 2 {
+		t.Fatalf("%d red records, want the deleted frame's and the lost block's", len(rs))
+	}
+	if rs[0].e.Ref.Frame != "s-gone-1" || rs[0].at.N != 0 {
+		t.Errorf("the deleted frame's record: %+v", rs[0])
+	}
+	if rs[1].e.Ref.Class != "tc-danger" || rs[1].at.N != 0 {
+		t.Errorf("the lost block's record: %+v", rs[1])
+	}
+}
