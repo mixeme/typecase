@@ -24,7 +24,7 @@ import (
 // there is nothing to measure and no browser is started; when a rule changed,
 // the frames its selectors can reach are measured on every step of the
 // ladder — each node's box and everything its CSS computes to — and a frame
-// that differs is a stray: red, named with the first node and property.
+// that differs is a stray: red, named with what moved and where.
 //
 // Red is not a table to fill in. A stray is either mended or shown to the
 // owner with the frames that were meant; the commit says which frames
@@ -104,8 +104,9 @@ func orNothing(why string) string {
 }
 
 // measureStrays measures the named frames with the CSS of both sides and says
-// for each frame that differs where it does: the steps of the ladder and the
-// first node and properties at the widest of them.
+// for each frame that differs where it does: the steps of the ladder and,
+// at the widest of them, every node whose styles moved, grouped by what
+// moved — the first node of a kind with the count behind it.
 func measureStrays(t *testing.T, before, after gate.MockupParts, ids []string) map[string]string {
 	t.Helper()
 	want := map[string]bool{}
@@ -114,39 +115,55 @@ func measureStrays(t *testing.T, before, after gate.MockupParts, ids []string) m
 	}
 	side := func(parts gate.MockupParts) map[string][]string {
 		t.Helper()
-		h := browser.NewHarness(t)
-		run, cancel := h.Tab(50 * time.Minute)
-		defer func() {
+		out := map[string][]string{}
+		var ids []gate.MockupFrame
+		for _, fr := range parts.Frames {
+			if want[fr.ID] {
+				ids = append(ids, fr)
+			}
+		}
+		// One tab holds about twenty frames of the ladder before the measures
+		// pile up and it gives out (220 frames went as 11 chunks of 20 by
+		// hand, 02.12): each chunk takes a tab of its own, so a full run is
+		// one command.
+		for len(ids) > 0 {
+			chunk := ids
+			if len(chunk) > 20 {
+				chunk = chunk[:20]
+			}
+			ids = ids[len(chunk):]
+			h := browser.NewHarness(t)
+			run, cancel := h.Tab(50 * time.Minute)
+			url := h.RegisterPage("strays", browser.MockupShotShell(parts.Styles, parts.Sprite))
+			err := run(
+				chromedp.EmulateViewport(int64(browser.MockupShotViewport), int64(browser.MockupShotMaxHeight)),
+				chromedp.Navigate(url),
+				chromedp.WaitReady("body"),
+				// without this the boxes are measured against the fallback font on
+				// one side and the real one on the other, and every text node moves
+				chromedp.Evaluate(fontsReadyJS, nil),
+			)
+			if err == nil {
+				for _, fr := range chunk {
+					raw, merr := json.Marshal(fr.HTML)
+					if merr != nil {
+						err = merr
+						break
+					}
+					for _, w := range browser.MockupLadderWidths {
+						var got []string
+						js := fmt.Sprintf(computedStylesJS, raw, w, w)
+						if err = run(chromedp.Evaluate(js, &got)); err != nil {
+							t.Fatalf("%s @%d: %v", fr.ID, w, err)
+						}
+						out[fmt.Sprintf("%s@%d", fr.ID, w)] = got
+					}
+				}
+			}
 			cancel()
 			h.CloseBrowser()
-		}()
-		url := h.RegisterPage("strays", browser.MockupShotShell(parts.Styles, parts.Sprite))
-		if err := run(
-			chromedp.EmulateViewport(int64(browser.MockupShotViewport), int64(browser.MockupShotMaxHeight)),
-			chromedp.Navigate(url),
-			chromedp.WaitReady("body"),
-			// without this the boxes are measured against the fallback font on
-			// one side and the real one on the other, and every text node moves
-			chromedp.Evaluate(fontsReadyJS, nil),
-		); err != nil {
-			t.Fatal(err)
-		}
-		out := map[string][]string{}
-		for _, fr := range parts.Frames {
-			if !want[fr.ID] {
-				continue
-			}
-			raw, err := json.Marshal(fr.HTML)
 			if err != nil {
 				t.Fatal(err)
-			}
-			for _, w := range browser.MockupLadderWidths {
-				var got []string
-				js := fmt.Sprintf(computedStylesJS, raw, w, w)
-				if err := run(chromedp.Evaluate(js, &got)); err != nil {
-					t.Fatalf("%s @%d: %v", fr.ID, w, err)
-				}
-				out[fmt.Sprintf("%s@%d", fr.ID, w)] = got
 			}
 		}
 		return out
@@ -163,11 +180,47 @@ func measureStrays(t *testing.T, before, after gate.MockupParts, ids []string) m
 			d := ""
 			if len(a) != len(b) {
 				d = fmt.Sprintf("%d nodes, were %d", len(a), len(b))
-			}
-			for i := 0; d == "" && i < len(a); i++ {
-				if a[i] != b[i] {
-					d = fmt.Sprintf("node %d <%s>: %s", i, nodeTag(a[i]), strings.Join(firstFew(propDiff(b[i], a[i]), 4), ", "))
+			} else {
+				// Every node whose styles moved, grouped by what moved:
+				// naming the first node alone hid the rest behind one global
+				// property (the --tc-colour case of 01.12, where the frames
+				// had to be re-measured with a filter of their own).
+				type moved struct {
+					i   int
+					tag string
 				}
+				byProps := map[string][]moved{}
+				byKey := map[string][]string{}
+				var kinds []string
+				for i := range a {
+					if a[i] == b[i] {
+						continue
+					}
+					props := propDiff(b[i], a[i])
+					key := strings.Join(props, "\x00")
+					if _, ok := byKey[key]; !ok {
+						kinds = append(kinds, key)
+						byKey[key] = props
+					}
+					byProps[key] = append(byProps[key], moved{i, nodeTag(a[i])})
+				}
+				sort.SliceStable(kinds, func(x, y int) bool {
+					return len(byProps[kinds[x]]) > len(byProps[kinds[y]])
+				})
+				var parts []string
+				for j, kind := range kinds {
+					if j == 3 {
+						parts = append(parts, fmt.Sprintf("… %d more kinds of difference", len(kinds)-3))
+						break
+					}
+					ms := byProps[kind]
+					who := fmt.Sprintf("node %d <%s>", ms[0].i, ms[0].tag)
+					if len(ms) > 1 {
+						who += fmt.Sprintf(" and %d more nodes", len(ms)-1)
+					}
+					parts = append(parts, who+": "+strings.Join(firstFew(byKey[kind], 4), ", "))
+				}
+				d = strings.Join(parts, "; ")
 			}
 			if d == "" {
 				continue
