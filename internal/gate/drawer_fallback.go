@@ -21,7 +21,63 @@ const (
 	// overlay that stands for it. :where keeps the copy's selectors as
 	// specific as the block's.
 	drawerScope = ":where(.tc-shell,.tc-overlay)"
+	// The copy between these markers is generated (cmd/drawercopy, run by
+	// go generate ./css): the drawer's block is the only one to edit.
+	DrawerFallbackOpen  = "/* drawer-fallback: генерируется из блока выше — правьте его, затем go generate ./css */"
+	DrawerFallbackClose = "/* /drawer-fallback */"
 )
+
+// DrawerFallbackCopy writes the copy the drawer's block asks for: the
+// fallback media with its rules, one to a line, bodies to one line each.
+func DrawerFallbackCopy(productCSS string) (string, error) {
+	preludes, bodies := topAtBlocks(productCSS)
+	found := 0
+	var rules []cssRule
+	for i, p := range preludes {
+		if p != drawerQuery {
+			continue
+		}
+		found++
+		rules = DrawerFallbackRules(bodies[i])
+	}
+	if found != 1 {
+		return "", fmt.Errorf("drawer-fallback: %d blocks %s, want 1", found, drawerQuery)
+	}
+	var b strings.Builder
+	b.WriteString(drawerFallback + "{\n")
+	for _, r := range rules {
+		body := strings.TrimSpace(straySpace.ReplaceAllString(r.Body, " "))
+		b.WriteString("  " + r.Selector + "{" + body + "}\n")
+	}
+	b.WriteString("}")
+	return b.String(), nil
+}
+
+// RewriteDrawerFallback replaces the text between the drawer-fallback
+// markers of the mockup with the generated copy. changed says the text
+// moved; the markers themselves are kept.
+func RewriteDrawerFallback(html string) (string, bool, error) {
+	product, _, err := mockupSplitCSS(html)
+	if err != nil {
+		return html, false, err
+	}
+	copyText, err := DrawerFallbackCopy(product)
+	if err != nil {
+		return html, false, err
+	}
+	open := strings.Index(html, DrawerFallbackOpen)
+	if open < 0 {
+		return html, false, fmt.Errorf("drawer-fallback: no %q in the mockup", DrawerFallbackOpen)
+	}
+	closing := strings.Index(html[open:], DrawerFallbackClose)
+	if closing < 0 {
+		return html, false, fmt.Errorf("drawer-fallback: no %q after the open marker", DrawerFallbackClose)
+	}
+	end := open + closing + len(DrawerFallbackClose)
+	region := DrawerFallbackOpen + "\n" + copyText + "\n" + DrawerFallbackClose
+	out := html[:open] + region + html[end:]
+	return out, out != html, nil
+}
 
 // DrawerFallbackRules returns the copy the block asks for: each of its
 // rules with every selector under drawerScope, bodies unchanged.

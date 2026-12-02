@@ -2,6 +2,7 @@
 // product CSS cut out verbatim (L-11.1).
 package css
 
+//go:generate go run ../cmd/drawercopy -root ..
 //go:generate go run ../internal/mockcss/cut/cmd/cutcss -root ..
 
 import (

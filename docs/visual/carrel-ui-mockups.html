@@ -1644,8 +1644,8 @@ label.tc-menu__item{position:relative;cursor:pointer}
 }
 /* Браузер без запросов style() (Firefox до них, задача Carrel 299) пропускает блок выше целиком.
    Те же правила — по ширине окна, внутри оболочки: окно ≤640 держит корень не шире, и любая
-   оболочка в нём — в drawer; где style() работает, копия повторяет блок. Правится блок выше,
-   копия — следом за ним (gate drawer-fallback держит её равной). */
+   оболочка в нём — в drawer; где style() работает, копия повторяет блок. */
+/* drawer-fallback: генерируется из блока выше — правьте его, затем go generate ./css */
 @media (max-width:640px){
   :where(.tc-shell,.tc-overlay) .tc-row{min-height:52px;gap:10px}
   :where(.tc-shell,.tc-overlay) .tc-main__strip{position:relative}
@@ -1708,6 +1708,7 @@ label.tc-menu__item{position:relative;cursor:pointer}
   :where(.tc-shell,.tc-overlay) .tc-sheet__pick .tc-sheet__pick-rail.tc-sheet__pick-rail{width:auto;border-right:0;border-bottom:.5px solid var(--tc-hair)}
   :where(.tc-shell,.tc-overlay) .tc-sheet__foot.tc-sheet__foot > .tc-dim--wrap{order:-1;flex:1 1 100%}
 }
+/* /drawer-fallback */
 
 /* layout glue */
 .tc-line.tc-line{display:flex;align-items:center;flex-wrap:wrap}

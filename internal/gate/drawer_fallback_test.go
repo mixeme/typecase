@@ -31,3 +31,28 @@ func TestDrawerFallback(t *testing.T) {
 		}
 	}
 }
+
+// TestRewriteDrawerFallback: the generator writes the copy between the
+// markers — the drawer's block stays the only one to edit, and a second run
+// moves nothing.
+func TestRewriteDrawerFallback(t *testing.T) {
+	block := "@container style(--tc-shell-mode: drawer){\n  .tc-row{min-height:52px;gap:10px}\n}\n"
+	stale := "@media (max-width:640px){\n  :where(.tc-shell,.tc-overlay) .tc-row{min-height:50px}\n}"
+	html := drawerPage(block + DrawerFallbackOpen + "\n" + stale + "\n" + DrawerFallbackClose + "\n")
+	out, changed, err := RewriteDrawerFallback(html)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !changed {
+		t.Fatal("a stale copy: the rewrite moved nothing")
+	}
+	if err := checkMockupDrawerFallback(out); err != nil {
+		t.Fatalf("the generated copy is refused: %v", err)
+	}
+	if out2, changed, err := RewriteDrawerFallback(out); err != nil || changed || out2 != out {
+		t.Errorf("a second run: %v %v", changed, err)
+	}
+	if _, _, err := RewriteDrawerFallback(drawerPage(block)); err == nil {
+		t.Error("no markers: rewritten anyway")
+	}
+}
