@@ -2182,3 +2182,54 @@ label.tc-field__swatch{position:relative;cursor:pointer}
   .tc-row--mailcols .tc-row__flag:not(.is-on){visibility:hidden}
   .tc-row--mailcols .tc-row__clip{display:none}
 }
+/* Альбом (раздел-кандидат, 7.25): новый взгляд на материалы — не список
+   строк, а лица родов (tc-face) в карточках доски (tc-board), плитках
+   мозаики (tc-mosaic) и вклейках разворота (tc-spread). Роды не
+   выравниваются (Р-63): у каждого своё лицо. */
+.tc-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;padding:14px var(--tc-page-gutter);align-items:start}
+.tc-board__card{border:.5px solid var(--tc-edge);border-radius:5px;background:var(--tc-surface);padding:12px 14px 13px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.tc-board__head{display:flex;align-items:center;gap:8px;min-width:0}
+.tc-board__head svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.5;fill:none;color:var(--tc-muted);flex:none}
+.tc-board__title{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-board__count{font-family:var(--tc-font-mono);font-size:11px;color:var(--tc-muted);flex:none}
+.tc-board__more{margin-left:auto;font-size:11.5px;color:var(--tc-accent);white-space:nowrap;flex:none}
+.tc-face{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tc-face--people{flex-direction:row;flex-wrap:wrap;gap:10px 18px}
+.tc-face__chip{display:flex;align-items:center;gap:8px;min-width:0}
+.tc-face__body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tc-face__event{display:flex;align-items:baseline;gap:10px;min-width:0}
+.tc-face__day{flex:none;width:32px;text-align:center;border:.5px solid var(--tc-edge);border-radius:3px;padding:2px 0 3px;background:var(--tc-bg)}
+.tc-face__daynum{display:block;font-family:var(--tc-font-mono);font-size:13px;line-height:1.2}
+.tc-face__daymon{display:block;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--tc-muted)}
+.tc-face__title{font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-face__detail{font-size:11px;color:var(--tc-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-face__check{display:flex;align-items:center;gap:8px;min-width:0}
+.tc-face__check .tc-face__detail{margin-left:auto}
+.tc-face__box{flex:none;width:12px;height:12px;border:.5px solid var(--tc-edge);border-radius:2px;background:var(--tc-bg)}
+.tc-face__note{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tc-face__text{font-size:12px;line-height:1.55;color:var(--tc-muted)}
+.tc-face__letter{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tc-face__from{display:flex;align-items:baseline;gap:8px;min-width:0}
+.tc-face__topic{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-face__thumbs{display:flex;flex-wrap:wrap;gap:14px}
+.tc-face__thumb{display:flex;flex-direction:column;gap:5px;width:104px;min-width:0}
+.tc-mosaic{column-count:4;column-gap:12px;padding:14px var(--tc-page-gutter)}
+@container tcbox (max-width:1100px){.tc-mosaic{column-count:3}}
+@container tcbox (max-width:820px){.tc-mosaic{column-count:2}}
+@container tcbox (max-width:560px){.tc-mosaic{column-count:1}}
+.tc-mosaic__tile{position:relative;break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%;margin:0 0 12px;vertical-align:top;border:.5px solid var(--tc-edge);border-radius:5px;background:var(--tc-surface);padding:12px 14px;min-width:0}
+.tc-mosaic__kind{position:absolute;top:11px;right:12px;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;color:var(--tc-muted);background:var(--tc-surface);border-radius:3px;padding:2px}
+.tc-mosaic .tc-face__check{padding-right:18px}
+/* Разделители между материалами в карточке доски: письма и заметки без них сливались. */
+.tc-board .tc-face > * + *{border-top:.5px solid var(--tc-hair);padding-top:8px}
+.tc-board .tc-face--people{flex-direction:column}
+.tc-board .tc-face__thumbs > * + *{border-left:.5px solid var(--tc-hair);padding-left:14px}
+/* Заметка — своя строка текста (имя под ним); письмо — шапка отправителя с меткой ящика. */
+.tc-face__note .tc-face__text{color:inherit;font-size:12.5px}
+.tc-face__from .tc-mark--inline{margin-right:5px}
+.tc-mosaic .tc-avatar{width:40px;height:40px;font-size:12px}
+.tc-face__thumb--fill{width:100%}
+.tc-face__thumb--fill .tc-thumb{height:160px}
+@container tcbox (max-width:460px){
+  .tc-row--avatarcols .tc-row__date,.tc-row--timecols .tc-row__date{display:none}
+}

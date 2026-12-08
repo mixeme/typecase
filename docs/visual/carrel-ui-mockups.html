@@ -2363,6 +2363,57 @@ label.tc-field__swatch{position:relative;cursor:pointer}
   .tc-row--mailcols .tc-row__flag:not(.is-on){visibility:hidden}
   .tc-row--mailcols .tc-row__clip{display:none}
 }
+/* Альбом (раздел-кандидат, 7.25): новый взгляд на материалы — не список
+   строк, а лица родов (tc-face) в карточках доски (tc-board), плитках
+   мозаики (tc-mosaic) и вклейках разворота (tc-spread). Роды не
+   выравниваются (Р-63): у каждого своё лицо. */
+.tc-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;padding:14px var(--tc-page-gutter);align-items:start}
+.tc-board__card{border:.5px solid var(--tc-edge);border-radius:5px;background:var(--tc-surface);padding:12px 14px 13px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.tc-board__head{display:flex;align-items:center;gap:8px;min-width:0}
+.tc-board__head svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.5;fill:none;color:var(--tc-muted);flex:none}
+.tc-board__title{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-board__count{font-family:var(--tc-font-mono);font-size:11px;color:var(--tc-muted);flex:none}
+.tc-board__more{margin-left:auto;font-size:11.5px;color:var(--tc-accent);white-space:nowrap;flex:none}
+.tc-face{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tc-face--people{flex-direction:row;flex-wrap:wrap;gap:10px 18px}
+.tc-face__chip{display:flex;align-items:center;gap:8px;min-width:0}
+.tc-face__body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tc-face__event{display:flex;align-items:baseline;gap:10px;min-width:0}
+.tc-face__day{flex:none;width:32px;text-align:center;border:.5px solid var(--tc-edge);border-radius:3px;padding:2px 0 3px;background:var(--tc-bg)}
+.tc-face__daynum{display:block;font-family:var(--tc-font-mono);font-size:13px;line-height:1.2}
+.tc-face__daymon{display:block;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--tc-muted)}
+.tc-face__title{font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-face__detail{font-size:11px;color:var(--tc-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-face__check{display:flex;align-items:center;gap:8px;min-width:0}
+.tc-face__check .tc-face__detail{margin-left:auto}
+.tc-face__box{flex:none;width:12px;height:12px;border:.5px solid var(--tc-edge);border-radius:2px;background:var(--tc-bg)}
+.tc-face__note{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tc-face__text{font-size:12px;line-height:1.55;color:var(--tc-muted)}
+.tc-face__letter{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tc-face__from{display:flex;align-items:baseline;gap:8px;min-width:0}
+.tc-face__topic{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-face__thumbs{display:flex;flex-wrap:wrap;gap:14px}
+.tc-face__thumb{display:flex;flex-direction:column;gap:5px;width:104px;min-width:0}
+.tc-mosaic{column-count:4;column-gap:12px;padding:14px var(--tc-page-gutter)}
+@container tcbox (max-width:1100px){.tc-mosaic{column-count:3}}
+@container tcbox (max-width:820px){.tc-mosaic{column-count:2}}
+@container tcbox (max-width:560px){.tc-mosaic{column-count:1}}
+.tc-mosaic__tile{position:relative;break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%;margin:0 0 12px;vertical-align:top;border:.5px solid var(--tc-edge);border-radius:5px;background:var(--tc-surface);padding:12px 14px;min-width:0}
+.tc-mosaic__kind{position:absolute;top:11px;right:12px;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;color:var(--tc-muted);background:var(--tc-surface);border-radius:3px;padding:2px}
+.tc-mosaic .tc-face__check{padding-right:18px}
+/* Разделители между материалами в карточке доски: письма и заметки без них сливались. */
+.tc-board .tc-face > * + *{border-top:.5px solid var(--tc-hair);padding-top:8px}
+.tc-board .tc-face--people{flex-direction:column}
+.tc-board .tc-face__thumbs > * + *{border-left:.5px solid var(--tc-hair);padding-left:14px}
+/* Заметка — своя строка текста (имя под ним); письмо — шапка отправителя с меткой ящика. */
+.tc-face__note .tc-face__text{color:inherit;font-size:12.5px}
+.tc-face__from .tc-mark--inline{margin-right:5px}
+.tc-mosaic .tc-avatar{width:40px;height:40px;font-size:12px}
+.tc-face__thumb--fill{width:100%}
+.tc-face__thumb--fill .tc-thumb{height:160px}
+@container tcbox (max-width:460px){
+  .tc-row--avatarcols .tc-row__date,.tc-row--timecols .tc-row__date{display:none}
+}
 </style>
 </head>
 <body>
@@ -36341,6 +36392,202 @@ Read  2 min ago · changed on server 3 days ago</div>
 
 <p><b>Кадры адресуются машиной.</b> Индекс в <code>querySelectorAll('.frame')</code> идентичностью не является: кадров 273, и каждый дорисованный сдвигает нумерацию. Поэтому кадр, по которому собирают экран, несёт <code>data-screen</code> с маршрутом — тем же, что стоит в подписи кадра; кадр, показывающий несколько страниц сразу, перечисляет их через пробел. Кусок кадра, которым отвечает фрагмент (панель подробностей, порция списка, результаты поиска), несёт <code>data-part</code> с именем этого куска; имя может стоять на нескольких соседях, и тогда куском считаются они все по порядку. Третьего атрибута нет: состояние работ на кадрах не отмечается, потому что живёт оно в системе контроля версий (C-16). <b>Отсутствие контрола на экране законно только тогда, когда оно объявлено здесь</b>, на виду у того, кто смотрит на дизайн, — а не в списке исключений внутри теста, куда никто не заглядывает.</p>
 
+<h2 id="s-album">7.25 Альбомы — кандидат</h2>
+<p><b>Раздел-кандидат: личная тема, где собраны материалы разных родов</b> — люди, события, задачи, заметки, папки и письма из разных коллекций. Имя раздела — <b>Albums</b>, единица — альбом (решения владельца 03.12.2026): ссылки ведут вниз, материалы остаются в своих коллекциях. <b>У альбома три вида, и это его цена отличаться от хронологии и поиска</b> (решение владельца 03.12.2026): <b>Board</b> — состав по родам, <b>Mosaic</b> — каждый материал своей карточкой с предпросмотром, <b>By date</b> — всё по хронологии списком, строки — те же, что у хронологии человека. Переключатель <b>Board · Mosaic · By date</b> стоит в полосе под шапкой, материал один и тот же. Слово Timeline третьему виду не занято: оно закреплено за хронологией человека («Занятые слова»). Роды не выравниваются (Р-63): у каждого рода своё лицо (<code>tc-face</code>). Три кадра — три вида альбома «Друзья», пятнадцать материалов. Кадры несут метку «кандидат» и не берут <code>data-screen</code>, пока маршрут не выбран — как раздел «Упоминания» рисовался до взятия в работу.</p>
+<figure>
+<div class="frame" data-frame="s-album-1">
+  <div class="frame-label"><span>Альбом · дашборд</span><span class="frag">кандидат</span><i>вид Board · состав по родам</i></div>
+  <div class="tc-root tc-shell">
+    <div class="tc-top">
+      <div class="tc-brand"><svg class="tc-brand__logo" viewBox="4.79 -31.36 291.08 116.63" role="img" aria-label="Carrel"><use href="#logo-word" class="tc-logo__word"/><use href="#logo-shade" class="tc-logo__shade"/></svg></div>
+      <div class="tc-search" role="search"><svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><use href="#i-search"/></svg><input class="tc-q" type="search" placeholder="Search everything…" aria-label="Search everything…"></div>
+      <div class="tc-top__actions">
+        <span class="tc-split"><button class="tc-btn is-primary" type="button"><svg viewBox="0 0 24 24"><use href="#i-quill"/></svg>New note</button><button class="tc-btn is-primary" type="button" title="More to create" aria-label="More to create"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button></span>
+        <button class="tc-btn" type="button"><svg viewBox="0 0 24 24"><use href="#i-refresh"/></svg>2 min ago</button>
+        <button class="tc-usermenu" type="button">mix<svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="tc-shell__body">
+      <div class="tc-shell__rail">
+        <div class="tc-nav">
+          <a class="tc-nav__item" href="#"><svg><use href="#i-con"/></svg>Contacts<span class="tc-num">8</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-cal"/></svg>Calendar<span class="tc-num">10</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-task"/></svg>Tasks<span class="tc-num">2</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-note"/></svg>Notes<span class="tc-num">5</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-file"/></svg>Files</a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-mail"/></svg>Mail<span class="tc-num">12</span></a>
+          <a class="is-on tc-nav__item" href="#"><svg><use href="#i-grid"/></svg>Albums<span class="tc-num">12</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-dup"/></svg>Duplicates<span class="tc-num">2</span></a>
+        </div>
+        <div class="tc-railsec">
+          <div class="tc-rubric">nextcloud</div>
+          <div class="tc-tickrow is-on"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-tickrow__label">Друзья</span><span class="tc-tickrow__meta">15</span></div>
+          <div class="tc-tickrow"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-tickrow__label">Поездки</span><span class="tc-tickrow__meta">8</span></div>
+          <div class="tc-tickrow"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#3F6E8C"></span><span class="tc-tickrow__label">Дом</span><span class="tc-tickrow__meta">5</span></div>
+        </div>
+        <div class="tc-railfoot">
+          <button class="tc-btn" title="New album" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
+          <button class="tc-btn" title="Connect account" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-server"/></svg></button>
+          <button class="tc-btn" title="Subscribe to a feed" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-link"/></svg></button>
+          <svg class="tc-emblem" viewBox="0 0 16 16" role="img"><title>davloom · running · 3 devices</title><use href="#davloom-stroke" class="tc-emblem__stroke"/><use href="#davloom-fill" class="tc-emblem__fill"/><use href="#davloom-accent" class="tc-emblem__accent"/></svg>
+          <a class="tc-railfoot__about" href="#rest">Carrel <span class="tc-mono">0.0.1 · 786949a</span></a>
+        </div>
+      </div>
+      <div class="tc-main">
+        <div class="tc-head">
+          <div class="tc-head__titles"><div class="tc-head__title">Друзья</div><div class="tc-head__sub">album · 15 materials</div><div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Альбомы</div></div>
+          <div class="tc-acts">
+            <span class="tc-split"><button class="tc-btn is-primary" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add</button><button class="tc-btn is-primary" type="button" title="More to add" aria-label="More to add"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button></span>
+            <button class="tc-btn" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button>
+            <button class="tc-btn is-3rd" type="button"><svg viewBox="0 0 24 24"><use href="#i-print"/></svg>Print</button>
+            <details class="tc-drop"><summary class="tc-btn" title="More"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w212"><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-move"/></svg>Move</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-export"/></svg>Export <span class="tc-mono tc-mono--t11">.ics</span></button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-link"/></svg>Publish a link</button></div></details>
+          </div>
+        </div>
+<div class="tc-bar"><span class="tc-seg"><button class="is-on tc-seg__opt" type="button">Board</button><button class="tc-seg__opt" type="button">Mosaic</button><button class="tc-seg__opt" type="button">By date</button></span></div>
+<div class="tc-board"><div class="tc-board__card"><div class="tc-board__head"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-board__title">People</span><span class="tc-board__count">3</span></div><div class="tc-face tc-face--people"><span class="tc-face__chip"><span class="tc-avatar">АС</span><span class="tc-face__title">Алексей Смирнов</span></span><span class="tc-face__chip"><span class="tc-avatar">АК</span><span class="tc-face__title">Анна Ковалёва</span></span><span class="tc-face__chip"><span class="tc-avatar">АБ</span><span class="tc-face__title">Артём Белов</span></span></div></div><div class="tc-board__card"><div class="tc-board__head"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span class="tc-board__title">Events</span><span class="tc-board__count">2</span></div><div class="tc-face"><div class="tc-face__event"><span class="tc-face__day"><span class="tc-face__daynum">15</span><span class="tc-face__daymon">Aug</span></span><div class="tc-face__body"><div class="tc-face__title">Ретро спринта</div><div class="tc-face__detail">11:30 · Переговорная 2 · 6 attendees</div></div></div><div class="tc-face__event"><span class="tc-face__day"><span class="tc-face__daynum">12</span><span class="tc-face__daymon">Aug</span></span><div class="tc-face__body"><div class="tc-face__title">Синк-ап по релизу</div><div class="tc-face__detail">10:00 · Переговорная 2 · 4 attendees</div></div></div></div></div><div class="tc-board__card"><div class="tc-board__head"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg><span class="tc-board__title">Tasks</span><span class="tc-board__count">2</span></div><div class="tc-face"><div class="tc-face__check"><span class="tc-face__box"></span><span class="tc-face__title">Продлить страховку</span><span class="tc-face__detail">30 Aug · Дела</span></div><div class="tc-face__check"><span class="tc-face__box"></span><span class="tc-face__title">Собрать чемодан</span><span class="tc-face__detail">12 Aug · Дела</span></div></div></div><div class="tc-board__card"><div class="tc-board__head"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span class="tc-board__title">Notes</span><span class="tc-board__count">2</span></div><div class="tc-face"><div class="tc-face__note"><div class="tc-face__text">Договорились заморозить ветку в среду.</div><div class="tc-face__title">Заметка со встречи 10.08</div></div><div class="tc-face__note"><div class="tc-face__text">Ссылки на статьи про совместное редактирование.</div><div class="tc-face__title">Что почитать про CRDT</div></div></div></div><div class="tc-board__card"><div class="tc-board__head"><svg viewBox="0 0 24 24"><use href="#i-file"/></svg><span class="tc-board__title">Files</span><span class="tc-board__count">4</span><a class="tc-board__more" href="#">Show all</a></div><div class="tc-face"><div class="tc-face__thumbs"><div class="tc-face__thumb"><div class="tc-thumb"><svg><use href="#i-img"/></svg><img class="tc-thumb__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Crect width='40' height='30' fill='%23B4413E'/%3E%3Crect x='6' y='4' width='28' height='13' fill='%23E8DFCB'/%3E%3Ccircle cx='20' cy='10' r='5' fill='%23B4413E'/%3E%3Crect x='6' y='21' width='28' height='5' fill='%23E8DFCB'/%3E%3C/svg%3E" alt="плакат.png"></div><span class="tc-face__title">плакат.png</span><span class="tc-face__detail">1.8 MB · Сканы</span></div><div class="tc-face__thumb"><div class="tc-thumb"><svg><use href="#i-img"/></svg><img class="tc-thumb__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Crect width='40' height='30' fill='%239FB4C7'/%3E%3Crect x='6' y='10' width='28' height='20' fill='%23C9B79C'/%3E%3Crect x='10' y='14' width='6' height='6' fill='%23556B7D'/%3E%3Crect x='24' y='14' width='6' height='6' fill='%23556B7D'/%3E%3C/svg%3E" alt="объект-1.jpg"></div><span class="tc-face__title">объект-1.jpg</span><span class="tc-face__detail">2.1 MB · Сканы</span></div><div class="tc-face__thumb"><div class="tc-thumb"><svg><use href="#i-doc"/></svg></div><span class="tc-face__title">отчёт-июль.pdf</span><span class="tc-face__detail">240 KB · Сканы</span></div></div></div></div><div class="tc-board__card"><div class="tc-board__head"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-board__title">Mail</span><span class="tc-board__count">2</span></div><div class="tc-face"><div class="tc-face__letter"><div class="tc-face__from"><span class="tc-face__title"><span class="tc-mark tc-mark--h11 tc-mark--inline" data-tc-colour="#A05A2C"></span>Анна Ковалёва</span><span class="tc-face__detail">2026-09-24</span></div><div class="tc-face__topic">Вёрстка сборника: правки и встреча в четверг</div><div class="tc-face__text">Прислала правки к третьей вёрстке, они в PDF и отмечены жёлтым…</div></div><div class="tc-face__letter"><div class="tc-face__from"><span class="tc-face__title"><span class="tc-mark tc-mark--h11 tc-mark--inline" data-tc-colour="#A05A2C"></span>Пётр Смирнов</span><span class="tc-face__detail">2026-09-24</span></div><div class="tc-face__topic">Смета по второму этапу</div><div class="tc-face__text">Во вложении смета, кровлю пересчитал по новым ценам, фасад без изменений…</div></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<figcaption><b>Board: состав темы одним взглядом.</b> Шесть карточек — шесть родов, у каждого своё лицо: люди кружками аватаров, события бейджами дат, задачи галками, заметки строками текста, файлы превью, письма строками отправителя. <b>Между материалами в карточке — линейка</b>: без неё письма и заметки сливались в одну простыню, хуже всего — карточка писем. <b>В блоке — до трёх последних материалов рода, новые первыми</b>; полное число называет счётчик рубрики, а <b>Show all</b> стоит только там, где за превью ещё есть что — у Files четвёртый файл. Доска отвечает на «что в теме».</figcaption>
+</figure>
+<figure>
+<div class="frame" data-frame="s-album-2">
+  <div class="frame-label"><span>Альбом · мозаика</span><span class="frag">кандидат</span><i>вид Mosaic · карточка с предпросмотром на каждый материал</i></div>
+  <div class="tc-root tc-shell">
+    <div class="tc-top">
+      <div class="tc-brand"><svg class="tc-brand__logo" viewBox="4.79 -31.36 291.08 116.63" role="img" aria-label="Carrel"><use href="#logo-word" class="tc-logo__word"/><use href="#logo-shade" class="tc-logo__shade"/></svg></div>
+      <div class="tc-search" role="search"><svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><use href="#i-search"/></svg><input class="tc-q" type="search" placeholder="Search everything…" aria-label="Search everything…"></div>
+      <div class="tc-top__actions">
+        <span class="tc-split"><button class="tc-btn is-primary" type="button"><svg viewBox="0 0 24 24"><use href="#i-quill"/></svg>New note</button><button class="tc-btn is-primary" type="button" title="More to create" aria-label="More to create"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button></span>
+        <button class="tc-btn" type="button"><svg viewBox="0 0 24 24"><use href="#i-refresh"/></svg>2 min ago</button>
+        <button class="tc-usermenu" type="button">mix<svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="tc-shell__body">
+      <div class="tc-shell__rail">
+        <div class="tc-nav">
+          <a class="tc-nav__item" href="#"><svg><use href="#i-con"/></svg>Contacts<span class="tc-num">8</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-cal"/></svg>Calendar<span class="tc-num">10</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-task"/></svg>Tasks<span class="tc-num">2</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-note"/></svg>Notes<span class="tc-num">5</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-file"/></svg>Files</a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-mail"/></svg>Mail<span class="tc-num">12</span></a>
+          <a class="is-on tc-nav__item" href="#"><svg><use href="#i-grid"/></svg>Albums<span class="tc-num">12</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-dup"/></svg>Duplicates<span class="tc-num">2</span></a>
+        </div>
+        <div class="tc-railsec">
+          <div class="tc-rubric">nextcloud</div>
+          <div class="tc-tickrow is-on"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-tickrow__label">Друзья</span><span class="tc-tickrow__meta">15</span></div>
+          <div class="tc-tickrow"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-tickrow__label">Поездки</span><span class="tc-tickrow__meta">8</span></div>
+          <div class="tc-tickrow"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#3F6E8C"></span><span class="tc-tickrow__label">Дом</span><span class="tc-tickrow__meta">5</span></div>
+        </div>
+        <div class="tc-railfoot">
+          <button class="tc-btn" title="New album" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
+          <button class="tc-btn" title="Connect account" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-server"/></svg></button>
+          <button class="tc-btn" title="Subscribe to a feed" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-link"/></svg></button>
+          <svg class="tc-emblem" viewBox="0 0 16 16" role="img"><title>davloom · running · 3 devices</title><use href="#davloom-stroke" class="tc-emblem__stroke"/><use href="#davloom-fill" class="tc-emblem__fill"/><use href="#davloom-accent" class="tc-emblem__accent"/></svg>
+          <a class="tc-railfoot__about" href="#rest">Carrel <span class="tc-mono">0.0.1 · 786949a</span></a>
+        </div>
+      </div>
+      <div class="tc-main">
+        <div class="tc-head">
+          <div class="tc-head__titles"><div class="tc-head__title">Друзья</div><div class="tc-head__sub">album · 15 materials</div><div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Альбомы</div></div>
+          <div class="tc-acts">
+            <span class="tc-split"><button class="tc-btn is-primary" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add</button><button class="tc-btn is-primary" type="button" title="More to add" aria-label="More to add"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button></span>
+            <button class="tc-btn" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button>
+            <button class="tc-btn is-3rd" type="button"><svg viewBox="0 0 24 24"><use href="#i-print"/></svg>Print</button>
+            <details class="tc-drop"><summary class="tc-btn" title="More"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w212"><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-move"/></svg>Move</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-export"/></svg>Export <span class="tc-mono tc-mono--t11">.ics</span></button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-link"/></svg>Publish a link</button></div></details>
+          </div>
+        </div>
+<div class="tc-bar"><span class="tc-seg"><button class="tc-seg__opt" type="button">Board</button><button class="is-on tc-seg__opt" type="button">Mosaic</button><button class="tc-seg__opt" type="button">By date</button></span></div>
+<div class="tc-mosaic"><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-file"/></svg><div class="tc-face"><div class="tc-face__thumb tc-face__thumb--fill"><div class="tc-thumb"><svg><use href="#i-img"/></svg><img class="tc-thumb__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Crect width='40' height='30' fill='%239FB4C7'/%3E%3Crect x='6' y='10' width='28' height='20' fill='%23C9B79C'/%3E%3Crect x='10' y='14' width='6' height='6' fill='%23556B7D'/%3E%3Crect x='24' y='14' width='6' height='6' fill='%23556B7D'/%3E%3C/svg%3E" alt="объект-1.jpg"></div><span class="tc-face__title">объект-1.jpg</span><span class="tc-face__detail">2.1 MB · Сканы</span></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-user"/></svg><div class="tc-face"><div class="tc-face__chip"><span class="tc-avatar">АК</span><div class="tc-face__body"><div class="tc-face__title">Анна Ковалёва</div><div class="tc-face__detail">+7 912 445-10-88 · Издательство «Слово»</div></div></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-user"/></svg><div class="tc-face"><div class="tc-face__chip"><span class="tc-avatar">АБ</span><div class="tc-face__body"><div class="tc-face__title">Артём Белов</div><div class="tc-face__detail">+7 903 114-22-05 · Команда</div></div></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-user"/></svg><div class="tc-face"><div class="tc-face__chip"><span class="tc-avatar">АС</span><div class="tc-face__body"><div class="tc-face__title">Алексей Смирнов</div><div class="tc-face__detail">+7 916 555-31-08 · ИП Смирнов</div></div></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-mail"/></svg><div class="tc-face"><div class="tc-face__letter"><div class="tc-face__from"><span class="tc-face__title"><span class="tc-mark tc-mark--h11 tc-mark--inline" data-tc-colour="#A05A2C"></span>Анна Ковалёва</span><span class="tc-face__detail">2026-09-24</span></div><div class="tc-face__topic">Вёрстка сборника: правки и встреча в четверг</div><div class="tc-face__text">Прислала правки к третьей вёрстке, они в PDF и отмечены жёлтым. Давай всё обсудим в четверг.</div></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-cal"/></svg><div class="tc-face"><div class="tc-face__event"><span class="tc-face__day"><span class="tc-face__daynum">12</span><span class="tc-face__daymon">Aug</span></span><div class="tc-face__body"><div class="tc-face__title">Синк-ап по релизу</div><div class="tc-face__detail">10:00 · Переговорная 2 · 4 attendees</div></div></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-note"/></svg><div class="tc-face"><div class="tc-face__note"><div class="tc-face__text">Договорились заморозить ветку в среду.</div><div class="tc-face__title">Заметка со встречи 10.08</div></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-task"/></svg><div class="tc-face"><div class="tc-face__check"><span class="tc-face__box"></span><span class="tc-face__title">Собрать чемодан</span><span class="tc-face__detail">12 Aug · Дела</span></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-file"/></svg><div class="tc-face"><div class="tc-face__thumb tc-face__thumb--fill"><div class="tc-thumb"><svg><use href="#i-img"/></svg><img class="tc-thumb__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Crect width='40' height='30' fill='%23B4413E'/%3E%3Crect x='6' y='4' width='28' height='13' fill='%23E8DFCB'/%3E%3Ccircle cx='20' cy='10' r='5' fill='%23B4413E'/%3E%3Crect x='6' y='21' width='28' height='5' fill='%23E8DFCB'/%3E%3C/svg%3E" alt="плакат.png"></div><span class="tc-face__title">плакат.png</span><span class="tc-face__detail">1.8 MB · Сканы</span></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-file"/></svg><div class="tc-face"><div class="tc-face__thumbs"><div class="tc-face__thumb"><div class="tc-thumb"><svg><use href="#i-doc"/></svg></div><span class="tc-face__title">отчёт-июль.pdf</span><span class="tc-face__detail">240 KB · Сканы</span></div></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-file"/></svg><div class="tc-face"><div class="tc-face__thumbs"><div class="tc-face__thumb"><div class="tc-thumb"><svg><use href="#i-file"/></svg></div><span class="tc-face__title">Сканы</span><span class="tc-face__detail">12 items</span></div></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-task"/></svg><div class="tc-face"><div class="tc-face__check"><span class="tc-face__box"></span><span class="tc-face__title">Продлить страховку</span><span class="tc-face__detail">30 Aug · Дела</span></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-cal"/></svg><div class="tc-face"><div class="tc-face__event"><span class="tc-face__day"><span class="tc-face__daynum">15</span><span class="tc-face__daymon">Aug</span></span><div class="tc-face__body"><div class="tc-face__title">Ретро спринта</div><div class="tc-face__detail">11:30 · Переговорная 2 · 6 attendees</div></div></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-mail"/></svg><div class="tc-face"><div class="tc-face__letter"><div class="tc-face__from"><span class="tc-face__title"><span class="tc-mark tc-mark--h11 tc-mark--inline" data-tc-colour="#A05A2C"></span>Пётр Смирнов</span><span class="tc-face__detail">2026-09-24</span></div><div class="tc-face__topic">Смета по второму этапу</div><div class="tc-face__text">Во вложении смета, кровлю пересчитал по новым ценам, фасад без изменений…</div></div></div></div><div class="tc-mosaic__tile"><svg class="tc-mosaic__kind" viewBox="0 0 24 24"><use href="#i-note"/></svg><div class="tc-face"><div class="tc-face__note"><div class="tc-face__text">Ссылки на статьи про совместное редактирование.</div><div class="tc-face__title">Что почитать про CRDT</div></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<figcaption><b>Mosaic: каждый материал своей карточкой с предпросмотром.</b> Плитка тянется лицом рода и по содержимому: фотография и плакат — картинкой, человек — аватаром рядом с именем, письмо — шапкой отправителя с меткой ящика, темой и началом текста, заметка — своим текстом, имя под ним. <b>У каждой плитки значок рода в углу</b> — заметка отличима от письма с первого взгляда, а задачу выдаёт не только галочка. Каждый материал — своя плитка; стена тянется на всю ширину, ритм задаёт форма вещи, а не строка.</figcaption>
+</figure>
+<figure>
+<div class="frame" data-frame="s-album-3">
+  <div class="frame-label"><span>Альбом · по дате</span><span class="frag">кандидат</span><i>вид By date · всё по хронологии</i></div>
+  <div class="tc-root tc-shell">
+    <div class="tc-top">
+      <div class="tc-brand"><svg class="tc-brand__logo" viewBox="4.79 -31.36 291.08 116.63" role="img" aria-label="Carrel"><use href="#logo-word" class="tc-logo__word"/><use href="#logo-shade" class="tc-logo__shade"/></svg></div>
+      <div class="tc-search" role="search"><svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><use href="#i-search"/></svg><input class="tc-q" type="search" placeholder="Search everything…" aria-label="Search everything…"></div>
+      <div class="tc-top__actions">
+        <span class="tc-split"><button class="tc-btn is-primary" type="button"><svg viewBox="0 0 24 24"><use href="#i-quill"/></svg>New note</button><button class="tc-btn is-primary" type="button" title="More to create" aria-label="More to create"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button></span>
+        <button class="tc-btn" type="button"><svg viewBox="0 0 24 24"><use href="#i-refresh"/></svg>2 min ago</button>
+        <button class="tc-usermenu" type="button">mix<svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="tc-shell__body">
+      <div class="tc-shell__rail">
+        <div class="tc-nav">
+          <a class="tc-nav__item" href="#"><svg><use href="#i-con"/></svg>Contacts<span class="tc-num">8</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-cal"/></svg>Calendar<span class="tc-num">10</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-task"/></svg>Tasks<span class="tc-num">2</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-note"/></svg>Notes<span class="tc-num">5</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-file"/></svg>Files</a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-mail"/></svg>Mail<span class="tc-num">12</span></a>
+          <a class="is-on tc-nav__item" href="#"><svg><use href="#i-grid"/></svg>Albums<span class="tc-num">12</span></a>
+          <a class="tc-nav__item" href="#"><svg><use href="#i-dup"/></svg>Duplicates<span class="tc-num">2</span></a>
+        </div>
+        <div class="tc-railsec">
+          <div class="tc-rubric">nextcloud</div>
+          <div class="tc-tickrow is-on"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-tickrow__label">Друзья</span><span class="tc-tickrow__meta">15</span></div>
+          <div class="tc-tickrow"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-tickrow__label">Поездки</span><span class="tc-tickrow__meta">8</span></div>
+          <div class="tc-tickrow"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#3F6E8C"></span><span class="tc-tickrow__label">Дом</span><span class="tc-tickrow__meta">5</span></div>
+        </div>
+        <div class="tc-railfoot">
+          <button class="tc-btn" title="New album" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
+          <button class="tc-btn" title="Connect account" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-server"/></svg></button>
+          <button class="tc-btn" title="Subscribe to a feed" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-link"/></svg></button>
+          <svg class="tc-emblem" viewBox="0 0 16 16" role="img"><title>davloom · running · 3 devices</title><use href="#davloom-stroke" class="tc-emblem__stroke"/><use href="#davloom-fill" class="tc-emblem__fill"/><use href="#davloom-accent" class="tc-emblem__accent"/></svg>
+          <a class="tc-railfoot__about" href="#rest">Carrel <span class="tc-mono">0.0.1 · 786949a</span></a>
+        </div>
+      </div>
+      <div class="tc-main">
+        <div class="tc-head">
+          <div class="tc-head__titles"><div class="tc-head__title">Друзья</div><div class="tc-head__sub">album · 15 materials</div><div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Альбомы</div></div>
+          <div class="tc-acts">
+            <span class="tc-split"><button class="tc-btn is-primary" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add</button><button class="tc-btn is-primary" type="button" title="More to add" aria-label="More to add"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button></span>
+            <button class="tc-btn" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button>
+            <button class="tc-btn is-3rd" type="button"><svg viewBox="0 0 24 24"><use href="#i-print"/></svg>Print</button>
+            <details class="tc-drop"><summary class="tc-btn" title="More"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w212"><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-move"/></svg>Move</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-export"/></svg>Export <span class="tc-mono tc-mono--t11">.ics</span></button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-link"/></svg>Publish a link</button></div></details>
+          </div>
+        </div>
+<div class="tc-bar"><span class="tc-seg"><button class="tc-seg__opt" type="button">Board</button><button class="tc-seg__opt" type="button">Mosaic</button><button class="is-on tc-seg__opt" type="button">By date</button></span></div>
+        <div class="tc-list__group"><span class="tc-rubric">September 2026</span><span class="tc-num">2</span></div>
+        <div class="tc-list">
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">24 Sep</span><span class="tc-row__title">Вёрстка сборника: правки и встреча в четверг</span><span class="tc-row__excerpt tc-row__detail">from Анна Ковалёва</span><span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Inbox</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">24 Sep</span><span class="tc-row__title">Смета по второму этапу</span><span class="tc-row__excerpt tc-row__detail">from Пётр Смирнов</span><span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Inbox</span></a>
+        </div>
+        <div class="tc-list__group"><span class="tc-rubric">August 2026</span><span class="tc-num">10</span></div>
+        <div class="tc-list">
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">30 Aug</span><span class="tc-row__title">Продлить страховку</span><span class="tc-row__excerpt tc-row__detail">not done</span><span class="tc-row__cell tc-row__caption">task</span><span class="tc-row__cell tc-row__source">nextcloud · Дела</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-mono tc-row__lead">25 Aug</span><span class="tc-row__title">Алексей Смирнов</span><span class="tc-row__excerpt tc-row__detail">+7 916 555-31-08 · ИП Смирнов</span><span class="tc-row__cell tc-row__caption">contact</span><span class="tc-row__cell tc-row__source">radicale · vps · Команда</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">20 Aug</span><span class="tc-row__title">Анна Ковалёва</span><span class="tc-row__excerpt tc-row__detail">+7 912 445-10-88 · Издательство «Слово»</span><span class="tc-row__cell tc-row__caption">contact</span><span class="tc-row__cell tc-row__source">nextcloud · Контакты</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-mono tc-row__lead">18 Aug</span><span class="tc-row__title">Артём Белов</span><span class="tc-row__excerpt tc-row__detail">+7 903 114-22-05 · Команда</span><span class="tc-row__cell tc-row__caption">contact</span><span class="tc-row__cell tc-row__source">radicale · vps · Команда</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">15 Aug</span><span class="tc-row__title">Ретро спринта</span><span class="tc-row__excerpt tc-row__detail">11:30 · Переговорная 2 · 6 attendees</span><span class="tc-row__cell tc-row__caption">event</span><span class="tc-row__cell tc-row__source">nextcloud · Личный</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">12 Aug</span><span class="tc-row__title">Синк-ап по релизу</span><span class="tc-row__excerpt tc-row__detail">10:00 · Переговорная 2 · 4 attendees</span><span class="tc-row__cell tc-row__caption">event</span><span class="tc-row__cell tc-row__source">nextcloud · Личный</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">12 Aug</span><span class="tc-row__title">Собрать чемодан</span><span class="tc-row__excerpt tc-row__detail">not done</span><span class="tc-row__cell tc-row__caption">task</span><span class="tc-row__cell tc-row__source">nextcloud · Дела</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">10 Aug</span><span class="tc-row__title">Заметка со встречи 10.08</span><span class="tc-row__excerpt tc-row__detail">Договорились заморозить ветку в среду.</span><span class="tc-row__cell tc-row__caption">note</span><span class="tc-row__cell tc-row__source">nextcloud · Записи</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">5 Aug</span><span class="tc-row__title">плакат.png</span><span class="tc-row__excerpt tc-row__detail">1.8 MB · Сканы</span><span class="tc-row__cell tc-row__caption">file</span><span class="tc-row__cell tc-row__source">sftpgo · vps · Files</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-mono tc-row__lead">2 Aug</span><span class="tc-row__title">Что почитать про CRDT</span><span class="tc-row__excerpt tc-row__detail">Ссылки на статьи про совместное редактирование.</span><span class="tc-row__cell tc-row__caption">note</span><span class="tc-row__cell tc-row__source">nextcloud · Дневник</span></a>
+        </div>
+        <div class="tc-list__group"><span class="tc-rubric">July 2026</span><span class="tc-num">3</span></div>
+        <div class="tc-list">
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">28 Jul</span><span class="tc-row__title">объект-1.jpg</span><span class="tc-row__excerpt tc-row__detail">2.1 MB · Сканы</span><span class="tc-row__cell tc-row__caption">file</span><span class="tc-row__cell tc-row__source">sftpgo · vps · Files</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">20 Jul</span><span class="tc-row__title">отчёт-июль.pdf</span><span class="tc-row__excerpt tc-row__detail">240 KB · Сканы</span><span class="tc-row__cell tc-row__caption">file</span><span class="tc-row__cell tc-row__source">sftpgo · vps · Files</span></a>
+            <a class="tc-row tc-row--find" href="#"><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">12 Jul</span><span class="tc-row__title">Сканы</span><span class="tc-row__excerpt tc-row__detail">folder · 12 items</span><span class="tc-row__cell tc-row__caption">file</span><span class="tc-row__cell tc-row__source">sftpgo · vps · Files</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<figcaption><b>By date: всё по хронологии — строки те же, что у хронологии человека</b> (<code>tc-row--find</code>): месяц с числом материалов, дата, имя, чем занят, род словом и источник. Задача отличима от письма словом рода («task» / «letter»), <b>письмо несёт метку ящика</b> — его цвет и «home · Inbox», имя файла — в столбце имени, как у всех. Слово Timeline виду не занято: оно за хронологией человека («Занятые слова») — они встретились бы на одном экране.</figcaption>
+</figure>
 <div class="note">Файл живой: макеты — это HTML, а не картинки, поэтому классы из раздела 6 переносятся в <code>carrel.css</code> копированием, а не перерисовкой.</div>
 
 </div>

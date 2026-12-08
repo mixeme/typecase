@@ -90,3 +90,13 @@ func WaitingSummary(waiting []Pending) string {
 var checkFormInMenu = wait("printed by Menu: a bar's check form as its twin under «⋯»",
 	fragment.Ref{Frame: "s-contacts-1", Class: "tc-checkform", N: 1},
 	fragment.Ref{Frame: "s-agenda-1", Class: "tc-checkform", N: 2})
+
+// The Albums concept (a candidate section): the forms of its variant frames
+// wait for the owner's pick of a variant — a record comes with the chosen
+// one, the rest leave with their frames.
+var albumConcept = wait("the Albums concept: forms of the variant frames, a record comes with the chosen variant",
+	fragment.Ref{Frame: "s-album-3", Class: "tc-row", N: 1},
+	fragment.Ref{Frame: "s-album-2", Class: "tc-seg", N: 1},
+	fragment.Ref{Frame: "s-album-1", Class: "tc-head", N: 1},
+	fragment.Ref{Frame: "s-album-1", Class: "tc-menu", N: 1},
+	fragment.Ref{Frame: "s-album-1", Class: "tc-nav", N: 1})
