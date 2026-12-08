@@ -49,6 +49,7 @@ func (Mono) headSubPart()   {}
 func (Mark) headSubPart()   {}
 func (Badge) headSubPart()  {}
 func (Button) headSubPart() {}
+func (Drop) headSubPart()   {}
 
 // HeadSub is a line under the title: where the record lives, what is in the
 // page, what is wrong.
@@ -162,20 +163,31 @@ func (h Head) titles() string {
 func (h Head) html(m mix) string {
 	var s strings.Builder
 	s.WriteString(`<div` + class(m, "tc-head", pick(h.Middle, "tc-head--mid"), h.Pad.class()) + `>`)
+	var left string
 	if h.Back != nil {
-		s.WriteString(h.Back.html(nil))
+		left += h.Back.html(nil)
 	}
 	switch {
 	case h.Meta != nil:
-		s.WriteString(h.Meta.html("tc-head__sub--top0"))
+		if h.Photo != nil {
+			left += h.Photo.html()
+		}
+		left += h.Meta.html("tc-head__sub--top0")
 	case h.Grouped:
-		s.WriteString(`<div class="tc-head__group tc-head__group--ai-center">` + h.Photo.html() + `<div class="tc-head__titles">` + h.titles() + `</div></div>`)
+		left += h.Photo.html() + `<div class="tc-head__titles">` + h.titles() + `</div>`
 	case h.Photo != nil:
-		s.WriteString(`<div class="tc-head__titles tc-line">` + h.Photo.html() + `<div class="tc-head__text">` + h.titles() + `</div></div>`)
+		left += `<div class="tc-head__titles tc-line">` + h.Photo.html() + `<div class="tc-head__text">` + h.titles() + `</div></div>`
 	case h.Avatar != nil:
-		s.WriteString(`<div class="tc-head__titles tc-head__titles--row">` + h.Avatar.html(nil) + `<div class="tc-head__text">` + h.titles() + `</div></div>`)
+		left += `<div class="tc-head__titles tc-head__titles--row">` + h.Avatar.html(nil) + `<div class="tc-head__text">` + h.titles() + `</div></div>`
 	default:
-		s.WriteString(`<div class="tc-head__titles">` + h.titles() + `</div>`)
+		left += `<div class="tc-head__titles">` + h.titles() + `</div>`
+	}
+	// Кнопка назад живёт с левой половиной одной группой: иначе заголовки
+	// уезжают в середину шапки (владелец, 07.12.2026).
+	if h.Back != nil || h.Grouped {
+		s.WriteString(`<div class="tc-head__group tc-head__group--ai-center">` + left + `</div>`)
+	} else {
+		s.WriteString(left)
 	}
 	if h.Acts != nil {
 		s.WriteString(h.Acts.html(nil))

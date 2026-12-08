@@ -65,6 +65,7 @@ var invGateChecks = map[string]invGateSpec{
 	"inv-rubric-not-heading":        {widget: "tc-rubric", fn: checkInvRubricNotHeading},
 	"inv-runbar-meter-hidden-idle":  {widget: "tc-runbar", fn: checkInvRunbarMeterHiddenIdle},
 	"inv-runbar-states":             {widget: "tc-runbar", fn: checkInvRunbarStates},
+	"inv-drop-disabled-trigger":     {widget: "tc-drop", fn: checkInvDropDisabledTrigger},
 	"inv-scrim-for-attr":            {widget: "tc-scrim", fn: checkInvScrimForAttr},
 	"inv-search-popover-below":      {widget: "tc-search", fn: checkInvSearchPopoverBelow},
 	"inv-search-no-empty-submit":    {widget: "tc-search", fn: checkInvSearchNoEmptySubmit},
@@ -957,4 +958,17 @@ func extractBetween(h, startMarker, endMarker string) string {
 		return ""
 	}
 	return strings.TrimSpace(rest[open+1 : open+close])
+}
+
+var summaryDisabledRe = regexp.MustCompile(`<summary[^>]*\sdisabled`)
+
+// checkInvDropDisabledTrigger: a disabled trigger stays a button and opens
+// nothing (Carrel's task 312) — the browser ignores disabled on a summary.
+func checkInvDropDisabledTrigger(widget string, html []string, _ string) error {
+	return forEachHTML(widget, html, func(h string) error {
+		if summaryDisabledRe.MatchString(h) {
+			return fmt.Errorf("%s: a disabled trigger must stay a button, not a summary", widget)
+		}
+		return nil
+	})
 }

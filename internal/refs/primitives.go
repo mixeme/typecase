@@ -41,6 +41,7 @@ func primitive(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-btn — every form of the button.
+	primitive("attach", w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, "s-mailbox-6", "tc-btn"),
 	primitive("side", w.Button{Icon: "panel", Title: "Hide the side column", Side: true, Href: "/app/notes/nextcloud/zapisi/9e31-40b7-c012?side=0", Swap: "note-main"}, "s-notes-2", "tc-btn"),
 	primitive("primary-small", w.Button{Label: "Copy", Icon: "dup", Kind: w.ButtonPrimary, Small: true, Copy: "https://carrel.example/p/7Qm2c8XvLk3w", Copied: "Copied"}, "s-publish-22", "tc-btn"),
 	primitive("mail", w.Button{Folds: true, Label: "Move to", Menu: true, Icon: "move", Title: "Move to"}, "s-mailbox-3", "tc-btn"),
@@ -98,7 +99,7 @@ var _ = add(
 	primitive("danger", w.Button{Label: "End", Small: true, Kind: w.ButtonDanger}, "account-1", "tc-btn"),
 	primitive("focus", w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary, Focus: true}, "s-notes-5", "tc-btn"),
 	primitive("folds", w.Button{Label: "Delete", Icon: "trash", Folds: true, Kind: w.ButtonDangerSolid, Title: "Delete"}, "components-16", "tc-btn"),
-	primitive("danger-solid", w.Button{Label: "Delete contact", Icon: "trash", Kind: w.ButtonDangerSolid}, "s-contacts-6", "tc-btn"),
+	primitive("danger-solid-icon", w.Button{Label: "Delete contact", Icon: "trash", Kind: w.ButtonDangerSolid}, "s-contacts-16", "tc-btn"),
 	primitive("menu", w.Button{Icon: "plus", Title: "New address book"}, "s-mail-1", "tc-btn"),
 	// The summary of a closed menu is its button (Drop prints it so).
 	primitive("menu", w.Button{Label: "Attach", Icon: "clip", Menu: true, Small: true}, "s-agenda-1", "tc-btn"),

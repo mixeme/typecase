@@ -230,11 +230,17 @@ func TestClosedMenuIsItsButton(t *testing.T) {
 		t.Fatal("no s-contacts-6")
 	}
 	page := r.Screen().Render()
-	i := strings.Index(page, `<details class="tc-drop">`)
+	// Шапка несёт два закрытых меню: счётчик соседей в строке метки и «⋯»
+	// в действиях. Правило — про «⋯»: его значок без меню тот же узел.
+	k := strings.Index(page, `<summary class="tc-btn" title="More"`)
+	if k < 0 {
+		t.Fatal("no «⋯» in s-contacts-6")
+	}
+	i := strings.LastIndex(page[:k], `<details class="tc-drop">`)
 	if i < 0 {
 		t.Fatal("no closed menu in s-contacts-6")
 	}
-	j := strings.Index(page[i:], "</details>") + i + len("</details>")
+	j := strings.Index(page[k:], "</details>") + k + len("</details>")
 	bare := page[:i] + w.Button{Icon: "dots", Title: "More"}.Render() + page[j:]
 	if err := m.Check("s-contacts-6", bare); err != nil {
 		t.Errorf("«⋯» without its menu: %v", err)
@@ -356,7 +362,7 @@ func TestMissingIsRed(t *testing.T) {
 		}
 	}
 	cut("Print", `<button class="tc-btn is-3rd" type="button"><svg viewBox="0 0 24 24"><use href="#i-print"/></svg>`, "</button>")
-	cut("Related", `<div class="tc-sec"><div class="tc-rubric">Related</div>`, "</ul></div>")
+	cut("Related", `<div class="tc-rubric">Related <span class="tc-badge">1</span></div>`, "</div></div>")
 	cut("the time of When", `<span class="tc-mono">10:00 – 11:00</span>`, "</span>")
 	cut("the badge of When", `<span class="tc-badge" title="Created in another time zone">`, "</span>")
 }

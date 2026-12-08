@@ -64,6 +64,7 @@ type DocAttach struct {
 	Name  string
 	Size  Dim
 	Where Badge
+	Acts  []Button // what the row offers: add to the calendar, download
 	// Href makes the name a link (the owner's decision of 02.10): an
 	// attachment in the record downloads, one in Files opens there.
 	Href string
@@ -88,6 +89,9 @@ func (a DocAttach) html(mix) string {
 	}
 	if a.Remove != nil {
 		s += ` ` + a.Remove.html(nil)
+	}
+	for _, b := range a.Acts {
+		s += ` ` + b.html(nil)
 	}
 	return s + `</div>`
 }

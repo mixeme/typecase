@@ -446,7 +446,7 @@ func (TagInput) dropTrigger() {}
 // Роль. Кнопка или выбор вместе с меню, которое они открывают.
 // Вход. Drop{Trigger, Menu, More, Row, Open, Place}.
 // Состояния. more | pick.
-// Инварианты. Меню стоит сразу за тем, что его открывает; «⋯» бара — кнопка бара и тогда, когда она в выпадашке; выпадашка печатает фрагмент своего кадра.
+// Инварианты. Меню стоит сразу за тем, что его открывает; «⋯» бара — кнопка бара и тогда, когда она в выпадашке; выпадашка печатает фрагмент своего кадра; выключенный триггер остаётся кнопкой и ничего не раскрывает.
 // Поведение. Нажатие открывает меню под кнопкой; Esc закрывает и возвращает фокус; у выбора с меню из радио (пояс) выбранный пункт становится значением выбора.
 // Эталон. кадр `components-19`, фрагмент `.tc-drop`.
 // Содержимое. Кнопка или поле выбора, меню.
@@ -483,9 +483,14 @@ func (d Drop) html(m mix) string {
 }
 
 // summaryOf turns a trigger button into the summary of a details: the same
-// look, opening its menu without a script. A link cannot be one.
+// look, opening its menu without a script. A link cannot be one; neither can
+// a disabled button — the browser ignores `disabled` on a summary, so the
+// disabled trigger stays a button and opens nothing (Д-10).
 func summaryOf(button string) (string, bool) {
 	if !strings.HasPrefix(button, "<button") || !strings.HasSuffix(button, "</button>") {
+		return "", false
+	}
+	if strings.Contains(button, " disabled>") {
 		return "", false
 	}
 	s := "<summary" + strings.TrimSuffix(strings.TrimPrefix(button, "<button"), "</button>") + "</summary>"

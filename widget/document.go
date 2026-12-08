@@ -336,7 +336,28 @@ type DocPart interface {
 	docPart()
 }
 
-func (DocTitle) docPart()    {}
+func (DocTitle) docPart() {}
+
+// DocPhoto is the record's photo beside its name in the document: a person's
+// face belongs to the name, not to the strip of the head (the owner, 08.12.2026).
+type DocPhoto struct {
+	Photo *HeadPhoto
+	Title *DocTitle
+	Sub   *DocSub
+}
+
+func (p DocPhoto) html(mix) string {
+	s := `<div class="tc-doc__photo">` + p.Photo.html() + `<div class="tc-doc__titles">`
+	if p.Title != nil {
+		s += p.Title.html(nil)
+	}
+	if p.Sub != nil {
+		s += p.Sub.html(nil)
+	}
+	return s + `</div></div>`
+}
+
+func (DocPhoto) docPart()    {}
 func (DocSub) docPart()      {}
 func (Prose) docPart()       {}
 func (DocTasks) docPart()    {}

@@ -1200,8 +1200,12 @@ func (g *gen) docmeta(e *El) string {
 					}
 					if a != nil {
 						s += "Name: " + q(a.Text()) + `, Href: "#"`
+					} else if d := it.Kid("tc-dim--accent"); d != nil {
+						s += "Name: " + q(d.Text())
+					} else if d := it.Kid("tc-mono"); d != nil {
+						s += "Name: " + q(d.Text())
 					} else {
-						s += "Name: " + q(it.Kid("tc-dim--accent").Text())
+						s += "Name: " + q(it.Text())
 					}
 					for _, d := range it.Els() {
 						if !d.Has("tc-dim") {
@@ -1277,6 +1281,8 @@ func (g *gen) rub(k *El) string {
 			items = append(items, g.badge(x))
 		} else if x.Has("tc-drop") {
 			items = append(items, g.drop(x))
+		} else if x.Has("tc-num") {
+			items = append(items, "w.Num{Value: "+strings.TrimSpace(x.Text())+"}")
 		}
 	}
 	s := "w.Rubric{Text: " + q(k.OwnText())
@@ -1399,6 +1405,17 @@ func (g *gen) docParts(e *El) ([]string, []*El) {
 			items = append(items, "w.DocCode{Text: "+q(k.TextRaw())+w+"}")
 		case k.Has("tc-doc__table"):
 			items = append(items, g.docTable(k))
+		case k.Has("tc-doc__photo"):
+			p := "w.DocPhoto{Photo: " + photo(k.Kid("tc-avatar--photo"))
+			if t := k.Kid("tc-doc__titles"); t != nil {
+				if d := t.Kid("tc-doc__title"); d != nil {
+					p += ", Title: &w.DocTitle{Text: " + q(d.OwnText()) + "}"
+				}
+				if s := t.Kid("tc-head__sub"); s != nil {
+					p += ", Sub: &w.DocSub{Parts: []w.DocSubPart{w.Text(" + q(s.Text()) + ")}}"
+				}
+			}
+			items = append(items, p+"}")
 		default:
 			stop("doc? " + join(k.Cls(), " "))
 		}
@@ -1532,8 +1549,18 @@ func (g *gen) docAttach(x *El) string {
 			s += ", From: &" + g.dimx(d) // the copy it comes from (Р-78)
 		}
 	}
-	if b := x.Kid("tc-btn"); b != nil {
-		s += ", Remove: &" + g.button(b)
+	var btns []*El
+	for _, d := range x.Els() {
+		if d.Has("tc-btn") {
+			btns = append(btns, d)
+		}
+	}
+	switch len(btns) {
+	case 0:
+	case 1:
+		s += ", Remove: &" + g.button(btns[0])
+	default:
+		s += ", Acts: []w.Button{" + g.each(btns, g.button) + "}"
 	}
 	return s + href + "}"
 }

@@ -94,6 +94,8 @@ body[data-tc-root]>.tc-overlay>.tc-shell__body{flex:1 0 auto}
 .tc-num.is-alert{color:var(--tc-danger)}
 .tc-rubric{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--tc-dusty);font-weight:600}
 .tc-rubric:has(> .tc-btn),.tc-rubric:has(> .tc-drop){display:flex;align-items:center;gap:4px}
+/* Счётчик блока держится имени; кнопка уходит вправо. */
+.tc-rubric:has(> .tc-drop) > .tc-num{margin-left:0;margin-right:auto}
 .tc-rubric .tc-in{letter-spacing:0;text-transform:none;font-weight:400}
 .tc-railsec{display:flex;flex-direction:column;gap:3px}
 .tc-railsec > .tc-rubric{padding:0 16px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
@@ -635,7 +637,7 @@ a.tc-tile__name:hover,a.tc-table__filename:hover{text-decoration:underline}
 .tc-queue li{display:flex;flex-direction:column;gap:3px;font-size:11.5px}
 .tc-queue__row{display:flex;justify-content:space-between;gap:8px}
 .tc-queue__row span:last-child{color:var(--tc-dusty);font-family:var(--tc-font-mono);font-size:10.5px;white-space:nowrap}
-.tc-crumbs{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--tc-dusty);flex-wrap:wrap}
+.tc-crumbs{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--tc-dusty);flex-wrap:wrap;margin-top:4px}
 .tc-crumbs .tc-crumbs__link{color:var(--tc-accent)}
 .tc-crumbs b{font-weight:600;color:var(--tc-ink)}
 .tc-tree{display:flex;flex-direction:column;gap:1px;font-size:12.5px}
@@ -713,6 +715,8 @@ label.tc-tree__row{cursor:pointer}
 /* Вложение с Remove в колонке правки: строка — имя, размер, где лежит; Remove прижат вправо; строкам — зазор, чтобы кнопки не сливались. */
 .tc-docmeta__sec > .tc-line__text:has(> .tc-btn){display:flex;align-items:center;flex-wrap:wrap;column-gap:5px;row-gap:4px}
 .tc-docmeta__sec > .tc-line__text > .tc-btn{margin-left:auto}
+/* Две кнопки строки держатся группой: перенос — под имя, а не в правый край. */
+.tc-docmeta__sec > .tc-line__text:has(> .tc-btn + .tc-btn) > .tc-btn{margin-left:0}
 .tc-docmeta__sec > .tc-line__text:has(> .tc-btn) + .tc-line__text{margin-top:6px}
 /* Полоса правки без сценария (задача 104, решения 02.10): правка не перезагружается — остаются Save (submit) и Cancel (ссылка); разметка, автосохранение, ширина, фокус и «⋯» живут сценарием. */
 [data-tc-noscript] .tc-docbar--edit > :not(button[type="submit"]):not(a.tc-btn){display:none}
@@ -768,7 +772,7 @@ label.tc-menu__item{position:relative;cursor:pointer}
 .tc-menu__foot{display:flex;flex-wrap:wrap;gap:8px;padding:8px 8px 4px;margin-top:4px;border-top:1px solid var(--tc-hair)}
 /* полноэкранная заметка: чтение и правка */
 /* Колонка справа — та же панель подробностей, 400 px; при рабочей области уже 880 — 296. */
-.tc-doc__layout{display:grid;grid-template-columns:minmax(0,1fr) var(--tc-side);min-height:0}
+.tc-doc__layout{display:grid;grid-template-columns:minmax(0,1fr) var(--tc-side);min-height:0;flex:1 0 auto;min-width:0}
 .tc-doc__layout.is-focus{grid-template-columns:minmax(0,1fr)}
 /* Focus сценарием (задача Carrel 286): страница та же, что в s-notes-4, — рейл и колонка записи стоят, но не видны (data-tc-focus ставит tc.js). */
 .tc-shell__body[data-tc-focus] .tc-doc__layout > .tc-docmeta{display:none}
@@ -812,6 +816,9 @@ label.tc-menu__item{position:relative;cursor:pointer}
 /* Reading width — одна мера на весь столбец (задача Carrel 284): 78 знаков кегля текста, 14.5, у самого столбца;
    заголовок, поля и текст кончаются у одного края. Раньше 78ch считались в кегле каждого ребёнка и на широком окне расходились. */
 .tc-doc__layout.is-measure .tc-doc{font-size:14.5px;max-width:calc(78ch + 2 * var(--tc-page-gutter))}
+/* Фото записи — над именем в тексте карточки (владелец, 08.12.2026). */
+.tc-doc__photo{display:flex;gap:14px;align-items:center;margin:0 0 10px}
+.tc-doc__titles{min-width:0}
 .tc-doc__title{font-family:var(--tc-font-serif);font-size:27px;line-height:1.15;font-weight:400}
 .tc-docmeta{border-left:.5px solid var(--tc-rule);padding:16px 18px;display:flex;flex-direction:column;gap:15px;background:var(--tc-surface)}
 .tc-docmeta .tc-rubric{margin-bottom:6px}
@@ -1804,7 +1811,8 @@ label.tc-menu__item{position:relative;cursor:pointer}
 .tc-head--rule.tc-head--rule{padding-bottom:9px;border-bottom:.5px solid var(--tc-rule)}
 .tc-head--snug.tc-head--snug{padding-bottom:var(--tc-gap)}
 .tc-head__group--ai-center.tc-head__group--ai-center{align-items:center}
-.tc-head__sub--top0.tc-head__sub--top0{margin-top:0}
+/* Строка метки шапки садится на 2 px выше подписей кнопок: её мелкий шрифт вешается на оптический центр пилюль, а подписи — на свою базовую линию. */
+.tc-head__sub--top0.tc-head__sub--top0{margin-top:0;position:relative;top:2px}
 .tc-head__sub--above-normal.tc-head__sub--above-normal{margin-top:var(--tc-gap)}
 .tc-head__sub--jc-center.tc-head__sub--jc-center{justify-content:center}
 .tc-head__sub--below-wide.tc-head__sub--below-wide{margin-bottom:var(--tc-gap-wide)}

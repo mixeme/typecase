@@ -24,6 +24,8 @@ func (g *gen) subparts(d *El) string {
 				parts = append(parts, g.badge(v))
 			case v.Has("tc-btn"):
 				parts = append(parts, g.button(v))
+			case v.Has("tc-drop"):
+				parts = append(parts, g.drop(v))
 			default:
 				stop("sub? " + join(v.Cls(), " "))
 			}
@@ -84,6 +86,8 @@ func (g *gen) titlesInto(box *El, f []string) []string {
 			f = append(f, "Avatar: &w.Avatar{Initials: "+q(k.Text())+", Size: w.Avatar44}")
 		case k.Has("tc-head__titles"):
 			f = g.titlesInto(k, f)
+		case k.Has("tc-btn"):
+			// кнопка назад: её берёт head() из группы
 		default:
 			stop("titles? " + join(k.Cls(), " "))
 		}
@@ -101,7 +105,25 @@ func (g *gen) head(e *El) string {
 		case k.Has("tc-head__titles"):
 			f = g.titlesInto(k, f)
 		case k.Has("tc-head__group"):
-			f = append(f, "Grouped: true")
+			// кнопка назад живёт с левой половиной одной группой
+			hasBack := false
+			for _, b := range k.Els() {
+				if b.Has("tc-btn") {
+					f = append(f, "Back: &"+g.button(b))
+					hasBack = true
+					break
+				}
+			}
+			if sub := k.Kid("tc-head__sub"); sub != nil {
+				if p := k.Kid("tc-avatar--photo"); p != nil {
+					f = append(f, "Photo: "+photo(p))
+				}
+				f = append(f, "Meta: &"+g.subparts(sub))
+				break
+			}
+			if !hasBack {
+				f = append(f, "Grouped: true")
+			}
 			f = g.titlesInto(k, f)
 		case k.Has("tc-head__sub"):
 			f = append(f, "Meta: &"+g.subparts(k))

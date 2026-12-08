@@ -9,6 +9,12 @@ func cards(state string, fixture Renderer, frame, class string) Entry {
 func ptr(t w.Ticked) *w.Ticked { return &t }
 
 var _ = add(
+	cards("end", w.Danger{Button: w.Button{Label: "Delete contact", Icon: "trash", Kind: w.ButtonDangerSolid}}, "s-contacts-16", "tc-danger"),
+	cards("read", w.Docmeta{Sections: []w.DocmetaSec{
+		{Title: w.Rubric{Text: "The same person in other books", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Mark: &w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline}, Name: "nextcloud · Архив", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}, {Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, Name: "radicale · vps · Команда", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}}}}},
+		{Title: w.Rubric{Text: "Timeline", Items: []w.RubricPart{w.Badge{Label: "10", Tone: w.BadgeLinked}, w.Button{Label: "Open the Timeline", Icon: "all", Small: true}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Синк-ап по релизу", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}}, {Name: "Согласовать обложку", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· event · 04 Aug")}}}}}, w.SecHint{Text: "All records where Anna takes part."}}},
+		{Title: w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Show", Small: true}}}, Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}},
+		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "Path  /dav.php/addressbooks/mix/contacts/\n      2b7e.vcf\nRead  2 min ago · not changed on server"}}}}, Danger: &w.Danger{Button: w.Button{Label: "Delete contact", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}}, "s-contacts-6", "tc-docmeta"),
 	// tc-msg
 	cards("plain", w.Notices{Items: []w.NoticesPart{w.Msg{Parts: []w.MsgPart{w.Text("Linking changes nothing on any server: the records are shown as one. Merging on the server is a separate, destructive step you confirm.")}, Tone: w.MsgAccent}, w.Msg{Parts: []w.MsgPart{w.Strong("Nothing is loaded yet."), w.Text(" Duplicates are found only among records already read in this session. Open a list or a combined view, then come back.")}}}}, "s-dup-6", "tc-notices"),
 	cards("diag", w.Notices{Items: []w.NoticesPart{w.Msg{Parts: []w.MsgPart{w.Strong("Контакты is unavailable."), w.Text(" The server did not answer as expected. "), w.Button{Label: "Try again", Small: true}}, Tone: w.MsgAlert}, w.MainDiag{Diag: w.Diag{Text: "REPORT /alice/contacts/kontakty/\nnextcloud\ndav: HTTP 503: the server is busy"}}}}, "states-11", "tc-notices"),
@@ -19,12 +25,12 @@ var _ = add(
 	cards("mail", w.Msg{Parts: []w.MsgPart{w.Text("Its copy did not reach "), w.Strong("Sent"), w.Text(": the server answered "), w.Mono{Text: "APPEND → NO [OVERQUOTA] Quota exceeded"}, w.Text(". Carrel keeps no copy to put there later.")}, Space: w.MsgFlush}, "s-mailbox-20", "tc-msg"),
 	cards("mail", w.Msg{Parts: []w.MsgPart{w.Text("The mail server of "), w.Strong("home"), w.Text(" did not take the letter; nothing was sent. Its answer:")}, Tone: w.MsgAlert, Space: w.MsgFlush}, "s-mailbox-19", "tc-msg"),
 	cards("mail", w.Msg{Parts: []w.MsgPart{w.Text("home takes letters up to "), w.Strong("25 MB"), w.Text(", and the video alone is 38 MB. It goes as a link for 30 days; revoke it in "), w.Strong("Published links"), w.Text(".")}, Tone: w.MsgAccent, Space: w.MsgFlushAboveWide}, "s-mailbox-18", "tc-msg"),
-	cards("mail", w.Msg{Parts: []w.MsgPart{w.Text("The text is cut at 1 MB: the rest of the letter is still on the server."), w.Break{}, w.Button{Label: "Show original", Small: true}, w.Text(" "), w.Button{Label: "Download .eml", Icon: "download", Small: true}}, Space: w.MsgFlushAboveWide}, "s-mailbox-8", "tc-msg"),
+	cards("mail", w.Msg{Parts: []w.MsgPart{w.Text("The text is cut at 1 MB: the rest of the letter is still on the server."), w.Break{}, w.Button{Label: "Show original", Icon: "eye", Small: true}, w.Text(" "), w.Button{Label: "Download .eml", Icon: "download", Small: true}}, Space: w.MsgFlushAboveWide}, "s-mailbox-8", "tc-msg"),
 	cards("mail", w.Msg{Parts: []w.MsgPart{w.Text("Анна gets no answer from Carrel; if she is waiting for one, reply to her letter.")}, Tone: w.MsgAccent, Space: w.MsgFlush}, "s-mailbox-9", "tc-msg"),
 	cards("mail", w.Msg{Parts: []w.MsgPart{w.Text("Carrel does not know the charset "), w.Mono{Text: "x-mac-ukrainian"}, w.Text(": some characters may be wrong.")}, Space: w.MsgFlushBelowWide}, "s-mailbox-8", "tc-msg"),
 	cards("mail", w.Msg{Icon: "eye", Parts: []w.MsgPart{w.Strong("Pictures are shown for this letter."), w.Text(" "), w.Mono{Text: "cdn.bookfair.example"}, w.Text(", "), w.Mono{Text: "img.mailer.example"}, w.Text(" and "), w.Mono{Text: "open.mailer.example"}, w.Text(" now know the letter was opened. Next time it opens without pictures.")}, Tone: w.MsgAccent, Space: w.MsgFlushAboveWide}, "s-mailbox-13", "tc-msg"),
 	cards("mail", w.Msg{Icon: "eye", Parts: []w.MsgPart{w.Strong("14 pictures from 3 addresses are not loaded."), w.Text(" Loading them tells the senders you opened the letter, when, and your IP address. For this letter only. "), w.Button{Label: "Show pictures", Small: true}}, Space: w.MsgFlushAboveWide}, "s-mailbox-12", "tc-msg"),
-	cards("mail", w.Msg{Icon: "doc", Parts: []w.MsgPart{w.Text("The letter came only as HTML: shown as text, without styles and pictures. "), w.Button{Label: "Show original", Small: true}}, Space: w.MsgFlushAboveWide}, "s-mailbox-11", "tc-msg"),
+	cards("mail", w.Msg{Icon: "doc", Parts: []w.MsgPart{w.Text("The letter came only as HTML: shown as text, without styles and pictures. "), w.Button{Label: "Show original", Icon: "eye", Small: true}}, Space: w.MsgFlushAboveWide}, "s-mailbox-11", "tc-msg"),
 	cards("mail", w.Msg{Icon: "move", Parts: []w.MsgPart{w.Text("The letters are copied to "), w.Strong("Стройка"), w.Text(". In Inbox they stay struck through: this server cannot remove only these — the clean-up also removes letters you deleted in other mail programs.")}, End: &w.Push{Items: []w.PushPart{w.Button{Label: "Clean up Inbox now", Small: true, Title: "Also removes letters you deleted in other mail programs."}}}}, "s-mailbox-5", "tc-msg"),
 	cards("mail", w.Msg{Parts: []w.MsgPart{w.Strong("Key escrow is on:"), w.Text(" the administrator can open this password too — and through a mailbox, reset your other passwords.")}, Tone: w.MsgAlert, Space: w.MsgFlush}, "s-mailbox-22", "tc-msg"),
 	cards("mail", w.Msg{Parts: []w.MsgPart{w.Strong("Saved. Reading works, sending does not:"), w.Text(" the server refused the password for sending.")}, Tone: w.MsgAccent, Space: w.MsgFlush}, "s-mailbox-25", "tc-msg"),
@@ -111,7 +117,8 @@ var _ = add(
 	cards("danger", w.Diag{Text: "line 12: cannot decode quoted-printable", Variant: w.DiagDanger}, "s-io-9", "tc-diag"),
 
 	// tc-danger
-	cards("plain", w.Danger{Button: w.Button{Label: "Delete contact", Icon: "trash", Kind: w.ButtonDangerSolid}}, "s-contacts-6", "tc-danger"),
+	cards("end", w.Danger{Button: w.Button{Label: "Delete event", Kind: w.ButtonDangerSolid}, Note: "Series is edited and deleted whole.", Space: w.DangerAtEnd}, "s-agenda-2", "tc-danger"),
+	cards("plain", w.Danger{Button: w.Button{Label: "Delete contact", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}, "s-contacts-6", "tc-danger"),
 	cards("aside", w.Danger{Button: w.Button{Label: "Delete event", Kind: w.ButtonDangerSolid}, Note: "Series is edited and deleted whole."}, "s-agenda-1", "tc-danger"),
 	cards("end", w.Danger{Button: w.Button{Label: "Delete note", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}, "s-notes-2", "tc-danger"),
 	cards("end", w.Danger{Button: w.Button{Label: "Delete contact", Kind: w.ButtonDangerSolid}, Space: w.DangerTight}, "components-34", "tc-danger"),
@@ -324,7 +331,7 @@ var _ = add(
 		{Term: "Address · work", Value: []w.ValuePart{w.Text("Тверская 12, стр. 3, Москва, 123001, Россия")}},
 		{Term: "Birthday", Value: []w.ValuePart{w.Text("1987-03-14 "), w.Dim{Parts: []w.Inline{w.Text("· in 7 months")}}}, Face: w.ValueMono},
 		{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "работа"}, w.Text(" "), w.Tag{Label: "издательство"}}},
-		{Term: "Note", Value: []w.ValuePart{w.Text("Пишет по вторникам, отвечает в тот же день.")}}}}, "s-contacts-6", "tc-fields"),
+		{Term: "Note", Value: []w.ValuePart{w.Text("Пишет по вторникам, отвечает в тот же день.")}}}, Variant: w.FieldsLetter}, "s-contacts-6", "tc-fields"),
 	cards("plain", w.Fields{Items: []w.FieldsItem{
 		{Term: "Organisation", Value: []w.ValuePart{w.Text("Издательство «Слово»")}},
 		{Term: "Title", Value: []w.ValuePart{w.Text("Выпускающий редактор "), w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Контакты")}}}},
@@ -358,7 +365,7 @@ var _ = add(
 		{Term: "Reminders", Value: []w.ValuePart{w.Text("10 minutes before · 2 days before")}},
 		{Term: "Where", Value: []w.ValuePart{w.Text("Переговорная 2 "), w.Badge{Label: "linked", Tone: w.BadgeLinked}}},
 		{Term: "Status", Value: []w.ValuePart{w.Text("Confirmed")}},
-		{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "релиз"}, w.Text(" "), w.Tag{Label: "работа"}}}}}, "s-agenda-2", "tc-fields"),
+		{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "релиз"}, w.Text(" "), w.Tag{Label: "работа"}}}}, Variant: w.FieldsLetter}, "s-agenda-2", "tc-fields"),
 	cards("plain", w.Fields{Items: []w.FieldsItem{
 		{Term: "Status", Value: []w.ValuePart{w.Text("Needs action")}},
 		{Term: "Due", Value: []w.ValuePart{w.Text("12 August 2026, 18:00 "), w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Дела")}}}, Face: w.ValueMono},
@@ -372,7 +379,7 @@ var _ = add(
 		{Term: "Complete", Value: []w.ValuePart{w.Text("0%")}, Face: w.ValueMono},
 		{Term: "Priority", Value: []w.ValuePart{w.Text("5 "), w.Badge{Label: "linked", Tone: w.BadgeLinked}}, Face: w.ValueMono},
 		{Term: "Reminders", Value: []w.ValuePart{w.Text("1 day before")}},
-		{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "дом"}}}}}, "s-tasks-2", "tc-fields"),
+		{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "дом"}}}}, Variant: w.FieldsLetter}, "s-tasks-2", "tc-fields"),
 	cards("plain", w.Fields{Items: []w.FieldsItem{
 		{Term: "Path", Value: []w.ValuePart{w.Text("/remote.php/dav/calendars/mix/dela/aa10.ics")}, Face: w.ValueMono},
 		{Term: "Read", Value: []w.ValuePart{w.Text("2 min ago · not changed on server")}}}}, "s-tasks-3", "tc-fields"),
@@ -422,6 +429,15 @@ var _ = add(
 		{Term: "Where", Value: []w.ValuePart{w.Text("Переговорная 2")}}}}, "desktop-1", "tc-fields"),
 
 	// tc-sec
+	cards("hint", w.Sec{Items: []w.SecPart{
+		w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Show", Small: true}}},
+		w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}}, "s-contacts-1", "tc-sec"),
+	cards("acts", w.Sec{Items: []w.SecPart{
+		w.Rubric{Text: "Timeline", Items: []w.RubricPart{w.Mono{Text: "10", Variant: w.MonoTight}}},
+		w.List{Rows: []w.ListRow{
+			w.LinkedRow{Mark: w.Mark{Colour: "#4A6B52"}, Icon: "cal", Title: "Синк-ап по релизу", Detail: "10 Aug · attendee · accepted", Href: "/app/calendar/nextcloud/lichnyj/aa01"},
+			w.LinkedRow{Mark: w.Mark{Colour: "#3F6E8C"}, Icon: "task", Title: "Согласовать обложку", Detail: "04 Aug · organiser · done", Href: "/app/tasks/nextcloud/rabota/b9d3"}}},
+		w.SecActs{Items: []w.Button{w.Button{Label: "Open the Timeline", Icon: "all"}}}}}, "s-contacts-16", "tc-sec"),
 	cards("mail", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Attached", Items: []w.RubricPart{w.Num{Value: 2}}, Variant: w.RubricRow},
 		w.SecFiles{Items: []w.SecFile{{Icon: "doc", Name: "вёрстка-сборник-v4.pdf", Size: w.Mono{Text: "3.1 MB", Variant: w.MonoDusty11}, Tag: w.Tag{Label: "attached"}, Remove: w.Button{Icon: "close", Small: true, Title: "Remove", Form: "letter", To: "/app/mail/send?op=remove&i=0"}}, {Icon: "img", Name: "съёмка-обложки.mov", Size: w.Mono{Text: "38 MB", Variant: w.MonoDusty11}, Tag: w.Tag{Label: "as a link", On: true}, Remove: w.Button{Icon: "close", Small: true, Title: "Remove", Form: "letter", To: "/app/mail/send?op=remove&i=1"}}}},
@@ -431,7 +447,7 @@ var _ = add(
 			w.MenuItem{Icon: "con", Label: "Contact", To: "/app/mail/send?op=attach&what=contact"},
 			w.MenuItem{Icon: "con", Label: "Address book", To: "/app/mail/send?op=attach&what=book"},
 			w.MenuItem{Icon: "cal", Label: "Event", To: "/app/mail/send?op=attach&what=event"},
-			w.MenuItem{Icon: "cal", Label: "Calendar", To: "/app/mail/send?op=attach&what=calendar"},
+			w.MenuItem{Icon: "cal", Label: "Events", To: "/app/mail/send?op=attach&what=calendar"},
 			w.MenuItem{Icon: "task", Label: "Task", To: "/app/mail/send?op=attach&what=task"},
 			w.MenuItem{Icon: "note", Label: "Note", To: "/app/mail/send?op=attach&what=note"},
 			w.MenuSep{},
@@ -447,7 +463,7 @@ var _ = add(
 		w.Rubric{Text: "Where this person is kept", Items: []w.RubricPart{w.Badge{Label: "3", Tone: w.BadgeLinked}}},
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "nextcloud · Контакты", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone differs")}}}, []w.SecItemPart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "nextcloud · Архив", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}, []w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "radicale · vps · Команда", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Email differs")}}}}, Gap: w.StackGapTight}}}, "s-contacts-1", "tc-sec"),
 	cards("plain", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "Related"},
+		w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "0"}}},
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Span{Face: w.FaceAccent, Text: "Поездка в Казань"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· event · 12 Aug")}}, w.Text(" "), w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Дела")}}}}, Gap: w.StackGapTight}}}, "s-tasks-1", "tc-sec"),
 	cards("plain", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Where this note is kept", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}},
@@ -461,18 +477,12 @@ var _ = add(
 	cards("plain", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Attendees", Items: []w.RubricPart{w.Mono{Text: "4", Variant: w.MonoTight}}},
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Text("Михаил Енученко "), w.Dim{Parts: []w.Inline{w.Text("· organiser")}}}, []w.SecItemPart{w.Text("Анна Ковалёва "), w.Dim{Parts: []w.Inline{w.Text("· accepted")}}}, []w.SecItemPart{w.Text("Артём Белов "), w.Dim{Parts: []w.Inline{w.Text("· tentative")}}}, []w.SecItemPart{w.Text("Виктор Гончаров "), w.Dim{Parts: []w.Inline{w.Text("· no reply")}}}}, Columns: true}}}, "s-publish-16", "tc-sec"),
-	cards("plain", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "Source"},
-		w.Diag{Text: "Path  /dav.php/addressbooks/mix/contacts/2b7e.vcf\nRead  2 min ago · not changed on server"}}}, "s-contacts-6", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Description"},
 		w.Prose{Parts: []w.Inline{w.Text("Обсудить оставшиеся блокеры, дату заморозки и кто пишет письмо пользователям.")}}}}, "s-agenda-25", "tc-sec"),
 	cards("plain", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 3", Small: true}}},
+		w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Show", Small: true}}},
 		w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}}, "s-contacts-33", "tc-sec"),
-	cards("plain", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "The same task in other lists", Items: []w.RubricPart{w.Badge{Label: "1", Tone: w.BadgeLinked}}},
-		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "nextcloud · Работа", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Due, priority differ")}}}}, Gap: w.StackGapTight}}}, "s-tasks-2", "tc-sec"),
 	cards("text", w.Sec{Items: []w.SecPart{
 		w.Prose{Parts: []w.Inline{w.Text("Итоги созвона в "), w.Em("четверг"), w.Text(": миграцию гоняем только с "), w.Mono{Text: "--dry-run", Variant: w.MonoChip}, w.Text(", подробности — в "), w.Link{Text: "заметке о схеме", Href: "#"}, w.Text(".")}, Variant: w.ProseRead},
 		w.DocHeading{Text: "Что держит"},
@@ -480,34 +490,16 @@ var _ = add(
 		w.DocQuote{Parts: []w.Inline{w.Text("Не выпускаем, пока не прогоним миграцию на копии базы.")}},
 		w.DocCode{Text: "./carrel migrate --dry-run --from 0.2 --to 0.3"},
 		w.DocTable{Head: [][]w.Inline{[]w.Inline{w.Text("Что")}, []w.Inline{w.Text("Кто")}, []w.Inline{w.Text("Когда")}}, Rows: [][][]w.Inline{{[]w.Inline{w.Text("Миграция схемы")}, []w.Inline{w.Text("Виктор")}, []w.Inline{w.Text("до 14.08")}}, {[]w.Inline{w.Text("Письмо пользователям")}, []w.Inline{w.Text("Анна")}, []w.Inline{w.Text("13.08")}}}, Align: []w.DocAlign{w.DocAlignStart, w.DocAlignStart, w.DocAlignCenter}, Switch: w.Seg{Options: []w.SegOption{{Label: "Wrap", On: true}, {Label: "One line"}}, Variant: w.SegCompactSmall}}}}, "s-notes-28", "tc-sec"),
-	cards("plain", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 3", Small: true}}},
-		w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}}, "s-contacts-1", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "Related"},
+		w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "0"}}},
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Span{Face: w.FaceAccent, Text: "Заметка со встречи 10.08"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· note")}}}}}}}, "s-agenda-1", "tc-sec"),
-	cards("hint", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 3", Small: true}}},
-		w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}}, "s-contacts-6", "tc-sec"),
-	cards("acts", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "Timeline", Items: []w.RubricPart{w.Mono{Text: "10", Variant: w.MonoTight}}},
-		w.List{Rows: []w.ListRow{
-			w.LinkedRow{Mark: w.Mark{Colour: "#4A6B52"}, Icon: "cal", Title: "Синк-ап по релизу", Detail: "10 Aug · attendee · accepted", Href: "/app/calendar/nextcloud/lichnyj/aa01"},
-			w.LinkedRow{Mark: w.Mark{Colour: "#3F6E8C"}, Icon: "task", Title: "Согласовать обложку", Detail: "04 Aug · organiser · done", Href: "/app/tasks/nextcloud/rabota/b9d3"}}},
-		w.SecActs{Items: []w.Button{w.Button{Label: "Open the timeline", Icon: "all"}}}}}, "s-contacts-6", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
+		w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "0"}, w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 			w.MenuItem{Icon: "upload", File: &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"}, Label: "From this computer"},
 			w.MenuItem{Icon: "file", Label: "From Files"},
 			w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}}},
 		w.PostForm{ID: "post-attach", Action: "/app/calendar/nextcloud/lichnyj/8f1c/edit?op=attach", Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}}, Multipart: true},
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Link{Text: "release-checklist.md", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("text/markdown · 3 KB")}}, w.Text(" "), w.Badge{Label: "in the event"}}}, Gap: w.StackGapTight}}}, "s-agenda-1", "tc-sec"),
-	cards("list", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "The same event in other calendars", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}},
-		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "radicale · vps · Проекты", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Holds the same")}}}, []w.SecItemPart{w.Mark{Colour: "#9A9280", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "baikal · Общий", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· When, where differ")}}}}, Gap: w.StackGapTight}}}, "s-agenda-2", "tc-sec"),
-	cards("list", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "The same person in other books", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}},
-		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "nextcloud · Архив", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}, []w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "radicale · vps · Команда", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}}, Gap: w.StackGapTight}}}, "s-contacts-6", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "The same person in other books", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}},
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "nextcloud · Архив", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}, []w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "radicale · vps · Команда", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}}, Gap: w.StackGapTight},
@@ -530,7 +522,7 @@ var _ = add(
 		w.Rubric{Text: "Links"},
 		w.SecNote{Text: "Notes or events may hold it as an attachment: Carrel does not look through the records."}}}, "s-files-1", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
+		w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "0"}, w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 			w.MenuItem{Icon: "upload", File: &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"}, Label: "From this computer"},
 			w.MenuItem{Icon: "file", Label: "From Files"},
 			w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}}},
@@ -542,7 +534,7 @@ var _ = add(
 			w.MenuItem{Icon: "con", Label: "Contact", To: "/app/mail/send?op=attach&what=contact"},
 			w.MenuItem{Icon: "con", Label: "Address book", To: "/app/mail/send?op=attach&what=book"},
 			w.MenuItem{Icon: "cal", Label: "Event", To: "/app/mail/send?op=attach&what=event"},
-			w.MenuItem{Icon: "cal", Label: "Calendar", To: "/app/mail/send?op=attach&what=calendar"},
+			w.MenuItem{Icon: "cal", Label: "Events", To: "/app/mail/send?op=attach&what=calendar"},
 			w.MenuItem{Icon: "task", Label: "Task", To: "/app/mail/send?op=attach&what=task"},
 			w.MenuItem{Icon: "note", Label: "Note", To: "/app/mail/send?op=attach&what=note"},
 			w.MenuSep{},
@@ -1217,14 +1209,32 @@ var _ = add(
 		{Cells: []w.TableCell{{Parts: []w.CellPart{w.Text("2026-08-12 10:02")}, Mono: true}, {Parts: []w.CellPart{w.Text("settings.instance")}, Mono: true}, {Parts: []w.CellPart{w.Text("mix")}}, {Parts: []w.CellPart{w.Text("—")}}, {Parts: []w.CellPart{w.Text("smtp_host, smtp_port")}, Mono: true}}}}}, "s-admin-7", "tc-table"),
 
 	// tc-docmeta
+	cards("read", w.Docmeta{Sections: []w.DocmetaSec{
+		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "1"}, w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
+			w.MenuItem{Icon: "upload", File: &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"}, Label: "From this computer"},
+			w.MenuItem{Icon: "file", Label: "From Files"},
+			w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}}}, Items: []w.DocmetaPart{w.PostForm{ID: "post-attach", Action: "/app/tasks/nextcloud/dela/7e40/edit?op=attach", Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}}, Multipart: true}, w.DocAttach{Name: "посадочный-казань.pdf", Size: w.Dim{Parts: []w.Inline{w.Text("· application/pdf · 128 KB")}}, Where: w.Badge{Label: "in the task"}, Href: "#"}}},
+		{Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "1"}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Поездка в Казань", What: w.Dim{Parts: []w.Inline{w.Text("· event · 12 Aug")}}}}}}},
+		{Title: w.Rubric{Text: "The same task in other lists", Items: []w.RubricPart{w.Badge{Label: "1", Tone: w.BadgeLinked}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, Name: "nextcloud · Работа", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· Due, priority differ")}}}}}}},
+		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "Path  /remote.php/dav/calendars/\n      mix/dela/c41a.ics\nRead  2 min ago · not changed on server"}}}}, Danger: &w.Danger{Button: w.Button{Label: "Delete task", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}}, "s-tasks-2", "tc-docmeta"),
+	cards("read", w.Docmeta{Sections: []w.DocmetaSec{
+		{Title: w.Rubric{Text: "Attendees", Items: []w.RubricPart{w.Badge{Label: "4"}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Name: "Михаил Енученко", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· organiser")}}}, {Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Name: "Анна Ковалёва", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· accepted")}}}, {Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, Name: "Артём Белов", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· tentative")}}}, {Name: "v@example.org", What: w.Dim{Parts: []w.Inline{w.Text("· no reply")}}}}}}},
+		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "1"}, w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
+			w.MenuItem{Icon: "upload", File: &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"}, Label: "From this computer"},
+			w.MenuItem{Icon: "file", Label: "From Files"},
+			w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}}}, Items: []w.DocmetaPart{w.PostForm{ID: "post-attach", Action: "/app/calendar/nextcloud/lichnyj/8f1c/edit?op=attach", Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}}, Multipart: true}, w.DocAttach{Name: "release-checklist.md", Size: w.Dim{Parts: []w.Inline{w.Text("· text/markdown · 3 KB")}}, Where: w.Badge{Label: "in the event"}, Href: "#"}}},
+		{Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "1"}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Заметка со встречи 10.08", What: w.Dim{Parts: []w.Inline{w.Text("· note")}}}}}}},
+		{Title: w.Rubric{Text: "The same event in other calendars", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, Name: "radicale · vps · Проекты", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· Holds the same")}}}, {Mark: &w.Mark{Colour: "#9A9280", Size: w.MarkH11Inline}, Name: "baikal · Общий", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· When, where differ")}}}}}}},
+		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "Path  /remote.php/dav/calendars/\n      mix/personal/8f1c.ics\nRead  2 min ago · changed on server 3 days ago"}}}}, Danger: &w.Danger{Button: w.Button{Label: "Delete event", Kind: w.ButtonDangerSolid}, Note: "Series is edited and deleted whole.", Space: w.DangerAtEnd}}, "s-agenda-2", "tc-docmeta"),
 	cards("mail", w.Docmeta{Sections: []w.DocmetaSec{
-		{Title: w.Rubric{Text: "Sender"}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Name: "Анна Ковалёва", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· nextcloud · Контакты")}}}, {Name: "Timeline", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· everything with her")}}}}}}},
-		{Title: w.Rubric{Text: "Shown as"}, Items: []w.DocmetaPart{w.SecHint{Text: "The letter's text part · it also has HTML"}, w.SecActs{Items: []w.Button{w.Button{Label: "Show original", Small: true}}}}},
-		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "UID     48213\nFolder  INBOX\nSize    2.6 MB\nRead    2 min ago"}}}}}, "s-mailbox-6", "tc-docmeta"),
+		{Title: w.Rubric{Text: "Sender", Items: []w.RubricPart{w.Button{Label: "Open the Timeline", Icon: "all", Small: true}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Name: "Анна Ковалёва", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· nextcloud · Контакты")}}}}}}},
+		{Title: w.Rubric{Text: "Shown as", Items: []w.RubricPart{w.Button{Label: "Show original", Icon: "eye", Small: true}}}, Items: []w.DocmetaPart{w.SecHint{Text: "The letter's text part · it also has HTML"}}},
+		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}}}, Items: []w.DocmetaPart{w.DocAttach{Name: "Встреча в издательстве · 2026-09-26 11:00", Size: w.Dim{Parts: []w.Inline{w.Text("· .ics · 2 KB")}}, Acts: []w.Button{w.Button{Label: "Add to calendar", Icon: "cal", Small: true}, w.Button{Icon: "download", Small: true, Title: "Download"}}, Href: "#"}, w.DocAttach{Name: "Пётр Смирнов", Size: w.Dim{Parts: []w.Inline{w.Text("· .vcf · 3 KB")}}, Acts: []w.Button{w.Button{Label: "Add to address book", Icon: "con", Small: true}, w.Button{Icon: "download", Small: true, Title: "Download"}}, Href: "#"}, w.DocAttach{Name: "правки-сборник-v3.pdf", Size: w.Dim{Parts: []w.Inline{w.Text("· 2.4 MB")}}, Acts: []w.Button{w.Button{Label: "Save to files", Icon: "file", Small: true}, w.Button{Icon: "download", Small: true, Title: "Download"}}, Href: "#"}}},
+		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "UID     48213\nFolder  INBOX\nSize    2.6 MB\nRead    2 min ago"}}}}, Danger: &w.Danger{Button: w.Button{Label: "Delete letter", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}}, "s-mailbox-6", "tc-docmeta"),
 	cards("read", w.Docmeta{Sections: []w.DocmetaSec{
 		{Title: w.Rubric{Text: "Tags", Items: []w.RubricPart{w.Badge{Label: "linked", Tone: w.BadgeLinked}}}, Items: []w.DocmetaPart{w.Line{Block: true, Gap: w.LineGapTight, Items: []w.LinePart{w.Tag{Label: "встречи"}, w.Tag{Label: "релиз"}}}}},
-		{Title: w.Rubric{Text: "Related"}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Синк-ап по релизу", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}}, {Name: "Дописать раздел про кэш", What: w.Dim{Parts: []w.Inline{w.Text("· task")}}}}}}},
-		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
+		{Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "2"}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Синк-ап по релизу", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}}, {Name: "Дописать раздел про кэш", What: w.Dim{Parts: []w.Inline{w.Text("· task")}}}}}}},
+		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "2"}, w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 			w.MenuItem{Icon: "upload", File: &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"}, Label: "From this computer"},
 			w.MenuItem{Icon: "file", Label: "From Files"},
 			w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}}}, Items: []w.DocmetaPart{w.PostForm{ID: "post-attach", Action: "/app/notes/nextcloud/zapisi/9e31-40b7-c012/edit?op=attach", Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}}, Multipart: true}, w.DocAttach{Name: "2026-08-10-sync-board.png", Size: w.Dim{Parts: []w.Inline{w.Text("· 412 KB")}}, Where: w.Badge{Label: "in the note"}, Href: "#"}, w.DocAttach{Name: "запись-встречи.m4a", Size: w.Dim{Parts: []w.Inline{w.Text("· 24 MB")}}, Where: w.Badge{Label: "sftpgo · vps / Documents / carrel"}, Href: "#"}}},
@@ -1232,12 +1242,12 @@ var _ = add(
 		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "UID   9e31-40b7-c012\nRead  2 min ago"}}}}, Danger: &w.Danger{Button: w.Button{Label: "Delete note", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}}, "s-publish-4", "tc-docmeta"),
 	cards("read", w.Docmeta{Sections: []w.DocmetaSec{
 		{Title: w.Rubric{Text: "Tags"}, Items: []w.DocmetaPart{w.Line{Block: true, Gap: w.LineGapTight, Items: []w.LinePart{w.Tag{Label: "встречи"}, w.Tag{Label: "релиз"}, w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}}}}}},
-		{Title: w.Rubric{Text: "Related"}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Синк-ап по релизу", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}, From: &w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}}}, {Name: "Дописать раздел про кэш", What: w.Dim{Parts: []w.Inline{w.Text("· task")}}, From: &w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}}}}}}},
+		{Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "2"}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Синк-ап по релизу", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}, From: &w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}}}, {Name: "Дописать раздел про кэш", What: w.Dim{Parts: []w.Inline{w.Text("· task")}}, From: &w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}}}}}}},
 		{Title: w.Rubric{Text: "Attachments"}, Items: []w.DocmetaPart{w.DocAttach{Name: "2026-08-10-sync-board.png", Size: w.Dim{Parts: []w.Inline{w.Text("· 412 KB")}}, Where: w.Badge{Label: "in the note"}, From: &w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}}, Href: "#"}, w.DocAttach{Name: "запись-встречи.m4a", Size: w.Dim{Parts: []w.Inline{w.Text("· 24 MB")}}, Where: w.Badge{Label: "sftpgo · vps / Documents / carrel"}, From: &w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}}, Href: "#"}}},
 		{Title: w.Rubric{Text: "Where this note is kept", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Name: "nextcloud · Записи", Href: "#"}, {Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, Name: "nextcloud · Дневник", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· Text, tags differ")}}}}}}},
-		{Title: w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 4", Small: true}}}, Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}}}}, "s-notes-32", "tc-docmeta"),
+		{Title: w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Badge{Label: "4"}, w.Button{Label: "Show", Small: true}}}, Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}}}}, "s-notes-32", "tc-docmeta"),
 	cards("read", w.Docmeta{Sections: []w.DocmetaSec{
-		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
+		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "0"}, w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 			w.MenuItem{Icon: "upload", File: &w.FileField{Form: "note-new", Name: "file", Label: "From this computer", List: "note-new-attachments"}, Row: w.DocAttach{Name: "{name}", Size: w.Dim{Parts: []w.Inline{w.Text("· {size}")}}, Remove: &w.Button{Label: "Remove", Kind: w.ButtonDanger, Small: true, Removes: true}}, Label: "From this computer"},
 			w.MenuItem{Icon: "file", Label: "From Files"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}}}, Items: []w.DocmetaPart{}, ID: "note-new-attachments"}}}, "s-notes-30", "tc-docmeta"),
 	cards("picked", w.Docmeta{Sections: []w.DocmetaSec{
@@ -1247,26 +1257,26 @@ var _ = add(
 		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "UID   9e31-40b7-c012\nRead  2 min ago"}}}}, Danger: &w.Danger{Button: w.Button{Label: "Delete note", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}}, "s-notes-26", "tc-docmeta"),
 	cards("read", w.Docmeta{Sections: []w.DocmetaSec{
 		{Title: w.Rubric{Text: "Tags", Items: []w.RubricPart{w.Badge{Label: "linked", Tone: w.BadgeLinked}}}, Items: []w.DocmetaPart{w.Line{Block: true, Gap: w.LineGapTight, Items: []w.LinePart{w.Tag{Label: "встречи"}, w.Tag{Label: "релиз"}}}}},
-		{Title: w.Rubric{Text: "Related"}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Синк-ап по релизу", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}}, {Name: "Дописать раздел про кэш", What: w.Dim{Parts: []w.Inline{w.Text("· task")}}}}}}},
-		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
+		{Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "2"}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Синк-ап по релизу", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}}, {Name: "Дописать раздел про кэш", What: w.Dim{Parts: []w.Inline{w.Text("· task")}}}}}}},
+		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "2"}, w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 			w.MenuItem{Icon: "upload", File: &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"}, Label: "From this computer"},
 			w.MenuItem{Icon: "file", Label: "From Files"},
 			w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}}}, Items: []w.DocmetaPart{w.PostForm{ID: "post-attach", Action: "/app/notes/nextcloud/zapisi/9e31-40b7-c012/edit?op=attach", Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}}, Multipart: true}, w.DocAttach{Name: "2026-08-10-sync-board.png", Size: w.Dim{Parts: []w.Inline{w.Text("· 412 KB")}}, Where: w.Badge{Label: "in the note"}, Href: "#"}, w.DocAttach{Name: "запись-встречи.m4a", Size: w.Dim{Parts: []w.Inline{w.Text("· 24 MB")}}, Where: w.Badge{Label: "sftpgo · vps / Documents / carrel"}, Href: "#"}}},
 		{Title: w.Rubric{Text: "The same note in other notebooks", Items: []w.RubricPart{w.Badge{Label: "1", Tone: w.BadgeLinked}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, Name: "nextcloud · Дневник", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· Text, tags differ")}}}}}}},
-		{Title: w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 4", Small: true}}}, Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}},
+		{Title: w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Badge{Label: "4"}, w.Button{Label: "Show", Small: true}}}, Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}},
 		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "UID   9e31-40b7-c012\nRead  2 min ago"}}}}, Danger: &w.Danger{Button: w.Button{Label: "Delete note", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}}, "s-notes-2", "tc-docmeta"),
 	cards("read", w.Docmeta{Sections: []w.DocmetaSec{
 		{Title: w.Rubric{Text: "Tags", Items: []w.RubricPart{w.Badge{Label: "linked", Tone: w.BadgeLinked}}}, Items: []w.DocmetaPart{w.Line{Block: true, Gap: w.LineGapTight, Items: []w.LinePart{w.Tag{Label: "встречи"}, w.Tag{Label: "релиз"}}}}},
-		{Title: w.Rubric{Text: "Related"}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Синк-ап по релизу", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}}, {Name: "Дописать раздел про кэш", What: w.Dim{Parts: []w.Inline{w.Text("· task")}}}}}}},
-		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
+		{Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "2"}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Синк-ап по релизу", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}}, {Name: "Дописать раздел про кэш", What: w.Dim{Parts: []w.Inline{w.Text("· task")}}}}}}},
+		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "2"}, w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 			w.MenuItem{Icon: "upload", File: &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"}, Label: "From this computer"},
 			w.MenuItem{Icon: "file", Label: "From Files"},
 			w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}}}, Items: []w.DocmetaPart{w.PostForm{ID: "post-attach", Action: "/app/notes/nextcloud/zapisi/9e31-40b7-c012/edit?op=attach", Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}}, Multipart: true}, w.DocAttach{Name: "2026-08-10-sync-board.png", Size: w.Dim{Parts: []w.Inline{w.Text("· 412 KB")}}, Where: w.Badge{Label: "in the note"}, Href: "#"}, w.DocAttach{Name: "запись-встречи.m4a", Size: w.Dim{Parts: []w.Inline{w.Text("· 24 MB")}}, Where: w.Badge{Label: "sftpgo · vps / Documents / carrel"}, Href: "#"}}},
 		{Title: w.Rubric{Text: "The same note in other notebooks", Items: []w.RubricPart{w.Badge{Label: "1", Tone: w.BadgeLinked}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, Name: "nextcloud · Дневник", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· Text, tags differ")}}}}}}},
-		{Title: w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 4", Small: true}}}, Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}},
+		{Title: w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Badge{Label: "4"}, w.Button{Label: "Show", Small: true}}}, Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}},
 		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "UID   9e31-40b7-c012\nRead  2 min ago"}}}}, Danger: &w.Danger{Button: w.Button{Label: "Delete note", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}}, "s-notes-3", "tc-docmeta"),
 	cards("read", w.Docmeta{Sections: []w.DocmetaSec{
-		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
+		{Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "0"}, w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 			w.MenuItem{Icon: "upload", File: &w.FileField{Form: "note-edit", Name: "file", Label: "From this computer", List: "note-attachments"}, Row: w.DocAttach{Name: "{name}", Size: w.Dim{Parts: []w.Inline{w.Text("· {size}")}}, Remove: &w.Button{Label: "Remove", Kind: w.ButtonDanger, Small: true, Removes: true}}, Label: "From this computer"},
 			w.MenuItem{Icon: "file", Label: "From Files"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}}}, Items: []w.DocmetaPart{w.DocAttach{Name: "2026-08-10-sync-board.png", Size: w.Dim{Parts: []w.Inline{w.Text("· 412 KB")}}, Where: w.Badge{Label: "in the note"}, Remove: &w.Button{Label: "Remove", Kind: w.ButtonDanger, Small: true}, Href: "#"}, w.DocAttach{Name: "запись-встречи.m4a", Size: w.Dim{Parts: []w.Inline{w.Text("· 24 MB")}}, Where: w.Badge{Label: "sftpgo · vps / Documents / carrel"}, Remove: &w.Button{Label: "Unlink", Small: true, Title: "Remove the link; the file stays in sftpgo · vps / Documents / carrel"}, Href: "#"}}, ID: "note-attachments"},
 		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "UID   9e31-40b7-c012\nRead  2 min ago"}}}}, Danger: &w.Danger{Button: w.Button{Label: "Delete note", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}}, "s-notes-20", "tc-docmeta"),

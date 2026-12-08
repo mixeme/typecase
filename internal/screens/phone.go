@@ -129,7 +129,7 @@ func Phone1() Screen {
 					w.BottomNav{
 						Items: []w.BottomItem{
 							{Icon: "con", Label: "Contacts", Href: "#"},
-							{Icon: "cal", Label: "Calendar", Href: "#"},
+							{Icon: "cal", Label: "Events", Href: "#"},
 							{Icon: "task", Label: "Tasks", Href: "#"},
 							{Icon: "note", Label: "Notes", Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -162,7 +162,7 @@ func Phone2() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -555,6 +555,7 @@ func Phone2() Screen {
 							w.Rubric{
 								Text: "Attachments",
 								Items: []w.RubricPart{
+									w.Badge{Label: "0"},
 									w.Drop{
 										Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
 										Menu: w.Menu{
@@ -595,7 +596,7 @@ func Phone2() Screen {
 					},
 					w.Sec{
 						Items: []w.SecPart{
-							w.Rubric{Text: "Related"},
+							w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "0"}}},
 							w.SecList{
 								Items: [][]w.SecItemPart{
 									[]w.SecItemPart{
@@ -807,7 +808,7 @@ func Phone4() Screen {
 					w.BottomNav{
 						Items: []w.BottomItem{
 							{Icon: "con", Label: "Contacts", Href: "#"},
-							{Icon: "cal", Label: "Calendar", Href: "#"},
+							{Icon: "cal", Label: "Events", Href: "#"},
 							{Icon: "task", Label: "Tasks", Href: "#"},
 							{Icon: "note", Label: "Notes", Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -852,7 +853,7 @@ func Phone5() Screen {
 					w.BottomNav{
 						Items: []w.BottomItem{
 							{Icon: "con", Label: "Contacts", Href: "#"},
-							{Icon: "cal", Label: "Calendar", Href: "#"},
+							{Icon: "cal", Label: "Events", Href: "#"},
 							{Icon: "task", Label: "Tasks", Href: "#"},
 							{Icon: "note", Label: "Notes", Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -934,7 +935,7 @@ func Phone6() Screen {
 					w.BottomNav{
 						Items: []w.BottomItem{
 							{Icon: "con", Label: "Contacts", Href: "#"},
-							{Icon: "cal", Label: "Calendar", Href: "#"},
+							{Icon: "cal", Label: "Events", Href: "#"},
 							{Icon: "task", Label: "Tasks", Href: "#"},
 							{Icon: "note", Label: "Notes", Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -986,7 +987,7 @@ func Phone7() Screen {
 					w.BottomNav{
 						Items: []w.BottomItem{
 							{Icon: "con", Label: "Contacts", Href: "#"},
-							{Icon: "cal", Label: "Calendar", Href: "#"},
+							{Icon: "cal", Label: "Events", Href: "#"},
 							{Icon: "task", Label: "Tasks", Href: "#"},
 							{Icon: "note", Label: "Notes", Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -1019,7 +1020,7 @@ func Phone8() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -1172,7 +1173,7 @@ func Phone9() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},

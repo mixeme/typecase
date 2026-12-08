@@ -2762,7 +2762,10 @@ func Publish3() Screen {
 						},
 						w.Sec{
 							Items: []w.SecPart{
-								w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 3", Small: true}}},
+								w.Rubric{
+									Text:  "Kept as the server sent them",
+									Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Show", Small: true}},
+								},
 								w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."},
 							},
 						},
@@ -2814,7 +2817,7 @@ func Publish3() Screen {
 										},
 									},
 								},
-								w.SecActs{Items: []w.Button{w.Button{Label: "Open the timeline", Icon: "all"}}},
+								w.SecActs{Items: []w.Button{w.Button{Label: "Open the Timeline", Icon: "all"}}},
 							},
 						},
 						w.Sec{
@@ -2965,11 +2968,38 @@ func Publish4() Screen {
 				Main: w.Main{
 					Items: []w.MainPart{
 						w.Head{
+							Back: &w.Button{Label: "Записи", Icon: "back", Href: "/app/notes/nextcloud/zapisi"},
 							Meta: &w.HeadSub{
 								Parts: []w.HeadSubPart{
 									w.Mark{Colour: "#4A6B52", Size: w.MarkH12},
 									w.Text("nextcloud · Записи · "),
 									w.Mono{Text: "10 August 2026, 11:05"},
+									w.Text(" · "),
+									w.Drop{
+										Trigger: w.Button{Label: "3 of 12", Menu: true, Small: true, Title: "Neighbours"},
+										Menu: w.Menu{
+											Items: []w.MenuPart{
+												w.MenuItem{Label: "Заметка со встречи", On: true, Href: "#"},
+												w.MenuItem{Label: "Что почитать про CRDT", Href: "#"},
+												w.MenuItem{Label: "Ремонт: что осталось", Href: "#"},
+												w.MenuItem{Label: "Про сроки по сборнику", Href: "#"},
+												w.MenuItem{Label: "Книги на осень", Href: "#"},
+												w.MenuItem{Label: "Разбор третьей главы", Href: "#"},
+												w.MenuItem{Label: "Вопросы к бухгалтеру", Href: "#"},
+												w.MenuItem{Label: "Как устроить резервные копии", Href: "#"},
+												w.MenuItem{Label: "Хлеб на закваске", Href: "#"},
+												w.MenuItem{Label: "Заметки с конференции", Href: "#"},
+												w.MenuItem{Label: "План на квартал", Href: "#"},
+												w.MenuItem{Label: "Идеи для обложки", Href: "#"},
+												w.MenuItem{Label: "Что взять на дачу", Href: "#"},
+												w.MenuItem{Label: "Мысли о переезде", Href: "#"},
+												w.MenuItem{Label: "Пароли Wi-Fi у родителей", Href: "#"},
+												w.MenuItem{Label: "Список к отпуску", Href: "#"},
+											},
+											Width: w.MenuWidth212,
+											Pop:   w.MenuUnder,
+										},
+									},
 								},
 							},
 							Acts: &w.Acts{
@@ -3054,7 +3084,7 @@ func Publish4() Screen {
 											},
 										},
 										{
-											Title: w.Rubric{Text: "Related"},
+											Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "2"}}},
 											Items: []w.DocmetaPart{
 												w.DocRefs{
 													Items: []w.DocRef{
@@ -3068,6 +3098,7 @@ func Publish4() Screen {
 											Title: w.Rubric{
 												Text: "Attachments",
 												Items: []w.RubricPart{
+													w.Badge{Label: "2"},
 													w.Drop{
 														Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
 														Menu: w.Menu{
@@ -3237,7 +3268,7 @@ func Publish5() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},

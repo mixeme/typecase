@@ -24,7 +24,7 @@ func Tasks1() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -246,7 +246,7 @@ func Tasks1() Screen {
 					},
 					w.Sec{
 						Items: []w.SecPart{
-							w.Rubric{Text: "Related"},
+							w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "0"}}},
 							w.SecList{
 								Items: [][]w.SecItemPart{
 									[]w.SecItemPart{
@@ -311,7 +311,7 @@ func Tasks20() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -513,6 +513,7 @@ func Tasks20() Screen {
 							w.Rubric{
 								Text: "Attachments",
 								Items: []w.RubricPart{
+									w.Badge{Label: "0"},
 									w.Drop{
 										Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
 										Menu: w.Menu{
@@ -589,7 +590,7 @@ func Tasks15() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -748,26 +749,93 @@ func Tasks2() Screen {
 		},
 		Body: w.ShellBody{
 			Rail: []w.RailPart{
-				w.Nav{Items: []w.NavItem{
-					{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}},
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On: 3,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.TickRow{
+							Kind:  w.TickRowAll,
+							Mark:  w.Mark{Kind: w.MarkMulti},
+							Label: "Combined list",
+							Href:  "/app/tasks",
+							Meta:  "8",
+						},
+					},
+				},
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.Rubric{Text: "nextcloud"},
-						w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Дела", Meta: "4", Current: true},
-						w.TickRow{Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Работа", Meta: "4"},
+						w.TickRow{
+							Mark:    w.Mark{Colour: "#4A6B52"},
+							Label:   "Дела",
+							Href:    "/app/tasks/nextcloud/dela",
+							Meta:    "4",
+							Current: true,
+						},
+						w.TickRow{Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Работа", Href: "/app/tasks/nextcloud/rabota", Meta: "4"},
 					},
 				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Subscriptions", Items: []w.RubricPart{w.Badge{Label: "external"}}},
+						w.TickRow{
+							Ticked: w.TickedOff,
+							Kind:   w.TickRowExternal,
+							Mark:   w.Mark{Colour: "#8C6239"},
+							Label:  "Праздники РФ",
+							Href:   "/app/tasks/prazdniki-rf/feed",
+							Meta:   "—",
+							Hidden: true,
+							Trail:  w.Badge{Label: "ro"},
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Tags"}},
+					Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "дом"}, w.Tag{Label: "релиз"}, w.Tag{Label: "read"}},
+				},
 				w.RailFoot{
-					Items: []w.RailFootPart{w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}},
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New list"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
 					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
 				},
 			},
 			Main: w.Main{
 				Items: []w.MainPart{
 					w.Head{
-						Title: &w.HeadTitle{Text: "Собрать чемодан"},
-						Subs: []w.HeadSub{
-							w.HeadSub{Parts: []w.HeadSubPart{w.Mark{Colour: "#4A6B52", Size: w.MarkH11}, w.Text("nextcloud · Дела")}},
+						Back: &w.Button{Label: "Дела", Icon: "back", Href: "/app/tasks/nextcloud/dela"},
+						Meta: &w.HeadSub{
+							Parts: []w.HeadSubPart{
+								w.Mark{Colour: "#4A6B52", Size: w.MarkH11},
+								w.Text("nextcloud · Дела · "),
+								w.Drop{
+									Trigger: w.Button{Label: "3 of 4", Menu: true, Small: true, Title: "Neighbours"},
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{Label: "Отправить документы в МФЦ", Href: "#"},
+											w.MenuItem{Label: "Ответить подрядчику по смете", Href: "#"},
+											w.MenuItem{Label: "Собрать чемодан", On: true, Href: "#"},
+											w.MenuItem{Label: "Продлить страховку", Href: "#"},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnder,
+									},
+								},
+							},
 						},
 						Acts: &w.Acts{
 							Items: []w.ActsPart{
@@ -778,115 +846,115 @@ func Tasks2() Screen {
 								w.Button{Icon: "dots", Title: "More"},
 							},
 						},
+						Pad: w.HeadRule,
 					},
-					w.Fields{
-						Items: []w.FieldsItem{
-							{Term: "Status", Value: []w.ValuePart{w.Text("Needs action")}},
-							{
-								Term:  "Due",
-								Value: []w.ValuePart{w.Text("12 August 2026, 18:00 "), w.Badge{Label: "linked", Tone: w.BadgeLinked}},
-								Face:  w.ValueMono,
-							},
-							{Term: "Complete", Value: []w.ValuePart{w.Text("0%")}, Face: w.ValueMono},
-							{
-								Term:  "Priority",
-								Value: []w.ValuePart{w.Text("5 "), w.Badge{Label: "linked", Tone: w.BadgeLinked}},
-								Face:  w.ValueMono,
-							},
-							{Term: "Reminders", Value: []w.ValuePart{w.Text("1 day before")}},
-							{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "дом"}}},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{Text: "Description"},
-							w.Prose{Parts: []w.Inline{w.Text("Зарядки, переходник, распечатать посадочный.")}},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{
-								Text: "Attachments",
-								Items: []w.RubricPart{
-									w.Drop{
-										Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
-										Menu: w.Menu{
-											Items: []w.MenuPart{
-												w.MenuItem{
-													Icon:  "upload",
-													File:  &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"},
-													Label: "From this computer",
-												},
-												w.MenuItem{Icon: "file", Label: "From Files"},
-												w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"},
+					w.DocLayout{
+						Items: []w.DocLayoutPart{
+							w.Doc{
+								Items: []w.DocPart{
+									w.DocTitle{Text: "Собрать чемодан"},
+									w.Fields{
+										Items: []w.FieldsItem{
+											{Term: "Status", Value: []w.ValuePart{w.Text("Needs action")}},
+											{
+												Term:  "Due",
+												Value: []w.ValuePart{w.Text("12 August 2026, 18:00 "), w.Badge{Label: "linked", Tone: w.BadgeLinked}},
+												Face:  w.ValueMono,
 											},
-											Width: w.MenuWidth212,
-											Pop:   w.MenuUnder,
+											{Term: "Complete", Value: []w.ValuePart{w.Text("0%")}, Face: w.ValueMono},
+											{
+												Term:  "Priority",
+												Value: []w.ValuePart{w.Text("5 "), w.Badge{Label: "linked", Tone: w.BadgeLinked}},
+												Face:  w.ValueMono,
+											},
+											{Term: "Reminders", Value: []w.ValuePart{w.Text("1 day before")}},
+											{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "дом"}}},
+										},
+										Variant: w.FieldsLetter,
+									},
+									w.DocHeading{Text: "Description"},
+									w.Prose{Parts: []w.Inline{w.Text("Зарядки, переходник, распечатать посадочный.")}},
+								},
+							},
+							w.Docmeta{
+								Sections: []w.DocmetaSec{
+									{
+										Title: w.Rubric{
+											Text: "Attachments",
+											Items: []w.RubricPart{
+												w.Badge{Label: "1"},
+												w.Drop{
+													Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
+													Menu: w.Menu{
+														Items: []w.MenuPart{
+															w.MenuItem{
+																Icon:  "upload",
+																File:  &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"},
+																Label: "From this computer",
+															},
+															w.MenuItem{Icon: "file", Label: "From Files"},
+															w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"},
+														},
+														Width: w.MenuWidth212,
+														Pop:   w.MenuUnder,
+													},
+												},
+											},
+										},
+										Items: []w.DocmetaPart{
+											w.PostForm{
+												ID:        "post-attach",
+												Action:    "/app/tasks/nextcloud/dela/7e40/edit?op=attach",
+												Fields:    []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+												Multipart: true,
+											},
+											w.DocAttach{
+												Name:  "посадочный-казань.pdf",
+												Size:  w.Dim{Parts: []w.Inline{w.Text("· application/pdf · 128 KB")}},
+												Where: w.Badge{Label: "in the task"},
+												Href:  "#",
+											},
+										},
+									},
+									{
+										Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "1"}}},
+										Items: []w.DocmetaPart{
+											w.DocRefs{
+												Items: []w.DocRef{{Name: "Поездка в Казань", What: w.Dim{Parts: []w.Inline{w.Text("· event · 12 Aug")}}}},
+											},
+										},
+									},
+									{
+										Title: w.Rubric{
+											Text:  "The same task in other lists",
+											Items: []w.RubricPart{w.Badge{Label: "1", Tone: w.BadgeLinked}},
+										},
+										Items: []w.DocmetaPart{
+											w.DocRefs{
+												Items: []w.DocRef{
+													{
+														Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline},
+														Name: "nextcloud · Работа",
+														Href: "#",
+														What: w.Dim{Parts: []w.Inline{w.Text("· Due, priority differ")}},
+													},
+												},
+											},
+										},
+									},
+									{
+										Title: w.Rubric{Text: "Source"},
+										Items: []w.DocmetaPart{
+											w.Diag{
+												Text: "Path  /remote.php/dav/calendars/\n      mix/dela/c41a.ics\nRead  2 min ago · not changed on server",
+											},
 										},
 									},
 								},
-							},
-							w.PostForm{
-								ID:        "post-attach",
-								Action:    "/app/tasks/nextcloud/dela/7e40/edit?op=attach",
-								Fields:    []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
-								Multipart: true,
-							},
-							w.SecList{
-								Items: [][]w.SecItemPart{
-									[]w.SecItemPart{
-										w.Link{Text: "посадочный-казань.pdf", Href: "#"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("application/pdf · 128 KB")}},
-										w.Text(" "),
-										w.Badge{Label: "in the task"},
-									},
-								},
-								Gap: w.StackGapTight,
+								Danger: &w.Danger{Button: w.Button{Label: "Delete task", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd},
 							},
 						},
 					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{Text: "Related"},
-							w.SecList{
-								Items: [][]w.SecItemPart{
-									[]w.SecItemPart{
-										w.Span{Face: w.FaceAccent, Text: "Поездка в Казань"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("· event · 12 Aug")}},
-									},
-								},
-							},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{
-								Text:  "The same task in other lists",
-								Items: []w.RubricPart{w.Badge{Label: "1", Tone: w.BadgeLinked}},
-							},
-							w.SecList{
-								Items: [][]w.SecItemPart{
-									[]w.SecItemPart{
-										w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline},
-										w.Text(" "),
-										w.Link{Text: "nextcloud · Работа", Href: "#"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("· Due, priority differ")}},
-									},
-								},
-								Gap: w.StackGapTight,
-							},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{Text: "Source"},
-							w.Diag{Text: "Path  /remote.php/dav/calendars/mix/dela/c41a.ics\nRead  2 min ago · not changed on server"},
-						},
-					},
-					w.Danger{Button: w.Button{Label: "Delete task", Icon: "trash", Kind: w.ButtonDangerSolid}},
 				},
 			},
 		},
@@ -1647,7 +1715,7 @@ func Tasks19() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},

@@ -7,7 +7,37 @@ func overlay(state string, fixture Renderer, frame, class string) Entry {
 }
 
 var _ = add(
+	overlay("neighbours", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Label: "Анна Ковалёва", On: true, Href: "#"},
+		w.MenuItem{Label: "Михаил Енученко", Href: "#"},
+		w.MenuItem{Label: "Пётр Смирнов", Href: "#"},
+		w.MenuItem{Label: "Артём Белов", Href: "#"},
+		w.MenuItem{Label: "Алексей Смирнов", Href: "#"},
+		w.MenuItem{Label: "Вера Лебедева", Href: "#"},
+		w.MenuItem{Label: "Виктор Гончаров", Href: "#"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}, "s-contacts-6", "tc-menu"),
 	// tc-menu
+	overlay("neighbours", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Label: "Вёрстка сборника: правки и встреча в четверг", On: true, Href: "#"},
+		w.MenuItem{Label: "Смета по второму этапу", Href: "#"},
+		w.MenuItem{Label: "Сентябрьская рассылка: сорок новинок осени", Href: "#"},
+		w.MenuItem{Label: "Re: Миграция на копии базы", Href: "#"},
+		w.MenuItem{Label: "Your storage is almost full", Href: "#"},
+		w.MenuItem{Label: "Скриншоты к релизу", Href: "#"},
+		w.MenuItem{Label: "Дача: ключи и счётчики", Href: "#"},
+		w.MenuItem{Label: "Выписка за август", Href: "#"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}, "s-mailbox-6", "tc-menu"),
+	overlay("neighbours", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Label: "Отправить документы в МФЦ", Href: "#"},
+		w.MenuItem{Label: "Ответить подрядчику по смете", Href: "#"},
+		w.MenuItem{Label: "Собрать чемодан", On: true, Href: "#"},
+		w.MenuItem{Label: "Продлить страховку", Href: "#"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}, "s-tasks-2", "tc-menu"),
+	overlay("neighbours", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Label: "Ретро спринта", Href: "#"},
+		w.MenuItem{Label: "Синк-ап по релизу", On: true, Href: "#"},
+		w.MenuItem{Label: "Забрать документы", Href: "#"},
+		w.MenuItem{Label: "Созвон с подрядчиком", Href: "#"},
+		w.MenuItem{Label: "Ревью архитектуры", Href: "#"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}, "s-agenda-2", "tc-menu"),
+	overlay("more", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Icon: "download", Detail: &w.Mono{Text: ".eml", Variant: w.Mono11}, Label: "Download", Href: "/app/mail/home/inbox/48213/eml"}}, Width: w.MenuWidth212, Pop: w.MenuUnderEnd}, "s-mailbox-6", "tc-menu"),
 	overlay("plain", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Label: "sftpgo · vps", On: true, Href: "/app/mail/attach?what=file&server=sftpgo"},
 		w.MenuItem{Label: "nextcloud", Href: "/app/mail/attach?what=file&server=nextcloud"},
@@ -145,7 +175,7 @@ var _ = add(
 		w.MenuItem{Icon: "con", Label: "Contact", To: "/app/mail/send?op=attach&what=contact"},
 		w.MenuItem{Icon: "con", Label: "Address book", To: "/app/mail/send?op=attach&what=book"},
 		w.MenuItem{Icon: "cal", Label: "Event", To: "/app/mail/send?op=attach&what=event"},
-		w.MenuItem{Icon: "cal", Label: "Calendar", To: "/app/mail/send?op=attach&what=calendar"},
+		w.MenuItem{Icon: "cal", Label: "Events", To: "/app/mail/send?op=attach&what=calendar"},
 		w.MenuItem{Icon: "task", Label: "Task", To: "/app/mail/send?op=attach&what=task"},
 		w.MenuItem{Icon: "note", Label: "Note", To: "/app/mail/send?op=attach&what=note"},
 		w.MenuSep{},
@@ -724,15 +754,15 @@ var _ = add(
 		w.MenuSep{},
 		w.MenuItem{Label: "No expiry", Name: "lives", Value: "never"}}, Width: w.MenuWidth212}, "s-publish-14", "tc-menu"),
 	overlay("icons", w.Menu{Items: []w.MenuPart{
-		w.MenuItem{Icon: "con", Label: "Contact"},
-		w.MenuItem{Icon: "con", Label: "Address book"},
-		w.MenuItem{Icon: "cal", Label: "Event"},
-		w.MenuItem{Icon: "cal", Label: "Calendar"},
-		w.MenuItem{Icon: "task", Label: "Task"},
-		w.MenuItem{Icon: "note", Label: "Note"},
+		w.MenuItem{Icon: "con", Label: "Contact", To: "/app/mail/send?op=attach&what=contact"},
+		w.MenuItem{Icon: "con", Label: "Address book", To: "/app/mail/send?op=attach&what=book"},
+		w.MenuItem{Icon: "cal", Label: "Event", To: "/app/mail/send?op=attach&what=event"},
+		w.MenuItem{Icon: "cal", Label: "Events", To: "/app/mail/send?op=attach&what=calendar"},
+		w.MenuItem{Icon: "task", Label: "Task", To: "/app/mail/send?op=attach&what=task"},
+		w.MenuItem{Icon: "note", Label: "Note", To: "/app/mail/send?op=attach&what=note"},
 		w.MenuSep{},
-		w.MenuItem{Icon: "doc", Label: "File"},
-		w.MenuItem{Icon: "file", Trail: w.Tag{Label: "link", Place: w.Pushed}, Label: "Folder"}}}, "s-mail-2", "tc-menu"),
+		w.MenuItem{Icon: "doc", Label: "File", To: "/app/mail/send?op=attach&what=file"},
+		w.MenuItem{Icon: "file", Trail: w.Tag{Label: "link", Place: w.Pushed}, Label: "Folder", To: "/app/mail/send?op=attach&what=folder"}}}, "s-mail-2", "tc-menu"),
 	overlay("marks", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Mark: &w.Mark{Colour: "#6B4E7A"}, Detail: &w.Mono{Text: "a.belov@example.org", Variant: w.Mono11Dusty}, Trail: w.Tag{Label: "work", Place: w.Pushed}, Adds: &w.Tag{Label: "Артём Белов", Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11}, Removable: true, Aside: &w.Dim{Parts: []w.Inline{w.Text("· a.belov@example.org")}}, Title: "a.belov@example.org", Name: "to", Value: "a.belov@example.org"}, Label: "Артём Белов", On: true},
 		w.MenuItem{Mark: &w.Mark{Colour: "#6B4E7A"}, Detail: &w.Mono{Text: "belov@personal.example", Variant: w.Mono11Dusty}, Trail: w.Tag{Label: "home", Place: w.Pushed}, Adds: &w.Tag{Label: "Артём Белов", Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11}, Removable: true, Aside: &w.Dim{Parts: []w.Inline{w.Text("· belov@personal.example")}}, Title: "belov@personal.example", Name: "to", Value: "belov@personal.example"}, Label: "Артём Белов"},
@@ -884,7 +914,7 @@ var _ = add(
 		w.Msg{Parts: []w.MsgPart{w.Text("• the saved password, name in From and signature"), w.Break{}, w.Text("• the folders you chose for 2 roles")}, Space: w.MsgFlush}}, Foot: []w.SheetFootPart{w.Button{Label: "Disconnect", Kind: w.ButtonDangerSolid, Submit: true}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel", Href: "/app/settings/connections"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}, Width: w.SheetWidth480}, "s-mailbox-38", "tc-sheet"),
 	overlay("mail", w.Sheet{Action: "/app/mail/home/trash/delete", Icon: "trash", Tone: w.SheetIconDanger, Title: "Delete forever", Head: []w.SheetHeadPart{w.Dim{Parts: []w.Inline{w.Text("home · Trash · 3 letters")}, Size: w.Dim11_5, Variant: w.DimWrap, Place: w.Pushed}}, Body: []w.SheetPart{
 		w.Msg{Parts: []w.MsgPart{w.Text("Carrel keeps no copy: this cannot be undone.")}, Tone: w.MsgAlert, Space: w.MsgFlush},
-		w.Line{Items: []w.LinePart{w.Button{Label: "Download", Icon: "download", Href: "/app/mail/home/trash/eml?uids=48190,48191,48192", Aside: &w.Mono{Text: ".eml", Variant: w.Mono11}, After: "first"}, w.Dim{Parts: []w.Inline{w.Text("3 files, straight to you")}, Size: w.Dim11_5, Variant: w.DimWrap}}, Gap: w.LineGapNormal, Block: true}}, Foot: []w.SheetFootPart{w.Button{Label: "Delete forever", Kind: w.ButtonDangerSolid, Submit: true}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}, Width: w.SheetWidthFull}, "s-mailbox-30", "tc-sheet"),
+		w.Line{Items: []w.LinePart{w.Button{Label: "Download", Icon: "download", Href: "/app/mail/home/trash/eml?uids=48190,48191,48192", Aside: &w.Mono{Text: ".eml", Variant: w.Mono11}, After: "first"}, w.Dim{Parts: []w.Inline{w.Text("3 files, straight to you")}, Size: w.Dim11_5, Variant: w.DimWrap}}, Gap: w.LineGapNormal, Block: true}}, Foot: []w.SheetFootPart{w.Button{Label: "Delete forever", Kind: w.ButtonDangerSolid, Submit: true}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}, Width: w.SheetWidth480}, "s-mailbox-30", "tc-sheet"),
 	overlay("mail", w.Sheet{Action: "/app/mail/home/inbox/48213/attachments/1/calendar", Icon: "cal", Title: "Add to calendar", Head: []w.SheetHeadPart{w.Dim{Parts: []w.Inline{w.Text("from the letter · .ics · 1 event")}, Size: w.Dim11_5, Variant: w.DimWrap, Place: w.Pushed}, w.Close{Label: "Close"}}, Body: []w.SheetPart{
 		w.Fields{Items: []w.FieldsItem{
 			{Term: "Event", Value: []w.ValuePart{w.Text("Встреча в издательстве")}},
@@ -1286,7 +1316,7 @@ var _ = add(
 				w.MenuItem{Icon: "con", Label: "Contact", To: "/app/mail/send?op=attach&what=contact"},
 				w.MenuItem{Icon: "con", Label: "Address book", To: "/app/mail/send?op=attach&what=book"},
 				w.MenuItem{Icon: "cal", Label: "Event", To: "/app/mail/send?op=attach&what=event"},
-				w.MenuItem{Icon: "cal", Label: "Calendar", To: "/app/mail/send?op=attach&what=calendar"},
+				w.MenuItem{Icon: "cal", Label: "Events", To: "/app/mail/send?op=attach&what=calendar"},
 				w.MenuItem{Icon: "task", Label: "Task", To: "/app/mail/send?op=attach&what=task"},
 				w.MenuItem{Icon: "note", Label: "Note", To: "/app/mail/send?op=attach&what=note"},
 				w.MenuSep{},
@@ -1416,7 +1446,7 @@ var _ = add(
 			w.MenuItem{Label: "No expiry", Name: "lives", Value: "never"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}}, Width: w.FieldSM}}, Foot: []w.SheetFootPart{w.Button{Label: "Create link", Kind: w.ButtonPrimary, Submit: true}, w.Kbd{Keys: "Enter"}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel", Href: "/app/calendar"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}}, Pad: w.ScrimPad26}}, "s-publish-2", "tc-overlay"),
 	overlay("plain", w.Overlay{Body: w.OverlayBody{Rail: []w.OverlayRailPart{w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Href: "#"},
-		{Icon: "cal", Label: "Calendar", Href: "#"},
+		{Icon: "cal", Label: "Events", Href: "#"},
 		{Icon: "task", Label: "Tasks", Href: "#"},
 		{Icon: "note", Label: "Notes", Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
@@ -1426,7 +1456,7 @@ var _ = add(
 		w.Msg{Parts: []w.MsgPart{w.Text("There is nowhere to write: connect an account that holds notes first.")}, Space: w.MsgFlush}}, Foot: []w.SheetFootPart{w.Button{Label: "Connect account", Icon: "server", Kind: w.ButtonPrimary}, w.Kbd{Keys: "Enter"}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}, Width: w.SheetWidth480}}}, "s-notes-6", "tc-overlay"),
 	overlay("plain", w.Overlay{Body: w.OverlayBody{Rail: []w.OverlayRailPart{w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"}}, On: 2}, w.RailSec{Items: []w.RailSecPart{
@@ -1470,7 +1500,7 @@ var _ = add(
 		w.Area{Text: "Позвонить в МФЦ во вторник до 12:00 — уточнить, нужен ли оригинал доверенности.", Variant: w.AreaBodySm, Focus: true, Name: "description", Label: "Text"}}, Foot: []w.SheetFootPart{w.Button{Label: "Save note", Kind: w.ButtonPrimary, Submit: true}, w.Kbd{Keys: "Ctrl+Enter"}, w.Button{Label: "Open the card", Icon: "expand", To: "/app/notes/nextcloud/zapisi/quick?op=open", Submit: true}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}}}}, "s-notes-5", "tc-overlay"),
 	overlay("plain", w.Overlay{Body: w.OverlayBody{Rail: []w.OverlayRailPart{w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
@@ -1512,7 +1542,7 @@ var _ = add(
 			{Mark: &w.Mark{Colour: "#8C6239"}, Label: "Рассылки", Send: w.Send{Name: "to", Value: "radicale/rassylki", One: true}, Trail: w.Mono{Text: "radicale · vps", Variant: w.Mono10Dusty}}}, On: 4}}, Foot: []w.SheetFootPart{w.Button{Label: "Move", Kind: w.ButtonPrimary, Submit: true}, w.Kbd{Keys: "Enter"}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel", Href: "/app/contacts"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}, Width: w.SheetWidth520}, Pad: w.ScrimPad26}}, "s-contacts-2", "tc-overlay"),
 	overlay("top", w.Overlay{Top: &w.Top{Brand: w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}}, Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}}, Actions: []w.TopAction{w.Split{Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary}, More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"}}, w.Button{Label: "2 min ago", Icon: "refresh"}, w.UserMenu{Name: "mix"}}}, Body: w.OverlayBody{Rail: []w.OverlayRailPart{w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},

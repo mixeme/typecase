@@ -258,8 +258,9 @@ func of(n *fragment.Node) *node {
 // states are the classes a record's data sets on an element of a run: which
 // row is chosen, done, overdue, what a tick shows. The rest of a class list —
 // is-primary too — is the kind of the element.
-var states = map[string]bool{"is-on": true, "is-off": true, "is-done": true, "is-overdue": true, "is-part": true,
-	"is-focus": true, "is-ph": true, "is-error": true, "is-strong": true, "is-linked": true, "is-ext": true, "is-all": true}
+var states = map[string]bool{"is-on": true, "is-off": true, "is-done": true, "is-overdue": true, "is-unread": true,
+	"is-part": true, "is-focus": true, "is-ph": true, "is-error": true, "is-strong": true, "is-linked": true,
+	"is-ext": true, "is-all": true}
 
 // kind is the tag and the classes without the states: what makes siblings one
 // run.

@@ -7,6 +7,8 @@ func shell(state string, fixture Renderer, frame, class string) Entry {
 }
 
 var _ = add(
+	shell("back", w.Nav{Items: []w.NavItem{
+		{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}}, "s-contacts-27", "tc-nav"),
 	// tc-brand
 	shell("logo", w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}}, "shell-1", "tc-brand"),
 	shell("title", w.Brand{Title: "Combined calendar"}, "phone-1", "tc-brand"),
@@ -55,9 +57,17 @@ var _ = add(
 	shell("stack", w.Acts{Items: []w.ActsPart{w.Seg{Options: []w.SegOption{{Label: "All 2", On: true}, {Label: "Contacts 1"}, {Label: "Events 1"}, {Label: "Tasks 0"}, {Label: "Notes 0"}}}, w.Field{Label: "Match threshold", Parts: []w.FieldPart{w.Input{Name: "value", Value: "60", Label: "Match threshold", Mono: true, Variant: w.InputW52}, w.Button{Label: "Weights", Small: true}}, Width: w.FieldInline, Action: "/app/duplicates/decide", Post: true, Sends: []w.Hidden{w.Hidden{Name: "csrf", Value: "7f3a91de"}, w.Hidden{Name: "do", Value: "threshold"}}}}, Stack: true}, "s-dup-1", "tc-acts"),
 
 	// tc-nav
+	shell("empty", w.Nav{Items: []w.NavItem{
+		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+		{Icon: "file", Label: "Files", Href: "#"},
+		{Icon: "mail", Label: "Mail", Href: "#"},
+		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 6}, "s-mailbox-2", "tc-nav"),
 	shell("mail", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
@@ -65,7 +75,7 @@ var _ = add(
 		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 1}, "s-mailbox-21", "tc-nav"),
 	shell("mail", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
@@ -73,7 +83,7 @@ var _ = add(
 		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}}, "s-mailbox-14", "tc-nav"),
 	shell("mail", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
@@ -81,7 +91,7 @@ var _ = add(
 		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 6}, "s-mailbox-1", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Href: "#"},
-		{Icon: "cal", Label: "Calendar", Href: "#"},
+		{Icon: "cal", Label: "Events", Href: "#"},
 		{Icon: "task", Label: "Tasks", Href: "#"},
 		{Icon: "note", Label: "Notes", Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
@@ -116,19 +126,24 @@ var _ = add(
 		{Icon: "link", Label: "Published links", Href: "#"},
 		{Icon: "theme", Label: "Appearance", Href: "#"}}, On: 7}, "s-publish-18", "tc-nav"),
 	shell("back-short", w.Nav{Items: []w.NavItem{
-		{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}}, "s-contacts-6", "tc-nav"),
+		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+		{Icon: "file", Label: "Files", Href: "#"},
+		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 1}, "s-contacts-6", "tc-nav"),
 	shell("back", w.Nav{Items: []w.NavItem{
 		{Icon: "back", Label: "Back to the card", Href: "#"}}}, "s-contacts-3", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
 		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 2}, "s-agenda-1", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
@@ -144,7 +159,7 @@ var _ = add(
 		{Icon: "theme", Label: "Appearance", Href: "#"}}, On: 2}, "s-profile-1", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
@@ -170,14 +185,14 @@ var _ = add(
 		{Icon: "theme", Label: "Appearance", Href: "#"}}, On: 6}, "s-backup-6", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
 		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 4}, "s-notes-1", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Href: "#"},
-		{Icon: "cal", Label: "Calendar", Href: "#"},
+		{Icon: "cal", Label: "Events", Href: "#"},
 		{Icon: "task", Label: "Tasks", Href: "#"},
 		{Icon: "note", Label: "Notes", Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
@@ -202,14 +217,14 @@ var _ = add(
 		{Icon: "theme", Label: "Appearance", Href: "#"}}, On: 4}, "s-plan-1", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Href: "#"},
-		{Icon: "cal", Label: "Calendar", Href: "#"},
+		{Icon: "cal", Label: "Events", Href: "#"},
 		{Icon: "task", Label: "Tasks", Href: "#"},
 		{Icon: "note", Label: "Notes", Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
 		{Icon: "dup", Label: "Duplicates", Href: "#"}}, On: 6}, "s-dup-6", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"}}, On: 2}, "s-notes-5", "tc-nav"),
@@ -235,21 +250,21 @@ var _ = add(
 		{Icon: "theme", Label: "Appearance", Href: "#"}}, On: 7}, "s-publish-1", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
 		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 3}, "s-tasks-1", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
 		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}}, "s-find-1", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
@@ -276,7 +291,7 @@ var _ = add(
 		{Icon: "theme", Label: "Appearance", Href: "#"}}, On: 8}, "appearance-1", "tc-nav"),
 	shell("plain", w.Nav{Items: []w.NavItem{
 		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-		{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},

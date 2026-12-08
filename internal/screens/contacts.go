@@ -24,7 +24,7 @@ func Contacts1() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -319,7 +319,10 @@ func Contacts1() Screen {
 					},
 					w.Sec{
 						Items: []w.SecPart{
-							w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 3", Small: true}}},
+							w.Rubric{
+								Text:  "Kept as the server sent them",
+								Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Show", Small: true}},
+							},
 							w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."},
 						},
 					},
@@ -381,7 +384,7 @@ func Contacts2() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -1786,28 +1789,101 @@ func Contacts6() Screen {
 		},
 		Body: w.ShellBody{
 			Rail: []w.RailPart{
-				w.Nav{Items: []w.NavItem{
-					{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}},
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On: 1,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.TickRow{
+							Kind:  w.TickRowAll,
+							Mark:  w.Mark{Kind: w.MarkMulti},
+							Label: "Combined address book",
+							Href:  "/app/contacts",
+							Meta:  "10",
+						},
+					},
+				},
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.Rubric{Text: "nextcloud"},
-						w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Контакты", Meta: "6", Current: true},
-						w.TickRow{Mark: w.Mark{Colour: "#A05A2C"}, Label: "Архив", Meta: "2"},
+						w.TickRow{
+							Mark:    w.Mark{Colour: "#4A6B52"},
+							Label:   "Контакты",
+							Href:    "/app/contacts/nextcloud/kontakty",
+							Meta:    "6",
+							Current: true,
+						},
+						w.TickRow{Mark: w.Mark{Colour: "#A05A2C"}, Label: "Архив", Href: "/app/contacts/nextcloud/arkhiv", Meta: "2"},
 					},
 				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "radicale · vps"},
+						w.TickRow{
+							Mark:  w.Mark{Colour: "#6B4E7A"},
+							Label: "Команда",
+							Href:  "/app/contacts/radicale/komanda",
+							Meta:  "2",
+							Trail: w.Badge{Label: "ro"},
+						},
+						w.TickRow{
+							Ticked: w.TickedOff,
+							Mark:   w.Mark{Colour: "#8C6239"},
+							Label:  "Рассылки",
+							Href:   "/app/contacts/radicale/rassylki",
+							Meta:   "—",
+							Hidden: true,
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Tags"}},
+					Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "работа"}, w.Tag{Label: "издательство"}},
+				},
 				w.RailFoot{
-					Items: []w.RailFootPart{w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}},
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New address book"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
 					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
 				},
 			},
 			Main: w.Main{
 				Items: []w.MainPart{
 					w.Head{
-						Photo: &w.HeadPhoto{},
-						Title: &w.HeadTitle{Text: "Анна Ковалёва"},
-						Subs: []w.HeadSub{
-							w.HeadSub{Parts: []w.HeadSubPart{w.Text("Издательство «Слово» · Выпускающий редактор")}},
-							w.HeadSub{Parts: []w.HeadSubPart{w.Mark{Colour: "#4A6B52", Size: w.MarkH11}, w.Text("nextcloud · Контакты")}},
+						Back: &w.Button{Label: "Контакты", Icon: "back", Href: "/app/contacts/nextcloud/kontakty"},
+						Meta: &w.HeadSub{
+							Parts: []w.HeadSubPart{
+								w.Mark{Colour: "#4A6B52", Size: w.MarkH11},
+								w.Text("nextcloud · Контакты · "),
+								w.Drop{
+									Trigger: w.Button{Label: "2 of 8", Menu: true, Small: true, Title: "Neighbours"},
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{Label: "Анна Ковалёва", On: true, Href: "#"},
+											w.MenuItem{Label: "Михаил Енученко", Href: "#"},
+											w.MenuItem{Label: "Пётр Смирнов", Href: "#"},
+											w.MenuItem{Label: "Артём Белов", Href: "#"},
+											w.MenuItem{Label: "Алексей Смирнов", Href: "#"},
+											w.MenuItem{Label: "Вера Лебедева", Href: "#"},
+											w.MenuItem{Label: "Виктор Гончаров", Href: "#"},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnder,
+									},
+								},
+							},
 						},
 						Acts: &w.Acts{
 							Items: []w.ActsPart{
@@ -1830,110 +1906,123 @@ func Contacts6() Screen {
 								},
 							},
 						},
+						Pad: w.HeadRule,
 					},
-					w.Fields{
-						Items: []w.FieldsItem{
-							{
-								Term:  "Phone · mobile",
-								Value: []w.ValuePart{w.Text("+7 912 445-10-88")},
-								Face:  w.ValueMono,
-								Href:  "tel:+79124451088",
-							},
-							{
-								Term:  "Phone · work",
-								Value: []w.ValuePart{w.Text("+7 495 120-45-00")},
-								Face:  w.ValueMono,
-								Href:  "tel:+74951204500",
-								After: []w.ValuePart{w.Badge{Label: "linked", Tone: w.BadgeLinked}},
-							},
-							{
-								Term:  "Email · work",
-								Value: []w.ValuePart{w.Text("a.kovaleva@example.org")},
-								Href:  "mailto:a.kovaleva@example.org",
-							},
-							{
-								Term:  "Email · second",
-								Value: []w.ValuePart{w.Text("anna.kovaleva@slovo.example")},
-								Href:  "mailto:anna.kovaleva@slovo.example",
-								After: []w.ValuePart{w.Badge{Label: "linked", Tone: w.BadgeLinked}},
-							},
-							{Term: "Address · work", Value: []w.ValuePart{w.Text("Тверская 12, стр. 3, Москва, 123001, Россия")}},
-							{
-								Term:  "Birthday",
-								Value: []w.ValuePart{w.Text("1987-03-14 "), w.Dim{Parts: []w.Inline{w.Text("· in 7 months")}}},
-								Face:  w.ValueMono,
-							},
-							{
-								Term:  "Tags",
-								Value: []w.ValuePart{w.Tag{Label: "работа"}, w.Text(" "), w.Tag{Label: "издательство"}},
-							},
-							{Term: "Note", Value: []w.ValuePart{w.Text("Пишет по вторникам, отвечает в тот же день.")}},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 3", Small: true}}},
-							w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{
-								Text:  "The same person in other books",
-								Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}},
-							},
-							w.SecList{
-								Items: [][]w.SecItemPart{
-									[]w.SecItemPart{
-										w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline},
-										w.Text(" "),
-										w.Link{Text: "nextcloud · Архив", Href: "#"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}},
+					w.DocLayout{
+						Items: []w.DocLayoutPart{
+							w.Doc{
+								Items: []w.DocPart{
+									w.DocPhoto{
+										Photo: &w.HeadPhoto{Large: true},
+										Title: &w.DocTitle{Text: "Анна Ковалёва"},
+										Sub:   &w.DocSub{Parts: []w.DocSubPart{w.Text("Издательство «Слово» · Выпускающий редактор")}},
 									},
-									[]w.SecItemPart{
-										w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline},
-										w.Text(" "),
-										w.Link{Text: "radicale · vps · Команда", Href: "#"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}},
-									},
-								},
-								Gap: w.StackGapTight,
-							},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{Text: "Timeline", Items: []w.RubricPart{w.Mono{Text: "10", Variant: w.MonoTight}}},
-							w.List{
-								Rows: []w.ListRow{
-									w.LinkedRow{
-										Mark:   w.Mark{Colour: "#4A6B52"},
-										Icon:   "cal",
-										Title:  "Синк-ап по релизу",
-										Detail: "10 Aug · attendee · accepted",
-										Href:   "/app/calendar/nextcloud/lichnyj/aa01",
-									},
-									w.LinkedRow{
-										Mark:   w.Mark{Colour: "#3F6E8C"},
-										Icon:   "task",
-										Title:  "Согласовать обложку",
-										Detail: "04 Aug · organiser · done",
-										Href:   "/app/tasks/nextcloud/rabota/b9d3",
+									w.Fields{
+										Items: []w.FieldsItem{
+											{
+												Term:  "Phone · mobile",
+												Value: []w.ValuePart{w.Text("+7 912 445-10-88")},
+												Face:  w.ValueMono,
+												Href:  "tel:+79124451088",
+											},
+											{
+												Term:  "Phone · work",
+												Value: []w.ValuePart{w.Text("+7 495 120-45-00")},
+												Face:  w.ValueMono,
+												Href:  "tel:+74951204500",
+												After: []w.ValuePart{w.Badge{Label: "linked", Tone: w.BadgeLinked}},
+											},
+											{
+												Term:  "Email · work",
+												Value: []w.ValuePart{w.Text("a.kovaleva@example.org")},
+												Href:  "mailto:a.kovaleva@example.org",
+											},
+											{
+												Term:  "Email · second",
+												Value: []w.ValuePart{w.Text("anna.kovaleva@slovo.example")},
+												Href:  "mailto:anna.kovaleva@slovo.example",
+												After: []w.ValuePart{w.Badge{Label: "linked", Tone: w.BadgeLinked}},
+											},
+											{Term: "Address · work", Value: []w.ValuePart{w.Text("Тверская 12, стр. 3, Москва, 123001, Россия")}},
+											{
+												Term:  "Birthday",
+												Value: []w.ValuePart{w.Text("1987-03-14 "), w.Dim{Parts: []w.Inline{w.Text("· in 7 months")}}},
+												Face:  w.ValueMono,
+											},
+											{
+												Term:  "Tags",
+												Value: []w.ValuePart{w.Tag{Label: "работа"}, w.Text(" "), w.Tag{Label: "издательство"}},
+											},
+											{Term: "Note", Value: []w.ValuePart{w.Text("Пишет по вторникам, отвечает в тот же день.")}},
+										},
+										Variant: w.FieldsLetter,
 									},
 								},
 							},
-							w.SecActs{Items: []w.Button{w.Button{Label: "Open the timeline", Icon: "all"}}},
+							w.Docmeta{
+								Sections: []w.DocmetaSec{
+									{
+										Title: w.Rubric{
+											Text:  "The same person in other books",
+											Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}},
+										},
+										Items: []w.DocmetaPart{
+											w.DocRefs{
+												Items: []w.DocRef{
+													{
+														Mark: &w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline},
+														Name: "nextcloud · Архив",
+														Href: "#",
+														What: w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}},
+													},
+													{
+														Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline},
+														Name: "radicale · vps · Команда",
+														Href: "#",
+														What: w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}},
+													},
+												},
+											},
+										},
+									},
+									{
+										Title: w.Rubric{
+											Text: "Timeline",
+											Items: []w.RubricPart{
+												w.Badge{Label: "10", Tone: w.BadgeLinked},
+												w.Button{Label: "Open the Timeline", Icon: "all", Small: true},
+											},
+										},
+										Items: []w.DocmetaPart{
+											w.DocRefs{
+												Items: []w.DocRef{
+													{Name: "Синк-ап по релизу", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}},
+													{Name: "Согласовать обложку", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· event · 04 Aug")}}},
+												},
+											},
+											w.SecHint{Text: "All records where Anna takes part."},
+										},
+									},
+									{
+										Title: w.Rubric{
+											Text:  "Kept as the server sent them",
+											Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Show", Small: true}},
+										},
+										Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}},
+									},
+									{
+										Title: w.Rubric{Text: "Source"},
+										Items: []w.DocmetaPart{
+											w.Diag{
+												Text: "Path  /dav.php/addressbooks/mix/contacts/\n      2b7e.vcf\nRead  2 min ago · not changed on server",
+											},
+										},
+									},
+								},
+								Danger: &w.Danger{Button: w.Button{Label: "Delete contact", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd},
+							},
 						},
 					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{Text: "Source"},
-							w.Diag{Text: "Path  /dav.php/addressbooks/mix/contacts/2b7e.vcf\nRead  2 min ago · not changed on server"},
-						},
-					},
-					w.Danger{Button: w.Button{Label: "Delete contact", Icon: "trash", Kind: w.ButtonDangerSolid}},
 				},
 			},
 		},
@@ -2549,7 +2638,10 @@ func Contacts16() Screen {
 					},
 					w.Sec{
 						Items: []w.SecPart{
-							w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 3", Small: true}}},
+							w.Rubric{
+								Text:  "Kept as the server sent them",
+								Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Show", Small: true}},
+							},
 							w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."},
 						},
 					},
@@ -2601,7 +2693,7 @@ func Contacts16() Screen {
 									},
 								},
 							},
-							w.SecActs{Items: []w.Button{w.Button{Label: "Open the timeline", Icon: "all"}}},
+							w.SecActs{Items: []w.Button{w.Button{Label: "Open the Timeline", Icon: "all"}}},
 						},
 					},
 					w.Sec{
@@ -2638,7 +2730,7 @@ func Contacts35() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -2953,7 +3045,7 @@ func Contacts7() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},

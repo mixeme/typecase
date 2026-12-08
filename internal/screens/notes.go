@@ -24,7 +24,7 @@ func Notes1() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -313,7 +313,7 @@ func Notes33() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -479,6 +479,7 @@ func Notes33() Screen {
 							w.Rubric{
 								Text: "Attachments",
 								Items: []w.RubricPart{
+									w.Badge{Label: "0"},
 									w.Drop{
 										Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
 										Menu: w.Menu{
@@ -543,7 +544,7 @@ func Notes31() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -685,17 +686,44 @@ func Notes2() Screen {
 		},
 		Body: w.ShellBody{
 			Rail: []w.RailPart{
-				w.Nav{Items: []w.NavItem{
-					{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}},
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On: 4,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.TickRow{
+							Kind:  w.TickRowAll,
+							Mark:  w.Mark{Kind: w.MarkMulti},
+							Label: "Combined notebook",
+							Href:  "/app/notes",
+							Meta:  "19",
+						},
+					},
+				},
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.Rubric{Text: "nextcloud"},
-						w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Записи", Meta: "16", Current: true},
-						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Дневник", Meta: "3"},
+						w.TickRow{
+							Mark:    w.Mark{Colour: "#4A6B52"},
+							Label:   "Записи",
+							Href:    "/app/notes/nextcloud/zapisi",
+							Meta:    "16",
+							Current: true,
+						},
+						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Дневник", Href: "/app/notes/nextcloud/dnevnik", Meta: "3"},
 						w.TickRow{
 							Ticked: w.TickedOff,
 							Mark:   w.Mark{Colour: "#3F6E8C"},
 							Label:  "Общие с семьёй",
+							Href:   "/app/notes/nextcloud/obshchie-s-semei",
 							Meta:   "—",
 							Hidden: true,
 							Trail:  w.Badge{Label: "ro"},
@@ -704,45 +732,54 @@ func Notes2() Screen {
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
-						w.Rubric{Text: "Neighbours"},
-						w.Tree{
-							Rows: []w.TreeRow{
-								{Icon: "note", Label: "Заметка со встречи"},
-								{Icon: "note", Label: "Что почитать про CRDT"},
-								{Icon: "note", Label: "Ремонт: что осталось"},
-								{Icon: "note", Label: "Про сроки по сборнику"},
-								{Icon: "note", Label: "Книги на осень"},
-								{Icon: "note", Label: "Разбор третьей главы"},
-								{Icon: "note", Label: "Вопросы к бухгалтеру"},
-								{Icon: "note", Label: "Как устроить резервные копии"},
-								{Icon: "note", Label: "Хлеб на закваске"},
-								{Icon: "note", Label: "Заметки с конференции"},
-								{Icon: "note", Label: "План на квартал"},
-								{Icon: "note", Label: "Идеи для обложки"},
-								{Icon: "note", Label: "Что взять на дачу"},
-								{Icon: "note", Label: "Мысли о переезде"},
-								{Icon: "note", Label: "Пароли Wi-Fi у родителей"},
-								{Icon: "note", Label: "Список к отпуску"},
-							},
-							On:      1,
-							Variant: w.TreePadded,
-							Scrolls: true,
-						},
-					},
+						w.Rubric{Text: "Tags"}},
+					Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "встречи"}, w.Tag{Label: "книги"}, w.Tag{Label: "релиз"}},
 				},
 				w.RailFoot{
-					Items: []w.RailFootPart{w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}},
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New notebook"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
 					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
 				},
 			},
 			Main: w.Main{
 				Items: []w.MainPart{
 					w.Head{
+						Back: &w.Button{Label: "Записи", Icon: "back", Href: "/app/notes/nextcloud/zapisi"},
 						Meta: &w.HeadSub{
 							Parts: []w.HeadSubPart{
 								w.Mark{Colour: "#4A6B52", Size: w.MarkH12},
 								w.Text("nextcloud · Записи · "),
 								w.Mono{Text: "10 August 2026, 11:05"},
+								w.Text(" · "),
+								w.Drop{
+									Trigger: w.Button{Label: "3 of 12", Menu: true, Small: true, Title: "Neighbours"},
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{Label: "Заметка со встречи", On: true, Href: "#"},
+											w.MenuItem{Label: "Что почитать про CRDT", Href: "#"},
+											w.MenuItem{Label: "Ремонт: что осталось", Href: "#"},
+											w.MenuItem{Label: "Про сроки по сборнику", Href: "#"},
+											w.MenuItem{Label: "Книги на осень", Href: "#"},
+											w.MenuItem{Label: "Разбор третьей главы", Href: "#"},
+											w.MenuItem{Label: "Вопросы к бухгалтеру", Href: "#"},
+											w.MenuItem{Label: "Как устроить резервные копии", Href: "#"},
+											w.MenuItem{Label: "Хлеб на закваске", Href: "#"},
+											w.MenuItem{Label: "Заметки с конференции", Href: "#"},
+											w.MenuItem{Label: "План на квартал", Href: "#"},
+											w.MenuItem{Label: "Идеи для обложки", Href: "#"},
+											w.MenuItem{Label: "Что взять на дачу", Href: "#"},
+											w.MenuItem{Label: "Мысли о переезде", Href: "#"},
+											w.MenuItem{Label: "Пароли Wi-Fi у родителей", Href: "#"},
+											w.MenuItem{Label: "Список к отпуску", Href: "#"},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnder,
+									},
+								},
 							},
 						},
 						Acts: &w.Acts{
@@ -827,7 +864,7 @@ func Notes2() Screen {
 										},
 									},
 									{
-										Title: w.Rubric{Text: "Related"},
+										Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "2"}}},
 										Items: []w.DocmetaPart{
 											w.DocRefs{
 												Items: []w.DocRef{
@@ -841,6 +878,7 @@ func Notes2() Screen {
 										Title: w.Rubric{
 											Text: "Attachments",
 											Items: []w.RubricPart{
+												w.Badge{Label: "2"},
 												w.Drop{
 													Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
 													Menu: w.Menu{
@@ -899,7 +937,10 @@ func Notes2() Screen {
 										},
 									},
 									{
-										Title: w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 4", Small: true}}},
+										Title: w.Rubric{
+											Text:  "Kept as the server sent them",
+											Items: []w.RubricPart{w.Badge{Label: "4"}, w.Button{Label: "Show", Small: true}},
+										},
 										Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}},
 									},
 									{
@@ -935,17 +976,44 @@ func Notes27() Screen {
 		},
 		Body: w.ShellBody{
 			Rail: []w.RailPart{
-				w.Nav{Items: []w.NavItem{
-					{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}},
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On: 4,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.TickRow{
+							Kind:  w.TickRowAll,
+							Mark:  w.Mark{Kind: w.MarkMulti},
+							Label: "Combined notebook",
+							Href:  "/app/notes",
+							Meta:  "19",
+						},
+					},
+				},
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.Rubric{Text: "nextcloud"},
-						w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Записи", Meta: "16", Current: true},
-						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Дневник", Meta: "3"},
+						w.TickRow{
+							Mark:    w.Mark{Colour: "#4A6B52"},
+							Label:   "Записи",
+							Href:    "/app/notes/nextcloud/zapisi",
+							Meta:    "16",
+							Current: true,
+						},
+						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Дневник", Href: "/app/notes/nextcloud/dnevnik", Meta: "3"},
 						w.TickRow{
 							Ticked: w.TickedOff,
 							Mark:   w.Mark{Colour: "#3F6E8C"},
 							Label:  "Общие с семьёй",
+							Href:   "/app/notes/nextcloud/obshchie-s-semei",
 							Meta:   "—",
 							Hidden: true,
 							Trail:  w.Badge{Label: "ro"},
@@ -954,45 +1022,54 @@ func Notes27() Screen {
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
-						w.Rubric{Text: "Neighbours"},
-						w.Tree{
-							Rows: []w.TreeRow{
-								{Icon: "note", Label: "Заметка со встречи"},
-								{Icon: "note", Label: "Что почитать про CRDT"},
-								{Icon: "note", Label: "Ремонт: что осталось"},
-								{Icon: "note", Label: "Про сроки по сборнику"},
-								{Icon: "note", Label: "Книги на осень"},
-								{Icon: "note", Label: "Разбор третьей главы"},
-								{Icon: "note", Label: "Вопросы к бухгалтеру"},
-								{Icon: "note", Label: "Как устроить резервные копии"},
-								{Icon: "note", Label: "Хлеб на закваске"},
-								{Icon: "note", Label: "Заметки с конференции"},
-								{Icon: "note", Label: "План на квартал"},
-								{Icon: "note", Label: "Идеи для обложки"},
-								{Icon: "note", Label: "Что взять на дачу"},
-								{Icon: "note", Label: "Мысли о переезде"},
-								{Icon: "note", Label: "Пароли Wi-Fi у родителей"},
-								{Icon: "note", Label: "Список к отпуску"},
-							},
-							On:      1,
-							Variant: w.TreePadded,
-							Scrolls: true,
-						},
-					},
+						w.Rubric{Text: "Tags"}},
+					Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "встречи"}, w.Tag{Label: "книги"}, w.Tag{Label: "релиз"}},
 				},
 				w.RailFoot{
-					Items: []w.RailFootPart{w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}},
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New notebook"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
 					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
 				},
 			},
 			Main: w.Main{
 				Items: []w.MainPart{
 					w.Head{
+						Back: &w.Button{Label: "Записи", Icon: "back", Href: "/app/notes/nextcloud/zapisi"},
 						Meta: &w.HeadSub{
 							Parts: []w.HeadSubPart{
 								w.Mark{Colour: "#4A6B52", Size: w.MarkH12},
 								w.Text("nextcloud · Записи · "),
 								w.Mono{Text: "10 August 2026, 11:05"},
+								w.Text(" · "),
+								w.Drop{
+									Trigger: w.Button{Label: "3 of 12", Menu: true, Small: true, Title: "Neighbours"},
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{Label: "Заметка со встречи", On: true, Href: "#"},
+											w.MenuItem{Label: "Что почитать про CRDT", Href: "#"},
+											w.MenuItem{Label: "Ремонт: что осталось", Href: "#"},
+											w.MenuItem{Label: "Про сроки по сборнику", Href: "#"},
+											w.MenuItem{Label: "Книги на осень", Href: "#"},
+											w.MenuItem{Label: "Разбор третьей главы", Href: "#"},
+											w.MenuItem{Label: "Вопросы к бухгалтеру", Href: "#"},
+											w.MenuItem{Label: "Как устроить резервные копии", Href: "#"},
+											w.MenuItem{Label: "Хлеб на закваске", Href: "#"},
+											w.MenuItem{Label: "Заметки с конференции", Href: "#"},
+											w.MenuItem{Label: "План на квартал", Href: "#"},
+											w.MenuItem{Label: "Идеи для обложки", Href: "#"},
+											w.MenuItem{Label: "Что взять на дачу", Href: "#"},
+											w.MenuItem{Label: "Мысли о переезде", Href: "#"},
+											w.MenuItem{Label: "Пароли Wi-Fi у родителей", Href: "#"},
+											w.MenuItem{Label: "Список к отпуску", Href: "#"},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnder,
+									},
+								},
 							},
 						},
 						Acts: &w.Acts{
@@ -1057,7 +1134,7 @@ func Notes27() Screen {
 										},
 									},
 									{
-										Title: w.Rubric{Text: "Related"},
+										Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "2"}}},
 										Items: []w.DocmetaPart{
 											w.DocRefs{
 												Items: []w.DocRef{
@@ -1071,6 +1148,7 @@ func Notes27() Screen {
 										Title: w.Rubric{
 											Text: "Attachments",
 											Items: []w.RubricPart{
+												w.Badge{Label: "2"},
 												w.Drop{
 													Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
 													Menu: w.Menu{
@@ -1129,7 +1207,10 @@ func Notes27() Screen {
 										},
 									},
 									{
-										Title: w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 4", Small: true}}},
+										Title: w.Rubric{
+											Text:  "Kept as the server sent them",
+											Items: []w.RubricPart{w.Badge{Label: "4"}, w.Button{Label: "Show", Small: true}},
+										},
 										Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}},
 									},
 									{
@@ -1165,17 +1246,44 @@ func Notes3() Screen {
 		},
 		Body: w.ShellBody{
 			Rail: []w.RailPart{
-				w.Nav{Items: []w.NavItem{
-					{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}},
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On: 4,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.TickRow{
+							Kind:  w.TickRowAll,
+							Mark:  w.Mark{Kind: w.MarkMulti},
+							Label: "Combined notebook",
+							Href:  "/app/notes",
+							Meta:  "19",
+						},
+					},
+				},
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.Rubric{Text: "nextcloud"},
-						w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Записи", Meta: "16", Current: true},
-						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Дневник", Meta: "3"},
+						w.TickRow{
+							Mark:    w.Mark{Colour: "#4A6B52"},
+							Label:   "Записи",
+							Href:    "/app/notes/nextcloud/zapisi",
+							Meta:    "16",
+							Current: true,
+						},
+						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Дневник", Href: "/app/notes/nextcloud/dnevnik", Meta: "3"},
 						w.TickRow{
 							Ticked: w.TickedOff,
 							Mark:   w.Mark{Colour: "#3F6E8C"},
 							Label:  "Общие с семьёй",
+							Href:   "/app/notes/nextcloud/obshchie-s-semei",
 							Meta:   "—",
 							Hidden: true,
 							Trail:  w.Badge{Label: "ro"},
@@ -1184,45 +1292,54 @@ func Notes3() Screen {
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
-						w.Rubric{Text: "Neighbours"},
-						w.Tree{
-							Rows: []w.TreeRow{
-								{Icon: "note", Label: "Заметка со встречи"},
-								{Icon: "note", Label: "Что почитать про CRDT"},
-								{Icon: "note", Label: "Ремонт: что осталось"},
-								{Icon: "note", Label: "Про сроки по сборнику"},
-								{Icon: "note", Label: "Книги на осень"},
-								{Icon: "note", Label: "Разбор третьей главы"},
-								{Icon: "note", Label: "Вопросы к бухгалтеру"},
-								{Icon: "note", Label: "Как устроить резервные копии"},
-								{Icon: "note", Label: "Хлеб на закваске"},
-								{Icon: "note", Label: "Заметки с конференции"},
-								{Icon: "note", Label: "План на квартал"},
-								{Icon: "note", Label: "Идеи для обложки"},
-								{Icon: "note", Label: "Что взять на дачу"},
-								{Icon: "note", Label: "Мысли о переезде"},
-								{Icon: "note", Label: "Пароли Wi-Fi у родителей"},
-								{Icon: "note", Label: "Список к отпуску"},
-							},
-							On:      1,
-							Variant: w.TreePadded,
-							Scrolls: true,
-						},
-					},
+						w.Rubric{Text: "Tags"}},
+					Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "встречи"}, w.Tag{Label: "книги"}, w.Tag{Label: "релиз"}},
 				},
 				w.RailFoot{
-					Items: []w.RailFootPart{w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}},
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New notebook"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
 					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
 				},
 			},
 			Main: w.Main{
 				Items: []w.MainPart{
 					w.Head{
+						Back: &w.Button{Label: "Записи", Icon: "back", Href: "/app/notes/nextcloud/zapisi"},
 						Meta: &w.HeadSub{
 							Parts: []w.HeadSubPart{
 								w.Mark{Colour: "#4A6B52", Size: w.MarkH12},
 								w.Text("nextcloud · Записи · "),
 								w.Mono{Text: "10 August 2026, 11:05"},
+								w.Text(" · "),
+								w.Drop{
+									Trigger: w.Button{Label: "3 of 12", Menu: true, Small: true, Title: "Neighbours"},
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{Label: "Заметка со встречи", On: true, Href: "#"},
+											w.MenuItem{Label: "Что почитать про CRDT", Href: "#"},
+											w.MenuItem{Label: "Ремонт: что осталось", Href: "#"},
+											w.MenuItem{Label: "Про сроки по сборнику", Href: "#"},
+											w.MenuItem{Label: "Книги на осень", Href: "#"},
+											w.MenuItem{Label: "Разбор третьей главы", Href: "#"},
+											w.MenuItem{Label: "Вопросы к бухгалтеру", Href: "#"},
+											w.MenuItem{Label: "Как устроить резервные копии", Href: "#"},
+											w.MenuItem{Label: "Хлеб на закваске", Href: "#"},
+											w.MenuItem{Label: "Заметки с конференции", Href: "#"},
+											w.MenuItem{Label: "План на квартал", Href: "#"},
+											w.MenuItem{Label: "Идеи для обложки", Href: "#"},
+											w.MenuItem{Label: "Что взять на дачу", Href: "#"},
+											w.MenuItem{Label: "Мысли о переезде", Href: "#"},
+											w.MenuItem{Label: "Пароли Wi-Fi у родителей", Href: "#"},
+											w.MenuItem{Label: "Список к отпуску", Href: "#"},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnder,
+									},
+								},
 							},
 						},
 						Acts: &w.Acts{
@@ -1306,7 +1423,7 @@ func Notes3() Screen {
 										},
 									},
 									{
-										Title: w.Rubric{Text: "Related"},
+										Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "2"}}},
 										Items: []w.DocmetaPart{
 											w.DocRefs{
 												Items: []w.DocRef{
@@ -1320,6 +1437,7 @@ func Notes3() Screen {
 										Title: w.Rubric{
 											Text: "Attachments",
 											Items: []w.RubricPart{
+												w.Badge{Label: "2"},
 												w.Drop{
 													Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
 													Menu: w.Menu{
@@ -1378,7 +1496,10 @@ func Notes3() Screen {
 										},
 									},
 									{
-										Title: w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Button{Label: "Show 4", Small: true}}},
+										Title: w.Rubric{
+											Text:  "Kept as the server sent them",
+											Items: []w.RubricPart{w.Badge{Label: "4"}, w.Button{Label: "Show", Small: true}},
+										},
 										Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}},
 									},
 									{
@@ -1415,17 +1536,44 @@ func Notes20() Screen {
 		},
 		Body: w.ShellBody{
 			Rail: []w.RailPart{
-				w.Nav{Items: []w.NavItem{
-					{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}},
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On: 4,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.TickRow{
+							Kind:  w.TickRowAll,
+							Mark:  w.Mark{Kind: w.MarkMulti},
+							Label: "Combined notebook",
+							Href:  "/app/notes",
+							Meta:  "19",
+						},
+					},
+				},
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.Rubric{Text: "nextcloud"},
-						w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Записи", Meta: "16", Current: true},
-						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Дневник", Meta: "3"},
+						w.TickRow{
+							Mark:    w.Mark{Colour: "#4A6B52"},
+							Label:   "Записи",
+							Href:    "/app/notes/nextcloud/zapisi",
+							Meta:    "16",
+							Current: true,
+						},
+						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Дневник", Href: "/app/notes/nextcloud/dnevnik", Meta: "3"},
 						w.TickRow{
 							Ticked: w.TickedOff,
 							Mark:   w.Mark{Colour: "#3F6E8C"},
 							Label:  "Общие с семьёй",
+							Href:   "/app/notes/nextcloud/obshchie-s-semei",
 							Meta:   "—",
 							Hidden: true,
 							Trail:  w.Badge{Label: "ro"},
@@ -1434,34 +1582,16 @@ func Notes20() Screen {
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
-						w.Rubric{Text: "Neighbours"},
-						w.Tree{
-							Rows: []w.TreeRow{
-								{Icon: "note", Label: "Заметка со встречи"},
-								{Icon: "note", Label: "Что почитать про CRDT"},
-								{Icon: "note", Label: "Ремонт: что осталось"},
-								{Icon: "note", Label: "Про сроки по сборнику"},
-								{Icon: "note", Label: "Книги на осень"},
-								{Icon: "note", Label: "Разбор третьей главы"},
-								{Icon: "note", Label: "Вопросы к бухгалтеру"},
-								{Icon: "note", Label: "Как устроить резервные копии"},
-								{Icon: "note", Label: "Хлеб на закваске"},
-								{Icon: "note", Label: "Заметки с конференции"},
-								{Icon: "note", Label: "План на квартал"},
-								{Icon: "note", Label: "Идеи для обложки"},
-								{Icon: "note", Label: "Что взять на дачу"},
-								{Icon: "note", Label: "Мысли о переезде"},
-								{Icon: "note", Label: "Пароли Wi-Fi у родителей"},
-								{Icon: "note", Label: "Список к отпуску"},
-							},
-							On:      1,
-							Variant: w.TreePadded,
-							Scrolls: true,
-						},
-					},
+						w.Rubric{Text: "Tags"}},
+					Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "встречи"}, w.Tag{Label: "книги"}, w.Tag{Label: "релиз"}},
 				},
 				w.RailFoot{
-					Items: []w.RailFootPart{w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}},
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New notebook"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
 					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
 				},
 			},
@@ -1619,6 +1749,7 @@ func Notes20() Screen {
 										Title: w.Rubric{
 											Text: "Attachments",
 											Items: []w.RubricPart{
+												w.Badge{Label: "0"},
 												w.Drop{
 													Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
 													Menu: w.Menu{
@@ -1695,17 +1826,44 @@ func Notes36() Screen {
 		},
 		Body: w.ShellBody{
 			Rail: []w.RailPart{
-				w.Nav{Items: []w.NavItem{
-					{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}},
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On: 4,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.TickRow{
+							Kind:  w.TickRowAll,
+							Mark:  w.Mark{Kind: w.MarkMulti},
+							Label: "Combined notebook",
+							Href:  "/app/notes",
+							Meta:  "19",
+						},
+					},
+				},
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.Rubric{Text: "nextcloud"},
-						w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Записи", Meta: "16", Current: true},
-						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Дневник", Meta: "3"},
+						w.TickRow{
+							Mark:    w.Mark{Colour: "#4A6B52"},
+							Label:   "Записи",
+							Href:    "/app/notes/nextcloud/zapisi",
+							Meta:    "16",
+							Current: true,
+						},
+						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Дневник", Href: "/app/notes/nextcloud/dnevnik", Meta: "3"},
 						w.TickRow{
 							Ticked: w.TickedOff,
 							Mark:   w.Mark{Colour: "#3F6E8C"},
 							Label:  "Общие с семьёй",
+							Href:   "/app/notes/nextcloud/obshchie-s-semei",
 							Meta:   "—",
 							Hidden: true,
 							Trail:  w.Badge{Label: "ro"},
@@ -1714,34 +1872,16 @@ func Notes36() Screen {
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
-						w.Rubric{Text: "Neighbours"},
-						w.Tree{
-							Rows: []w.TreeRow{
-								{Icon: "note", Label: "Заметка со встречи"},
-								{Icon: "note", Label: "Что почитать про CRDT"},
-								{Icon: "note", Label: "Ремонт: что осталось"},
-								{Icon: "note", Label: "Про сроки по сборнику"},
-								{Icon: "note", Label: "Книги на осень"},
-								{Icon: "note", Label: "Разбор третьей главы"},
-								{Icon: "note", Label: "Вопросы к бухгалтеру"},
-								{Icon: "note", Label: "Как устроить резервные копии"},
-								{Icon: "note", Label: "Хлеб на закваске"},
-								{Icon: "note", Label: "Заметки с конференции"},
-								{Icon: "note", Label: "План на квартал"},
-								{Icon: "note", Label: "Идеи для обложки"},
-								{Icon: "note", Label: "Что взять на дачу"},
-								{Icon: "note", Label: "Мысли о переезде"},
-								{Icon: "note", Label: "Пароли Wi-Fi у родителей"},
-								{Icon: "note", Label: "Список к отпуску"},
-							},
-							On:      1,
-							Variant: w.TreePadded,
-							Scrolls: true,
-						},
-					},
+						w.Rubric{Text: "Tags"}},
+					Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "встречи"}, w.Tag{Label: "книги"}, w.Tag{Label: "релиз"}},
 				},
 				w.RailFoot{
-					Items: []w.RailFootPart{w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}},
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New notebook"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
 					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
 				},
 			},
@@ -1899,6 +2039,7 @@ func Notes36() Screen {
 										Title: w.Rubric{
 											Text: "Attachments",
 											Items: []w.RubricPart{
+												w.Badge{Label: "0"},
 												w.Drop{
 													Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
 													Menu: w.Menu{
@@ -2134,6 +2275,7 @@ func Notes30() Screen {
 										Title: w.Rubric{
 											Text: "Attachments",
 											Items: []w.RubricPart{
+												w.Badge{Label: "0"},
 												w.Drop{
 													Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
 													Menu: w.Menu{
@@ -2380,7 +2522,7 @@ func Notes5() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -2676,7 +2818,7 @@ func Notes6() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Href: "#"},
-							{Icon: "cal", Label: "Calendar", Href: "#"},
+							{Icon: "cal", Label: "Events", Href: "#"},
 							{Icon: "task", Label: "Tasks", Href: "#"},
 							{Icon: "note", Label: "Notes", Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -2775,7 +2917,7 @@ func Notes7() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -3013,7 +3155,7 @@ func Notes8() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -3329,7 +3471,7 @@ func Notes9() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -3667,7 +3809,7 @@ func Notes10() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -3917,7 +4059,7 @@ func Notes35() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -4162,7 +4304,7 @@ func Notes11() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},

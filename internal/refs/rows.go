@@ -8,12 +8,13 @@ func rows(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-tickrow
+	rows("off", w.TickRow{Ticked: w.TickedOff, Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Общие с семьёй", Meta: "—", Hidden: true, Trail: w.Badge{Label: "ro"}}, "s-notes-30", "tc-tickrow"),
 	rows("group-all", w.TickRow{Form: w.TickRowGroup, Mark: w.Mark{Kind: w.MarkMulti}, Label: "sftpgo · vps", Meta: "1 of 1"}, "s-backup-2", "tc-tickrow"),
 	rows("off", w.TickRow{Ticked: w.TickedOff, Mark: w.Mark{Colour: "#A05A2C"}, Label: "Дни рождения", Href: "/app/calendar/nextcloud/dni-rozhdeniya", Hidden: true, Trail: w.Skel{Width: w.Skel16}}, "states-3", "tc-tickrow"),
 	rows("plain", w.TickRow{Kind: w.TickRowExternal, Mark: w.Mark{Colour: "#8C6239"}, Label: "Праздники РФ", Href: "/app/calendar/prazdniki-rf/feed", Meta: "3", Trail: w.Badge{Label: "ro"}}, "s-agenda-1", "tc-tickrow"),
 	rows("plain", w.TickRow{Ticked: w.TickedOff, Kind: w.TickRowExternal, Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Расписание лиги", Meta: "—", Hidden: true, Trail: w.Badge{Label: "ro"}}, "s-contacts-7", "tc-tickrow"),
 	rows("plain", w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Личный", Href: "/app/calendar/nextcloud/lichnyi", Meta: "5", Current: true}, "s-agenda-17", "tc-tickrow"),
-	rows("plain", w.TickRow{Ticked: w.TickedOff, Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Общие с семьёй", Meta: "—", Hidden: true, Trail: w.Badge{Label: "ro"}}, "s-notes-2", "tc-tickrow"),
+	rows("plain", w.TickRow{Ticked: w.TickedOff, Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Общие с семьёй", Href: "/app/notes/nextcloud/obshchie-s-semei", Meta: "—", Hidden: true, Trail: w.Badge{Label: "ro"}}, "s-notes-2", "tc-tickrow"),
 	rows("off-badge", w.TickRow{Ticked: w.TickedOff, Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Общие с семьёй", Href: "/app/notes/nextcloud/obshchie-s-semei", Meta: "2", Current: true, Hidden: true, Trail: w.Badge{Label: "ro"}}, "states-30", "tc-tickrow"),
 	rows("one-sends", w.TickRow{Send: w.Send{Form: "post-sources", Name: "src", Value: "nextcloud/lichnyj"}, Mark: w.Mark{Colour: "#4A6B52"}, Label: "Личный", Meta: "128"}, "components-43", "tc-tickrow"),
 	rows("all-sends", w.TickRow{Ticked: w.TickedPart, Send: w.Send{Form: "post-sources", Name: "src", Value: "all"}, Kind: w.TickRowAll, Mark: w.Mark{Kind: w.MarkMulti}, Label: "Combined calendar", Meta: "10"}, "components-43", "tc-tickrow"),
@@ -55,7 +56,7 @@ var _ = add(
 	rows("error", w.TickRow{Mark: w.Mark{Colour: "#9A9280"}, Label: "Общий", Href: "/app/calendar/baikal/obshchii", Error: true}, "phone-2", "tc-tickrow"),
 
 	// tc-tree
-	rows("scrolls", w.Tree{Rows: []w.TreeRow{
+	rows("neighbours", w.Tree{Rows: []w.TreeRow{
 		{Icon: "note", Label: "Заметка со встречи"},
 		{Icon: "note", Label: "Что почитать про CRDT"},
 		{Icon: "note", Label: "Ремонт: что осталось"},
@@ -71,7 +72,7 @@ var _ = add(
 		{Icon: "note", Label: "Что взять на дачу"},
 		{Icon: "note", Label: "Мысли о переезде"},
 		{Icon: "note", Label: "Пароли Wi-Fi у родителей"},
-		{Icon: "note", Label: "Список к отпуску"}}, On: 1, Variant: w.TreePadded, Scrolls: true}, "s-notes-2", "tc-tree"),
+		{Icon: "note", Label: "Список к отпуску"}}, On: 1, Variant: w.TreePadded, Scrolls: true}, "s-publish-4", "tc-tree"),
 	rows("mail", w.Tree{Rows: []w.TreeRow{
 		{Icon: "server", Label: "nextcloud"},
 		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Личный", Indent: w.TreeLevel22, Send: w.Send{Name: "into", Value: "nextcloud/lichnyj", One: true}},
@@ -291,11 +292,11 @@ var _ = add(
 	rows("plain", w.FaceRow{Mark: w.Mark{Colour: "#4A6B52"}, Avatar: w.Avatar{Initials: "АК"}, Title: []w.Inline{w.Text("Анна Ковалёва")}, Subtitle: "+7 912 445-10-88", Detail: "a.kovaleva@example.org", Caption: "Издательство «Слово»", Single: true}, "s-io-1", "tc-row"),
 	rows("plain", w.FaceRow{Mark: w.Mark{Colour: "#4A6B52"}, Avatar: w.Avatar{Initials: "АС"}, Title: []w.Inline{w.Text("Алексей Смирнов")}, Subtitle: "+7 916 200-71-15", Detail: "—", Caption: "—", Source: "nextcloud · Контакты"}, "s-contacts-1", "tc-row"),
 	rows("strong", w.FaceRow{Mark: w.Mark{Colour: "#4A6B52"}, Avatar: w.Avatar{Initials: "АК"}, Title: []w.Inline{w.Text("Анна Ковалёва")}, Strong: true, Subtitle: "+7 912 445-10-88", Detail: "a.kovaleva@example.org", Caption: "Издательство «Слово»", Source: "nextcloud · Личный"}, "components-12", "tc-row"),
-	rows("plain", w.LinkedRow{Mark: w.Mark{Colour: "#4A6B52"}, Icon: "cal", Title: "Синк-ап по релизу", Detail: "10 Aug · attendee · accepted", Href: "/app/calendar/nextcloud/lichnyj/aa01"}, "s-contacts-6", "tc-row"),
 	rows("on", w.FaceRow{Mark: w.Mark{Colour: "#4A6B52"}, Avatar: w.Avatar{Initials: "АК"}, Title: []w.Inline{w.Text("Анна Ковалёва ")}, Strong: true, TitleBadge: &w.Badge{Label: "linked ×3", Tone: w.BadgeLinked}, Subtitle: "+7 912 445-10-88", Detail: "a.kovaleva@example.org", Caption: "Издательство «Слово»", Source: "3 sources", SourceHint: "nextcloud · Контакты, radicale · vps · Команда, nextcloud · Архив", On: true}, "s-contacts-1", "tc-row"),
 	rows("mail", w.FindRow{Mark: w.Mark{Colour: "#A05A2C"}, Date: "24 Sep", Title: []w.Inline{w.Strong("Смет"), w.Text("а по второму этапу")}, Detail: []w.Inline{w.Text("from Пётр Смирнов")}, What: "letter", Source: "home · Inbox"}, "s-mailbox-14", "tc-row"),
 	rows("mail", w.FindRow{Mark: w.Mark{Colour: "#A05A2C"}, Date: "12 Aug", Title: []w.Inline{w.Text("Re: "), w.Strong("Смет"), w.Text("а подрядчика")}, Detail: []w.Inline{w.Text("to Пётр Смирнов")}, What: "letter", Source: "home · Sent"}, "s-mailbox-14", "tc-row"),
 	rows("plain", w.FindRow{Mark: w.Mark{Colour: "#4A6B52"}, Date: "10 Aug", Title: []w.Inline{w.Text("Синк-ап по релизу")}, Detail: []w.Inline{w.Text("attendee · accepted")}, What: "event", Source: "nextcloud · Личный"}, "s-contacts-7", "tc-row"),
+	rows("find", w.LinkedRow{Mark: w.Mark{Colour: "#4A6B52"}, Icon: "cal", Title: "Синк-ап по релизу", Detail: "10 Aug · attendee · accepted", Href: "/app/calendar/nextcloud/lichnyj/aa01"}, "s-contacts-16", "tc-row"),
 	rows("inset", w.FaceRow{Mark: w.Mark{Colour: "#4A6B52"}, Avatar: w.Avatar{Photo: true}, Title: []w.Inline{w.Text("Лебедева Вера")}, Subtitle: "+7 905 331-09-42", Detail: "v.lebedeva@example.org", Caption: "Библиотека №4", Source: "nextcloud · Контакты", Inset: true}, "s-dup-1", "tc-row"),
 	rows("caption", w.TimeRow{Mark: w.Mark{Colour: "#3F6E8C"}, Time: "all day", Title: []w.Inline{w.Text("Дежурство: первая линия")}, Detail: "—", Badges: []w.Badge{{Label: "repeats weekly"}}, Source: "nextcloud · Работа"}, "s-agenda-1", "tc-row"),
 	rows("plain", w.ExcerptRow{Mark: w.Mark{Colour: "#4A6B52"}, Title: []w.Inline{w.Text("Заметка со встречи 10.08")}, Excerpt: "Договорились заморозить ветку в среду.", Date: "10 Aug", Single: true, Href: "/p/61d4c7?uid=n1"}, "s-publish-29", "tc-row"),

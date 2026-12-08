@@ -24,7 +24,7 @@ func Mailbox1() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -78,6 +78,7 @@ func Mailbox1() Screen {
 				},
 				w.RailFoot{
 					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New folder"},
 						w.Button{Icon: "mail", Title: "Connect a mailbox"},
 						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
 					},
@@ -249,7 +250,7 @@ func Mailbox33() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -303,6 +304,7 @@ func Mailbox33() Screen {
 				},
 				w.RailFoot{
 					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New folder"},
 						w.Button{Icon: "mail", Title: "Connect a mailbox"},
 						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
 					},
@@ -441,11 +443,11 @@ func Mailbox2() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
-						{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "mail", Label: "Mail", Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
 					On: 6,
@@ -454,6 +456,7 @@ func Mailbox2() Screen {
 					w.Rubric{Text: "Mailboxes"}}, Note: "No mailbox connected yet"},
 				w.RailFoot{
 					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New folder"},
 						w.Button{Icon: "mail", Title: "Connect a mailbox"},
 						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
 					},
@@ -499,7 +502,7 @@ func Mailbox3() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -553,6 +556,7 @@ func Mailbox3() Screen {
 				},
 				w.RailFoot{
 					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New folder"},
 						w.Button{Icon: "mail", Title: "Connect a mailbox"},
 						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
 					},
@@ -724,7 +728,7 @@ func Mailbox6() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -778,6 +782,7 @@ func Mailbox6() Screen {
 				},
 				w.RailFoot{
 					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New folder"},
 						w.Button{Icon: "mail", Title: "Connect a mailbox"},
 						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
 					},
@@ -790,9 +795,27 @@ func Mailbox6() Screen {
 						Back: &w.Button{Label: "Inbox", Icon: "back", Href: "/app/mail/home/inbox#l48213"},
 						Meta: &w.HeadSub{
 							Parts: []w.HeadSubPart{
-								w.Mark{Colour: "#A05A2C", Size: w.MarkH12},
+								w.Mark{Colour: "#A05A2C", Size: w.MarkH11},
 								w.Text("home · Inbox · "),
 								w.Mono{Text: "2026-09-24 10:12"},
+								w.Text(" · "),
+								w.Drop{
+									Trigger: w.Button{Label: "2 of 12", Menu: true, Small: true, Title: "Neighbours"},
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{Label: "Вёрстка сборника: правки и встреча в четверг", On: true, Href: "#"},
+											w.MenuItem{Label: "Смета по второму этапу", Href: "#"},
+											w.MenuItem{Label: "Сентябрьская рассылка: сорок новинок осени", Href: "#"},
+											w.MenuItem{Label: "Re: Миграция на копии базы", Href: "#"},
+											w.MenuItem{Label: "Your storage is almost full", Href: "#"},
+											w.MenuItem{Label: "Скриншоты к релизу", Href: "#"},
+											w.MenuItem{Label: "Дача: ключи и счётчики", Href: "#"},
+											w.MenuItem{Label: "Выписка за август", Href: "#"},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnder,
+									},
+								},
 							},
 						},
 						Acts: &w.Acts{
@@ -801,8 +824,21 @@ func Mailbox6() Screen {
 								w.Button{Label: "Reply all", Icon: "replyall"},
 								w.Button{Label: "Forward", Icon: "forward"},
 								w.Button{Label: "Archive", Icon: "archive", Title: "Archive"},
-								w.Button{Icon: "trash", Title: "Move to Trash"},
-								w.Button{Icon: "dots", Title: "More"},
+								w.Drop{
+									Trigger: w.Button{Icon: "dots", Title: "More"},
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{
+												Icon:   "download",
+												Detail: &w.Mono{Text: ".eml", Variant: w.Mono11},
+												Label:  "Download",
+												Href:   "/app/mail/home/inbox/48213/eml",
+											},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnderEnd,
+									},
+								},
 								w.Button{Icon: "up", Title: "Newer letter", Href: "/app/mail/home/inbox/48214"},
 								w.Button{Icon: "down", Title: "Older letter", Href: "/app/mail/home/inbox/48190"},
 							},
@@ -862,44 +898,15 @@ func Mailbox6() Screen {
 											},
 										},
 									},
-									w.DocAttached{
-										Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Num{Value: 3}}, Variant: w.RubricBelow},
-										Items: []w.DocAttachment{
-											{
-												Icon: "cal",
-												Name: "Встреча в издательстве · 2026-09-26 11:00",
-												Size: w.Mono{Text: ".ics · 2 KB", Variant: w.MonoDusty11},
-												Acts: []w.Button{
-													w.Button{Label: "Add to calendar", Icon: "cal", Small: true},
-													w.Button{Icon: "download", Small: true, Title: "Download"},
-												},
-											},
-											{
-												Icon: "con",
-												Name: "Пётр Смирнов",
-												Size: w.Mono{Text: ".vcf · 3 KB", Variant: w.MonoDusty11},
-												Acts: []w.Button{
-													w.Button{Label: "Add to address book", Icon: "con", Small: true},
-													w.Button{Icon: "download", Small: true, Title: "Download"},
-												},
-											},
-											{
-												Icon: "doc",
-												Name: "правки-сборник-v3.pdf",
-												Size: w.Mono{Text: "2.4 MB", Variant: w.MonoDusty11},
-												Acts: []w.Button{
-													w.Button{Label: "Save to files", Icon: "file", Small: true},
-													w.Button{Icon: "download", Small: true, Title: "Download"},
-												},
-											},
-										},
-									},
 								},
 							},
 							w.Docmeta{
 								Sections: []w.DocmetaSec{
 									{
-										Title: w.Rubric{Text: "Sender"},
+										Title: w.Rubric{
+											Text:  "Sender",
+											Items: []w.RubricPart{w.Button{Label: "Open the Timeline", Icon: "all", Small: true}},
+										},
 										Items: []w.DocmetaPart{
 											w.DocRefs{
 												Items: []w.DocRef{
@@ -909,16 +916,47 @@ func Mailbox6() Screen {
 														Href: "#",
 														What: w.Dim{Parts: []w.Inline{w.Text("· nextcloud · Контакты")}},
 													},
-													{Name: "Timeline", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· everything with her")}}},
 												},
 											},
 										},
 									},
 									{
-										Title: w.Rubric{Text: "Shown as"},
+										Title: w.Rubric{Text: "Shown as", Items: []w.RubricPart{w.Button{Label: "Show original", Icon: "eye", Small: true}}},
+										Items: []w.DocmetaPart{w.SecHint{Text: "The letter's text part · it also has HTML"}},
+									},
+									{
+										Title: w.Rubric{
+											Text:  "Attachments",
+											Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}},
+										},
 										Items: []w.DocmetaPart{
-											w.SecHint{Text: "The letter's text part · it also has HTML"},
-											w.SecActs{Items: []w.Button{w.Button{Label: "Show original", Small: true}}},
+											w.DocAttach{
+												Name: "Встреча в издательстве · 2026-09-26 11:00",
+												Size: w.Dim{Parts: []w.Inline{w.Text("· .ics · 2 KB")}},
+												Acts: []w.Button{
+													w.Button{Label: "Add to calendar", Icon: "cal", Small: true},
+													w.Button{Icon: "download", Small: true, Title: "Download"},
+												},
+												Href: "#",
+											},
+											w.DocAttach{
+												Name: "Пётр Смирнов",
+												Size: w.Dim{Parts: []w.Inline{w.Text("· .vcf · 3 KB")}},
+												Acts: []w.Button{
+													w.Button{Label: "Add to address book", Icon: "con", Small: true},
+													w.Button{Icon: "download", Small: true, Title: "Download"},
+												},
+												Href: "#",
+											},
+											w.DocAttach{
+												Name: "правки-сборник-v3.pdf",
+												Size: w.Dim{Parts: []w.Inline{w.Text("· 2.4 MB")}},
+												Acts: []w.Button{
+													w.Button{Label: "Save to files", Icon: "file", Small: true},
+													w.Button{Icon: "download", Small: true, Title: "Download"},
+												},
+												Href: "#",
+											},
 										},
 									},
 									{
@@ -926,6 +964,7 @@ func Mailbox6() Screen {
 										Items: []w.DocmetaPart{w.Diag{Text: "UID     48213\nFolder  INBOX\nSize    2.6 MB\nRead    2 min ago"}},
 									},
 								},
+								Danger: &w.Danger{Button: w.Button{Label: "Delete letter", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd},
 							},
 						},
 					},
@@ -956,7 +995,7 @@ func Mailbox9() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -1010,6 +1049,7 @@ func Mailbox9() Screen {
 					},
 					w.RailFoot{
 						Items: []w.RailFootPart{
+							w.Button{Icon: "plus", Title: "New folder"},
 							w.Button{Icon: "mail", Title: "Connect a mailbox"},
 							w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
 						},
@@ -1022,9 +1062,27 @@ func Mailbox9() Screen {
 							Back: &w.Button{Label: "Inbox", Icon: "back", Href: "/app/mail/home/inbox#l48213"},
 							Meta: &w.HeadSub{
 								Parts: []w.HeadSubPart{
-									w.Mark{Colour: "#A05A2C", Size: w.MarkH12},
+									w.Mark{Colour: "#A05A2C", Size: w.MarkH11},
 									w.Text("home · Inbox · "),
 									w.Mono{Text: "2026-09-24 10:12"},
+									w.Text(" · "),
+									w.Drop{
+										Trigger: w.Button{Label: "2 of 12", Menu: true, Small: true, Title: "Neighbours"},
+										Menu: w.Menu{
+											Items: []w.MenuPart{
+												w.MenuItem{Label: "Вёрстка сборника: правки и встреча в четверг", On: true, Href: "#"},
+												w.MenuItem{Label: "Смета по второму этапу", Href: "#"},
+												w.MenuItem{Label: "Сентябрьская рассылка: сорок новинок осени", Href: "#"},
+												w.MenuItem{Label: "Re: Миграция на копии базы", Href: "#"},
+												w.MenuItem{Label: "Your storage is almost full", Href: "#"},
+												w.MenuItem{Label: "Скриншоты к релизу", Href: "#"},
+												w.MenuItem{Label: "Дача: ключи и счётчики", Href: "#"},
+												w.MenuItem{Label: "Выписка за август", Href: "#"},
+											},
+											Width: w.MenuWidth212,
+											Pop:   w.MenuUnder,
+										},
+									},
 								},
 							},
 							Acts: &w.Acts{
@@ -1033,8 +1091,21 @@ func Mailbox9() Screen {
 									w.Button{Label: "Reply all", Icon: "replyall"},
 									w.Button{Label: "Forward", Icon: "forward"},
 									w.Button{Label: "Archive", Icon: "archive", Title: "Archive"},
-									w.Button{Icon: "trash", Title: "Move to Trash"},
-									w.Button{Icon: "dots", Title: "More"},
+									w.Drop{
+										Trigger: w.Button{Icon: "dots", Title: "More"},
+										Menu: w.Menu{
+											Items: []w.MenuPart{
+												w.MenuItem{
+													Icon:   "download",
+													Detail: &w.Mono{Text: ".eml", Variant: w.Mono11},
+													Label:  "Download",
+													Href:   "/app/mail/home/inbox/48213/eml",
+												},
+											},
+											Width: w.MenuWidth212,
+											Pop:   w.MenuUnderEnd,
+										},
+									},
 									w.Button{Icon: "up", Title: "Newer letter", Href: "/app/mail/home/inbox/48214"},
 									w.Button{Icon: "down", Title: "Older letter", Href: "/app/mail/home/inbox/48190"},
 								},
@@ -1094,44 +1165,15 @@ func Mailbox9() Screen {
 												},
 											},
 										},
-										w.DocAttached{
-											Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Num{Value: 3}}, Variant: w.RubricBelow},
-											Items: []w.DocAttachment{
-												{
-													Icon: "cal",
-													Name: "Встреча в издательстве · 2026-09-26 11:00",
-													Size: w.Mono{Text: ".ics · 2 KB", Variant: w.MonoDusty11},
-													Acts: []w.Button{
-														w.Button{Label: "Add to calendar", Icon: "cal", Small: true},
-														w.Button{Icon: "download", Small: true, Title: "Download"},
-													},
-												},
-												{
-													Icon: "con",
-													Name: "Пётр Смирнов",
-													Size: w.Mono{Text: ".vcf · 3 KB", Variant: w.MonoDusty11},
-													Acts: []w.Button{
-														w.Button{Label: "Add to address book", Icon: "con", Small: true},
-														w.Button{Icon: "download", Small: true, Title: "Download"},
-													},
-												},
-												{
-													Icon: "doc",
-													Name: "правки-сборник-v3.pdf",
-													Size: w.Mono{Text: "2.4 MB", Variant: w.MonoDusty11},
-													Acts: []w.Button{
-														w.Button{Label: "Save to files", Icon: "file", Small: true},
-														w.Button{Icon: "download", Small: true, Title: "Download"},
-													},
-												},
-											},
-										},
 									},
 								},
 								w.Docmeta{
 									Sections: []w.DocmetaSec{
 										{
-											Title: w.Rubric{Text: "Sender"},
+											Title: w.Rubric{
+												Text:  "Sender",
+												Items: []w.RubricPart{w.Button{Label: "Open the Timeline", Icon: "all", Small: true}},
+											},
 											Items: []w.DocmetaPart{
 												w.DocRefs{
 													Items: []w.DocRef{
@@ -1141,16 +1183,47 @@ func Mailbox9() Screen {
 															Href: "#",
 															What: w.Dim{Parts: []w.Inline{w.Text("· nextcloud · Контакты")}},
 														},
-														{Name: "Timeline", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· everything with her")}}},
 													},
 												},
 											},
 										},
 										{
-											Title: w.Rubric{Text: "Shown as"},
+											Title: w.Rubric{Text: "Shown as", Items: []w.RubricPart{w.Button{Label: "Show original", Icon: "eye", Small: true}}},
+											Items: []w.DocmetaPart{w.SecHint{Text: "The letter's text part · it also has HTML"}},
+										},
+										{
+											Title: w.Rubric{
+												Text:  "Attachments",
+												Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}},
+											},
 											Items: []w.DocmetaPart{
-												w.SecHint{Text: "The letter's text part · it also has HTML"},
-												w.SecActs{Items: []w.Button{w.Button{Label: "Show original", Small: true}}},
+												w.DocAttach{
+													Name: "Встреча в издательстве · 2026-09-26 11:00",
+													Size: w.Dim{Parts: []w.Inline{w.Text("· .ics · 2 KB")}},
+													Acts: []w.Button{
+														w.Button{Label: "Add to calendar", Icon: "cal", Small: true},
+														w.Button{Icon: "download", Small: true, Title: "Download"},
+													},
+													Href: "#",
+												},
+												w.DocAttach{
+													Name: "Пётр Смирнов",
+													Size: w.Dim{Parts: []w.Inline{w.Text("· .vcf · 3 KB")}},
+													Acts: []w.Button{
+														w.Button{Label: "Add to address book", Icon: "con", Small: true},
+														w.Button{Icon: "download", Small: true, Title: "Download"},
+													},
+													Href: "#",
+												},
+												w.DocAttach{
+													Name: "правки-сборник-v3.pdf",
+													Size: w.Dim{Parts: []w.Inline{w.Text("· 2.4 MB")}},
+													Acts: []w.Button{
+														w.Button{Label: "Save to files", Icon: "file", Small: true},
+														w.Button{Icon: "download", Small: true, Title: "Download"},
+													},
+													Href: "#",
+												},
 											},
 										},
 										{
@@ -1158,6 +1231,7 @@ func Mailbox9() Screen {
 											Items: []w.DocmetaPart{w.Diag{Text: "UID     48213\nFolder  INBOX\nSize    2.6 MB\nRead    2 min ago"}},
 										},
 									},
+									Danger: &w.Danger{Button: w.Button{Label: "Delete letter", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd},
 								},
 							},
 						},
@@ -1260,7 +1334,7 @@ func Mailbox12() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -1314,6 +1388,7 @@ func Mailbox12() Screen {
 				},
 				w.RailFoot{
 					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New folder"},
 						w.Button{Icon: "mail", Title: "Connect a mailbox"},
 						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
 					},
@@ -1326,9 +1401,27 @@ func Mailbox12() Screen {
 						Back: &w.Button{Label: "Inbox", Icon: "back", Href: "/app/mail/home/inbox#l48190"},
 						Meta: &w.HeadSub{
 							Parts: []w.HeadSubPart{
-								w.Mark{Colour: "#A05A2C", Size: w.MarkH12},
+								w.Mark{Colour: "#A05A2C", Size: w.MarkH11},
 								w.Text("home · Inbox · "),
 								w.Mono{Text: "2026-09-23 19:30"},
+								w.Text(" · "),
+								w.Drop{
+									Trigger: w.Button{Label: "2 of 12", Menu: true, Small: true, Title: "Neighbours"},
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{Label: "Вёрстка сборника: правки и встреча в четверг", On: true, Href: "#"},
+											w.MenuItem{Label: "Смета по второму этапу", Href: "#"},
+											w.MenuItem{Label: "Сентябрьская рассылка: сорок новинок осени", Href: "#"},
+											w.MenuItem{Label: "Re: Миграция на копии базы", Href: "#"},
+											w.MenuItem{Label: "Your storage is almost full", Href: "#"},
+											w.MenuItem{Label: "Скриншоты к релизу", Href: "#"},
+											w.MenuItem{Label: "Дача: ключи и счётчики", Href: "#"},
+											w.MenuItem{Label: "Выписка за август", Href: "#"},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnder,
+									},
+								},
 							},
 						},
 						Acts: &w.Acts{
@@ -1336,8 +1429,21 @@ func Mailbox12() Screen {
 								w.Button{Label: "Reply", Icon: "reply", Kind: w.ButtonPrimary},
 								w.Button{Label: "Forward", Icon: "forward"},
 								w.Button{Label: "Archive", Icon: "archive", Title: "Archive"},
-								w.Button{Icon: "trash", Title: "Move to Trash"},
-								w.Button{Icon: "dots", Title: "More"},
+								w.Drop{
+									Trigger: w.Button{Icon: "dots", Title: "More"},
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{
+												Icon:   "download",
+												Detail: &w.Mono{Text: ".eml", Variant: w.Mono11},
+												Label:  "Download",
+												Href:   "/app/mail/home/inbox/48213/eml",
+											},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnderEnd,
+									},
+								},
 							},
 						},
 						Pad: w.HeadRule,
@@ -1414,7 +1520,7 @@ func Mailbox14() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -1597,7 +1703,7 @@ func Mailbox15() Screen {
 					w.Nav{
 						Items: []w.NavItem{
 							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-							{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
@@ -1651,6 +1757,7 @@ func Mailbox15() Screen {
 					},
 					w.RailFoot{
 						Items: []w.RailFootPart{
+							w.Button{Icon: "plus", Title: "New folder"},
 							w.Button{Icon: "mail", Title: "Connect a mailbox"},
 							w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
 						},
@@ -1663,9 +1770,27 @@ func Mailbox15() Screen {
 							Back: &w.Button{Label: "Inbox", Icon: "back", Href: "/app/mail/home/inbox#l48213"},
 							Meta: &w.HeadSub{
 								Parts: []w.HeadSubPart{
-									w.Mark{Colour: "#A05A2C", Size: w.MarkH12},
+									w.Mark{Colour: "#A05A2C", Size: w.MarkH11},
 									w.Text("home · Inbox · "),
 									w.Mono{Text: "2026-09-24 10:12"},
+									w.Text(" · "),
+									w.Drop{
+										Trigger: w.Button{Label: "2 of 12", Menu: true, Small: true, Title: "Neighbours"},
+										Menu: w.Menu{
+											Items: []w.MenuPart{
+												w.MenuItem{Label: "Вёрстка сборника: правки и встреча в четверг", On: true, Href: "#"},
+												w.MenuItem{Label: "Смета по второму этапу", Href: "#"},
+												w.MenuItem{Label: "Сентябрьская рассылка: сорок новинок осени", Href: "#"},
+												w.MenuItem{Label: "Re: Миграция на копии базы", Href: "#"},
+												w.MenuItem{Label: "Your storage is almost full", Href: "#"},
+												w.MenuItem{Label: "Скриншоты к релизу", Href: "#"},
+												w.MenuItem{Label: "Дача: ключи и счётчики", Href: "#"},
+												w.MenuItem{Label: "Выписка за август", Href: "#"},
+											},
+											Width: w.MenuWidth212,
+											Pop:   w.MenuUnder,
+										},
+									},
 								},
 							},
 							Acts: &w.Acts{
@@ -1674,8 +1799,21 @@ func Mailbox15() Screen {
 									w.Button{Label: "Reply all", Icon: "replyall"},
 									w.Button{Label: "Forward", Icon: "forward"},
 									w.Button{Label: "Archive", Icon: "archive", Title: "Archive"},
-									w.Button{Icon: "trash", Title: "Move to Trash"},
-									w.Button{Icon: "dots", Title: "More"},
+									w.Drop{
+										Trigger: w.Button{Icon: "dots", Title: "More"},
+										Menu: w.Menu{
+											Items: []w.MenuPart{
+												w.MenuItem{
+													Icon:   "download",
+													Detail: &w.Mono{Text: ".eml", Variant: w.Mono11},
+													Label:  "Download",
+													Href:   "/app/mail/home/inbox/48213/eml",
+												},
+											},
+											Width: w.MenuWidth212,
+											Pop:   w.MenuUnderEnd,
+										},
+									},
 									w.Button{Icon: "up", Title: "Newer letter", Href: "/app/mail/home/inbox/48214"},
 									w.Button{Icon: "down", Title: "Older letter", Href: "/app/mail/home/inbox/48190"},
 								},
@@ -1735,44 +1873,15 @@ func Mailbox15() Screen {
 												},
 											},
 										},
-										w.DocAttached{
-											Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Num{Value: 3}}, Variant: w.RubricBelow},
-											Items: []w.DocAttachment{
-												{
-													Icon: "cal",
-													Name: "Встреча в издательстве · 2026-09-26 11:00",
-													Size: w.Mono{Text: ".ics · 2 KB", Variant: w.MonoDusty11},
-													Acts: []w.Button{
-														w.Button{Label: "Add to calendar", Icon: "cal", Small: true},
-														w.Button{Icon: "download", Small: true, Title: "Download"},
-													},
-												},
-												{
-													Icon: "con",
-													Name: "Пётр Смирнов",
-													Size: w.Mono{Text: ".vcf · 3 KB", Variant: w.MonoDusty11},
-													Acts: []w.Button{
-														w.Button{Label: "Add to address book", Icon: "con", Small: true},
-														w.Button{Icon: "download", Small: true, Title: "Download"},
-													},
-												},
-												{
-													Icon: "doc",
-													Name: "правки-сборник-v3.pdf",
-													Size: w.Mono{Text: "2.4 MB", Variant: w.MonoDusty11},
-													Acts: []w.Button{
-														w.Button{Label: "Save to files", Icon: "file", Small: true},
-														w.Button{Icon: "download", Small: true, Title: "Download"},
-													},
-												},
-											},
-										},
 									},
 								},
 								w.Docmeta{
 									Sections: []w.DocmetaSec{
 										{
-											Title: w.Rubric{Text: "Sender"},
+											Title: w.Rubric{
+												Text:  "Sender",
+												Items: []w.RubricPart{w.Button{Label: "Open the Timeline", Icon: "all", Small: true}},
+											},
 											Items: []w.DocmetaPart{
 												w.DocRefs{
 													Items: []w.DocRef{
@@ -1782,16 +1891,47 @@ func Mailbox15() Screen {
 															Href: "#",
 															What: w.Dim{Parts: []w.Inline{w.Text("· nextcloud · Контакты")}},
 														},
-														{Name: "Timeline", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· everything with her")}}},
 													},
 												},
 											},
 										},
 										{
-											Title: w.Rubric{Text: "Shown as"},
+											Title: w.Rubric{Text: "Shown as", Items: []w.RubricPart{w.Button{Label: "Show original", Icon: "eye", Small: true}}},
+											Items: []w.DocmetaPart{w.SecHint{Text: "The letter's text part · it also has HTML"}},
+										},
+										{
+											Title: w.Rubric{
+												Text:  "Attachments",
+												Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}},
+											},
 											Items: []w.DocmetaPart{
-												w.SecHint{Text: "The letter's text part · it also has HTML"},
-												w.SecActs{Items: []w.Button{w.Button{Label: "Show original", Small: true}}},
+												w.DocAttach{
+													Name: "Встреча в издательстве · 2026-09-26 11:00",
+													Size: w.Dim{Parts: []w.Inline{w.Text("· .ics · 2 KB")}},
+													Acts: []w.Button{
+														w.Button{Label: "Add to calendar", Icon: "cal", Small: true},
+														w.Button{Icon: "download", Small: true, Title: "Download"},
+													},
+													Href: "#",
+												},
+												w.DocAttach{
+													Name: "Пётр Смирнов",
+													Size: w.Dim{Parts: []w.Inline{w.Text("· .vcf · 3 KB")}},
+													Acts: []w.Button{
+														w.Button{Label: "Add to address book", Icon: "con", Small: true},
+														w.Button{Icon: "download", Small: true, Title: "Download"},
+													},
+													Href: "#",
+												},
+												w.DocAttach{
+													Name: "правки-сборник-v3.pdf",
+													Size: w.Dim{Parts: []w.Inline{w.Text("· 2.4 MB")}},
+													Acts: []w.Button{
+														w.Button{Label: "Save to files", Icon: "file", Small: true},
+														w.Button{Icon: "download", Small: true, Title: "Download"},
+													},
+													Href: "#",
+												},
 											},
 										},
 										{
@@ -1799,6 +1939,7 @@ func Mailbox15() Screen {
 											Items: []w.DocmetaPart{w.Diag{Text: "UID     48213\nFolder  INBOX\nSize    2.6 MB\nRead    2 min ago"}},
 										},
 									},
+									Danger: &w.Danger{Button: w.Button{Label: "Delete letter", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd},
 								},
 							},
 						},
@@ -1930,7 +2071,7 @@ func Mailbox15() Screen {
 															w.MenuItem{Icon: "con", Label: "Contact", To: "/app/mail/send?op=attach&what=contact"},
 															w.MenuItem{Icon: "con", Label: "Address book", To: "/app/mail/send?op=attach&what=book"},
 															w.MenuItem{Icon: "cal", Label: "Event", To: "/app/mail/send?op=attach&what=event"},
-															w.MenuItem{Icon: "cal", Label: "Calendar", To: "/app/mail/send?op=attach&what=calendar"},
+															w.MenuItem{Icon: "cal", Label: "Events", To: "/app/mail/send?op=attach&what=calendar"},
 															w.MenuItem{Icon: "task", Label: "Task", To: "/app/mail/send?op=attach&what=task"},
 															w.MenuItem{Icon: "note", Label: "Note", To: "/app/mail/send?op=attach&what=note"},
 															w.MenuSep{},
@@ -2011,7 +2152,7 @@ func Mailbox21() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},

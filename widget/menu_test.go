@@ -50,3 +50,22 @@ func TestMenuToOf(t *testing.T) {
 		t.Errorf("an item without Form names a form:\n%s", m)
 	}
 }
+
+// TestDropDisabledTrigger: a disabled trigger stays a button and opens
+// nothing (Carrel's task 312, Д-10) — the browser ignores disabled on a
+// summary; an enabled one becomes the summary of its details.
+func TestDropDisabledTrigger(t *testing.T) {
+	off := Drop{Trigger: Button{Icon: "dots", Title: "More", State: ButtonDisabled},
+		Menu: Menu{Items: []MenuPart{MenuItem{Label: "Download"}}}}.Render()
+	if strings.Contains(off, "<summary") {
+		t.Errorf("a disabled trigger became a summary:\n%s", off)
+	}
+	if !strings.Contains(off, "<button") || !strings.Contains(off, " disabled>") {
+		t.Errorf("the disabled trigger is not a disabled button:\n%s", off)
+	}
+	on := Drop{Trigger: Button{Icon: "dots", Title: "More"},
+		Menu: Menu{Items: []MenuPart{MenuItem{Label: "Download"}}}}.Render()
+	if !strings.Contains(on, "<summary") {
+		t.Errorf("an enabled trigger did not become a summary:\n%s", on)
+	}
+}

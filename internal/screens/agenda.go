@@ -24,7 +24,7 @@ func Agenda1() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -417,6 +417,7 @@ func Agenda1() Screen {
 							w.Rubric{
 								Text: "Attachments",
 								Items: []w.RubricPart{
+									w.Badge{Label: "0"},
 									w.Drop{
 										Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
 										Menu: w.Menu{
@@ -457,7 +458,7 @@ func Agenda1() Screen {
 					},
 					w.Sec{
 						Items: []w.SecPart{
-							w.Rubric{Text: "Related"},
+							w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "0"}}},
 							w.SecList{
 								Items: [][]w.SecItemPart{
 									[]w.SecItemPart{
@@ -1316,7 +1317,7 @@ func Agenda17() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -1591,7 +1592,7 @@ func Agenda31() Screen {
 				w.Nav{
 					Items: []w.NavItem{
 						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
-						{Icon: "cal", Label: "Calendar", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
@@ -1824,27 +1825,128 @@ func Agenda2() Screen {
 		},
 		Body: w.ShellBody{
 			Rail: []w.RailPart{
-				w.Nav{Items: []w.NavItem{
-					{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}},
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On: 2,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.TickRow{
+							Kind:  w.TickRowAll,
+							Mark:  w.Mark{Kind: w.MarkMulti},
+							Label: "Combined calendar",
+							Href:  "/app/calendar",
+							Meta:  "10",
+						},
+					},
+				},
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.Rubric{Text: "nextcloud"},
-						w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Личный", Meta: "5", Current: true},
-						w.TickRow{Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Работа", Meta: "2"},
-						w.TickRow{Ticked: w.TickedOff, Mark: w.Mark{Colour: "#A05A2C"}, Label: "Дни рождения", Meta: "—", Hidden: true},
+						w.TickRow{
+							Mark:    w.Mark{Colour: "#4A6B52"},
+							Label:   "Личный",
+							Href:    "/app/calendar/nextcloud/lichnyi",
+							Meta:    "5",
+							Current: true,
+						},
+						w.TickRow{Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Работа", Href: "/app/calendar/nextcloud/rabota", Meta: "2"},
+						w.TickRow{
+							Ticked: w.TickedOff,
+							Mark:   w.Mark{Colour: "#A05A2C"},
+							Label:  "Дни рождения",
+							Href:   "/app/calendar/nextcloud/dni-rozhdeniya",
+							Meta:   "—",
+							Hidden: true,
+						},
 					},
 				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "radicale · vps"},
+						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Проекты", Href: "/app/calendar/radicale/proekty", Meta: "2"},
+						w.TickRow{
+							Mark:  w.Mark{Colour: "#8C6239"},
+							Label: "Дежурства",
+							Href:  "/app/calendar/radicale/dezhurstva",
+							Meta:  "1",
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "baikal"},
+						w.TickRow{Mark: w.Mark{Colour: "#9A9280"}, Label: "Общий", Href: "/app/calendar/baikal/obshchii", Error: true},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Subscriptions", Items: []w.RubricPart{w.Badge{Label: "external"}}},
+						w.TickRow{
+							Kind:  w.TickRowExternal,
+							Mark:  w.Mark{Colour: "#8C6239"},
+							Label: "Праздники РФ",
+							Href:  "/app/calendar/prazdniki-rf/feed",
+							Meta:  "3",
+							Trail: w.Badge{Label: "ro"},
+						},
+						w.TickRow{
+							Ticked: w.TickedOff,
+							Kind:   w.TickRowExternal,
+							Mark:   w.Mark{Colour: "#6B4E7A"},
+							Label:  "Расписание лиги",
+							Href:   "/app/calendar/raspisanie-ligi/feed",
+							Meta:   "—",
+							Hidden: true,
+							Trail:  w.Badge{Label: "ro"},
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Tags"}},
+					Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "релиз"}, w.Tag{Label: "работа"}},
+				},
 				w.RailFoot{
-					Items: []w.RailFootPart{w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}},
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New calendar"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
 					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
 				},
 			},
 			Main: w.Main{
 				Items: []w.MainPart{
 					w.Head{
-						Title: &w.HeadTitle{Text: "Синк-ап по релизу"},
-						Subs: []w.HeadSub{
-							w.HeadSub{Parts: []w.HeadSubPart{w.Mark{Colour: "#4A6B52", Size: w.MarkH11}, w.Text("nextcloud · Личный")}},
+						Back: &w.Button{Label: "Личный", Icon: "back", Href: "/app/calendar/nextcloud/lichnyi"},
+						Meta: &w.HeadSub{
+							Parts: []w.HeadSubPart{
+								w.Mark{Colour: "#4A6B52", Size: w.MarkH11},
+								w.Text("nextcloud · Личный · "),
+								w.Drop{
+									Trigger: w.Button{Label: "2 of 5", Menu: true, Small: true, Title: "Neighbours"},
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{Label: "Ретро спринта", Href: "#"},
+											w.MenuItem{Label: "Синк-ап по релизу", On: true, Href: "#"},
+											w.MenuItem{Label: "Забрать документы", Href: "#"},
+											w.MenuItem{Label: "Созвон с подрядчиком", Href: "#"},
+											w.MenuItem{Label: "Ревью архитектуры", Href: "#"},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnder,
+									},
+								},
+							},
 						},
 						Acts: &w.Acts{
 							Items: []w.ActsPart{
@@ -1854,162 +1956,156 @@ func Agenda2() Screen {
 								w.Button{Icon: "dots", Title: "More"},
 							},
 						},
+						Pad: w.HeadRule,
 					},
-					w.Fields{
-						Items: []w.FieldsItem{
-							{
-								Term: "When",
-								Value: []w.ValuePart{
-									w.Mono{Text: "10:00 – 11:00"},
-									w.Text(", Monday, 10 August "),
-									w.Badge{Label: "created 12:00 Asia/Yekaterinburg", Title: "Created in another time zone"},
-								},
-							},
-							{Term: "Repeats", Value: []w.ValuePart{w.Text("Weekly on Mon "), w.Badge{Label: "until 28 December"}}},
-							{Term: "Reminders", Value: []w.ValuePart{w.Text("10 minutes before · 2 days before")}},
-							{
-								Term:  "Where",
-								Value: []w.ValuePart{w.Text("Переговорная 2 "), w.Badge{Label: "linked", Tone: w.BadgeLinked}},
-							},
-							{Term: "Status", Value: []w.ValuePart{w.Text("Confirmed")}},
-							{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "релиз"}, w.Text(" "), w.Tag{Label: "работа"}}},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{Text: "Description"},
-							w.Prose{
-								Parts: []w.Inline{w.Text("Обсудить оставшиеся блокеры, дату заморозки и кто пишет письмо пользователям.")},
-							},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{Text: "Attendees", Items: []w.RubricPart{w.Mono{Text: "4", Variant: w.MonoTight}}},
-							w.SecList{
-								Items: [][]w.SecItemPart{
-									[]w.SecItemPart{
-										w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline},
-										w.Text(" "),
-										w.Link{Text: "Михаил Енученко", Href: "#"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("· organiser")}},
-									},
-									[]w.SecItemPart{
-										w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline},
-										w.Text(" "),
-										w.Link{Text: "Анна Ковалёва", Href: "#"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("· accepted")}},
-									},
-									[]w.SecItemPart{
-										w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline},
-										w.Text(" "),
-										w.Link{Text: "Артём Белов", Href: "#"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("· tentative")}},
-									},
-									[]w.SecItemPart{w.Mono{Text: "v@example.org"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· no reply")}}},
-								},
-								Columns: true,
-							},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{
-								Text: "Attachments",
-								Items: []w.RubricPart{
-									w.Drop{
-										Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
-										Menu: w.Menu{
-											Items: []w.MenuPart{
-												w.MenuItem{
-													Icon:  "upload",
-													File:  &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"},
-													Label: "From this computer",
+					w.DocLayout{
+						Items: []w.DocLayoutPart{
+							w.Doc{
+								Items: []w.DocPart{
+									w.DocTitle{Text: "Синк-ап по релизу"},
+									w.Fields{
+										Items: []w.FieldsItem{
+											{
+												Term: "When",
+												Value: []w.ValuePart{
+													w.Mono{Text: "10:00 – 11:00"},
+													w.Text(", Monday, 10 August "),
+													w.Badge{Label: "created 12:00 Asia/Yekaterinburg", Title: "Created in another time zone"},
 												},
-												w.MenuItem{Icon: "file", Label: "From Files"},
-												w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"},
 											},
-											Width: w.MenuWidth212,
-											Pop:   w.MenuUnder,
+											{Term: "Repeats", Value: []w.ValuePart{w.Text("Weekly on Mon "), w.Badge{Label: "until 28 December"}}},
+											{Term: "Reminders", Value: []w.ValuePart{w.Text("10 minutes before · 2 days before")}},
+											{
+												Term:  "Where",
+												Value: []w.ValuePart{w.Text("Переговорная 2 "), w.Badge{Label: "linked", Tone: w.BadgeLinked}},
+											},
+											{Term: "Status", Value: []w.ValuePart{w.Text("Confirmed")}},
+											{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "релиз"}, w.Text(" "), w.Tag{Label: "работа"}}},
+										},
+										Variant: w.FieldsLetter,
+									},
+									w.DocHeading{Text: "Description"},
+									w.Prose{
+										Parts: []w.Inline{w.Text("Обсудить оставшиеся блокеры, дату заморозки и кто пишет письмо пользователям.")},
+									},
+								},
+							},
+							w.Docmeta{
+								Sections: []w.DocmetaSec{
+									{
+										Title: w.Rubric{Text: "Attendees", Items: []w.RubricPart{w.Badge{Label: "4"}}},
+										Items: []w.DocmetaPart{
+											w.DocRefs{
+												Items: []w.DocRef{
+													{
+														Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline},
+														Name: "Михаил Енученко",
+														Href: "#",
+														What: w.Dim{Parts: []w.Inline{w.Text("· organiser")}},
+													},
+													{
+														Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline},
+														Name: "Анна Ковалёва",
+														Href: "#",
+														What: w.Dim{Parts: []w.Inline{w.Text("· accepted")}},
+													},
+													{
+														Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline},
+														Name: "Артём Белов",
+														Href: "#",
+														What: w.Dim{Parts: []w.Inline{w.Text("· tentative")}},
+													},
+													{Name: "v@example.org", What: w.Dim{Parts: []w.Inline{w.Text("· no reply")}}},
+												},
+											},
+										},
+									},
+									{
+										Title: w.Rubric{
+											Text: "Attachments",
+											Items: []w.RubricPart{
+												w.Badge{Label: "1"},
+												w.Drop{
+													Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
+													Menu: w.Menu{
+														Items: []w.MenuPart{
+															w.MenuItem{
+																Icon:  "upload",
+																File:  &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"},
+																Label: "From this computer",
+															},
+															w.MenuItem{Icon: "file", Label: "From Files"},
+															w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"},
+														},
+														Width: w.MenuWidth212,
+														Pop:   w.MenuUnder,
+													},
+												},
+											},
+										},
+										Items: []w.DocmetaPart{
+											w.PostForm{
+												ID:        "post-attach",
+												Action:    "/app/calendar/nextcloud/lichnyj/8f1c/edit?op=attach",
+												Fields:    []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+												Multipart: true,
+											},
+											w.DocAttach{
+												Name:  "release-checklist.md",
+												Size:  w.Dim{Parts: []w.Inline{w.Text("· text/markdown · 3 KB")}},
+												Where: w.Badge{Label: "in the event"},
+												Href:  "#",
+											},
+										},
+									},
+									{
+										Title: w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "1"}}},
+										Items: []w.DocmetaPart{
+											w.DocRefs{
+												Items: []w.DocRef{{Name: "Заметка со встречи 10.08", What: w.Dim{Parts: []w.Inline{w.Text("· note")}}}},
+											},
+										},
+									},
+									{
+										Title: w.Rubric{
+											Text:  "The same event in other calendars",
+											Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}},
+										},
+										Items: []w.DocmetaPart{
+											w.DocRefs{
+												Items: []w.DocRef{
+													{
+														Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline},
+														Name: "radicale · vps · Проекты",
+														Href: "#",
+														What: w.Dim{Parts: []w.Inline{w.Text("· Holds the same")}},
+													},
+													{
+														Mark: &w.Mark{Colour: "#9A9280", Size: w.MarkH11Inline},
+														Name: "baikal · Общий",
+														Href: "#",
+														What: w.Dim{Parts: []w.Inline{w.Text("· When, where differ")}},
+													},
+												},
+											},
+										},
+									},
+									{
+										Title: w.Rubric{Text: "Source"},
+										Items: []w.DocmetaPart{
+											w.Diag{
+												Text: "Path  /remote.php/dav/calendars/\n      mix/personal/8f1c.ics\nRead  2 min ago · changed on server 3 days ago",
+											},
 										},
 									},
 								},
-							},
-							w.PostForm{
-								ID:        "post-attach",
-								Action:    "/app/calendar/nextcloud/lichnyj/8f1c/edit?op=attach",
-								Fields:    []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
-								Multipart: true,
-							},
-							w.SecList{
-								Items: [][]w.SecItemPart{
-									[]w.SecItemPart{
-										w.Link{Text: "release-checklist.md", Href: "#"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("text/markdown · 3 KB")}},
-										w.Text(" "),
-										w.Badge{Label: "in the event"},
-									},
-								},
-								Gap: w.StackGapTight,
-							},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{Text: "Related"},
-							w.SecList{
-								Items: [][]w.SecItemPart{
-									[]w.SecItemPart{
-										w.Span{Face: w.FaceAccent, Text: "Заметка со встречи 10.08"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("· note")}},
-									},
+								Danger: &w.Danger{
+									Button: w.Button{Label: "Delete event", Kind: w.ButtonDangerSolid},
+									Note:   "Series is edited and deleted whole.",
+									Space:  w.DangerAtEnd,
 								},
 							},
 						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{
-								Text:  "The same event in other calendars",
-								Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}},
-							},
-							w.SecList{
-								Items: [][]w.SecItemPart{
-									[]w.SecItemPart{
-										w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline},
-										w.Text(" "),
-										w.Link{Text: "radicale · vps · Проекты", Href: "#"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("· Holds the same")}},
-									},
-									[]w.SecItemPart{
-										w.Mark{Colour: "#9A9280", Size: w.MarkH11Inline},
-										w.Text(" "),
-										w.Link{Text: "baikal · Общий", Href: "#"},
-										w.Text(" "),
-										w.Dim{Parts: []w.Inline{w.Text("· When, where differ")}},
-									},
-								},
-								Gap: w.StackGapTight,
-							},
-						},
-					},
-					w.Sec{
-						Items: []w.SecPart{
-							w.Rubric{Text: "Source"},
-							w.Diag{
-								Text: "Path  /remote.php/dav/calendars/mix/personal/8f1c.ics\nRead  2 min ago · changed on server 3 days ago",
-							},
-						},
-					},
-					w.Danger{
-						Button: w.Button{Label: "Delete event", Icon: "trash", Kind: w.ButtonDangerSolid},
-						Note:   "Series is edited and deleted whole.",
 					},
 				},
 			},

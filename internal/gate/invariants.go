@@ -33,7 +33,7 @@ var invariantBindings = map[string][]string{
 	"Doc":          {"gate:widget-fragments", "gate:container-pairs", "gate:widget-fragments"},
 	"Docbar":       {"browser:bar-one-row", "gate:widget-fragments", "gate:widget-fragments"},
 	"Menu":         {"gate:a11y", "gate:enumerations", "gate:widget-fragments"},
-	"Drop":         {"gate:widget-fragments", "gate:widget-fragments", "gate:widget-fragments"},
+	"Drop":         {"gate:widget-fragments", "gate:widget-fragments", "gate:widget-fragments", "gate:inv-drop-disabled-trigger"},
 	"Sheet":        {"gate:widget-fragments", "gate:widget-fragments", "gate:enumerations", "gate:widget-fragments"},
 	"Scrim":        {"gate:container-pairs", "gate:enumerations", "gate:widget-fragments"},
 	"Overlay":      {"gate:container-pairs", "gate:widget-fragments"},
