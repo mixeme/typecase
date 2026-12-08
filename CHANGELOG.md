@@ -8,6 +8,10 @@ do, not what the authors did.
 
 ### Breaking
 
+- **The delete and clean-up sheets take `SheetWidth480`** (the owner,
+  08.12): `SheetWidthFull` is the width of a page — a phone. Desktop
+  confirmations — task delete, folder delete, Disconnect, discard,
+  clean-up — stand 480 px wide.
 - **`DialogStep520` is gone: both import reports take `DialogStep560`**
   (the owner, 02.12). Their content column is 520 px, the same as the
   import's source steps; `s-io-9` and `s-io-14` were its only users.
@@ -46,6 +50,13 @@ do, not what the authors did.
 
 ### Added
 
+- **`Head.Back`, `DocPhoto`, `DocAttach.Acts`** — the object-card parts
+  (the owner, 07–08.12): `Back` is the way back as the head's first button
+  («← Inbox»), grouped with the left half so the titles stay left;
+  `DocPhoto` puts the person's photo beside the record's name in one row
+  (photo + `DocTitle` + `DocSub`); `DocAttach` carries `Acts` — the
+  attachment row's own buttons (Add to calendar, Save to files, download).
+  A `Drop` may sit in `HeadSub` (the neighbours counter).
 - **`Empty.Column`: the empty state's words in the reading column** (the
   owner, 02.12) — 580 px at most, as `Msg.Column` and the fields' hints
   (`tc-empty--max580`). `s-mailbox-2` uses it.
@@ -335,6 +346,29 @@ do, not what the authors did.
 
 ### Mockup
 
+- **The object card on one skeleton — all six collections** (the owner,
+  07–08.12: «проблема капитальная… нужно решать системно» → «Принимаем»):
+  the record's name is the text's title (27 px); the head carries the thin
+  «▬ account · collection · time» line on the buttons' baseline with the
+  position counter as a Drop of the collection's neighbours; the way back
+  is a head button «← collection»; the rail is the ordinary list screen's;
+  the details panel stands right, full height, the red delete at its foot.
+  A block's button lives in its rubric row (Attach / Show / Open the
+  Timeline — Timeline opens as a button, not a link); counters are boxed
+  badges after the block's name — beige for the block's contents, green
+  `is-linked` for linked copies. The letter's attachments live in the
+  panel, one red deletion per card. The mail rail footer takes «New
+  folder» and «Connect a mailbox» — folders are mail's collections. The
+  section word is **Events** («Calendar» stays file names and the import
+  type). `s-notes-2`, `s-tasks-2`, `s-agenda-2`, `s-contacts-6`,
+  `s-mailbox-6/-9/-12/-15`, `s-files-1`; 609 frames.
+- **Carrel's tasks 316, 315, 314, 313, 312** (06–07.12): the letter head's
+  «⋯» is the closed `Drop` with the working «Download .eml»; `s-mailbox-39`
+  is the folder clean-up sheet («Clean up Inbox now», the price instead of
+  the export line); the no-mailboxes state (`s-mailbox-2`) carries no Mail
+  count; `is-unread` joins `shape.states`; a disabled `Drop` trigger stays
+  a button and opens nothing (the widget rule, gate
+  `inv-drop-disabled-trigger`).
 - **The mail frames against `MailFolderPage`, one batch** (Carrel's task
   311, the owner, 02.12). The empty selection bar stands before the list in
   `s-mailbox-1` (`tc-bar--sel tc-nojs`, «0 selected · Tick letters to act on
