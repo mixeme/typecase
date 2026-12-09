@@ -8,6 +8,8 @@ func form(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-in as a line of input
+	form("mono", w.Input{Value: "01.01.2026", Label: "From", Mono: true, Numeric: true}, "components-18", "tc-in"),
+	form("", w.Input{Kind: w.InputDate, Name: "start.date", Value: "2026-08-10", Label: "Start date", Mono: true}, "s-agenda-27", "tc-in"),
 	form("error", w.Input{Kind: w.InputPassword, Name: "password", Label: "Your Carrel password", Focus: true, Error: true, Required: true}, "s-profile-36", "tc-in"),
 	form("plain", w.Input{Kind: w.InputSearch, Name: "q", Label: "What to look for", Focus: true}, "s-find-6", "tc-in"),
 	form("fill", w.Input{Value: "https://carrel.example/password-history/k7q2-m9xd-41fa", Label: "Password history", Mono: true, ReadOnly: true, Variant: w.InputFill}, "account-4", "tc-in"),
@@ -35,7 +37,6 @@ var _ = add(
 	form("value", w.Input{Value: "Анна Ковалёва", Label: "Display name"}, "components-10", "tc-in"),
 	form("mono", w.Input{Value: "8765", Mono: true, Label: "Port"}, "components-13", "tc-in"),
 	form("focus", w.Input{Value: "a.kovaleva@example.org", Focus: true, Label: "Email"}, "components-10", "tc-in"),
-	form("mono", w.Input{Kind: w.InputDate, Value: "2026-01-01", Mono: true, Label: "From"}, "components-18", "tc-in"),
 	form("placeholder", w.Input{Placeholder: "—", Label: "Nickname"}, "s-contacts-3", "tc-in"),
 	form("mono", w.Input{Kind: w.InputTime, Value: "10:00", Mono: true, Label: "Start time"}, "components-10", "tc-in"),
 	form("placeholder", w.Input{Placeholder: "DD.MM.YYYY", Mono: true, Numeric: true, Label: "Birthday"}, "components-10", "tc-in"),

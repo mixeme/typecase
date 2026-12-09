@@ -8,6 +8,18 @@ do, not what the authors did.
 
 ### Breaking
 
+- **The date fields of a `tc-range` are typed dates, not the native picker**
+  (Carrel's task 322; the owner on the phone, 09.12.2026: «Поля с датами
+  выглядят корявыми. Текст в поле фильтра ему не соразмерен»): a monospaced
+  text field hugging its value (`field-sizing:content`, DD.MM.YYYY,
+  `inputmode="numeric"` — the form's Birthday pattern), and its size is the
+  bar's (12.5 px; 16 px under the finger, like the filter) instead of
+  `is-mono`'s own 11.5 px. The native `input[type=date]` cannot be narrower
+  than its value (measured: a 96 px value in a 162 px field at the finger
+  size) — on the phone «Show» fell off the range's line and the bar grew
+  149 → 195 px. Now the line «two dates → Show» stands whole at 390, and the
+  filter at 540 is no longer squeezed under its own text. The native date
+  picker leaves the bar; `components-18`'s fields carry `From`/`To` names.
 - **`SizeRow` is gone: a file's row in a mixed list is a `ColumnRow`** on the
   shared grid (the owner, 09.12.2026: «столбцы разных родов не на одной
   оси») — the name with the kind's type icon, «why», the date, the value,

@@ -303,8 +303,8 @@ func Phone2() Screen {
 								Phone: true,
 							},
 							w.Range{
-								From:      w.Input{Kind: w.InputDate, Name: "from", Value: "2026-08-10", Label: "From", Mono: true},
-								To:        w.Input{Kind: w.InputDate, Name: "to", Value: "2026-08-16", Label: "To", Mono: true},
+								From:      w.Input{Name: "from", Value: "10.08.2026", Label: "From", Mono: true, Numeric: true},
+								To:        w.Input{Name: "to", Value: "16.08.2026", Label: "To", Mono: true, Numeric: true},
 								Show:      w.Button{Label: "Show", Submit: true},
 								Hidden:    []w.Hidden{{Name: "view", Value: "range"}},
 								Secondary: true,
@@ -317,8 +317,8 @@ func Phone2() Screen {
 								Menu: w.Menu{
 									Items: []w.MenuPart{
 										w.Range{
-											From:   w.Input{Kind: w.InputDate, Name: "from", Value: "2026-08-10", Label: "From", Mono: true},
-											To:     w.Input{Kind: w.InputDate, Name: "to", Value: "2026-08-16", Label: "To", Mono: true},
+											From:   w.Input{Name: "from", Value: "10.08.2026", Label: "From", Mono: true, Numeric: true},
+											To:     w.Input{Name: "to", Value: "16.08.2026", Label: "To", Mono: true, Numeric: true},
 											Show:   w.Button{Label: "Show", Submit: true},
 											Hidden: []w.Hidden{{Name: "view", Value: "range"}},
 											Action: "/app/calendar",

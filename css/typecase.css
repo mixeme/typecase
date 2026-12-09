@@ -355,6 +355,10 @@ label.tc-seg__opt{position:relative;cursor:pointer}
 .tc-in.is-area{height:auto;min-height:76px;align-items:flex-start;padding:7px 9px;line-height:1.5;
   white-space:pre-wrap;overflow:visible;text-overflow:clip}
 .tc-in.is-mono{font-family:var(--tc-font-mono);font-size:11.5px}
+/* Поля даты диапазона — по значению и кеглем полосы (задача Carrel 322): поле
+   не шире набранной даты, а кегль один со всей полосой — моноширинность даёт
+   семейство, не свой размер. Под пальцем их берёт правило кегля пальца. */
+.tc-range .tc-in{font-size:12.5px;field-sizing:content}
 .tc-check{display:flex;align-items:center;gap:7px;font-size:12.5px}
 .tc-check:has(> .tc-check__box:disabled){opacity:.45;cursor:default}
 /* Подпись поля — label без класса; отметка-флажок (label.tc-check) подписью не считается. */
@@ -2195,6 +2199,10 @@ label.tc-field__swatch{position:relative;cursor:pointer}
   .tc-row--mailcols .tc-row__flag:not(.is-on){visibility:hidden}
   .tc-row--mailcols .tc-row__clip{display:none}
 }
+/* Свёртка групп источников в рейле (раздел-кандидат, 7.27): шеврон рубрики прячет строки группы источников —
+   коллекции подключения, папки ящика. Состояние — этого браузера, как Columns
+   (U-12): кука формой рейла, без сценариев. Отказ группы свёртка не прячет. */
+.tc-btn.is-folded > svg{transform:rotate(-90deg)}
 /* Альбом (раздел-кандидат, 7.25): новый взгляд на материалы — не список
    строк, а лица родов (tc-face) в карточках доски (tc-board), плитках
    мозаики (tc-mosaic) и вклейках разворота (tc-spread). Роды не

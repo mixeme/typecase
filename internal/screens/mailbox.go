@@ -2335,8 +2335,8 @@ func Mailbox21() Screen {
 								Variant: w.FilterH26W200,
 							},
 							w.Range{
-								From:   w.Input{Kind: w.InputDate, Name: "from", Value: "2026-01-01", Label: "From", Mono: true},
-								To:     w.Input{Kind: w.InputDate, Name: "to", Value: "2026-11-10", Label: "To", Mono: true},
+								From:   w.Input{Name: "from", Value: "01.01.2026", Label: "From", Mono: true, Numeric: true},
+								To:     w.Input{Name: "to", Value: "10.11.2026", Label: "To", Mono: true, Numeric: true},
 								Show:   w.Button{Label: "Show", Submit: true},
 								Action: "/app/contacts/nextcloud/kontakty/4f2b-9c31-a0e7/timeline",
 							},
