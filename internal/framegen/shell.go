@@ -935,7 +935,13 @@ func (g *gen) row0(e *El) string {
 			f = append(f, "Icon: "+icon(lead), "Title: "+text("tc-row__title"), "Detail: "+text("tc-row__detail"))
 			return "w.LinkedRow{" + join(f, ", ") + "}"
 		}
-		f = append(f, "Date: "+q(lead.Text()), "Title: "+g.inl(e.Kid("tc-row__title")), "Detail: "+g.inl(e.Kid("tc-row__detail")), "What: "+text("tc-row__caption"))
+		f = append(f, "Date: "+q(lead.Text()))
+		if t := e.Kid("tc-row__title"); t.Has("tc-row__name") {
+			f = append(f, "Icon: "+icon(t.Els()[0]), "Title: "+g.inl(t.Kid("tc-row__words")))
+		} else {
+			f = append(f, "Title: "+g.inl(t))
+		}
+		f = append(f, "Detail: "+g.inl(e.Kid("tc-row__detail")), "What: "+text("tc-row__caption"))
 		f = g.src(e, f)
 		return "w.FindRow{" + join(f, ", ") + "}"
 	case e.Has("tc-row--excerpt--cols3-62-148"):
@@ -987,17 +993,6 @@ func (g *gen) row0(e *El) string {
 			f = append(f, "Href: "+q(t.Attr("href")))
 		}
 		return "w.DueRow{" + join(f, ", ") + "}"
-	case e.Has("tc-row--tickcols"):
-		if els[0].Has("tc-mark") {
-			f = append(f, "Mark: &"+g.mark(els[0]))
-		} else if els[0].Has("is-off") {
-			f = append(f, "Ticked: w.TickedOff")
-		}
-		name := e.Kid("tc-row__name")
-		f = append(f, "Icon: "+icon(name.Els()[0]), "Name: "+g.inl(name.Kid("tc-row__file")), "Bytes: "+text("tc-row__size"),
-			"Time: "+text("tc-row__time"), "Access: "+text("tc-row__detail"))
-		f = g.src(e, f)
-		return "w.SizeRow{" + join(f, ", ") + "}"
 	case e.Has("tc-row--mailcols"):
 		// a letter in a mailbox's folder
 		if t := tickedOf(els[0]); t != "w.TickedOn" {
@@ -1943,7 +1938,8 @@ func (g *gen) avatar(a *El) string {
 var columnOf = []kv{{"tc-col--name", "ColumnName"}, {"tc-col--phone", "ColumnPhone"}, {"tc-col--email", "ColumnEmail"}, {"tc-col--org", "ColumnOrg"},
 	{"tc-col--birthday", "ColumnBirthday"}, {"tc-col--tags", "ColumnTags"}, {"tc-col--changed", "ColumnChanged"}, {"tc-col--source", "ColumnSource"},
 	{"tc-col--due", "ColumnDue"}, {"tc-col--complete", "ColumnComplete"}, {"tc-col--priority", "ColumnPriority"}, {"tc-col--status", "ColumnStatus"},
-	{"tc-col--excerpt", "ColumnExcerpt"}, {"tc-col--date", "ColumnDate"}, {"tc-col--detail", "ColumnDetail"}, {"tc-col--kind", "ColumnKind"}, {"tc-col--badges", "ColumnBadges"}}
+	{"tc-col--excerpt", "ColumnExcerpt"}, {"tc-col--date", "ColumnDate"}, {"tc-col--detail", "ColumnDetail"}, {"tc-col--kind", "ColumnKind"}, {"tc-col--badges", "ColumnBadges"},
+	{"tc-col--value", "ColumnValue"}}
 
 // columnRow is a row of the columns a person chose.
 func (g *gen) columnRow(e *El) string {
@@ -1954,7 +1950,11 @@ func (g *gen) columnRow(e *El) string {
 		if els[0].Has("is-done") {
 			d = "Done: true, "
 		}
-		f = append(f, "Tick: &w.Tick{"+d+`Label: "Done"}`)
+		if els[0].Tag == "span" { // a read-only list: the tick is a sign (Carrel's task 124)
+			f = append(f, "Tick: &w.Tick{"+d+"Sign: true}")
+		} else {
+			f = append(f, "Tick: &w.Tick{"+d+`Label: "Done"`+"}")
+		}
 		els = els[1:]
 	}
 	f = append(f, "Mark: "+g.mark(els[0]))
@@ -1989,12 +1989,18 @@ func (g *gen) columnRow(e *El) string {
 				}
 				cells = append(cells, "{Column: w.ColumnBadges, Badges: []w.Badge{"+join(bs, ", ")+"}}")
 			} else if c.v == "ColumnName" && k.Kid("tc-row__words") != nil {
-				cells = append(cells, "{Column: w.ColumnName, Text: "+q(k.Kid("tc-row__words").Text())+"}")
+				ic := ""
+				if k.Has("tc-row__name") {
+					ic = ", Icon: " + icon(k.Els()[0])
+				}
+				cells = append(cells, "{Column: w.ColumnName, Parts: "+g.inl(k.Kid("tc-row__words"))+ic+"}")
 				if b := k.Kid("tc-badge"); b != nil {
 					f = append(f, "TitleBadge: &"+g.badge(b))
 				}
 			} else if h := k.Attr("title"); h != "" {
 				cells = append(cells, "{Column: w."+c.v+", Text: "+q(k.Text())+", Hint: "+q(h)+"}")
+			} else if len(k.Els()) > 0 {
+				cells = append(cells, "{Column: w."+c.v+", Parts: "+g.inl(k)+"}")
 			} else {
 				cells = append(cells, "{Column: w."+c.v+", Text: "+q(k.Text())+"}")
 			}

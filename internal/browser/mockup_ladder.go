@@ -129,7 +129,8 @@ const MockupLadderProbeJS = `(() => {
           if (tags && tags.contains(hit) && !(own && tags.contains(own))) continue;
         }
         // a details' summary is a button too: a drop's trigger, «⋯»
-        if (hit.closest && hit.closest("button, summary, a[href], input, textarea, select, label, .tc-check, .tc-tick, .tc-tickrow__tick, .tc-close, .tc-nav__item, .tc-seg__opt, .tc-menu, .tc-menu__item, .tc-scrim, .tc-sheet, .tc-field, .tc-range, .tc-search, .tc-rubric, .tc-overlay")) continue;
+        // a group's heading is a safe press too: its rubric, its count
+        if (hit.closest && hit.closest("button, summary, a[href], input, textarea, select, label, .tc-check, .tc-tick, .tc-tickrow__tick, .tc-close, .tc-nav__item, .tc-seg__opt, .tc-menu, .tc-menu__item, .tc-scrim, .tc-sheet, .tc-field, .tc-range, .tc-search, .tc-rubric, .tc-list__group, .tc-overlay")) continue;
         miss = Math.round(x - cx) + "," + Math.round(y - cy) + " hit=" + cls(hit).split(/\s+/).slice(0, 2).join(".");
         break;
       }

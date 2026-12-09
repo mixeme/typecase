@@ -8,6 +8,10 @@ do, not what the authors did.
 
 ### Breaking
 
+- **`SizeRow` is gone: a file's row in a mixed list is a `ColumnRow`** on the
+  shared grid (the owner, 09.12.2026: «столбцы разных родов не на одной
+  оси») — the name with the kind's type icon, «why», the date, the value,
+  the source. `tc-row--tickcols` and `tc-row__file` leave with it.
 - **The delete and clean-up sheets take `SheetWidth480`** (the owner,
   08.12): `SheetWidthFull` is the width of a page — a phone. Desktop
   confirmations — task delete, folder delete, Disconnect, discard,
@@ -50,6 +54,17 @@ do, not what the authors did.
 
 ### Added
 
+- **`FindRow.Icon`, `ColumnCell.Icon`, `ColumnCell.Parts`, `ColumnValue`**
+  (the owner, 09.12.2026: «показывать столбцы, как в разделе»): a row of a
+  mixed list carries the kind's mark beside the name — a file's type icon,
+  a letter's envelope — and the columns of its kind's section, drawn with
+  the column kind's width (`tc-col--phone`, `tc-col--due`, `tc-col--date`…).
+  `Parts` holds the cell's words where a search bolds the found word.
+- **`Pick.Sends`: the pick sends its form as the choice changes** (Carrel's
+  task 317): `data-tc-submit` on the pick — the signature under the letter's
+  text follows the chosen mailbox at once, with the library's script;
+  without it the form goes with its nearest button, as before. The From of
+  `s-mailbox-15/-16/-17` carries the sign.
 - **`Head.Back`, `DocPhoto`, `DocAttach.Acts`** — the object-card parts
   (the owner, 07–08.12): `Back` is the way back as the head's first button
   («← Inbox»), grouped with the left half so the titles stay left;
@@ -346,6 +361,21 @@ do, not what the authors did.
 
 ### Mockup
 
+- **Carrel's tasks 321, 320, 318** (06–09.12): the timeline shows a series
+  by its first occurrence (`s-mailbox-21` = `s-contacts-7`); the mailbox
+  edit draws no `headersOnly` checkbox — the server probes the search
+  itself and the search's own line says what it searched («office searches
+  headers only…»); the draft's timer auto-save is gone from the mailbox
+  edit (one's own mailbox still saves by the button and on close).
+- **Mixed lists: the rows of the kind's section, kinds in the rail's order**
+  (the owner, 09.12.2026: «Идея была показывать столбцы, как в разделе»,
+  «порядок родов… как у нас идут разделы»). The search (`s-mailbox-14`,
+  `s-find-1/-4`) shows all six kinds grouped Contacts → Events → Tasks →
+  Notes → Files → Mail, each row with its section's columns and the kind's
+  mark at the name. The chronology keeps its own row (the date first, the
+  kind in words) — the search's rows were tried and rejected there («роды
+  вперемешку со своими столбцами выглядят, как свалка»); the line «Nothing
+  was looked for before…» leaves both chronologies.
 - **The object card on one skeleton — all six collections** (the owner,
   07–08.12: «проблема капитальная… нужно решать системно» → «Принимаем»):
   the record's name is the text's title (27 px); the head carries the thin

@@ -438,7 +438,6 @@ label.tc-check{position:relative;cursor:pointer}
 /* Значок и имя файла — одна строка: .tc-root svg{display:block} иначе ставит значок над именем. */
 .tc-row__name{display:flex;align-items:center;gap:7px;min-width:0}
 .tc-row__name svg{width:15px;height:15px;flex:none;stroke:var(--tc-muted);stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tc-row__file{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tc-row__title.is-strong{font-weight:600}
 /* Название строки — ссылка на запись, когда у строки своя галка (задача 95): цвет и вид — названия. */
 a.tc-row__title{color:inherit;text-decoration:none}
@@ -462,7 +461,7 @@ a.tc-row__title:hover{text-decoration:underline}
 .tc-row--cols > .tc-col--tags{flex:.8 1 100px;min-width:0}
 /* Столбец тегов показывает первый тег и считает остальные; все — в подсказке ячейки (Р-53). */
 .tc-row__tags > .tc-row__more{margin-left:5px;color:var(--tc-dusty)}
-.tc-row--cols > .tc-col--changed{width:96px}
+.tc-row--cols > .tc-col--changed{width:118px}
 .tc-row--cols > .tc-col--source{width:140px}
 .tc-row--cols > .tc-col--due{width:96px}
 .tc-row--cols > :is(.tc-col--complete,.tc-col--priority){width:48px}
@@ -472,6 +471,7 @@ a.tc-row__title:hover{text-decoration:underline}
 .tc-row--timecols > .tc-row__caption,.tc-row--cols > .tc-col--badges{white-space:normal;max-height:18px}
 .tc-row--cols > .tc-col--excerpt{flex:1.6 1 160px;min-width:0}
 .tc-row--cols > .tc-col--date{width:62px}
+.tc-row--cols > .tc-col--value{width:72px}
 .tc-row--cols > .tc-col--detail{flex:1 1 120px;min-width:0}
 .tc-row--cols > .tc-col--kind{width:56px}
 /* Просрочен срок, а не всё дело: остальные числа строки своего цвета. */
@@ -490,7 +490,6 @@ a.tc-row__title:hover{text-decoration:underline}
 .tc-row--tickmarkcols.tc-row--single{grid-template-columns:14px 3px minmax(178px,2fr) 84px 44px}
 .tc-row--excerpt.tc-row--single{grid-template-columns:3px minmax(118px,1.2fr) minmax(170px,2fr) 80px}
 .tc-row--find{grid-template-columns:3px 76px minmax(208px,2.4fr) minmax(120px,1fr) 74px 140px}
-.tc-row--tickcols{grid-template-columns:16px minmax(208px,2.4fr) 90px 130px 60px 140px}
 .tc-row--phone{grid-template-columns:3px minmax(0,1fr) auto;align-items:center}
 .tc-list__group{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
   padding:15px var(--tc-page-gutter) 5px;border-bottom:.5px solid var(--tc-rule);background:var(--tc-bg)}
@@ -975,6 +974,12 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-docbar--edit:where(:not([data-tc-fold])) .tc-btn > svg:has(+ .tc-btn__label){translate:none}
   .tc-docbar--edit:where(:not([data-tc-fold])) .tc-btn{padding:0 7px}
 }
+/* Шапка выдачи несёт все роды (поиск, владелец 09.12.2026): её
+   переключатель складывается с 640, как телефонный. */
+@container tcbox (max-width:640px){
+  .tc-head .tc-segfold > .tc-seg{display:none}
+  .tc-head .tc-segfold__pick{display:block}
+}
 @container tcbox (max-width:800px){
   /* is-2nd уходит под «...». У таблицы порог 700: ячейка умеет сжиматься. */
   .tc-bar:where(:not([data-tc-fold])) .is-2nd{display:none}
@@ -997,8 +1002,6 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-row--find .tc-row__detail{display:none}
   .tc-row--tickmarkcols{grid-template-columns:14px 3px minmax(112px,2fr) 74px 140px}
   .tc-row--tickmarkcols .tc-row__progress{display:none}
-  .tc-row--tickcols{grid-template-columns:16px minmax(176px,2.4fr) 84px 124px 140px}
-  .tc-row--tickcols .tc-row__detail{display:none}
 }
 @container tcbox (max-width:700px){
   /* Колонка is-2nd исчезает, когда панель узкая. */
@@ -1040,8 +1043,6 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-row--timecols.tc-row--single{grid-template-columns:3px 54px minmax(110px,1fr)}
   .tc-row--tickmarkcols.tc-row--single{grid-template-columns:14px 3px minmax(100px,2fr) 70px}
   .tc-row--excerpt.tc-row--single{grid-template-columns:3px minmax(100px,1.4fr) 74px}
-  .tc-row--tickcols{grid-template-columns:16px minmax(120px,2fr) 78px 130px}
-  .tc-row--tickcols .tc-row__time{display:none}
 }
 @container tcbox (max-width:460px){
   .tc-row--cols > :is(.tc-col--source,.tc-col--kind){display:none}
@@ -1059,8 +1060,6 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-row--timecols.tc-row--single{grid-template-columns:3px 50px minmax(0,1fr)}
   .tc-row--excerpt.tc-row--single{grid-template-columns:3px minmax(0,1fr) 70px}
   .tc-row--tickmarkcols.tc-row--single{grid-template-columns:14px 3px minmax(0,1fr) 66px}
-  .tc-row--tickcols{grid-template-columns:16px minmax(0,1fr) 74px}
-  .tc-row--tickcols .tc-row__source{display:none}
   .tc-table .tc-table__n3,.tc-table .tc-table__n3,
   .tc-table .tc-table__n4,.tc-table .tc-table__n4{display:none}
 }
@@ -1407,8 +1406,12 @@ label.tc-menu__item{position:relative;cursor:pointer}
   /* поле полосы — той же высоты, что полоса, поверх своего класса размера (tc-in--h26-…) */
   .tc-bar .tc-in.tc-in,.tc-docbar .tc-in.tc-in,.tc-head .tc-acts .tc-in.tc-in{height:38px}
   .tc-seg,.tc-bar > .tc-in,.tc-barform > .tc-in,.tc-in{overflow:visible}
-  button,.tc-in,.tc-seg__opt,.tc-check,.tc-nav__item,.tc-tick,.tc-tickrow__tick,.tc-tag,a[href]{
+  button,.tc-in,.tc-seg__opt,.tc-check,.tc-nav__item,.tc-tick,.tc-tickrow__tick,a[href]{
     position:relative;overflow:visible;z-index:1;appearance:none}
+  /* Тег, который только показывает, не поднимается над зонами нажатия:
+     его слово не перехватывает нажатие у соседней ссылки (композиция
+     DocmetaSec.DocmetaPart+Line). Поднимается лишь кликабельный тег. */
+  .tc-tag:has(input,button,a[href]){position:relative;overflow:visible;z-index:1;appearance:none}
   button:not(.is-pick)::after,a[href]::after,input:not(.is-pick)::after,textarea::after,select::after,
   .tc-check::after,.tc-tick::after,.tc-tickrow__tick::after,.tc-seg__opt::after,.tc-menu__item::after{
     content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;
@@ -1492,7 +1495,8 @@ label.tc-menu__item{position:relative;cursor:pointer}
   :where(.tc-shell,.tc-overlay) .tc-table .tc-seg.tc-seg--h22{height:38px}
   :where(.tc-shell,.tc-overlay) .tc-bar .tc-in.tc-in,:where(.tc-shell,.tc-overlay) .tc-docbar .tc-in.tc-in,:where(.tc-shell,.tc-overlay) .tc-head .tc-acts .tc-in.tc-in{height:38px}
   :where(.tc-shell,.tc-overlay) .tc-seg,:where(.tc-shell,.tc-overlay) .tc-bar > .tc-in,:where(.tc-shell,.tc-overlay) .tc-barform > .tc-in,:where(.tc-shell,.tc-overlay) .tc-in{overflow:visible}
-  :where(.tc-shell,.tc-overlay) button,:where(.tc-shell,.tc-overlay) .tc-in,:where(.tc-shell,.tc-overlay) .tc-seg__opt,:where(.tc-shell,.tc-overlay) .tc-check,:where(.tc-shell,.tc-overlay) .tc-nav__item,:where(.tc-shell,.tc-overlay) .tc-tick,:where(.tc-shell,.tc-overlay) .tc-tickrow__tick,:where(.tc-shell,.tc-overlay) .tc-tag,:where(.tc-shell,.tc-overlay) a[href]{position:relative;overflow:visible;z-index:1;appearance:none}
+  :where(.tc-shell,.tc-overlay) button,:where(.tc-shell,.tc-overlay) .tc-in,:where(.tc-shell,.tc-overlay) .tc-seg__opt,:where(.tc-shell,.tc-overlay) .tc-check,:where(.tc-shell,.tc-overlay) .tc-nav__item,:where(.tc-shell,.tc-overlay) .tc-tick,:where(.tc-shell,.tc-overlay) .tc-tickrow__tick,:where(.tc-shell,.tc-overlay) a[href]{position:relative;overflow:visible;z-index:1;appearance:none}
+  :where(.tc-shell,.tc-overlay) .tc-tag:has(input,button,a[href]){position:relative;overflow:visible;z-index:1;appearance:none}
   :where(.tc-shell,.tc-overlay) button:not(.is-pick)::after,:where(.tc-shell,.tc-overlay) a[href]::after,:where(.tc-shell,.tc-overlay) input:not(.is-pick)::after,:where(.tc-shell,.tc-overlay) textarea::after,:where(.tc-shell,.tc-overlay) select::after,:where(.tc-shell,.tc-overlay) .tc-check::after,:where(.tc-shell,.tc-overlay) .tc-tick::after,:where(.tc-shell,.tc-overlay) .tc-tickrow__tick::after,:where(.tc-shell,.tc-overlay) .tc-seg__opt::after,:where(.tc-shell,.tc-overlay) .tc-menu__item::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px; transform:translate(-50%,-50%);pointer-events:auto}
   :where(.tc-shell,.tc-overlay) .tc-table__file a.tc-table__filename{overflow:hidden;padding:15px 8px;margin:-15px -8px;min-width:44px}
   :where(.tc-shell,.tc-overlay) .tc-table__file a.tc-table__filename::after{content:none}
@@ -1803,6 +1807,7 @@ label.tc-menu__item{position:relative;cursor:pointer}
 .tc-head--mid > .tc-acts:has(> .tc-close){align-self:flex-start}
 /* имя строки с бейджем укорачивается «…», бейдж остаётся целым */
 .tc-row__title:has(> .tc-row__words){display:flex;align-items:baseline;column-gap:4px}
+.tc-row__title.tc-row__name:has(> .tc-row__words){align-items:center}
 .tc-row__words{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .tc-row__title > .tc-row__words + .tc-badge{flex:none}
 /* метка коллекции и её имя не расходятся по строкам */

@@ -402,6 +402,9 @@ func (g *gen) pick(x *El) string {
 		if v := list.Attr("aria-label"); v != "" {
 			f = append(f, "Label: "+q(v))
 		}
+		if list.HasAttr("data-tc-submit") {
+			f = append(f, "Sends: true")
+		}
 		if m := x.Kid("tc-mark"); m != nil {
 			f = append(f, "Mark: &"+g.mark(m))
 		}

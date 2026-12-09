@@ -619,7 +619,6 @@ label.tc-check{position:relative;cursor:pointer}
 /* Значок и имя файла — одна строка: .tc-root svg{display:block} иначе ставит значок над именем. */
 .tc-row__name{display:flex;align-items:center;gap:7px;min-width:0}
 .tc-row__name svg{width:15px;height:15px;flex:none;stroke:var(--tc-muted);stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tc-row__file{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tc-row__title.is-strong{font-weight:600}
 /* Название строки — ссылка на запись, когда у строки своя галка (задача 95): цвет и вид — названия. */
 a.tc-row__title{color:inherit;text-decoration:none}
@@ -643,7 +642,7 @@ a.tc-row__title:hover{text-decoration:underline}
 .tc-row--cols > .tc-col--tags{flex:.8 1 100px;min-width:0}
 /* Столбец тегов показывает первый тег и считает остальные; все — в подсказке ячейки (Р-53). */
 .tc-row__tags > .tc-row__more{margin-left:5px;color:var(--tc-dusty)}
-.tc-row--cols > .tc-col--changed{width:96px}
+.tc-row--cols > .tc-col--changed{width:118px}
 .tc-row--cols > .tc-col--source{width:140px}
 .tc-row--cols > .tc-col--due{width:96px}
 .tc-row--cols > :is(.tc-col--complete,.tc-col--priority){width:48px}
@@ -653,6 +652,7 @@ a.tc-row__title:hover{text-decoration:underline}
 .tc-row--timecols > .tc-row__caption,.tc-row--cols > .tc-col--badges{white-space:normal;max-height:18px}
 .tc-row--cols > .tc-col--excerpt{flex:1.6 1 160px;min-width:0}
 .tc-row--cols > .tc-col--date{width:62px}
+.tc-row--cols > .tc-col--value{width:72px}
 .tc-row--cols > .tc-col--detail{flex:1 1 120px;min-width:0}
 .tc-row--cols > .tc-col--kind{width:56px}
 /* Просрочен срок, а не всё дело: остальные числа строки своего цвета. */
@@ -671,7 +671,6 @@ a.tc-row__title:hover{text-decoration:underline}
 .tc-row--tickmarkcols.tc-row--single{grid-template-columns:14px 3px minmax(178px,2fr) 84px 44px}
 .tc-row--excerpt.tc-row--single{grid-template-columns:3px minmax(118px,1.2fr) minmax(170px,2fr) 80px}
 .tc-row--find{grid-template-columns:3px 76px minmax(208px,2.4fr) minmax(120px,1fr) 74px 140px}
-.tc-row--tickcols{grid-template-columns:16px minmax(208px,2.4fr) 90px 130px 60px 140px}
 .tc-row--phone{grid-template-columns:3px minmax(0,1fr) auto;align-items:center}
 .tc-list__group{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
   padding:15px var(--tc-page-gutter) 5px;border-bottom:.5px solid var(--tc-rule);background:var(--tc-bg)}
@@ -1156,6 +1155,12 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-docbar--edit:where(:not([data-tc-fold])) .tc-btn > svg:has(+ .tc-btn__label){translate:none}
   .tc-docbar--edit:where(:not([data-tc-fold])) .tc-btn{padding:0 7px}
 }
+/* Шапка выдачи несёт все роды (поиск, владелец 09.12.2026): её
+   переключатель складывается с 640, как телефонный. */
+@container tcbox (max-width:640px){
+  .tc-head .tc-segfold > .tc-seg{display:none}
+  .tc-head .tc-segfold__pick{display:block}
+}
 @container tcbox (max-width:800px){
   /* is-2nd уходит под «...». У таблицы порог 700: ячейка умеет сжиматься. */
   .tc-bar:where(:not([data-tc-fold])) .is-2nd{display:none}
@@ -1178,8 +1183,6 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-row--find .tc-row__detail{display:none}
   .tc-row--tickmarkcols{grid-template-columns:14px 3px minmax(112px,2fr) 74px 140px}
   .tc-row--tickmarkcols .tc-row__progress{display:none}
-  .tc-row--tickcols{grid-template-columns:16px minmax(176px,2.4fr) 84px 124px 140px}
-  .tc-row--tickcols .tc-row__detail{display:none}
 }
 @container tcbox (max-width:700px){
   /* Колонка is-2nd исчезает, когда панель узкая. */
@@ -1221,8 +1224,6 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-row--timecols.tc-row--single{grid-template-columns:3px 54px minmax(110px,1fr)}
   .tc-row--tickmarkcols.tc-row--single{grid-template-columns:14px 3px minmax(100px,2fr) 70px}
   .tc-row--excerpt.tc-row--single{grid-template-columns:3px minmax(100px,1.4fr) 74px}
-  .tc-row--tickcols{grid-template-columns:16px minmax(120px,2fr) 78px 130px}
-  .tc-row--tickcols .tc-row__time{display:none}
 }
 @container tcbox (max-width:460px){
   .tc-row--cols > :is(.tc-col--source,.tc-col--kind){display:none}
@@ -1240,8 +1241,6 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-row--timecols.tc-row--single{grid-template-columns:3px 50px minmax(0,1fr)}
   .tc-row--excerpt.tc-row--single{grid-template-columns:3px minmax(0,1fr) 70px}
   .tc-row--tickmarkcols.tc-row--single{grid-template-columns:14px 3px minmax(0,1fr) 66px}
-  .tc-row--tickcols{grid-template-columns:16px minmax(0,1fr) 74px}
-  .tc-row--tickcols .tc-row__source{display:none}
   .tc-table .tc-table__n3,.tc-table .tc-table__n3,
   .tc-table .tc-table__n4,.tc-table .tc-table__n4{display:none}
 }
@@ -1588,8 +1587,12 @@ label.tc-menu__item{position:relative;cursor:pointer}
   /* поле полосы — той же высоты, что полоса, поверх своего класса размера (tc-in--h26-…) */
   .tc-bar .tc-in.tc-in,.tc-docbar .tc-in.tc-in,.tc-head .tc-acts .tc-in.tc-in{height:38px}
   .tc-seg,.tc-bar > .tc-in,.tc-barform > .tc-in,.tc-in{overflow:visible}
-  button,.tc-in,.tc-seg__opt,.tc-check,.tc-nav__item,.tc-tick,.tc-tickrow__tick,.tc-tag,a[href]{
+  button,.tc-in,.tc-seg__opt,.tc-check,.tc-nav__item,.tc-tick,.tc-tickrow__tick,a[href]{
     position:relative;overflow:visible;z-index:1;appearance:none}
+  /* Тег, который только показывает, не поднимается над зонами нажатия:
+     его слово не перехватывает нажатие у соседней ссылки (композиция
+     DocmetaSec.DocmetaPart+Line). Поднимается лишь кликабельный тег. */
+  .tc-tag:has(input,button,a[href]){position:relative;overflow:visible;z-index:1;appearance:none}
   button:not(.is-pick)::after,a[href]::after,input:not(.is-pick)::after,textarea::after,select::after,
   .tc-check::after,.tc-tick::after,.tc-tickrow__tick::after,.tc-seg__opt::after,.tc-menu__item::after{
     content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;
@@ -1673,7 +1676,8 @@ label.tc-menu__item{position:relative;cursor:pointer}
   :where(.tc-shell,.tc-overlay) .tc-table .tc-seg.tc-seg--h22{height:38px}
   :where(.tc-shell,.tc-overlay) .tc-bar .tc-in.tc-in,:where(.tc-shell,.tc-overlay) .tc-docbar .tc-in.tc-in,:where(.tc-shell,.tc-overlay) .tc-head .tc-acts .tc-in.tc-in{height:38px}
   :where(.tc-shell,.tc-overlay) .tc-seg,:where(.tc-shell,.tc-overlay) .tc-bar > .tc-in,:where(.tc-shell,.tc-overlay) .tc-barform > .tc-in,:where(.tc-shell,.tc-overlay) .tc-in{overflow:visible}
-  :where(.tc-shell,.tc-overlay) button,:where(.tc-shell,.tc-overlay) .tc-in,:where(.tc-shell,.tc-overlay) .tc-seg__opt,:where(.tc-shell,.tc-overlay) .tc-check,:where(.tc-shell,.tc-overlay) .tc-nav__item,:where(.tc-shell,.tc-overlay) .tc-tick,:where(.tc-shell,.tc-overlay) .tc-tickrow__tick,:where(.tc-shell,.tc-overlay) .tc-tag,:where(.tc-shell,.tc-overlay) a[href]{position:relative;overflow:visible;z-index:1;appearance:none}
+  :where(.tc-shell,.tc-overlay) button,:where(.tc-shell,.tc-overlay) .tc-in,:where(.tc-shell,.tc-overlay) .tc-seg__opt,:where(.tc-shell,.tc-overlay) .tc-check,:where(.tc-shell,.tc-overlay) .tc-nav__item,:where(.tc-shell,.tc-overlay) .tc-tick,:where(.tc-shell,.tc-overlay) .tc-tickrow__tick,:where(.tc-shell,.tc-overlay) a[href]{position:relative;overflow:visible;z-index:1;appearance:none}
+  :where(.tc-shell,.tc-overlay) .tc-tag:has(input,button,a[href]){position:relative;overflow:visible;z-index:1;appearance:none}
   :where(.tc-shell,.tc-overlay) button:not(.is-pick)::after,:where(.tc-shell,.tc-overlay) a[href]::after,:where(.tc-shell,.tc-overlay) input:not(.is-pick)::after,:where(.tc-shell,.tc-overlay) textarea::after,:where(.tc-shell,.tc-overlay) select::after,:where(.tc-shell,.tc-overlay) .tc-check::after,:where(.tc-shell,.tc-overlay) .tc-tick::after,:where(.tc-shell,.tc-overlay) .tc-tickrow__tick::after,:where(.tc-shell,.tc-overlay) .tc-seg__opt::after,:where(.tc-shell,.tc-overlay) .tc-menu__item::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px; transform:translate(-50%,-50%);pointer-events:auto}
   :where(.tc-shell,.tc-overlay) .tc-table__file a.tc-table__filename{overflow:hidden;padding:15px 8px;margin:-15px -8px;min-width:44px}
   :where(.tc-shell,.tc-overlay) .tc-table__file a.tc-table__filename::after{content:none}
@@ -1984,6 +1988,7 @@ label.tc-menu__item{position:relative;cursor:pointer}
 .tc-head--mid > .tc-acts:has(> .tc-close){align-self:flex-start}
 /* имя строки с бейджем укорачивается «…», бейдж остаётся целым */
 .tc-row__title:has(> .tc-row__words){display:flex;align-items:baseline;column-gap:4px}
+.tc-row__title.tc-row__name:has(> .tc-row__words){align-items:center}
 .tc-row__words{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .tc-row__title > .tc-row__words + .tc-badge{flex:none}
 /* метка коллекции и её имя не расходятся по строкам */
@@ -5558,18 +5563,18 @@ Read  2 min ago · not changed on server</div>
         <div class="tc-list__group"><span class="tc-rubric">August 2026</span><span class="tc-num">3</span></div>
         <div class="tc-list">
           <div class="tc-row tc-row--find">
-            <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">10 Aug</span>
-            <span class="tc-row__title">Синк-ап по релизу</span><span class="tc-row__excerpt tc-row__detail">attendee · accepted</span>
+<span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">10 Aug</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span class="tc-row__words">Синк-ап по релизу</span></span><span class="tc-row__excerpt tc-row__detail">attendee · accepted</span>
             <span class="tc-row__cell tc-row__caption">event</span><span class="tc-row__cell tc-row__source">nextcloud · Личный</span>
           </div>
           <div class="tc-row tc-row--find">
-            <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">6 Aug</span>
-            <span class="tc-row__title">ковалёва-обложка-v2.pdf</span><span class="tc-row__excerpt tc-row__detail">in the file name</span>
+<span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">6 Aug</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg><span class="tc-row__words">ковалёва-обложка-v2.pdf</span></span><span class="tc-row__excerpt tc-row__detail">in the file name</span>
             <span class="tc-row__cell tc-row__caption">file</span><span class="tc-row__cell tc-row__source">sftpgo · vps · Files</span>
           </div>
           <div class="tc-row tc-row--find">
-            <span class="tc-mark" data-tc-colour="#3F6E8C"></span><span class="tc-mono tc-row__lead">4 Aug</span>
-            <span class="tc-row__title">Согласовать обложку</span><span class="tc-row__excerpt tc-row__detail">organiser · done</span>
+<span class="tc-mark" data-tc-colour="#3F6E8C"></span><span class="tc-mono tc-row__lead">4 Aug</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg><span class="tc-row__words">Согласовать обложку</span></span><span class="tc-row__excerpt tc-row__detail">organiser · done</span>
             <span class="tc-row__cell tc-row__caption">task</span><span class="tc-row__cell tc-row__source">nextcloud · Работа</span>
           </div>
         </div>
@@ -5577,17 +5582,16 @@ Read  2 min ago · not changed on server</div>
         <div class="tc-list__group"><span class="tc-rubric">July 2026</span><span class="tc-num">2</span></div>
         <div class="tc-list">
           <div class="tc-row tc-row--find">
-            <span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-mono tc-row__lead">29 Jul</span>
-            <span class="tc-row__title">Ревью вёрстки сборника</span><span class="tc-row__excerpt tc-row__detail">attendee · no reply</span>
+<span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-mono tc-row__lead">29 Jul</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span class="tc-row__words">Ревью вёрстки сборника</span></span><span class="tc-row__excerpt tc-row__detail">attendee · no reply</span>
             <span class="tc-row__cell tc-row__caption">event</span><span class="tc-row__cell tc-row__source">radicale · vps · Проекты</span>
           </div>
           <div class="tc-row tc-row--find">
-            <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">21 Jul</span>
-            <span class="tc-row__title">Про сроки по сборнику</span><span class="tc-row__excerpt tc-row__detail">related to this person</span>
+<span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">21 Jul</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span class="tc-row__words">Про сроки по сборнику</span></span><span class="tc-row__excerpt tc-row__detail">related to this person</span>
             <span class="tc-row__cell tc-row__caption">note</span><span class="tc-row__cell tc-row__source">nextcloud · Записи</span>
           </div>
         </div>
-        <div class="tc-empty tc-empty--t12-pad">Nothing was looked for before January 2026. Widen the range if you need it.</div>
       </div>
 
       <div class="tc-side">
@@ -12354,62 +12358,70 @@ Read  2 min ago</div>
         <div class="tc-runbar" data-part="results"><span class="tc-dot--danger"></span><span class="tc-say"><span class="tc-say__full">Searched · 13 of 14 answered · 7 records ·</span><span class="tc-say__short">13 of 14 · 7 records ·</span></span><details class="tc-drop"><summary class="tc-btn is-sm is-danger">1 failed<svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w420"><div class="tc-menu__refusal"><span class="tc-mark tc-mark--h11" data-tc-colour="#9A9280"></span><span class="tc-menu__what"><span class="tc-menu__source">baikal · Общий</span><span class="tc-menu__answer">REPORT /dav.php/calendars/mix/obshchij/ → no answer in 10 s; the search went on without it.</span></span><button class="tc-btn is-sm" type="button">Retry</button></div></div></details><span class="tc-mono tc-push">just now</span></div>
         <div class="tc-list__group" data-part="results"><span class="tc-rubric">Contacts</span><span class="tc-num">2</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--avatarcols">
-            <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-avatar">АК</span>
-            <span class="tc-row__title">Анна <b>Ковал</b>ёва</span><span class="tc-row__excerpt tc-mono tc-row__subtitle">+7 912 445-10-88</span>
-            <span class="tc-row__excerpt tc-row__detail">a.kovaleva@example.org</span><span class="tc-row__excerpt tc-row__caption">Издательство «Слово»</span><span class="tc-row__cell tc-row__source">nextcloud · Контакты</span>
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#4A6B52"></span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Анна <b>Ковал</b>ёва</span></span>
+<span class="tc-row__excerpt tc-mono tc-col--phone">+7 912 445-10-88</span>
+            <span class="tc-row__excerpt tc-col--email">a.kovaleva@example.org</span>
+            <span class="tc-row__excerpt tc-col--org">Издательство «Слово»</span>
+            <span class="tc-row__cell tc-col--source">nextcloud · Контакты</span>
           </div>
-          <div class="tc-row tc-row--avatarcols">
-            <span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-avatar">ПК</span>
-            <span class="tc-row__title">Пётр <b>Ковал</b>ёв</span><span class="tc-row__excerpt tc-mono tc-row__subtitle">—</span>
-            <span class="tc-row__excerpt tc-row__detail">p.kovalev@example.org</span><span class="tc-row__excerpt tc-row__caption">—</span><span class="tc-row__cell tc-row__source">radicale · vps · Команда</span>
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#6B4E7A"></span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Пётр <b>Ковал</b>ёв</span></span>
+<span class="tc-row__excerpt tc-mono tc-col--phone">—</span>
+            <span class="tc-row__excerpt tc-col--email">p.kovalev@example.org</span>
+            <span class="tc-row__excerpt tc-col--org">—</span>
+            <span class="tc-row__cell tc-col--source">radicale · vps · Команда</span>
           </div>
         </div>
         <div class="tc-list__group" data-part="results"><span class="tc-rubric">Events</span><span class="tc-num">1</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--timecols">
-            <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">10 Aug</span>
-            <span class="tc-row__title">Звонок с <b>Ковал</b>ёвой</span><span class="tc-row__excerpt tc-row__detail">15:00 · Zoom</span>
-            <span class="tc-row__cell tc-row__caption"></span><span class="tc-row__cell tc-row__source">nextcloud · Личный</span>
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#4A6B52"></span>
+            <span class="tc-row__cell tc-mono tc-col--date">10 Aug</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span class="tc-row__words">Звонок с <b>Ковал</b>ёвой</span></span>
+            <span class="tc-row__excerpt tc-col--detail">15:00 · Zoom</span>
+            <span class="tc-row__cell tc-col--source">nextcloud · Личный</span>
           </div>
         </div>
         <div class="tc-list__group" data-part="results"><span class="tc-rubric">Tasks</span><span class="tc-num">1</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--tickmarkcols">
-            <span class="tc-tick" role="img" aria-label="Not done"></span><span class="tc-mark" data-tc-colour="#3F6E8C"></span>
-            <span class="tc-row__title">Ответить <b>Ковал</b>ёвой по смете</span>
-
-            <span class="tc-mono tc-row__due">12 Aug</span><span class="tc-row__cell tc-mono tc-row__progress">40%</span><span class="tc-row__cell tc-row__source">nextcloud · Работа</span>
+          <div class="tc-row tc-row--cols">
+<span class="tc-tick" role="img" aria-label="Not done"></span><span class="tc-mark" data-tc-colour="#3F6E8C"></span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg><span class="tc-row__words">Ответить <b>Ковал</b>ёвой по смете</span></span>
+            <span class="tc-mono tc-col--due">12 Aug</span>
+            <span class="tc-row__cell tc-mono tc-col--complete">40%</span>
+            <span class="tc-row__cell tc-col--source">nextcloud · Работа</span>
           </div>
         </div>
         <div class="tc-list__group" data-part="results"><span class="tc-rubric">Notes</span><span class="tc-num">1</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--excerpt">
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span>
-            <span class="tc-row__title">Звонок с <b>Ковал</b>ёвой — тезисы</span>
-            <span class="tc-row__excerpt">Договорились заморозить ветку в среду; письмо пишет Анна…</span>
-
-            <span class="tc-mono tc-row__date">10 Aug</span>
-            <span class="tc-row__cell tc-row__source">nextcloud · Записи</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span class="tc-row__words">Звонок с <b>Ковал</b>ёвой — тезисы</span></span>
+            <span class="tc-row__excerpt tc-col--excerpt">Договорились заморозить ветку в среду; письмо пишет Анна…</span>
+            <span class="tc-row__cell tc-mono tc-col--date">10 Aug</span>
+            <span class="tc-row__cell tc-col--source">nextcloud · Записи</span>
           </div>
         </div>
         <div class="tc-list__group" data-part="results"><span class="tc-rubric">Files</span><span class="tc-num">2</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--tickcols">
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span>
-            <span class="tc-row__title tc-row__name"><svg><use href="#i-doc"/></svg><span class="tc-row__file">договор-<b>ковал</b>ёва.pdf</span></span>
-            <span class="tc-row__excerpt tc-mono tc-row__size">240 KB</span>
-            <span class="tc-row__excerpt tc-mono tc-row__time">2026-08-04 11:20</span>
-            <span class="tc-row__cell tc-mono tc-row__detail">rw</span>
-            <span class="tc-row__cell tc-row__source">sftpgo · vps · Files</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg><span class="tc-row__words">договор-<b>ковал</b>ёва.pdf</span></span>
+            <span class="tc-row__cell tc-mono tc-col--value">240 KB</span>
+            <span class="tc-row__cell tc-mono tc-col--changed">2026-08-04 11:20</span>
+            <span class="tc-row__excerpt tc-col--detail">rw</span>
+            <span class="tc-row__cell tc-col--source">sftpgo · vps · Files</span>
           </div>
-          <div class="tc-row tc-row--tickcols">
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span>
-            <span class="tc-row__title tc-row__name"><svg><use href="#i-doc"/></svg><span class="tc-row__file"><b>Ковал</b>ёва — правки по обложке.md</span></span>
-            <span class="tc-row__excerpt tc-mono tc-row__size">6 KB</span>
-            <span class="tc-row__excerpt tc-mono tc-row__time">2026-07-21 16:02</span>
-            <span class="tc-row__cell tc-mono tc-row__detail">rw</span>
-            <span class="tc-row__cell tc-row__source">sftpgo · vps · Files</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg><span class="tc-row__words"><b>Ковал</b>ёва — правки по обложке.md</span></span>
+            <span class="tc-row__cell tc-mono tc-col--value">6 KB</span>
+            <span class="tc-row__cell tc-mono tc-col--changed">2026-07-21 16:02</span>
+            <span class="tc-row__excerpt tc-col--detail">rw</span>
+            <span class="tc-row__cell tc-col--source">sftpgo · vps · Files</span>
           </div>
         </div>
         <div class="tc-msg" data-part="results">Files are found by their names; what is inside them is not searched.</div>
@@ -12470,43 +12482,51 @@ Read  2 min ago</div>
         <form class="tc-post" id="search-stop" action="/app/search/cancel?q=%D0%BA%D0%BE%D0%B2%D0%B0%D0%BB" method="post"><input type="hidden" name="csrf" value="7f3a91de"></form>
         <div class="tc-list__group" data-part="results"><span class="tc-rubric">Contacts</span><span class="tc-num">2</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--avatarcols">
-            <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-avatar">АК</span>
-            <span class="tc-row__title">Анна <b>Ковал</b>ёва</span><span class="tc-row__excerpt tc-mono tc-row__subtitle">+7 912 445-10-88</span>
-            <span class="tc-row__excerpt tc-row__detail">a.kovaleva@example.org</span><span class="tc-row__excerpt tc-row__caption">Издательство «Слово»</span><span class="tc-row__cell tc-row__source">nextcloud · Контакты</span>
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#4A6B52"></span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Анна <b>Ковал</b>ёва</span></span>
+<span class="tc-row__excerpt tc-mono tc-col--phone">+7 912 445-10-88</span>
+            <span class="tc-row__excerpt tc-col--email">a.kovaleva@example.org</span>
+            <span class="tc-row__excerpt tc-col--org">Издательство «Слово»</span>
+            <span class="tc-row__cell tc-col--source">nextcloud · Контакты</span>
           </div>
-          <div class="tc-row tc-row--avatarcols">
-            <span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-avatar">ПК</span>
-            <span class="tc-row__title">Пётр <b>Ковал</b>ёв</span><span class="tc-row__excerpt tc-mono tc-row__subtitle">—</span>
-            <span class="tc-row__excerpt tc-row__detail">p.kovalev@example.org</span><span class="tc-row__excerpt tc-row__caption">—</span><span class="tc-row__cell tc-row__source">radicale · vps · Команда</span>
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#6B4E7A"></span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Пётр <b>Ковал</b>ёв</span></span>
+<span class="tc-row__excerpt tc-mono tc-col--phone">—</span>
+            <span class="tc-row__excerpt tc-col--email">p.kovalev@example.org</span>
+            <span class="tc-row__excerpt tc-col--org">—</span>
+            <span class="tc-row__cell tc-col--source">radicale · vps · Команда</span>
           </div>
         </div>
         <div class="tc-list__group" data-part="results"><span class="tc-rubric">Events</span><span class="tc-num">1</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--timecols">
-            <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">10 Aug</span>
-            <span class="tc-row__title">Звонок с <b>Ковал</b>ёвой</span><span class="tc-row__excerpt tc-row__detail">15:00 · Zoom</span>
-            <span class="tc-row__cell tc-row__caption"></span><span class="tc-row__cell tc-row__source">nextcloud · Личный</span>
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#4A6B52"></span>
+            <span class="tc-row__cell tc-mono tc-col--date">10 Aug</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span class="tc-row__words">Звонок с <b>Ковал</b>ёвой</span></span>
+            <span class="tc-row__excerpt tc-col--detail">15:00 · Zoom</span>
+            <span class="tc-row__cell tc-col--source">nextcloud · Личный</span>
           </div>
         </div>
         <div class="tc-list__group" data-part="results"><span class="tc-rubric">Tasks</span><span class="tc-num">1</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--tickmarkcols">
-            <span class="tc-tick" role="img" aria-label="Not done"></span><span class="tc-mark" data-tc-colour="#3F6E8C"></span>
-            <span class="tc-row__title">Ответить <b>Ковал</b>ёвой по смете</span>
-
-            <span class="tc-mono tc-row__due">12 Aug</span><span class="tc-row__cell tc-mono tc-row__progress">40%</span><span class="tc-row__cell tc-row__source">nextcloud · Работа</span>
+          <div class="tc-row tc-row--cols">
+<span class="tc-tick" role="img" aria-label="Not done"></span><span class="tc-mark" data-tc-colour="#3F6E8C"></span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg><span class="tc-row__words">Ответить <b>Ковал</b>ёвой по смете</span></span>
+            <span class="tc-mono tc-col--due">12 Aug</span>
+            <span class="tc-row__cell tc-mono tc-col--complete">40%</span>
+            <span class="tc-row__cell tc-col--source">nextcloud · Работа</span>
           </div>
         </div>
         <div class="tc-list__group" data-part="results"><span class="tc-rubric">Notes</span><span class="tc-num">1</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--excerpt">
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span>
-            <span class="tc-row__title">Звонок с <b>Ковал</b>ёвой — тезисы</span>
-            <span class="tc-row__excerpt">Договорились заморозить ветку в среду; письмо пишет Анна…</span>
-
-            <span class="tc-mono tc-row__date">10 Aug</span>
-            <span class="tc-row__cell tc-row__source">nextcloud · Записи</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span class="tc-row__words">Звонок с <b>Ковал</b>ёвой — тезисы</span></span>
+            <span class="tc-row__excerpt tc-col--excerpt">Договорились заморозить ветку в среду; письмо пишет Анна…</span>
+            <span class="tc-row__cell tc-mono tc-col--date">10 Aug</span>
+            <span class="tc-row__cell tc-col--source">nextcloud · Записи</span>
           </div>
         </div>
       </div>
@@ -29621,59 +29641,99 @@ Read    2 min ago</div>
       </div>
       <div class="tc-main">
         <div class="tc-head">
-          <div class="tc-head__titles"><div class="tc-head__title">«смета»</div><div class="tc-head__sub">7 found</div></div>
-          <div class="tc-acts"><span class="tc-segfold"><span class="tc-seg"><a class="is-on tc-seg__opt" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0">All 7</a><a class="tc-seg__opt" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=task">Tasks 1</a><a class="tc-seg__opt" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=file">Files 2</a><a class="tc-seg__opt" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=mail">Mail 4</a></span><details class="tc-segfold__pick"><summary class="tc-segfold__current">All 7</summary><div class="tc-segfold__menu"><a class="is-on tc-segfold__item" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0">All<span class="tc-segfold__count">7</span></a><a class="tc-segfold__item" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=task">Tasks<span class="tc-segfold__count">1</span></a><a class="tc-segfold__item" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=file">Files<span class="tc-segfold__count">2</span></a><a class="tc-segfold__item" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=mail">Mail<span class="tc-segfold__count">4</span></a></div></details></span></div>
+          <div class="tc-head__titles"><div class="tc-head__title">«смета»</div><div class="tc-head__sub">10 found</div></div>
+          <div class="tc-acts"><span class="tc-segfold"><span class="tc-seg"><a class="is-on tc-seg__opt" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0">All 10</a><a class="tc-seg__opt" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=contact">Contacts 1</a><a class="tc-seg__opt" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=event">Events 1</a><a class="tc-seg__opt" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=task">Tasks 1</a><a class="tc-seg__opt" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=note">Notes 1</a><a class="tc-seg__opt" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=file">Files 2</a><a class="tc-seg__opt" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=mail">Mail 4</a></span><details class="tc-segfold__pick"><summary class="tc-segfold__current">All 10</summary><div class="tc-segfold__menu"><a class="is-on tc-segfold__item" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0">All<span class="tc-segfold__count">10</span></a><a class="tc-segfold__item" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=contact">Contacts<span class="tc-segfold__count">1</span></a><a class="tc-segfold__item" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=event">Events<span class="tc-segfold__count">1</span></a><a class="tc-segfold__item" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=task">Tasks<span class="tc-segfold__count">1</span></a><a class="tc-segfold__item" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=note">Notes<span class="tc-segfold__count">1</span></a><a class="tc-segfold__item" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=file">Files<span class="tc-segfold__count">2</span></a><a class="tc-segfold__item" href="/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&amp;kind=mail">Mail<span class="tc-segfold__count">4</span></a></div></details></span></div>
         </div>
-        <div class="tc-runbar" data-part="results"><span class="tc-dot--danger"></span><span class="tc-say"><span class="tc-say__full">Searched · 9 of 10 answered · 7 records ·</span><span class="tc-say__short">9 of 10 · 7 records ·</span></span><details class="tc-drop"><summary class="tc-btn is-sm is-danger">1 failed<svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w420"><div class="tc-menu__refusal"><span class="tc-mark tc-mark--h11" data-tc-colour="#3F6E8C"></span><span class="tc-menu__what"><span class="tc-menu__source">office · Inbox</span><span class="tc-menu__answer">IMAP mail.office.example → no answer in 8 s</span></span><button class="tc-btn is-sm" type="button">Retry</button></div></div></details><span class="tc-mono tc-push">just now</span></div>
+        <div class="tc-runbar" data-part="results"><span class="tc-dot--danger"></span><span class="tc-say"><span class="tc-say__full">Searched · 9 of 10 answered · 10 records ·</span><span class="tc-say__short">9 of 10 · 7 records ·</span></span><details class="tc-drop"><summary class="tc-btn is-sm is-danger">1 failed<svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w420"><div class="tc-menu__refusal"><span class="tc-mark tc-mark--h11" data-tc-colour="#3F6E8C"></span><span class="tc-menu__what"><span class="tc-menu__source">office · Inbox</span><span class="tc-menu__answer">IMAP mail.office.example → no answer in 8 s</span></span><button class="tc-btn is-sm" type="button">Retry</button></div></div></details><span class="tc-mono tc-push">just now</span></div>
+                <div class="tc-list__group" data-part="results"><span class="tc-rubric">Contacts</span><span class="tc-num">1</span></div>
+        <div class="tc-list" data-part="results">
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#6B4E7A"></span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Пётр Смирнов</span></span>
+<span class="tc-row__excerpt tc-mono tc-col--phone">+7 916 330-41-27</span>
+            <span class="tc-row__excerpt tc-col--email">p.smirnov@example.org</span>
+            <span class="tc-row__excerpt tc-col--org"><b>Смет</b>а-Проект</span>
+            <span class="tc-row__cell tc-col--source">radicale · vps · Команда</span>
+          </div>
+        </div>
+        <div class="tc-list__group" data-part="results"><span class="tc-rubric">Events</span><span class="tc-num">1</span></div>
+        <div class="tc-list" data-part="results">
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#4A6B52"></span>
+            <span class="tc-row__cell tc-mono tc-col--date">12 Aug</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span class="tc-row__words">Обсуждение <b>смет</b>ы с подрядчиком</span></span>
+            <span class="tc-row__excerpt tc-col--detail">15:00 · Zoom</span>
+            <span class="tc-row__cell tc-col--source">nextcloud · Личный</span>
+          </div>
+        </div>
         <div class="tc-list__group" data-part="results"><span class="tc-rubric">Tasks</span><span class="tc-num">1</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--tickmarkcols">
-            <span class="tc-tick" role="img" aria-label="Not done"></span><span class="tc-mark" data-tc-colour="#3F6E8C"></span>
-            <span class="tc-row__title">Согласовать <b>смет</b>у второго этапа</span>
-
-            <span class="tc-mono tc-row__due">30 Sep</span><span class="tc-row__cell tc-mono tc-row__progress">0%</span><span class="tc-row__cell tc-row__source">nextcloud · Дела</span>
+          <div class="tc-row tc-row--cols">
+<span class="tc-tick" role="img" aria-label="Not done"></span><span class="tc-mark" data-tc-colour="#3F6E8C"></span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg><span class="tc-row__words">Согласовать <b>смет</b>у второго этапа</span></span>
+            <span class="tc-mono tc-col--due">30 Sep</span>
+            <span class="tc-row__cell tc-mono tc-col--complete">0%</span>
+            <span class="tc-row__cell tc-col--source">nextcloud · Дела</span>
           </div>
         </div>
-        <div class="tc-list__group" data-part="results"><span class="tc-rubric">Files</span><span class="tc-num">2</span></div>
+        <div class="tc-list__group" data-part="results"><span class="tc-rubric">Notes</span><span class="tc-num">1</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--tickcols">
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span>
-            <span class="tc-row__title tc-row__name"><svg><use href="#i-doc"/></svg><span class="tc-row__file"><b>смет</b>а-подрядчик.pdf</span></span>
-            <span class="tc-row__excerpt tc-mono tc-row__size">4.2 MB</span>
-            <span class="tc-row__excerpt tc-mono tc-row__time">2026-08-12 10:40</span>
-            <span class="tc-row__cell tc-mono tc-row__detail">rw</span>
-            <span class="tc-row__cell tc-row__source">sftpgo · vps · Files</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span class="tc-row__words">Про <b>смет</b>у на ремонт</span></span>
+            <span class="tc-row__excerpt tc-col--excerpt">Договорились пересчитать смету к пятнице; нужны новые цены на кровлю…</span>
+            <span class="tc-row__cell tc-mono tc-col--date">10 Aug</span>
+            <span class="tc-row__cell tc-col--source">nextcloud · Записи</span>
           </div>
-          <div class="tc-row tc-row--tickcols">
+        </div>
+<div class="tc-list__group" data-part="results"><span class="tc-rubric">Files</span><span class="tc-num">2</span></div>
+        <div class="tc-list" data-part="results">
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span>
-            <span class="tc-row__title tc-row__name"><svg><use href="#i-doc"/></svg><span class="tc-row__file">2026-09-24 Смета по второму этапу — <b>смет</b>а-2.xlsx</span></span>
-            <span class="tc-row__excerpt tc-mono tc-row__size">1.1 MB</span>
-            <span class="tc-row__excerpt tc-mono tc-row__time">2026-09-24 09:02</span>
-            <span class="tc-row__cell tc-mono tc-row__detail">rw</span>
-            <span class="tc-row__cell tc-row__source">sftpgo · vps · Files</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg><span class="tc-row__words"><b>смет</b>а-подрядчик.pdf</span></span>
+            <span class="tc-row__cell tc-mono tc-col--value">4.2 MB</span>
+            <span class="tc-row__cell tc-mono tc-col--changed">2026-08-12 10:40</span>
+            <span class="tc-row__excerpt tc-col--detail">rw</span>
+            <span class="tc-row__cell tc-col--source">sftpgo · vps · Files</span>
+          </div>
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#4A6B52"></span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg><span class="tc-row__words">2026-09-24 Смета по второму этапу — <b>смет</b>а-2.xlsx</span></span>
+            <span class="tc-row__cell tc-mono tc-col--value">1.1 MB</span>
+            <span class="tc-row__cell tc-mono tc-col--changed">2026-09-24 09:02</span>
+            <span class="tc-row__excerpt tc-col--detail">rw</span>
+            <span class="tc-row__cell tc-col--source">sftpgo · vps · Files</span>
           </div>
         </div>
         <div class="tc-list__group" data-part="results"><span class="tc-rubric">Mail</span><span class="tc-num">4</span></div>
         <div class="tc-list" data-part="results">
-          <div class="tc-row tc-row--find">
-            <span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">24 Sep</span>
-            <span class="tc-row__title"><b>Смет</b>а по второму этапу</span><span class="tc-row__excerpt tc-row__detail">from Пётр Смирнов</span>
-            <span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Inbox</span>
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#A05A2C"></span>
+            <span class="tc-row__cell tc-mono tc-col--date">24 Sep</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words"><b>Смет</b>а по второму этапу</span></span>
+            <span class="tc-row__excerpt tc-col--detail">from Пётр Смирнов</span>
+            <span class="tc-row__cell tc-col--source">home · Inbox</span>
           </div>
-          <div class="tc-row tc-row--find">
-            <span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">24 Sep</span>
-            <span class="tc-row__title">Вёрстка сборника: правки и встреча в четверг</span><span class="tc-row__excerpt tc-row__detail">from Анна Ковалёва</span>
-            <span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Inbox</span>
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#A05A2C"></span>
+            <span class="tc-row__cell tc-mono tc-col--date">24 Sep</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words">Вёрстка сборника: правки и встреча в четверг</span></span>
+            <span class="tc-row__excerpt tc-col--detail">from Анна Ковалёва</span>
+            <span class="tc-row__cell tc-col--source">home · Inbox</span>
           </div>
-          <div class="tc-row tc-row--find">
-            <span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">12 Aug</span>
-            <span class="tc-row__title">Re: <b>Смет</b>а подрядчика</span><span class="tc-row__excerpt tc-row__detail">to Пётр Смирнов</span>
-            <span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Sent</span>
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#A05A2C"></span>
+            <span class="tc-row__cell tc-mono tc-col--date">12 Aug</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words">Re: <b>Смет</b>а подрядчика</span></span>
+            <span class="tc-row__excerpt tc-col--detail">to Пётр Смирнов</span>
+            <span class="tc-row__cell tc-col--source">home · Sent</span>
           </div>
-          <div class="tc-row tc-row--find">
-            <span class="tc-mark" data-tc-colour="#3F6E8C"></span><span class="tc-mono tc-row__lead">3 Jul</span>
-            <span class="tc-row__title"><b>Смет</b>ы на ремонт офиса — сводная</span><span class="tc-row__excerpt tc-row__detail">from Бухгалтерия</span>
-            <span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">office · Inbox</span>
+          <div class="tc-row tc-row--cols">
+            <span class="tc-mark" data-tc-colour="#3F6E8C"></span>
+            <span class="tc-row__cell tc-mono tc-col--date">3 Jul</span>
+            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words"><b>Смет</b>ы на ремонт офиса — сводная</span></span>
+            <span class="tc-row__excerpt tc-col--detail">from Бухгалтерия</span>
+            <span class="tc-row__cell tc-col--source">office · Inbox</span>
           </div>
         </div>
         <div class="tc-msg" data-part="results"><b>office</b> searches headers only: a letter with «смета» only in its text is not found there.</div>
@@ -29819,7 +29879,7 @@ Read    2 min ago</div>
             <a class="tc-btn tc-close" href="/app/mail/home/inbox/48213" title="Close" aria-label="Close"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></a>
           </div>
           <div class="tc-sheet__body">
-            <div class="tc-field tc-field--w100"><label>From</label><span class="tc-in is-pick"><select class="tc-in__list" name="from" aria-label="From"><option value="home" selected>Михаил Енученко · mix@home.example</option></select></span></div>
+            <div class="tc-field tc-field--w100"><label>From</label><span class="tc-in is-pick"><select class="tc-in__list" name="from" aria-label="From" data-tc-submit><option value="home" selected>Михаил Енученко · mix@home.example</option></select></span></div>
             <div class="tc-field tc-field--w100"><label>To</label>
               <span class="tc-line tc-line--normal"><span class="tc-drop"><span class="tc-in is-focus tc-in--tags" data-tc-suggest="/app/contacts/suggest"> <label class="tc-tag tc-tag--pill" title="a.kovaleva@example.org"><input class="tc-check__box" type="checkbox" name="to" value="a.kovaleva@example.org" checked><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>Анна Ковалёва <span class="tc-dim">· a.kovaleva@example.org</span> <svg width="9" height="9" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none"><use href="#i-close"/></svg></label> <input class="tc-in__add" type="text" name="to.add" placeholder="Name or address" aria-label="Add a recipient" autocomplete="off"><button class="tc-in__enter" type="submit" form="letter" name="op" value="add" hidden>Add</button> </span><div class="tc-menu is-pop tc-menu--w420" role="menu" hidden></div></span><button class="tc-btn" title="Add blind copy" type="submit" formaction="/app/mail/send?op=bcc">Bcc</button></span></div>
             <div class="tc-field tc-field--w100"><label>Cc</label>
@@ -29835,7 +29895,7 @@ Read    2 min ago</div>
 &gt; Прислала правки к третьей вёрстке — они в PDF, отмечены жёлтым. Главное:
 &gt; — на с. 14 и 37 съехали подписи к иллюстрациям;
 &gt; — в оглавлении не тот номер у главы «Переплёт»;</textarea>
-              <span class="tc-field__hint">Signature of <b>home</b>: it follows the mailbox in From.</span></div>
+             </div>
             <div class="tc-sec tc-sec--flush-flush-padt">
               <div class="tc-rubric tc-line tc-line--normal">Attached<span class="tc-num">1</span>
                 <span class="tc-push tc-line tc-line--normal"><details class="tc-drop"><summary class="tc-btn is-sm"><svg viewBox="0 0 24 24"><use href="#i-clip"/></svg>Attach<svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w212"><button class="tc-menu__item" type="submit" formaction="/app/mail/send?op=attach&amp;what=contact" role="menuitem"><svg><use href="#i-con"/></svg>Contact</button><button class="tc-menu__item" type="submit" formaction="/app/mail/send?op=attach&amp;what=book" role="menuitem"><svg><use href="#i-con"/></svg>Address book</button><button class="tc-menu__item" type="submit" formaction="/app/mail/send?op=attach&amp;what=event" role="menuitem"><svg><use href="#i-cal"/></svg>Event</button><button class="tc-menu__item" type="submit" formaction="/app/mail/send?op=attach&amp;what=calendar" role="menuitem"><svg><use href="#i-cal"/></svg>Events</button><button class="tc-menu__item" type="submit" formaction="/app/mail/send?op=attach&amp;what=task" role="menuitem"><svg><use href="#i-task"/></svg>Task</button><button class="tc-menu__item" type="submit" formaction="/app/mail/send?op=attach&amp;what=note" role="menuitem"><svg><use href="#i-note"/></svg>Note</button><span class="tc-menu__sep"></span><button class="tc-menu__item" type="submit" formaction="/app/mail/send?op=attach&amp;what=file" role="menuitem"><svg><use href="#i-doc"/></svg>File</button><button class="tc-menu__item" type="submit" formaction="/app/mail/send?op=attach&amp;what=folder" role="menuitem"><svg><use href="#i-file"/></svg>Folder<span class="tc-tag tc-push">link</span></button></div></details></span></div>
@@ -29860,7 +29920,7 @@ Read    2 min ago</div>
     </div>
   </div>
 </div>
-<figcaption><b>Отправитель стал полем.</b> В письме через релей (s-mail-1) он был меткой в шапке: выбирать было не из чего. Теперь выбор есть, и поле — первое в листе. Ответ уходит с ящика, в который пришло письмо. Новое письмо — с ящика последнего письма в этой сессии. <b>Cc и Bcc видны, только когда в них кто-то есть.</b> «Reply all» заполнил Cc, поэтому поле стоит. Bcc пуст, и от него осталась кнопка под полями. <b>«Reply all» берёт To и Cc без адресов самого ящика:</b> здесь нет <span class="tc-mono">mix@home.example</span>, хотя он был в To исходного письма.<br><br><b>Цитата — строками <span class="tc-mono">&gt;</span></b> из текстового вида исходного письма, под ответом, с датой и именем. Письмо уходит <span class="tc-mono">text/plain; format=flowed</span>, и в шапке листа это сказано: редактора разметки нет намеренно. <b>Размер сервера виден до отправки.</b> Сервер объявил <span class="tc-mono">SIZE</span> в ответе <span class="tc-mono">EHLO</span>, и лист сверяет письмо заранее. Своих потолков у Carrel для своего ящика нет: строка лимитов релея («Up to 10 recipients») здесь не появляется.<br><br><b>Подпись — своя у каждого ящика</b> и встаёт под текстом, над цитатой, после строки <span class="tc-mono">-- </span>: почтовые программы её узнают и сворачивают. Сменили ящик в поле From — подпись в тексте меняется на подпись нового ящика. Задаётся она в правке ящика (кадр «Ящик · правка»). <b>Черновик — в папку Drafts ящика, а не в сессию.</b> Он сохраняется по кнопке и при закрытии листа с текстом. Строка в подвале говорит, когда он лёг туда в последний раз. Автосохранение каждую минуту — опция ящика в его правке (владелец 25.11), по умолчанию выключено.</figcaption>
+<figcaption><b>Отправитель стал полем.</b> В письме через релей (s-mail-1) он был меткой в шапке: выбирать было не из чего. Теперь выбор есть, и поле — первое в листе. Ответ уходит с ящика, в который пришло письмо. Новое письмо — с ящика последнего письма в этой сессии. <b>Cc и Bcc видны, только когда в них кто-то есть.</b> «Reply all» заполнил Cc, поэтому поле стоит. Bcc пуст, и от него осталась кнопка под полями. <b>«Reply all» берёт To и Cc без адресов самого ящика:</b> здесь нет <span class="tc-mono">mix@home.example</span>, хотя он был в To исходного письма.<br><br><b>Цитата — строками <span class="tc-mono">&gt;</span></b> из текстового вида исходного письма, под ответом, с датой и именем. Письмо уходит <span class="tc-mono">text/plain; format=flowed</span>, и в шапке листа это сказано: редактора разметки нет намеренно. <b>Размер сервера виден до отправки.</b> Сервер объявил <span class="tc-mono">SIZE</span> в ответе <span class="tc-mono">EHLO</span>, и лист сверяет письмо заранее. Своих потолков у Carrel для своего ящика нет: строка лимитов релея («Up to 10 recipients») здесь не появляется.<br><br><b>Подпись — своя у каждого ящика</b> и встаёт под текстом, над цитатой, после строки <span class="tc-mono">-- </span>: почтовые программы её узнают и сворачивают. Сменили ящик в поле From — подпись в тексте меняется на подпись нового ящика. Задаётся она в правке ящика (кадр «Ящик · правка»). <b>Черновик — в папку Drafts ящика, а не в сессию.</b> Он сохраняется по кнопке и при закрытии листа с текстом. Строка в подвале говорит, когда он лёг туда в последний раз.</figcaption>
 </figure>
 
 <figure>
@@ -29868,7 +29928,7 @@ Read    2 min ago</div>
   <div class="frame-label"><span>Новое письмо · Cc и Bcc спрятаны</span><span class="frag">фрагмент</span><i>шапка листа, Write a letter из хронологии</i></div>
   <div class="tc-root tc-root--on-bg">
     <div class="tc-sheet__body">
-      <div class="tc-field tc-field--w100"><label>From</label><span class="tc-in is-pick"><select class="tc-in__list" name="from" aria-label="From"><option value="home" selected>Михаил Енученко · mix@home.example</option></select></span></div>
+      <div class="tc-field tc-field--w100"><label>From</label><span class="tc-in is-pick"><select class="tc-in__list" name="from" aria-label="From" data-tc-submit><option value="home" selected>Михаил Енученко · mix@home.example</option></select></span></div>
       <div class="tc-field tc-field--w100"><label>To</label>
         <span class="tc-line tc-line--normal"><span class="tc-drop"><span class="tc-in is-focus tc-in--tags" data-tc-suggest="/app/contacts/suggest"> <label class="tc-tag tc-tag--pill" title="a.kovaleva@example.org"><input class="tc-check__box" type="checkbox" name="to" value="a.kovaleva@example.org" checked><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>Анна Ковалёва <span class="tc-dim">· a.kovaleva@example.org</span> <svg width="9" height="9" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none"><use href="#i-close"/></svg></label> <input class="tc-in__add" type="text" name="to.add" placeholder="Name or address" aria-label="Add a recipient" autocomplete="off"><button class="tc-in__enter" type="submit" form="letter" name="op" value="add" hidden>Add</button> </span><div class="tc-menu is-pop tc-menu--w420" role="menu" hidden></div></span><button class="tc-btn" title="Add copy" type="submit" form="letter" formaction="/app/mail/send?op=cc">Cc</button><button class="tc-btn" title="Add blind copy" type="submit" form="letter" formaction="/app/mail/send?op=bcc">Bcc</button></span></div>
       <div class="tc-field tc-field--w100"><label>Subject</label><input class="tc-in is-ph" type="text" name="subject" form="letter" placeholder="Subject" aria-label="Subject"></div>
@@ -29884,7 +29944,7 @@ Read    2 min ago</div>
     <div class="frame-label"><span>С какого адреса</span><span class="frag">фрагмент</span><i>поле From внутри листа, экран целиком — выше</i></div>
     <div class="tc-root tc-root--on-bg tc-root--pad14">
       <div class="tc-stack tc-root__compose">
-        <div class="tc-field tc-field--w100"><label>From</label><span class="tc-in is-pick is-focus"><select class="tc-in__list" name="from" aria-label="From"><option value="home" selected>Михаил Енученко · mix@home.example</option></select></span></div>
+        <div class="tc-field tc-field--w100"><label>From</label><span class="tc-in is-pick is-focus"><select class="tc-in__list" name="from" aria-label="From" data-tc-submit><option value="home" selected>Михаил Енученко · mix@home.example</option></select></span></div>
         <div class="tc-menu tc-menu--full">
           <div class="tc-rubric">Your mailboxes</div>
           <button class="is-on tc-menu__item" type="button" role="menuitem"><svg><use href="#i-mail"/></svg>mix@home.example<span class="tc-tag tc-push">home</span></button>
@@ -30041,49 +30101,49 @@ DATA                → 550 5.7.1 Daily sending limit reached
         </div>
         <div class="tc-runbar"><span class="tc-dot--danger"></span><span class="tc-say"><span class="tc-say__full">Polled · 7 of 8 answered · 10 records ·</span><span class="tc-say__short">7 of 8 · 10 records ·</span></span><details class="tc-drop"><summary class="tc-btn is-sm is-danger">1 failed<svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w420"><div class="tc-menu__refusal"><span class="tc-mark tc-mark--h11" data-tc-colour="#3F6E8C"></span><span class="tc-menu__what"><span class="tc-menu__source">office · Inbox</span><span class="tc-menu__answer">IMAP mail.office.example → no answer in 8 s</span></span><button class="tc-btn is-sm" type="button">Retry</button></div></div></details><span class="tc-mono tc-push">2 min ago</span></div>
 
-        <div class="tc-list__group"><span class="tc-rubric">September 2026</span><span class="tc-num">4</span></div>
+        <div class="tc-list__group"><span class="tc-rubric">September 2026</span><span class="tc-num">3</span></div>
         <div class="tc-list">
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">24 Sep</span>
-            <span class="tc-row__title">Вёрстка сборника: правки и встреча в четверг</span><span class="tc-row__excerpt tc-row__detail">from</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words">Вёрстка сборника: правки и встреча в четверг</span></span><span class="tc-row__excerpt tc-row__detail">from</span>
             <span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Inbox</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">22 Sep</span>
-            <span class="tc-row__title">Вёрстка сборника, третья</span><span class="tc-row__excerpt tc-row__detail">to</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words">Вёрстка сборника, третья</span></span><span class="tc-row__excerpt tc-row__detail">to</span>
             <span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Sent</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">18 Sep</span>
-            <span class="tc-row__title">Тираж: сроки печати</span><span class="tc-row__excerpt tc-row__detail">cc</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words">Тираж: сроки печати</span></span><span class="tc-row__excerpt tc-row__detail">cc</span>
             <span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Inbox</span>
           </div>
-          <div class="tc-row tc-row--find">
-            <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">10 Sep</span>
-            <span class="tc-row__title">Синк-ап по релизу</span><span class="tc-row__excerpt tc-row__detail">attendee · accepted</span>
-            <span class="tc-row__cell tc-row__caption">event</span><span class="tc-row__cell tc-row__source">nextcloud · Личный</span>
-          </div>
         </div>
-        <div class="tc-list__group"><span class="tc-rubric">August 2026</span><span class="tc-num">4</span></div>
+        <div class="tc-list__group"><span class="tc-rubric">August 2026</span><span class="tc-num">5</span></div>
         <div class="tc-list">
           <div class="tc-row tc-row--find">
+            <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">10 Aug</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span class="tc-row__words">Синк-ап по релизу</span></span><span class="tc-row__excerpt tc-row__detail">attendee · accepted</span>
+            <span class="tc-row__cell tc-row__caption">event</span><span class="tc-row__cell tc-row__source">nextcloud · Личный</span>
+          </div>
+          <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">6 Aug</span>
-            <span class="tc-row__title">ковалёва-обложка-v2.pdf</span><span class="tc-row__excerpt tc-row__detail">in the file name</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg><span class="tc-row__words">ковалёва-обложка-v2.pdf</span></span><span class="tc-row__excerpt tc-row__detail">in the file name</span>
             <span class="tc-row__cell tc-row__caption">file</span><span class="tc-row__cell tc-row__source">sftpgo · vps · Files</span>
           </div>
           <div class="tc-row tc-row--find">
-            <span class="tc-mark" data-tc-colour="#3F6E8C"></span><span class="tc-mono tc-row__lead">4 Aug</span>
-            <span class="tc-row__title">Согласовать обложку</span><span class="tc-row__excerpt tc-row__detail">organiser · done</span>
+            <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">4 Aug</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg><span class="tc-row__words">Согласовать обложку</span></span><span class="tc-row__excerpt tc-row__detail">organiser · done</span>
             <span class="tc-row__cell tc-row__caption">task</span><span class="tc-row__cell tc-row__source">nextcloud · Работа</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">3 Aug</span>
-            <span class="tc-row__title">Обложка: два варианта</span><span class="tc-row__excerpt tc-row__detail">from</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words">Обложка: два варианта</span></span><span class="tc-row__excerpt tc-row__detail">from</span>
             <span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Archive</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">1 Aug</span>
-            <span class="tc-row__title">Re: Обложка: два варианта</span><span class="tc-row__excerpt tc-row__detail">to</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words">Re: Обложка: два варианта</span></span><span class="tc-row__excerpt tc-row__detail">to</span>
             <span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Sent</span>
           </div>
         </div>
@@ -30092,16 +30152,15 @@ DATA                → 550 5.7.1 Daily sending limit reached
         <div class="tc-list">
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-mono tc-row__lead">29 Jul</span>
-            <span class="tc-row__title">Ревью вёрстки сборника</span><span class="tc-row__excerpt tc-row__detail">attendee · no reply</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span class="tc-row__words">Ревью вёрстки сборника</span></span><span class="tc-row__excerpt tc-row__detail">attendee · no reply</span>
             <span class="tc-row__cell tc-row__caption">event</span><span class="tc-row__cell tc-row__source">radicale · vps · Проекты</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">21 Jul</span>
-            <span class="tc-row__title">Про сроки по сборнику</span><span class="tc-row__excerpt tc-row__detail">related to this person</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span class="tc-row__words">Про сроки по сборнику</span></span><span class="tc-row__excerpt tc-row__detail">related to this person</span>
             <span class="tc-row__cell tc-row__caption">note</span><span class="tc-row__cell tc-row__source">nextcloud · Записи</span>
           </div>
         </div>
-        <div class="tc-empty tc-empty--t12-pad">Nothing was looked for before January 2026. Widen the range if you need it.</div>
       </div>
 
       <div class="tc-side">
@@ -30817,8 +30876,6 @@ SMTP  smtp.yandex.ru:465  TLS
           <div class="tc-field tc-field--full"><label>Signature</label><textarea class="tc-in is-area is-focus" name="signature" aria-label="Signature">Михаил Енученко
 вёрстка и допечатная подготовка</textarea>
             <span class="tc-field__hint">Under your text, above the quote. Plain text.</span></div>
-          <div class="tc-field is-own-line tc-grow"><label class="tc-check"><input class="tc-check__box" type="checkbox" name="autosave" value="on"><span class="tc-tickrow__tick is-off"></span>Save the draft by itself every minute</label>
-            <span class="tc-field__hint">Into home · Drafts, the new version replacing the last.</span></div>
           <div class="tc-field tc-field--md"><label>Password</label><input class="tc-in is-ph" type="password" name="password" placeholder="leave blank to keep the current one" aria-label="Password"></div>
           <div class="tc-fset">
             <div class="tc-rubric">Servers</div>

@@ -25,7 +25,6 @@ func (LinkedRow) listRow()  {}
 func (ExcerptRow) listRow() {}
 func (BriefRow) listRow()   {}
 func (DueRow) listRow()     {}
-func (SizeRow) listRow()    {}
 func (SlimRow) listRow()    {}
 func (PhoneRow) listRow()   {}
 func (MailRow) listRow()    {}
@@ -256,16 +255,17 @@ func (r FaceRow) html(m mix) string {
 // FindRow — tc-row
 //
 // Роль. Найденная запись: дата, название, строка с найденным, что это и где лежит.
-// Вход. FindRow{Mark, Date, Title, Detail, What, Source, Href}.
+// Вход. FindRow{Mark, Date, Icon, Title, Detail, What, Source, Href}.
 // Состояния. plain | found.
 // Инварианты. Колонки строки — её тип; найденное выделено акцентом внутри строки, а не отдельной колонкой; строка печатает фрагмент своего кадра.
 // Поведение. Нажатие открывает запись.
 // Эталон. кадр `mentions-2`, фрагмент `.tc-row`.
-// Содержимое. Метка, дата моноширинным, название, строка с найденным, род записи, источник.
+// Содержимое. Метка, дата моноширинным, значок рода у имени, название, строка с найденным, род записи, источник.
 // Чего нет. Своих кнопок.
 type FindRow struct {
 	Mark   Mark
 	Date   string
+	Icon   Icon // the kind's mark beside the name (the owner, 09.12.2026)
 	Title  []Inline
 	Detail []Inline
 	What   string // what kind of record it is
@@ -277,8 +277,12 @@ type FindRow struct {
 func (r FindRow) Render() string { return r.html(nil) }
 
 func (r FindRow) html(m mix) string {
+	name := title(r.Title, false, nil)
+	if r.Icon != "" {
+		name = `<span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24">` + r.Icon.use() + `</svg><span class="tc-row__words">` + inlines(r.Title) + `</span></span>`
+	}
 	return `<` + rowTag(r.Href) + class(m, "tc-row", "tc-row--find") + attr("href", r.Href) + `>` + r.Mark.html(nil) + cell(r.Date, "tc-mono", "tc-row__lead") +
-		title(r.Title, false, nil) + `<span class="tc-row__excerpt tc-row__detail">` + inlines(r.Detail) + `</span>` +
+		name + `<span class="tc-row__excerpt tc-row__detail">` + inlines(r.Detail) + `</span>` +
 		cell(r.What, "tc-row__cell", "tc-row__caption") + source(r.Source, "", nil) + `</` + rowTag(r.Href) + `>`
 }
 
@@ -416,51 +420,6 @@ func (r DueRow) html(m mix) string {
 		r.Tick.html(nil) + r.Mark.html(nil) + linkTitle(r.Href, r.Page, r.Title, r.Strong, r.TitleBadge) +
 		cell(r.Due, "tc-mono", "tc-row__due") + cell(r.Progress, "tc-row__cell", "tc-mono", "tc-row__progress") +
 		source(r.Source, r.SourceHint, nil, r.Single) + `</div>`
-}
-
-// SizeRow — tc-row
-//
-// Роль. Строка вещи с размером: галка, значок и имя, размер, когда менялась, права, источник.
-// Вход. SizeRow{Ticked, Mark, Icon, Name, Bytes, Time, Access, Source, Send, Href}.
-// Состояния. found.
-// Инварианты. Галка — кнопка с доступным именем; колонки строки — её тип; строка печатает фрагмент своего кадра.
-// Поведение. Галка выбирает вещь для действий шапки; нажатие на имя открывает её.
-// Эталон. кадр `s-find-1`, фрагмент `.tc-row`.
-// Содержимое. Галка, значок рода, имя (с найденным жирным), размер, время и права моноширинным, источник.
-// Чего нет. Метки источника: источник назван словами.
-type SizeRow struct {
-	Ticked Ticked
-	// Mark stands in the tick's place where nothing is done with the file
-	// but open it: a search's results (Carrel's task 189).
-	Mark   *Mark
-	Send   Send // what pressing the tick sends
-	Icon   Icon
-	Name   []Inline
-	Bytes  string // 240 KB
-	Time   string
-	Access string // rw, ro
-	Source string
-	// Href makes the name a link to the file (Carrel's task 129): the row
-	// cannot be one, its tick is a control of its own.
-	Href string
-}
-
-// Render prints the row.
-func (r SizeRow) Render() string { return r.html(nil) }
-
-func (r SizeRow) html(m mix) string {
-	name := "span"
-	if r.Href != "" {
-		name = "a"
-	}
-	lead := r.Ticked.box(plain(r.Name), r.Send)
-	if r.Mark != nil {
-		lead = r.Mark.html(nil)
-	}
-	return `<div` + class(m, "tc-row", "tc-row--tickcols") + `>` + lead +
-		`<` + name + ` class="tc-row__title tc-row__name"` + attr("href", r.Href) + `><svg>` + r.Icon.use() + `</svg><span class="tc-row__file">` + inlines(r.Name) + `</span></` + name + `>` +
-		cell(r.Bytes, "tc-row__excerpt", "tc-mono", "tc-row__size") + cell(r.Time, "tc-row__excerpt", "tc-mono", "tc-row__time") +
-		cell(r.Access, "tc-row__cell", "tc-mono", "tc-row__detail") + source(r.Source, "", nil) + `</div>`
 }
 
 // SlimRow — tc-row
@@ -631,7 +590,7 @@ const (
 	ColumnOrg                    // stretches; goes at 800 px
 	ColumnBirthday               // monospaced, 84 px; goes at 800 px
 	ColumnTags                   // tags; goes at 800 px
-	ColumnChanged                // monospaced, 96 px; goes at 800 px
+	ColumnChanged                // monospaced, 118 px; goes at 800 px
 	ColumnSource                 // 140 px; goes at 460 px
 	ColumnDue                    // a task's due: monospaced, 96 px
 	ColumnComplete               // how much is done: monospaced, 48 px; goes at 800 px
@@ -642,6 +601,7 @@ const (
 	ColumnDetail                 // why a record is in a person's timeline, where an event is: stretches, stays with the name
 	ColumnKind                   // event, task, note or file: 56 px; goes at 460 px
 	ColumnBadges                 // an event's badges by importance, as TimeRow's: 168 px; goes at 620 px
+	ColumnValue                  // the row's number — a size, a share: monospaced, 72 px; goes at 620 px
 )
 
 func (c Column) class() string {
@@ -649,7 +609,8 @@ func (c Column) class() string {
 		"tc-row__excerpt tc-col--org", "tc-row__excerpt tc-mono tc-col--birthday", "tc-row__cell tc-row__tags tc-col--tags",
 		"tc-row__cell tc-mono tc-col--changed", "tc-row__cell tc-col--source", "tc-mono tc-col--due", "tc-row__cell tc-mono tc-col--complete",
 		"tc-row__cell tc-mono tc-col--priority", "tc-row__cell tc-col--status", "tc-row__excerpt tc-col--excerpt", "tc-row__cell tc-mono tc-col--date",
-		"tc-row__excerpt tc-col--detail", "tc-row__cell tc-col--kind", "tc-row__cell tc-col--badges"}[c]
+		"tc-row__excerpt tc-col--detail", "tc-row__cell tc-col--kind", "tc-row__cell tc-col--badges",
+		"tc-row__cell tc-mono tc-col--value"}[c]
 }
 
 // ColumnCell is a cell of a row of chosen columns: its column and what it
@@ -661,11 +622,17 @@ func (c Column) class() string {
 type ColumnCell struct {
 	Column Column
 	Text   string
+	// Parts is the cell's words where they carry marks: a search bolds the
+	// found word wherever in the row.
+	Parts []Inline
 	// Hint is the cell's words in full where it says less: the sources of a
 	// linked person, «3 sources» (Carrel's task 305).
 	Hint   string
 	Tags   []RowTag
 	Badges []Badge
+	// Icon is the kind's mark beside the name — a file's type, a letter's
+	// envelope (the owner, 09.12.2026: «Надо делать одинаково»).
+	Icon Icon
 }
 
 // ColumnRow — tc-row
@@ -721,6 +688,9 @@ func (r ColumnRow) html(m mix) string {
 		if c.Column == ColumnName && r.Strong {
 			cls = "tc-row__title is-strong tc-col--name"
 		}
+		if c.Column == ColumnName && c.Icon != "" {
+			cls = strings.Replace(cls, "tc-row__title", "tc-row__title tc-row__name", 1)
+		}
 		tag := "span"
 		if c.Column == ColumnName && row == "" && r.Href != "" {
 			tag = "a"
@@ -742,7 +712,20 @@ func (r ColumnRow) html(m mix) string {
 				s.WriteString(`<span class="tc-row__more">+` + strconv.Itoa(n) + `</span>`)
 			}
 		} else if c.Column == ColumnName {
-			s.WriteString(titled([]Inline{Text(c.Text)}, r.TitleBadge))
+			words := c.Parts
+			if words == nil {
+				words = []Inline{Text(c.Text)}
+			}
+			if c.Icon != "" {
+				s.WriteString(`<svg viewBox="0 0 24 24">` + c.Icon.use() + `</svg><span class="tc-row__words">` + inlines(words) + `</span>`)
+				if r.TitleBadge != nil {
+					s.WriteString(` ` + r.TitleBadge.html(nil))
+				}
+			} else {
+				s.WriteString(titled(words, r.TitleBadge))
+			}
+		} else if c.Parts != nil {
+			s.WriteString(inlines(c.Parts))
 		} else {
 			s.WriteString(esc(c.Text))
 		}

@@ -3204,6 +3204,7 @@ func Contacts7() Screen {
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Date:   "10 Aug",
+								Icon:   "cal",
 								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
 								Detail: []w.Inline{w.Text("attendee · accepted")},
 								What:   "event",
@@ -3212,6 +3213,7 @@ func Contacts7() Screen {
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Date:   "6 Aug",
+								Icon:   "doc",
 								Title:  []w.Inline{w.Text("ковалёва-обложка-v2.pdf")},
 								Detail: []w.Inline{w.Text("in the file name")},
 								What:   "file",
@@ -3220,6 +3222,7 @@ func Contacts7() Screen {
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Date:   "4 Aug",
+								Icon:   "task",
 								Title:  []w.Inline{w.Text("Согласовать обложку")},
 								Detail: []w.Inline{w.Text("organiser · done")},
 								What:   "task",
@@ -3233,6 +3236,7 @@ func Contacts7() Screen {
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#6B4E7A"},
 								Date:   "29 Jul",
+								Icon:   "cal",
 								Title:  []w.Inline{w.Text("Ревью вёрстки сборника")},
 								Detail: []w.Inline{w.Text("attendee · no reply")},
 								What:   "event",
@@ -3241,16 +3245,13 @@ func Contacts7() Screen {
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Date:   "21 Jul",
+								Icon:   "note",
 								Title:  []w.Inline{w.Text("Про сроки по сборнику")},
 								Detail: []w.Inline{w.Text("related to this person")},
 								What:   "note",
 								Source: "nextcloud · Записи",
 							},
 						},
-					},
-					w.Empty{
-						Parts:   []w.EmptyPart{w.Text("Nothing was looked for before January 2026. Widen the range if you need it.")},
-						Variant: w.EmptySmall,
 					},
 				},
 				ID: "list-main",

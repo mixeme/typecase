@@ -127,10 +127,10 @@ func (v PickVariant) class() string {
 // Pick — tc-in
 //
 // Роль. Поле со списком: значение выбирают из списка, а не набирают.
-// Вход. Pick{Value, Mark, Aside, Unset, Label, Focus, Variant, Place, Name, Options}.
+// Вход. Pick{Value, Mark, Aside, Unset, Label, Focus, Variant, Place, Name, Options, Sends}.
 // Состояния. value | unset | aside | focus | variant | select.
 // Инварианты. Стрелку рисует система (is-pick), иначе список неотличим от строки ввода; пустой выбор выглядит плейсхолдером; выбор печатает фрагмент своего кадра.
-// Поведение. Нажатие открывает список под полем; выбор закрывает его, фокус возвращается на поле.
+// Поведение. Нажатие открывает список под полем; выбор закрывает его, фокус возвращается на поле. Выбор отправляет форму сразу, когда поле несёт признак Sends (Carrel's task 317: подпись под текстом письма следует за ящиком From); без сценария — ближайшей кнопкой, как прежде.
 // Эталон. кадр `components-10`, фрагмент `.tc-in.is-pick`.
 // Содержимое. Приглушённое пояснение после значения.
 // Чего нет. Набора с клавиатуры: чтобы искать, есть фильтр списка.
@@ -150,6 +150,11 @@ type Pick struct {
 	Focus   bool
 	Variant PickVariant
 	Place   Place
+	// Sends makes the chosen option go to the server right away
+	// (data-tc-submit; Carrel's task 317): the pick's change sends its
+	// form, as a bar's check and filter already do. Without a script the
+	// form goes with its nearest button, as before.
+	Sends bool
 }
 
 // Render prints the pick.
@@ -182,7 +187,7 @@ func (p Pick) html(m mix) string {
 		if p.Mark != nil {
 			s.WriteString(p.Mark.html(nil))
 		}
-		s.WriteString(`<select class="tc-in__list"` + attr("name", p.Name) + attr("aria-label", p.Label) + `>`)
+		s.WriteString(`<select class="tc-in__list"` + attr("name", p.Name) + attr("aria-label", p.Label) + flag("data-tc-submit", p.Sends) + `>`)
 		for _, o := range p.Options {
 			// the value always: an option without one sends its words
 			// («Do not rewrite» is the empty value, not those words)

@@ -1559,14 +1559,17 @@ func Mailbox14() Screen {
 				Items: []w.MainPart{
 					w.Head{
 						Title: &w.HeadTitle{Text: "«смета»"},
-						Subs:  []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("7 found")}}},
+						Subs:  []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("10 found")}}},
 						Acts: &w.Acts{
 							Items: []w.ActsPart{
 								w.SegFold{
 									Seg: w.Seg{
 										Options: []w.SegOption{
-											{Label: "All", Count: "7", Href: "/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0", On: true},
+											{Label: "All", Count: "10", Href: "/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0", On: true},
+											{Label: "Contacts", Count: "1", Href: "/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&kind=contact"},
+											{Label: "Events", Count: "1", Href: "/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&kind=event"},
 											{Label: "Tasks", Count: "1", Href: "/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&kind=task"},
+											{Label: "Notes", Count: "1", Href: "/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&kind=note"},
 											{Label: "Files", Count: "2", Href: "/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&kind=file"},
 											{Label: "Mail", Count: "4", Href: "/app/search?q=%D1%81%D0%BC%D0%B5%D1%82%D0%B0&kind=mail"},
 										},
@@ -1578,7 +1581,7 @@ func Mailbox14() Screen {
 					w.Runbar{
 						Result: w.RunFailed,
 						Parts: []w.RunbarPart{
-							w.Say{Full: "Searched · 9 of 10 answered · 7 records ·", Short: "9 of 10 · 7 records ·"},
+							w.Say{Full: "Searched · 9 of 10 answered · 10 records ·", Short: "9 of 10 · 7 records ·"},
 							w.Drop{
 								Trigger: w.Button{Label: "1 failed", Menu: true, Kind: w.ButtonDanger, Small: true},
 								Menu: w.Menu{
@@ -1597,76 +1600,162 @@ func Mailbox14() Screen {
 							w.Mono{Text: "just now", Place: w.Pushed},
 						},
 					},
+					w.ListGroup{Title: w.Rubric{Text: "Contacts", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+					w.List{
+						Rows: []w.ListRow{
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#6B4E7A"},
+								Cells: []w.ColumnCell{
+									{Column: w.ColumnName, Parts: []w.Inline{w.Text("Пётр Смирнов")}, Icon: "con"},
+									{Column: w.ColumnPhone, Text: "+7 916 330-41-27"},
+									{Column: w.ColumnEmail, Text: "p.smirnov@example.org"},
+									{Column: w.ColumnOrg, Parts: []w.Inline{w.Strong("Смет"), w.Text("а-Проект")}},
+									{Column: w.ColumnSource, Text: "radicale · vps · Команда"},
+								},
+							},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "Events", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+					w.List{
+						Rows: []w.ListRow{
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{Column: w.ColumnDate, Text: "12 Aug"},
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Обсуждение "), w.Strong("смет"), w.Text("ы с подрядчиком")},
+										Icon:   "cal",
+									},
+									{Column: w.ColumnDetail, Text: "15:00 · Zoom"},
+									{Column: w.ColumnSource, Text: "nextcloud · Личный"},
+								},
+							},
+						},
+					},
 					w.ListGroup{Title: w.Rubric{Text: "Tasks", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
 					w.List{
 						Rows: []w.ListRow{
-							w.DueRow{
-								Tick:     w.Tick{Sign: true},
-								Mark:     w.Mark{Colour: "#3F6E8C"},
-								Title:    []w.Inline{w.Text("Согласовать "), w.Strong("смет"), w.Text("у второго этапа")},
-								Due:      "30 Sep",
-								Progress: "0%",
-								Source:   "nextcloud · Дела",
+							w.ColumnRow{
+								Tick: &w.Tick{Sign: true},
+								Mark: w.Mark{Colour: "#3F6E8C"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Согласовать "), w.Strong("смет"), w.Text("у второго этапа")},
+										Icon:   "task",
+									},
+									{Column: w.ColumnDue, Text: "30 Sep"},
+									{Column: w.ColumnComplete, Text: "0%"},
+									{Column: w.ColumnSource, Text: "nextcloud · Дела"},
+								},
+							},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "Notes", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+					w.List{
+						Rows: []w.ListRow{
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Про "), w.Strong("смет"), w.Text("у на ремонт")},
+										Icon:   "note",
+									},
+									{
+										Column: w.ColumnExcerpt,
+										Text:   "Договорились пересчитать смету к пятнице; нужны новые цены на кровлю…",
+									},
+									{Column: w.ColumnDate, Text: "10 Aug"},
+									{Column: w.ColumnSource, Text: "nextcloud · Записи"},
+								},
 							},
 						},
 					},
 					w.ListGroup{Title: w.Rubric{Text: "Files", Form: w.RubricInline}, Count: &w.Num{Value: 2}},
 					w.List{
 						Rows: []w.ListRow{
-							w.SizeRow{
-								Mark:   &w.Mark{Colour: "#4A6B52"},
-								Icon:   "doc",
-								Name:   []w.Inline{w.Strong("смет"), w.Text("а-подрядчик.pdf")},
-								Bytes:  "4.2 MB",
-								Time:   "2026-08-12 10:40",
-								Access: "rw",
-								Source: "sftpgo · vps · Files",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{Column: w.ColumnName, Parts: []w.Inline{w.Strong("смет"), w.Text("а-подрядчик.pdf")}, Icon: "doc"},
+									{Column: w.ColumnValue, Text: "4.2 MB"},
+									{Column: w.ColumnChanged, Text: "2026-08-12 10:40"},
+									{Column: w.ColumnDetail, Text: "rw"},
+									{Column: w.ColumnSource, Text: "sftpgo · vps · Files"},
+								},
 							},
-							w.SizeRow{
-								Mark:   &w.Mark{Colour: "#4A6B52"},
-								Icon:   "doc",
-								Name:   []w.Inline{w.Text("2026-09-24 Смета по второму этапу — "), w.Strong("смет"), w.Text("а-2.xlsx")},
-								Bytes:  "1.1 MB",
-								Time:   "2026-09-24 09:02",
-								Access: "rw",
-								Source: "sftpgo · vps · Files",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("2026-09-24 Смета по второму этапу — "), w.Strong("смет"), w.Text("а-2.xlsx")},
+										Icon:   "doc",
+									},
+									{Column: w.ColumnValue, Text: "1.1 MB"},
+									{Column: w.ColumnChanged, Text: "2026-09-24 09:02"},
+									{Column: w.ColumnDetail, Text: "rw"},
+									{Column: w.ColumnSource, Text: "sftpgo · vps · Files"},
+								},
 							},
 						},
 					},
 					w.ListGroup{Title: w.Rubric{Text: "Mail", Form: w.RubricInline}, Count: &w.Num{Value: 4}},
 					w.List{
 						Rows: []w.ListRow{
-							w.FindRow{
-								Mark:   w.Mark{Colour: "#A05A2C"},
-								Date:   "24 Sep",
-								Title:  []w.Inline{w.Strong("Смет"), w.Text("а по второму этапу")},
-								Detail: []w.Inline{w.Text("from Пётр Смирнов")},
-								What:   "letter",
-								Source: "home · Inbox",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#A05A2C"},
+								Cells: []w.ColumnCell{
+									{Column: w.ColumnDate, Text: "24 Sep"},
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Strong("Смет"), w.Text("а по второму этапу")},
+										Icon:   "mail",
+									},
+									{Column: w.ColumnDetail, Text: "from Пётр Смирнов"},
+									{Column: w.ColumnSource, Text: "home · Inbox"},
+								},
 							},
-							w.FindRow{
-								Mark:   w.Mark{Colour: "#A05A2C"},
-								Date:   "24 Sep",
-								Title:  []w.Inline{w.Text("Вёрстка сборника: правки и встреча в четверг")},
-								Detail: []w.Inline{w.Text("from Анна Ковалёва")},
-								What:   "letter",
-								Source: "home · Inbox",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#A05A2C"},
+								Cells: []w.ColumnCell{
+									{Column: w.ColumnDate, Text: "24 Sep"},
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Вёрстка сборника: правки и встреча в четверг")},
+										Icon:   "mail",
+									},
+									{Column: w.ColumnDetail, Text: "from Анна Ковалёва"},
+									{Column: w.ColumnSource, Text: "home · Inbox"},
+								},
 							},
-							w.FindRow{
-								Mark:   w.Mark{Colour: "#A05A2C"},
-								Date:   "12 Aug",
-								Title:  []w.Inline{w.Text("Re: "), w.Strong("Смет"), w.Text("а подрядчика")},
-								Detail: []w.Inline{w.Text("to Пётр Смирнов")},
-								What:   "letter",
-								Source: "home · Sent",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#A05A2C"},
+								Cells: []w.ColumnCell{
+									{Column: w.ColumnDate, Text: "12 Aug"},
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Re: "), w.Strong("Смет"), w.Text("а подрядчика")},
+										Icon:   "mail",
+									},
+									{Column: w.ColumnDetail, Text: "to Пётр Смирнов"},
+									{Column: w.ColumnSource, Text: "home · Sent"},
+								},
 							},
-							w.FindRow{
-								Mark:   w.Mark{Colour: "#3F6E8C"},
-								Date:   "3 Jul",
-								Title:  []w.Inline{w.Strong("Смет"), w.Text("ы на ремонт офиса — сводная")},
-								Detail: []w.Inline{w.Text("from Бухгалтерия")},
-								What:   "letter",
-								Source: "office · Inbox",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#3F6E8C"},
+								Cells: []w.ColumnCell{
+									{Column: w.ColumnDate, Text: "3 Jul"},
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Strong("Смет"), w.Text("ы на ремонт офиса — сводная")},
+										Icon:   "mail",
+									},
+									{Column: w.ColumnDetail, Text: "from Бухгалтерия"},
+									{Column: w.ColumnSource, Text: "office · Inbox"},
+								},
 							},
 						},
 					},
@@ -1964,6 +2053,7 @@ func Mailbox15() Screen {
 									Name:    "from",
 									Options: []w.PickOption{{Value: "home", Label: "Михаил Енученко · mix@home.example", On: true}},
 									Label:   "From",
+									Sends:   true,
 								},
 							},
 							Width: w.FieldW100,
@@ -2049,9 +2139,6 @@ func Mailbox15() Screen {
 									Variant: w.AreaLetter,
 									Name:    "text",
 									Label:   "Text",
-								},
-								w.FieldHint{
-									Parts: []w.Inline{w.Text("Signature of "), w.Strong("home"), w.Text(": it follows the mailbox in From.")},
 								},
 							},
 							Width: w.FieldW100,
@@ -2327,12 +2414,13 @@ func Mailbox21() Screen {
 							w.Mono{Text: "2 min ago", Place: w.Pushed},
 						},
 					},
-					w.ListGroup{Title: w.Rubric{Text: "September 2026", Form: w.RubricInline}, Count: &w.Num{Value: 4}},
+					w.ListGroup{Title: w.Rubric{Text: "September 2026", Form: w.RubricInline}, Count: &w.Num{Value: 3}},
 					w.List{
 						Rows: []w.ListRow{
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#A05A2C"},
 								Date:   "24 Sep",
+								Icon:   "mail",
 								Title:  []w.Inline{w.Text("Вёрстка сборника: правки и встреча в четверг")},
 								Detail: []w.Inline{w.Text("from")},
 								What:   "letter",
@@ -2341,6 +2429,7 @@ func Mailbox21() Screen {
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#A05A2C"},
 								Date:   "22 Sep",
+								Icon:   "mail",
 								Title:  []w.Inline{w.Text("Вёрстка сборника, третья")},
 								Detail: []w.Inline{w.Text("to")},
 								What:   "letter",
@@ -2349,35 +2438,39 @@ func Mailbox21() Screen {
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#A05A2C"},
 								Date:   "18 Sep",
+								Icon:   "mail",
 								Title:  []w.Inline{w.Text("Тираж: сроки печати")},
 								Detail: []w.Inline{w.Text("cc")},
 								What:   "letter",
 								Source: "home · Inbox",
 							},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "August 2026", Form: w.RubricInline}, Count: &w.Num{Value: 5}},
+					w.List{
+						Rows: []w.ListRow{
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#4A6B52"},
-								Date:   "10 Sep",
+								Date:   "10 Aug",
+								Icon:   "cal",
 								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
 								Detail: []w.Inline{w.Text("attendee · accepted")},
 								What:   "event",
 								Source: "nextcloud · Личный",
 							},
-						},
-					},
-					w.ListGroup{Title: w.Rubric{Text: "August 2026", Form: w.RubricInline}, Count: &w.Num{Value: 4}},
-					w.List{
-						Rows: []w.ListRow{
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Date:   "6 Aug",
+								Icon:   "doc",
 								Title:  []w.Inline{w.Text("ковалёва-обложка-v2.pdf")},
 								Detail: []w.Inline{w.Text("in the file name")},
 								What:   "file",
 								Source: "sftpgo · vps · Files",
 							},
 							w.FindRow{
-								Mark:   w.Mark{Colour: "#3F6E8C"},
+								Mark:   w.Mark{Colour: "#4A6B52"},
 								Date:   "4 Aug",
+								Icon:   "task",
 								Title:  []w.Inline{w.Text("Согласовать обложку")},
 								Detail: []w.Inline{w.Text("organiser · done")},
 								What:   "task",
@@ -2386,6 +2479,7 @@ func Mailbox21() Screen {
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#A05A2C"},
 								Date:   "3 Aug",
+								Icon:   "mail",
 								Title:  []w.Inline{w.Text("Обложка: два варианта")},
 								Detail: []w.Inline{w.Text("from")},
 								What:   "letter",
@@ -2394,6 +2488,7 @@ func Mailbox21() Screen {
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#A05A2C"},
 								Date:   "1 Aug",
+								Icon:   "mail",
 								Title:  []w.Inline{w.Text("Re: Обложка: два варианта")},
 								Detail: []w.Inline{w.Text("to")},
 								What:   "letter",
@@ -2407,6 +2502,7 @@ func Mailbox21() Screen {
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#6B4E7A"},
 								Date:   "29 Jul",
+								Icon:   "cal",
 								Title:  []w.Inline{w.Text("Ревью вёрстки сборника")},
 								Detail: []w.Inline{w.Text("attendee · no reply")},
 								What:   "event",
@@ -2415,16 +2511,13 @@ func Mailbox21() Screen {
 							w.FindRow{
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Date:   "21 Jul",
+								Icon:   "note",
 								Title:  []w.Inline{w.Text("Про сроки по сборнику")},
 								Detail: []w.Inline{w.Text("related to this person")},
 								What:   "note",
 								Source: "nextcloud · Записи",
 							},
 						},
-					},
-					w.Empty{
-						Parts:   []w.EmptyPart{w.Text("Nothing was looked for before January 2026. Widen the range if you need it.")},
-						Variant: w.EmptySmall,
 					},
 				},
 				ID: "list-main",
@@ -4003,14 +4096,6 @@ func Mailbox27() Screen {
 											w.FieldHint{Parts: []w.Inline{w.Text("Under your text, above the quote. Plain text.")}},
 										},
 										Width: w.FieldFull,
-									},
-									w.Field{
-										Parts: []w.FieldPart{
-											w.Check{Name: "autosave", Value: "on", Parts: []w.CheckPart{w.Text("Save the draft by itself every minute")}},
-											w.FieldHint{Parts: []w.Inline{w.Text("Into home · Drafts, the new version replacing the last.")}},
-										},
-										OwnLine: true,
-										Place:   w.Grown,
 									},
 									w.Field{
 										Label: "Password",

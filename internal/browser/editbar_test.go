@@ -3,7 +3,6 @@ package browser_test
 import (
 	"io"
 	"net/http"
-	"net/http/httptest"
 	"strings"
 	"sync"
 	"testing"
@@ -11,8 +10,6 @@ import (
 
 	"carrel.dev/typecase/internal/browser"
 	"carrel.dev/typecase/internal/screens"
-	"carrel.dev/typecase/page"
-	w "carrel.dev/typecase/widget"
 	"github.com/chromedp/chromedp"
 )
 
@@ -278,110 +275,8 @@ func TestTestOnlyAnswersInItsZone(t *testing.T) {
 	}
 }
 
-// TestNeighboursShowTheOpenNote (Carrel's task 289): the rail's Neighbours
-// holds the whole notebook and scrolls in its own block, which reaches down
-// to the rail's footer (the owner: «the list did not reach the footer»); the
-// script puts the open note in the block's middle, or as near it as the block
-// goes, and the rest of the rail does not move.
-func TestNeighboursShowTheOpenNote(t *testing.T) {
-	needChrome(t)
-	r, ok := screens.Find("s-notes-2")
-	if !ok {
-		t.Fatal("no route s-notes-2")
-	}
-	page := browser.PageHTML(r.Screen().Render(), "")
-	h := browser.NewHarness(t)
-	const look = `(() => { const tree = document.querySelector(".tc-tree--scroll"), on = tree.querySelector(".is-on");
-		const t = tree.getBoundingClientRect(), o = on.getBoundingClientRect();
-		const rail = document.querySelector(".tc-shell__rail");
-		return [Math.round(tree.scrollTop), Math.round(o.top - t.top), Math.round(t.bottom - o.bottom),
-			Math.round((o.top + o.bottom) / 2 - (t.top + t.bottom) / 2), Math.round(rail.scrollTop), Math.round(window.scrollY),
-			Math.round(tree.scrollHeight - tree.clientHeight), Math.round(o.height),
-			Math.round(document.querySelector(".tc-railfoot").getBoundingClientRect().top - t.bottom)]; })()`
-	for _, c := range []struct {
-		row    string
-		centre bool // the row can stand in the middle: not near the end
-	}{
-		{"Заметка со встречи", false},
-		{"Как устроить резервные копии", true},
-		{"Пароли Wi-Fi у родителей", false},
-	} {
-		html := strings.Replace(page, `<div class="is-on tc-tree__row">`, `<div class="tc-tree__row">`, 1)
-		mark := `<div class="tc-tree__row"><svg><use href="#i-note"/></svg>` + c.row + `</div>`
-		if !strings.Contains(html, mark) {
-			t.Fatalf("no row %q in s-notes-2", c.row)
-		}
-		html = strings.Replace(html, mark, strings.Replace(mark, `class="tc-tree__row"`, `class="is-on tc-tree__row"`, 1), 1)
-		url := h.RegisterPage("neighbours-"+itoa(len(c.row)), html)
-		var got []int
-		if err := h.Run(url, 1351, 640, chromedp.Evaluate(look, &got)); err != nil {
-			t.Fatal(err)
-		}
-		scroll, above, below, off, rail, win, most := got[0], got[1], got[2], got[3], got[4], got[5], got[6]
-		if got[8] != 16 {
-			t.Errorf("%s: Neighbours ends %d px above the rail's footer; want 16, the rail's gap — the block reaches down to the footer", c.row, got[8])
-		}
-		if got[7] != 26 {
-			t.Errorf("%s: a row of Neighbours is %d px high; want 26, as in any tree — the block scrolls, the rows do not shrink", c.row, got[7])
-		}
-		if most <= 0 {
-			t.Fatalf("Neighbours of 16 notes does not scroll (%v); want a block shorter than the notebook", got)
-		}
-		if above < 0 || below < 0 {
-			t.Errorf("%s: the open note stands %d px from the block's top and %d from its bottom; want it inside", c.row, above, below)
-		}
-		if c.centre && (off < -2 || off > 2) {
-			t.Errorf("%s: the open note is %d px off the block's middle; want it in the middle", c.row, off)
-		}
-		if c.row == "Заметка со встречи" && scroll != 0 {
-			t.Errorf("the first note open: the block scrolled by %d; want it at its top", scroll)
-		}
-		if rail != 0 || win != 0 {
-			t.Errorf("%s: the rail scrolled by %d and the page by %d; want only the block to scroll", c.row, rail, win)
-		}
-	}
-}
-
-// TestNeighboursReachTheFooter (Carrel's task 289): on a window taller than
-// the notebook the block of Neighbours still ends at the rail's footer, and
-// it does not scroll — on a page as Carrel serves it, the shell filling the
-// window.
-func TestNeighboursReachTheFooter(t *testing.T) {
-	needChrome(t)
-	r, ok := screens.Find("s-notes-20")
-	if !ok {
-		t.Fatal("no route s-notes-20")
-	}
-	root, ok := r.Screen().(w.Root)
-	if !ok {
-		t.Fatal("s-notes-20 is not a page's root")
-	}
-	html, err := page.Document{Title: "Note", Assets: page.At("/static/tc"), Root: root}.Render()
-	if err != nil {
-		t.Fatal(err)
-	}
-	mux := http.NewServeMux()
-	mux.Handle("/static/tc/", http.StripPrefix("/static/tc", page.Static()))
-	mux.HandleFunc("/", func(rw http.ResponseWriter, r *http.Request) {
-		rw.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_, _ = rw.Write([]byte(html))
-	})
-	srv := httptest.NewServer(mux)
-	defer srv.Close()
-	h := browser.NewHarness(t)
-	var got []int
-	if err := h.Run(srv.URL+"/", 1351, 1300, chromedp.Evaluate(`(() => { const tree = document.querySelector(".tc-tree--scroll");
-		const t = tree.getBoundingClientRect(), f = document.querySelector(".tc-railfoot").getBoundingClientRect();
-		return [Math.round(f.top - t.bottom), Math.round(tree.scrollHeight - tree.clientHeight), Math.round(f.bottom), innerHeight]; })()`, &got)); err != nil {
-		t.Fatal(err)
-	}
-	if got[2] < got[3]-60 {
-		t.Fatalf("the rail's footer ends at %d on a window of %d; want the shell to fill the window", got[2], got[3])
-	}
-	if got[0] != 16 {
-		t.Errorf("Neighbours ends %d px above the rail's footer; want 16, the rail's gap", got[0])
-	}
-	if got[1] > 0 {
-		t.Errorf("Neighbours scrolls by %d px on a window taller than the notebook; want it whole", got[1])
-	}
-}
+// Carrel's task 289 (the Neighbours block scrolls, reaches the rail's
+// footer and centres the open note) went with the block itself: the
+// object-card skeleton keeps the ordinary list rail without Neighbours
+// (owner, 07-08.12.2026), and switching between neighbours is the head
+// counter's Drop menu (variant B2).

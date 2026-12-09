@@ -105,83 +105,121 @@ func Find1() Screen {
 					w.ListGroup{Title: w.Rubric{Text: "Contacts", Form: w.RubricInline}, Count: &w.Num{Value: 2}},
 					w.List{
 						Rows: []w.ListRow{
-							w.FaceRow{
-								Mark:     w.Mark{Colour: "#4A6B52"},
-								Avatar:   w.Avatar{Initials: "АК"},
-								Title:    []w.Inline{w.Text("Анна "), w.Strong("Ковал"), w.Text("ёва")},
-								Subtitle: "+7 912 445-10-88",
-								Detail:   "a.kovaleva@example.org",
-								Caption:  "Издательство «Слово»",
-								Source:   "nextcloud · Контакты",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Анна "), w.Strong("Ковал"), w.Text("ёва")},
+										Icon:   "con",
+									},
+									{Column: w.ColumnPhone, Text: "+7 912 445-10-88"},
+									{Column: w.ColumnEmail, Text: "a.kovaleva@example.org"},
+									{Column: w.ColumnOrg, Text: "Издательство «Слово»"},
+									{Column: w.ColumnSource, Text: "nextcloud · Контакты"},
+								},
 							},
-							w.FaceRow{
-								Mark:     w.Mark{Colour: "#6B4E7A"},
-								Avatar:   w.Avatar{Initials: "ПК"},
-								Title:    []w.Inline{w.Text("Пётр "), w.Strong("Ковал"), w.Text("ёв")},
-								Subtitle: "—",
-								Detail:   "p.kovalev@example.org",
-								Caption:  "—",
-								Source:   "radicale · vps · Команда",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#6B4E7A"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Пётр "), w.Strong("Ковал"), w.Text("ёв")},
+										Icon:   "con",
+									},
+									{Column: w.ColumnPhone, Text: "—"},
+									{Column: w.ColumnEmail, Text: "p.kovalev@example.org"},
+									{Column: w.ColumnOrg, Text: "—"},
+									{Column: w.ColumnSource, Text: "radicale · vps · Команда"},
+								},
 							},
 						},
 					},
 					w.ListGroup{Title: w.Rubric{Text: "Events", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
 					w.List{
 						Rows: []w.ListRow{
-							w.TimeRow{
-								Mark:   w.Mark{Colour: "#4A6B52"},
-								Time:   "10 Aug",
-								Title:  []w.Inline{w.Text("Звонок с "), w.Strong("Ковал"), w.Text("ёвой")},
-								Detail: "15:00 · Zoom",
-								Source: "nextcloud · Личный",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{Column: w.ColumnDate, Text: "10 Aug"},
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Звонок с "), w.Strong("Ковал"), w.Text("ёвой")},
+										Icon:   "cal",
+									},
+									{Column: w.ColumnDetail, Text: "15:00 · Zoom"},
+									{Column: w.ColumnSource, Text: "nextcloud · Личный"},
+								},
 							},
 						},
 					},
 					w.ListGroup{Title: w.Rubric{Text: "Tasks", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
 					w.List{
 						Rows: []w.ListRow{
-							w.DueRow{
-								Tick:     w.Tick{Sign: true},
-								Mark:     w.Mark{Colour: "#3F6E8C"},
-								Title:    []w.Inline{w.Text("Ответить "), w.Strong("Ковал"), w.Text("ёвой по смете")},
-								Due:      "12 Aug",
-								Progress: "40%",
-								Source:   "nextcloud · Работа",
+							w.ColumnRow{
+								Tick: &w.Tick{Sign: true},
+								Mark: w.Mark{Colour: "#3F6E8C"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Ответить "), w.Strong("Ковал"), w.Text("ёвой по смете")},
+										Icon:   "task",
+									},
+									{Column: w.ColumnDue, Text: "12 Aug"},
+									{Column: w.ColumnComplete, Text: "40%"},
+									{Column: w.ColumnSource, Text: "nextcloud · Работа"},
+								},
 							},
 						},
 					},
 					w.ListGroup{Title: w.Rubric{Text: "Notes", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
 					w.List{
 						Rows: []w.ListRow{
-							w.ExcerptRow{
-								Mark:    w.Mark{Colour: "#4A6B52"},
-								Title:   []w.Inline{w.Text("Звонок с "), w.Strong("Ковал"), w.Text("ёвой — тезисы")},
-								Excerpt: "Договорились заморозить ветку в среду; письмо пишет Анна…",
-								Date:    "10 Aug",
-								Source:  "nextcloud · Записи",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Звонок с "), w.Strong("Ковал"), w.Text("ёвой — тезисы")},
+										Icon:   "note",
+									},
+									{Column: w.ColumnExcerpt, Text: "Договорились заморозить ветку в среду; письмо пишет Анна…"},
+									{Column: w.ColumnDate, Text: "10 Aug"},
+									{Column: w.ColumnSource, Text: "nextcloud · Записи"},
+								},
 							},
 						},
 					},
 					w.ListGroup{Title: w.Rubric{Text: "Files", Form: w.RubricInline}, Count: &w.Num{Value: 2}},
 					w.List{
 						Rows: []w.ListRow{
-							w.SizeRow{
-								Mark:   &w.Mark{Colour: "#4A6B52"},
-								Icon:   "doc",
-								Name:   []w.Inline{w.Text("договор-"), w.Strong("ковал"), w.Text("ёва.pdf")},
-								Bytes:  "240 KB",
-								Time:   "2026-08-04 11:20",
-								Access: "rw",
-								Source: "sftpgo · vps · Files",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("договор-"), w.Strong("ковал"), w.Text("ёва.pdf")},
+										Icon:   "doc",
+									},
+									{Column: w.ColumnValue, Text: "240 KB"},
+									{Column: w.ColumnChanged, Text: "2026-08-04 11:20"},
+									{Column: w.ColumnDetail, Text: "rw"},
+									{Column: w.ColumnSource, Text: "sftpgo · vps · Files"},
+								},
 							},
-							w.SizeRow{
-								Mark:   &w.Mark{Colour: "#4A6B52"},
-								Icon:   "doc",
-								Name:   []w.Inline{w.Strong("Ковал"), w.Text("ёва — правки по обложке.md")},
-								Bytes:  "6 KB",
-								Time:   "2026-07-21 16:02",
-								Access: "rw",
-								Source: "sftpgo · vps · Files",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Strong("Ковал"), w.Text("ёва — правки по обложке.md")},
+										Icon:   "doc",
+									},
+									{Column: w.ColumnValue, Text: "6 KB"},
+									{Column: w.ColumnChanged, Text: "2026-07-21 16:02"},
+									{Column: w.ColumnDetail, Text: "rw"},
+									{Column: w.ColumnSource, Text: "sftpgo · vps · Files"},
+								},
 							},
 						},
 					},
@@ -278,60 +316,88 @@ func Find4() Screen {
 					w.ListGroup{Title: w.Rubric{Text: "Contacts", Form: w.RubricInline}, Count: &w.Num{Value: 2}},
 					w.List{
 						Rows: []w.ListRow{
-							w.FaceRow{
-								Mark:     w.Mark{Colour: "#4A6B52"},
-								Avatar:   w.Avatar{Initials: "АК"},
-								Title:    []w.Inline{w.Text("Анна "), w.Strong("Ковал"), w.Text("ёва")},
-								Subtitle: "+7 912 445-10-88",
-								Detail:   "a.kovaleva@example.org",
-								Caption:  "Издательство «Слово»",
-								Source:   "nextcloud · Контакты",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Анна "), w.Strong("Ковал"), w.Text("ёва")},
+										Icon:   "con",
+									},
+									{Column: w.ColumnPhone, Text: "+7 912 445-10-88"},
+									{Column: w.ColumnEmail, Text: "a.kovaleva@example.org"},
+									{Column: w.ColumnOrg, Text: "Издательство «Слово»"},
+									{Column: w.ColumnSource, Text: "nextcloud · Контакты"},
+								},
 							},
-							w.FaceRow{
-								Mark:     w.Mark{Colour: "#6B4E7A"},
-								Avatar:   w.Avatar{Initials: "ПК"},
-								Title:    []w.Inline{w.Text("Пётр "), w.Strong("Ковал"), w.Text("ёв")},
-								Subtitle: "—",
-								Detail:   "p.kovalev@example.org",
-								Caption:  "—",
-								Source:   "radicale · vps · Команда",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#6B4E7A"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Пётр "), w.Strong("Ковал"), w.Text("ёв")},
+										Icon:   "con",
+									},
+									{Column: w.ColumnPhone, Text: "—"},
+									{Column: w.ColumnEmail, Text: "p.kovalev@example.org"},
+									{Column: w.ColumnOrg, Text: "—"},
+									{Column: w.ColumnSource, Text: "radicale · vps · Команда"},
+								},
 							},
 						},
 					},
 					w.ListGroup{Title: w.Rubric{Text: "Events", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
 					w.List{
 						Rows: []w.ListRow{
-							w.TimeRow{
-								Mark:   w.Mark{Colour: "#4A6B52"},
-								Time:   "10 Aug",
-								Title:  []w.Inline{w.Text("Звонок с "), w.Strong("Ковал"), w.Text("ёвой")},
-								Detail: "15:00 · Zoom",
-								Source: "nextcloud · Личный",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{Column: w.ColumnDate, Text: "10 Aug"},
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Звонок с "), w.Strong("Ковал"), w.Text("ёвой")},
+										Icon:   "cal",
+									},
+									{Column: w.ColumnDetail, Text: "15:00 · Zoom"},
+									{Column: w.ColumnSource, Text: "nextcloud · Личный"},
+								},
 							},
 						},
 					},
 					w.ListGroup{Title: w.Rubric{Text: "Tasks", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
 					w.List{
 						Rows: []w.ListRow{
-							w.DueRow{
-								Tick:     w.Tick{Sign: true},
-								Mark:     w.Mark{Colour: "#3F6E8C"},
-								Title:    []w.Inline{w.Text("Ответить "), w.Strong("Ковал"), w.Text("ёвой по смете")},
-								Due:      "12 Aug",
-								Progress: "40%",
-								Source:   "nextcloud · Работа",
+							w.ColumnRow{
+								Tick: &w.Tick{Sign: true},
+								Mark: w.Mark{Colour: "#3F6E8C"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Ответить "), w.Strong("Ковал"), w.Text("ёвой по смете")},
+										Icon:   "task",
+									},
+									{Column: w.ColumnDue, Text: "12 Aug"},
+									{Column: w.ColumnComplete, Text: "40%"},
+									{Column: w.ColumnSource, Text: "nextcloud · Работа"},
+								},
 							},
 						},
 					},
 					w.ListGroup{Title: w.Rubric{Text: "Notes", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
 					w.List{
 						Rows: []w.ListRow{
-							w.ExcerptRow{
-								Mark:    w.Mark{Colour: "#4A6B52"},
-								Title:   []w.Inline{w.Text("Звонок с "), w.Strong("Ковал"), w.Text("ёвой — тезисы")},
-								Excerpt: "Договорились заморозить ветку в среду; письмо пишет Анна…",
-								Date:    "10 Aug",
-								Source:  "nextcloud · Записи",
+							w.ColumnRow{
+								Mark: w.Mark{Colour: "#4A6B52"},
+								Cells: []w.ColumnCell{
+									{
+										Column: w.ColumnName,
+										Parts:  []w.Inline{w.Text("Звонок с "), w.Strong("Ковал"), w.Text("ёвой — тезисы")},
+										Icon:   "note",
+									},
+									{Column: w.ColumnExcerpt, Text: "Договорились заморозить ветку в среду; письмо пишет Анна…"},
+									{Column: w.ColumnDate, Text: "10 Aug"},
+									{Column: w.ColumnSource, Text: "nextcloud · Записи"},
+								},
 							},
 						},
 					},

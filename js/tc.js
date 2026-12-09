@@ -578,11 +578,16 @@
 	// A bar's check that is a form (Compact rows) sends itself when it changes;
 	// without a script its Apply does. So does a bar's filter that is a form
 	// (BarForm: the journal's action and day), whatever field of it changes.
+	// A pick that carries its sign (data-tc-submit, Pick.Sends; Carrel's task
+	// 317) sends its form as the choice changes: the signature under the
+	// letter's text follows the chosen mailbox at once. Without a script the
+	// form goes with its nearest button, as before.
 	document.addEventListener("change", function (e) {
 		var box = e.target;
 		if (!box || !box.classList) return;
 		var f = box.classList.contains("tc-check__box") ? closest(box, "form.tc-checkform") : null;
 		if (!f && box.name) f = closest(box, "form.tc-barform");
+		if (!f && box.closest && box.closest("[data-tc-submit]")) f = closest(box, "form");
 		if (f) {
 			if (f.requestSubmit) f.requestSubmit();
 			else f.submit();
