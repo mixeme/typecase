@@ -2199,10 +2199,6 @@ label.tc-field__swatch{position:relative;cursor:pointer}
   .tc-row--mailcols .tc-row__flag:not(.is-on){visibility:hidden}
   .tc-row--mailcols .tc-row__clip{display:none}
 }
-/* Свёртка групп источников в рейле (раздел-кандидат, 7.27): шеврон рубрики прячет строки группы источников —
-   коллекции подключения, папки ящика. Состояние — этого браузера, как Columns
-   (U-12): кука формой рейла, без сценариев. Отказ группы свёртка не прячет. */
-.tc-btn.is-folded > svg{transform:rotate(-90deg)}
 /* Альбом (раздел-кандидат, 7.25): новый взгляд на материалы — не список
    строк, а лица родов (tc-face) в карточках доски (tc-board), плитках
    мозаики (tc-mosaic) и вклейках разворота (tc-spread). Роды не
