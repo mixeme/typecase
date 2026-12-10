@@ -373,6 +373,13 @@ do, not what the authors did.
 
 ### Mockup
 
+- **The object-card candidates leave the tree** (10.12.2026): `s-card-1..9`
+  (7.26) are out — the six live cards carry the decision, `WantFrames` 600.
+  With them leaves one interface line: `DocAttachment.Acts` — the
+  document's file line keeps the name and the size; what can be done to a
+  brought file (an .ics into the calendar, a .vcf into a book, any file
+  into the files, and downloaded) is the side column's row
+  (`DocAttach.Acts`), as the accepted letter card draws it. 600 frames.
 - **The icon rail keeps its foot** (the owner, 10.12.2026: «у компактного
   рейла внизу нет кнопок и значка davloom, которые есть у полного.
   Почему?»). The rail mode (641–1007 px) hid the foot whole — the creation
