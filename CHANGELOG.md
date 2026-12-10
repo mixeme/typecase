@@ -387,7 +387,7 @@ do, not what the authors did.
   чтобы визуально это выглядело, будто он кнопка и зазор до края этой
   виртуальной такой же, как у кнопок выше. Заворачивать значок davloom в
   кнопку не надо»): the drawing is centred where a fourth button's icon
-  would be (a 5 px translate), its gaps to the frame's edge like the
+  would be (a 7 px translate), its gaps to the frame's edge like the
   icons' in the buttons above, and no button wraps the mark. Three rounds
   of gap fixes were cancelled by «Верни, первый вариант» — the batch is
   the first variant plus this seating.
