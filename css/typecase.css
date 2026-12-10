@@ -1237,7 +1237,17 @@ label.tc-menu__item{position:relative;cursor:pointer}
     --tc-shell-mode:rail;grid-template-columns:minmax(0,1fr)}
   .tc-shell__body.tc-shell__body--side > .tc-side{display:none}
   .tc-shell__rail{overflow:hidden;padding:12px 4px;align-items:center}
-  .tc-shell__rail .tc-railsec,.tc-shell__rail .tc-railfoot,.tc-shell__rail .tc-empty{display:none}
+  .tc-shell__rail .tc-railsec,.tc-shell__rail .tc-empty{display:none}
+  /* Подвал иконного рейла остаётся (компактный рейл, 10.12): кнопки создания
+     значками и эмблема davloom — статус синхронизации виден на любой ширине;
+     строка о версии в 56 px не помещается, как и пустая строка. В раскрытом
+     рейле подвал снова полный. Знак садится в четвёртую кнопку подвала
+     (владелец, 10.12): рисунок по центру виртуальной рамки высоты кнопки —
+     сдвиг 5 px, зазор до края, как у иконок в кнопках выше; в кнопку не
+     заворачивать. */
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail .tc-railfoot{align-self:stretch;justify-content:center;padding-left:0;padding-right:0}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail .tc-railfoot > .tc-emblem{margin-left:0;translate:0 5px}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail .tc-railfoot__about{display:none}
   .tc-nav{padding:0;align-items:center}
   .tc-nav .tc-nav__item{width:40px;padding:0;justify-content:center;overflow:hidden;font-size:0;gap:0}
   .tc-nav .tc-num{display:none}
@@ -2033,10 +2043,9 @@ label.tc-menu__item{position:relative;cursor:pointer}
 .tc-shell__body--minh280.tc-shell__body--minh280{min-height:280px}
 .tc-shell__rail--zone.tc-shell__rail--zone{justify-content:center;color:var(--tc-dusty);align-items:center}
 .tc-shell__rail--icons.tc-shell__rail--icons{align-items:center;padding:12px 4px}
-/* Рейл из значков на любой ширине: пустой строки и строки о версии в нём нет — в 56 px они не помещаются; эмблема davloom в подвале остаётся, по середине (проверка геометрии, 08.11). */
-.tc-shell__rail--icons .tc-railfoot__about,.tc-shell__rail--icons .tc-empty{display:none}
+/* Рейл из значков на любой ширине: пустой строки и строки о версии в нём нет — в 56 px они не помещаются (кадры их не рисуют); эмблема davloom в подвале остаётся, по середине (проверка геометрии, 08.11). Знак садится в четвёртую кнопку подвала (владелец, 10.12): рисунок по центру виртуальной рамки высоты кнопки — сдвиг 5 px, зазор до края, как у иконок в кнопках выше; в кнопку не заворачивать. */
 .tc-shell__rail--icons .tc-railfoot{align-self:stretch;justify-content:center;padding-left:0;padding-right:0}
-.tc-shell__rail--icons .tc-railfoot > .tc-emblem{margin-left:0}
+.tc-shell__rail--icons .tc-railfoot > .tc-emblem{margin-left:0;translate:0 5px}
 .tc-side--zone.tc-side--zone{justify-content:center;color:var(--tc-dusty);align-items:center}
 .tc-side--drop.tc-side--drop{outline:1.5px dashed var(--tc-accent);outline-offset:-3px}
 .tc-skel--w16.tc-skel--w16{width:16px}

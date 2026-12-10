@@ -556,10 +556,7 @@ func Conflict2() Screen {
 			Rail: []w.RailPart{
 				w.Nav{Items: []w.NavItem{
 					{Icon: "back", Href: "#", Title: "Back"}}},
-				w.RailFoot{
-					Items: []w.RailFootPart{w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}},
-					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
-				},
+				w.RailFoot{Items: []w.RailFootPart{w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}}},
 			},
 			RailForm: w.RailIcons,
 			Main: w.Main{

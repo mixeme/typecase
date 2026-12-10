@@ -373,6 +373,24 @@ do, not what the authors did.
 
 ### Mockup
 
+- **The icon rail keeps its foot** (the owner, 10.12.2026: «у компактного
+  рейла внизу нет кнопок и значка davloom, которые есть у полного.
+  Почему?»). The rail mode (641–1007 px) hid the foot whole — the creation
+  buttons, the davloom emblem and the version line left with the sources,
+  and even `tc-shell__rail--icons` (whose rule keeps the emblem, 08.11)
+  could not bring it back. Now the icon rail's foot stays: the creation
+  buttons icon-only in a column, the davloom emblem centred — the sync
+  status is visible at any width; the version line does not fit 56 px (as
+  the empty line) and goes. The opened rail's foot is full again. The
+  emblem sits as the foot's fourth button — a virtual frame of the
+  button's height around its drawing (the owner: «отодвинуть вниз так,
+  чтобы визуально это выглядело, будто он кнопка и зазор до края этой
+  виртуальной такой же, как у кнопок выше. Заворачивать значок davloom в
+  кнопку не надо»): the drawing is centred where a fourth button's icon
+  would be (a 5 px translate), its gaps to the frame's edge like the
+  icons' in the buttons above, and no button wraps the mark. Three rounds
+  of gap fixes were cancelled by «Верни, первый вариант» — the batch is
+  the first variant plus this seating.
 - **Carrel's tasks 321, 320, 318** (06–09.12): the timeline shows a series
   by its first occurrence (`s-mailbox-21` = `s-contacts-7`); the mailbox
   edit draws no `headersOnly` checkbox — the server probes the search
