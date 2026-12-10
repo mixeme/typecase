@@ -600,14 +600,13 @@ func (d DocRuled) html(mix) string {
 	return s.String()
 }
 
-// DocAttachment is a file a letter brought, with what can be done to it:
-// an .ics into the calendar, a .vcf into a book, any file into the files,
-// and downloaded.
+// DocAttachment is a file a letter brought: the name, the size. What can be
+// done to it — an .ics into the calendar, a .vcf into a book, any file into
+// the files, and downloaded — is the side column's row (DocAttach.Acts).
 type DocAttachment struct {
 	Icon Icon
 	Name string
 	Size Mono
-	Acts []Button
 }
 
 // DocAttached is what a letter brought, under a rule.
@@ -622,9 +621,6 @@ func (a DocAttached) html(mix) string {
 	for _, it := range a.Items {
 		s.WriteString(`<div class="tc-line tc-line--normal tc-line__text"><span class="tc-table__file tc-table__file--fill"><svg>` + it.Icon.use() +
 			`</svg><span class="tc-table__filename">` + esc(it.Name) + `</span></span>` + it.Size.html(nil))
-		for _, b := range it.Acts {
-			s.WriteString(b.html(nil))
-		}
 		s.WriteString(`</div>`)
 	}
 	s.WriteString(`</div></div>`)

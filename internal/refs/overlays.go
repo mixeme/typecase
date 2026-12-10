@@ -8,6 +8,23 @@ func overlay(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	overlay("neighbours", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Label: "Заметка со встречи", On: true, Href: "#"},
+		w.MenuItem{Label: "Что почитать про CRDT", Href: "#"},
+		w.MenuItem{Label: "Ремонт: что осталось", Href: "#"},
+		w.MenuItem{Label: "Про сроки по сборнику", Href: "#"},
+		w.MenuItem{Label: "Книги на осень", Href: "#"},
+		w.MenuItem{Label: "Разбор третьей главы", Href: "#"},
+		w.MenuItem{Label: "Вопросы к бухгалтеру", Href: "#"},
+		w.MenuItem{Label: "Как устроить резервные копии", Href: "#"},
+		w.MenuItem{Label: "Хлеб на закваске", Href: "#"},
+		w.MenuItem{Label: "Заметки с конференции", Href: "#"},
+		w.MenuItem{Label: "План на квартал", Href: "#"},
+		w.MenuItem{Label: "Идеи для обложки", Href: "#"},
+		w.MenuItem{Label: "Что взять на дачу", Href: "#"},
+		w.MenuItem{Label: "Мысли о переезде", Href: "#"},
+		w.MenuItem{Label: "Пароли Wi-Fi у родителей", Href: "#"},
+		w.MenuItem{Label: "Список к отпуску", Href: "#"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}, "s-notes-2", "tc-menu"),
+	overlay("neighbours", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Label: "Анна Ковалёва", On: true, Href: "#"},
 		w.MenuItem{Label: "Михаил Енученко", Href: "#"},
 		w.MenuItem{Label: "Пётр Смирнов", Href: "#"},

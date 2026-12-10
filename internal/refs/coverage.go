@@ -100,19 +100,3 @@ var albumConcept = wait("the Albums concept: forms of the variant frames, a reco
 	fragment.Ref{Frame: "s-album-1", Class: "tc-head", N: 1},
 	fragment.Ref{Frame: "s-album-1", Class: "tc-menu", N: 1},
 	fragment.Ref{Frame: "s-album-1", Class: "tc-nav", N: 1})
-
-// The object-card variants (a candidate section): the forms of the two
-// variant frames wait for the owner's pick of where the record's name stands
-// — a record comes with the chosen one, the rest leave with their frames.
-var cardConcept = wait("the object-card variants: forms of the two variant frames, a record comes with the chosen variant",
-	fragment.Ref{Frame: "s-card-1", Class: "tc-head", N: 1},
-	fragment.Ref{Frame: "s-card-2", Class: "tc-head", N: 1},
-	fragment.Ref{Frame: "s-card-2", Class: "tc-doc", N: 1},
-	fragment.Ref{Frame: "s-card-1", Class: "tc-doc", N: 1},
-	fragment.Ref{Frame: "s-card-1", Class: "tc-docmeta", N: 1},
-	fragment.Ref{Frame: "s-card-1", Class: "tc-rubric", N: 3},
-	fragment.Ref{Frame: "s-card-5", Class: "tc-head", N: 1},
-	fragment.Ref{Frame: "s-card-6", Class: "tc-menu", N: 2},
-	fragment.Ref{Frame: "s-card-7", Class: "tc-btn", N: 7},
-	fragment.Ref{Frame: "s-card-7", Class: "tc-menu", N: 1},
-	fragment.Ref{Frame: "s-card-7", Class: "tc-tickrow", N: 1})

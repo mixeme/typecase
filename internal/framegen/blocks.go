@@ -1331,16 +1331,12 @@ func (g *gen) docParts(e *El) ([]string, []*El) {
 			in, _ := g.docParts(k)
 			items = append(items, "w.DocRuled{Items: []w.DocPart{\n\t\t"+join(in, ",\n\t\t")+"}}")
 		case k.Has("tc-doc__sec--rule") && k.Kid("tc-doc__files") == nil && k.Kid("tc-rubric") != nil:
-			// what a letter brought, with what can be done to it
+			// what a letter brought
 			var its []string
 			for _, ln := range k.Els()[1].Els() {
 				els := ln.Els()
 				file := els[0]
-				var acts []string
-				for _, b := range els[2:] {
-					acts = append(acts, g.button(b))
-				}
-				its = append(its, "{Icon: "+icon(file.Els()[0])+", Name: "+q(file.Kid("tc-table__filename").Text())+", Size: "+g.mono(els[1])+", Acts: []w.Button{"+join(acts, ", ")+"}}")
+				its = append(its, "{Icon: "+icon(file.Els()[0])+", Name: "+q(file.Kid("tc-table__filename").Text())+", Size: "+g.mono(els[1])+"}")
 			}
 			items = append(items, "w.DocAttached{Title: "+g.rubric(k.Kid("tc-rubric"), "")+", Items: []w.DocAttachment{"+join(its, ", ")+"}}")
 		case k.Tag == "input" && k.Attr("type") == "hidden":
