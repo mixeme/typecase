@@ -2244,15 +2244,16 @@ label.tc-field__swatch{position:relative;cursor:pointer}
 @container tcbox (max-width:820px){.tc-mosaic{column-count:2}}
 @container tcbox (max-width:560px){.tc-mosaic{column-count:1}}
 .tc-mosaic__tile{position:relative;break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%;margin:0 0 12px;vertical-align:top;border:.5px solid var(--tc-edge);border-radius:5px;background:var(--tc-surface);padding:12px 14px;min-width:0}
+.tc-mosaic__tile--half{width:48%}
 .tc-mosaic__kind{position:absolute;top:11px;right:12px;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;color:var(--tc-muted);background:var(--tc-surface);border-radius:3px;padding:2px}
 .tc-mosaic .tc-face__check{padding-right:18px}
 /* Разделители между материалами в карточке доски: письма и заметки без них сливались. */
 .tc-board .tc-face > * + *{border-top:.5px solid var(--tc-hair);padding-top:8px}
 .tc-board .tc-face--people{flex-direction:column}
 .tc-board .tc-face__thumbs > * + *{border-left:.5px solid var(--tc-hair);padding-left:14px}
-/* Заметка — своя строка текста (имя под ним); письмо — шапка отправителя с меткой ящика. */
+/* Заметка — заголовок с меткой, текст под ним; письмо — шапка отправителя с меткой ящика. */
 .tc-face__note .tc-face__text{color:inherit;font-size:12.5px}
-.tc-face__from .tc-mark--inline{margin-right:5px}
+.tc-face__title .tc-mark{margin-right:8px}
 .tc-mosaic .tc-avatar{width:40px;height:40px;font-size:12px}
 .tc-face__thumb--fill{width:100%}
 .tc-face__thumb--fill .tc-thumb{height:160px}
