@@ -1839,11 +1839,12 @@ func Agenda2() Screen {
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.TickRow{
-							Kind:  w.TickRowAll,
-							Mark:  w.Mark{Kind: w.MarkMulti},
-							Label: "Combined calendar",
-							Href:  "/app/calendar",
-							Meta:  "10",
+							Ticked: w.TickedPart,
+							Kind:   w.TickRowAll,
+							Mark:   w.Mark{Kind: w.MarkMulti},
+							Label:  "Combined calendar",
+							Href:   "/app/calendar",
+							Meta:   "10",
 						},
 					},
 				},

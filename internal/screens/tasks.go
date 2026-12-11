@@ -763,11 +763,12 @@ func Tasks2() Screen {
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.TickRow{
-							Kind:  w.TickRowAll,
-							Mark:  w.Mark{Kind: w.MarkMulti},
-							Label: "Combined list",
-							Href:  "/app/tasks",
-							Meta:  "8",
+							Ticked: w.TickedPart,
+							Kind:   w.TickRowAll,
+							Mark:   w.Mark{Kind: w.MarkMulti},
+							Label:  "Combined list",
+							Href:   "/app/tasks",
+							Meta:   "8",
 						},
 					},
 				},

@@ -700,11 +700,12 @@ func Notes2() Screen {
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.TickRow{
-							Kind:  w.TickRowAll,
-							Mark:  w.Mark{Kind: w.MarkMulti},
-							Label: "Combined notebook",
-							Href:  "/app/notes",
-							Meta:  "19",
+							Ticked: w.TickedPart,
+							Kind:   w.TickRowAll,
+							Mark:   w.Mark{Kind: w.MarkMulti},
+							Label:  "Combined notebook",
+							Href:   "/app/notes",
+							Meta:   "19",
 						},
 					},
 				},
@@ -990,11 +991,12 @@ func Notes27() Screen {
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.TickRow{
-							Kind:  w.TickRowAll,
-							Mark:  w.Mark{Kind: w.MarkMulti},
-							Label: "Combined notebook",
-							Href:  "/app/notes",
-							Meta:  "19",
+							Ticked: w.TickedPart,
+							Kind:   w.TickRowAll,
+							Mark:   w.Mark{Kind: w.MarkMulti},
+							Label:  "Combined notebook",
+							Href:   "/app/notes",
+							Meta:   "19",
 						},
 					},
 				},
@@ -1260,11 +1262,12 @@ func Notes3() Screen {
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.TickRow{
-							Kind:  w.TickRowAll,
-							Mark:  w.Mark{Kind: w.MarkMulti},
-							Label: "Combined notebook",
-							Href:  "/app/notes",
-							Meta:  "19",
+							Ticked: w.TickedPart,
+							Kind:   w.TickRowAll,
+							Mark:   w.Mark{Kind: w.MarkMulti},
+							Label:  "Combined notebook",
+							Href:   "/app/notes",
+							Meta:   "19",
 						},
 					},
 				},
@@ -1550,11 +1553,12 @@ func Notes20() Screen {
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.TickRow{
-							Kind:  w.TickRowAll,
-							Mark:  w.Mark{Kind: w.MarkMulti},
-							Label: "Combined notebook",
-							Href:  "/app/notes",
-							Meta:  "19",
+							Ticked: w.TickedPart,
+							Kind:   w.TickRowAll,
+							Mark:   w.Mark{Kind: w.MarkMulti},
+							Label:  "Combined notebook",
+							Href:   "/app/notes",
+							Meta:   "19",
 						},
 					},
 				},
@@ -1840,11 +1844,12 @@ func Notes36() Screen {
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.TickRow{
-							Kind:  w.TickRowAll,
-							Mark:  w.Mark{Kind: w.MarkMulti},
-							Label: "Combined notebook",
-							Href:  "/app/notes",
-							Meta:  "19",
+							Ticked: w.TickedPart,
+							Kind:   w.TickRowAll,
+							Mark:   w.Mark{Kind: w.MarkMulti},
+							Label:  "Combined notebook",
+							Href:   "/app/notes",
+							Meta:   "19",
 						},
 					},
 				},

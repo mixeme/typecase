@@ -1803,11 +1803,12 @@ func Contacts6() Screen {
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.TickRow{
-							Kind:  w.TickRowAll,
-							Mark:  w.Mark{Kind: w.MarkMulti},
-							Label: "Combined address book",
-							Href:  "/app/contacts",
-							Meta:  "10",
+							Ticked: w.TickedPart,
+							Kind:   w.TickRowAll,
+							Mark:   w.Mark{Kind: w.MarkMulti},
+							Label:  "Combined address book",
+							Href:   "/app/contacts",
+							Meta:   "10",
 						},
 					},
 				},
