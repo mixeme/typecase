@@ -72,6 +72,16 @@ func (a RubricAside) html(mix) string {
 	return s.String()
 }
 
+// isNamePart reports whether a rubric part carries the name and sits with the
+// fold toggle in the rubric's head; the rest are the line's right-edge data.
+func isNamePart(p RubricPart) bool {
+	switch p.(type) {
+	case Line, Plain, Mono:
+		return true
+	}
+	return false
+}
+
 // RubricCol is the heading of a column under a menu's heading row.
 type RubricCol struct {
 	Text string
@@ -82,16 +92,17 @@ func (c RubricCol) html(mix) string { return `<span class="tc-rubric__col">` + e
 // Rubric — tc-rubric
 //
 // Роль. Рубрика: имя группы капителью — над полями, в рейле, над группой списка, в строке меню.
-// Вход. Rubric{Text, Lead, Items, Form, Variant}.
+// Вход. Rubric{Text, Lead, Fold, Items, Form, Variant}.
 // Состояния. block | inline | item | aside | variant | row.
 // Инварианты. Рубрика — не заголовок документа: она называет группу, а не страницу; кнопка в рубрике — обычным регистром (Р-12); рубрика печатает фрагмент своего кадра.
 // Поведение. нет.
 // Эталон. кадр `shell-1`, фрагмент `.tc-rubric`.
-// Содержимое. Слова, моноширинное перед словами (Lead) или после, число, бейдж, приглушённая сторона, строка кнопок, кнопка с меню (Drop), прижатая группа.
+// Содержимое. Шеврон свёртки группы с именем одним узлом впереди (Fold), слова, моноширинное перед словами (Lead) или после, число, бейдж, приглушённая сторона, строка кнопок, кнопка с меню (Drop), прижатая группа.
 // Чего нет. Уровней: рубрика одна, без h1–h6.
 type Rubric struct {
 	Text    string
-	Lead    *Mono // a monospaced piece before the words: a property of a conflict
+	Lead    *Mono   // a monospaced piece before the words: a property of a conflict
+	Fold    *Button // the rail group's fold toggle, leading the words
 	Items   []RubricPart
 	Form    RubricForm
 	Variant RubricVariant
@@ -108,11 +119,27 @@ func (r Rubric) html(m mix) string {
 	}
 	var s strings.Builder
 	s.WriteString(`<` + tag + class(m, "tc-rubric", r.Variant.class()) + extra + `>`)
-	if r.Lead != nil {
-		s.WriteString(r.Lead.html(nil) + " ")
+	i := 0
+	if r.Fold != nil {
+		s.WriteString(`<span class="tc-rubric__head">` + r.Fold.html(nil) + " ")
+		if r.Lead != nil {
+			s.WriteString(r.Lead.html(nil) + " ")
+		}
+		s.WriteString(esc(r.Text))
+		for ; i < len(r.Items); i++ {
+			if !isNamePart(r.Items[i]) {
+				break
+			}
+			s.WriteString(" " + r.Items[i].html(nil))
+		}
+		s.WriteString(`</span>`)
+	} else {
+		if r.Lead != nil {
+			s.WriteString(r.Lead.html(nil) + " ")
+		}
+		s.WriteString(esc(r.Text))
 	}
-	s.WriteString(esc(r.Text))
-	for _, it := range r.Items {
+	for _, it := range r.Items[i:] {
 		s.WriteString(" " + it.html(nil))
 	}
 	s.WriteString(`</` + tag + `>`)

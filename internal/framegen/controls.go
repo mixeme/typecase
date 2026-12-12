@@ -46,7 +46,7 @@ var (
 	iconBox    = map[string]string{"tc-ico--sq16": "IconBox16", "tc-ico--sq17": "IconBox17", "tc-ico--sq19": "IconBox19"}
 	buttonKind = []kv{{"is-primary", "ButtonPrimary"}, {"is-danger", "ButtonDanger"}, {"is-danger-solid", "ButtonDangerSolid"}}
 	buttonPad  = []kv{{"tc-btn--padx3", "ButtonPadX3"}, {"tc-btn--padx4", "ButtonPadX4"}, {"tc-btn--padx6", "ButtonPadX6"},
-		{"tc-btn--padx8", "ButtonPadX8"}, {"tc-btn--on-card", "ButtonOnCard"}}
+		{"tc-btn--padx8", "ButtonPadX8"}, {"tc-btn--on-card", "ButtonOnCard"}, {"tc-btn--bare", "ButtonBare"}}
 	iconNames = map[string]string{"down": "Download", "close": "Close", "back": "Back", "quill": "New note", "menu": "Menu",
 		"search": "Search", "link": "Link", "up": "Upload", "refresh": "Refresh", "move": "Move",
 		"download": "Download", "upload": "Upload", "import": "Import", "export": "Export"}
@@ -89,6 +89,9 @@ func (g *gen) button0(e *El) string {
 	}
 	if e.Has("is-focus") {
 		f = append(f, "Focus: true")
+	}
+	if e.Has("is-folded") {
+		f = append(f, "Folded: true")
 	}
 	for _, v := range allOf(e, buttonPad) {
 		f = append(f, "Variant: w."+v)
@@ -1399,15 +1402,36 @@ func (g *gen) rubric(e *El, form string) string {
 			lead = k0
 		}
 	}
-	f = append(f, "Text: "+q(e.OwnText()))
-	if lead != nil {
-		f = append(f, "Lead: &"+g.mono(lead))
-	}
 	var items []string
+	fold := ""
+	head := (*El)(nil)
 	for _, x := range e.Els() {
+		if x.Has("tc-rubric__head") && head == nil {
+			head = x
+			continue
+		}
 		if x != lead {
 			items = append(items, g.rubricItem(x))
 		}
+	}
+	if head != nil {
+		if b := head.Els(); len(b) > 0 && b[0].Has("tc-btn") {
+			fold = "Fold: &" + g.button(b[0])
+			for _, y := range b[1:] {
+				items = append([]string{g.rubricItem(y)}, items...)
+			}
+		}
+	}
+	text := e.OwnText()
+	if head != nil && strings.TrimSpace(text) == "" {
+		text = head.OwnText()
+	}
+	f = append(f, "Text: "+q(text))
+	if lead != nil {
+		f = append(f, "Lead: &"+g.mono(lead))
+	}
+	if fold != "" {
+		f = append(f, fold)
 	}
 	if len(items) > 0 {
 		f = append(f, "Items: []w.RubricPart{"+join(items, ", ")+"}")

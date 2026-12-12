@@ -54,12 +54,13 @@ const (
 	ButtonSelfStart                 // pinned to the top of its row
 	ButtonCentred                   // label centred in a wide button
 	ButtonCentredFill               // label centred, button fills the row
+	ButtonBare                      // no paper frame, the box hugs its icon: the chevron of a rail group's fold toggle, a tree's disclosure marker
 )
 
 func (v ButtonVariant) class() string {
 	return [...]string{"", "tc-btn--on-card", "tc-btn--padx3", "tc-btn--padx4", "tc-btn--padx6",
 		"tc-btn--padx8", "tc-btn--fontstyle-italic", "tc-btn--self-start", "tc-btn--jc-center",
-		"tc-btn--jc-center-fill"}[v]
+		"tc-btn--jc-center-fill", "tc-btn--bare"}[v]
 }
 
 // iconAlone marks the icon of a control that has no text: it stays in the
@@ -84,8 +85,8 @@ func (b IconBox) class() string {
 // Button — tc-btn
 //
 // Роль. Действие одним нажатием: подпись, значок или оба, со стрелкой, если нажатие раскрывает список.
-// Вход. Button{Label, Icon, IconBox, Bold, Folds, Aside, After, Tick, Menu, Kind, Small, Variant, State, Reason, Focus, Title, Submit, Href, Form, To, Name, Value, Adds, Opens, SaveAs, SaveFrom, Copy, CopyFrom, Copied, Count, CountOne, Swap, File, NoScript, Removes, Place, Secondary, Tertiary, Side, Closes, Target, Key, ScriptOnly, Busy, Marks, Focuses}.
-// Состояния. normal | icon | primary | danger | danger-solid | small | menu | folds | variant | off | disabled | wait | focus | with-content | tertiary | link | link-off | post.
+// Вход. Button{Label, Icon, IconBox, Bold, Folds, Folded, Aside, After, Tick, Menu, Kind, Small, Variant, State, Reason, Focus, Title, Submit, Href, Form, To, Name, Value, Adds, Opens, SaveAs, SaveFrom, Copy, CopyFrom, Copied, Count, CountOne, Swap, File, NoScript, Removes, Place, Secondary, Tertiary, Side, Closes, Target, Key, ScriptOnly, Busy, Marks, Focuses}.
+// Состояния. normal | icon | primary | danger | danger-solid | small | menu | folds | folded | variant | off | disabled | wait | focus | with-content | tertiary | link | link-off | post.
 // Инварианты. Род, состояние и вариант — перечисления: главную тревожную кнопку, недоступную и выключенную сразу, не собрать; у кнопки без подписи есть доступное имя; кнопка печатает фрагмент своего кадра.
 // Поведение. Нажатие — действие потребителя; кнопка со стрелкой (Menu) открывает свой список через узел меню, а не сама; клавиша (Key) нажимает кнопку, тревожная клавиши не несёт.
 // Эталон. кадр `components-9`, фрагмент `.tc-btn`; формы — в таблице эталонов.
@@ -97,6 +98,7 @@ type Button struct {
 	IconBox IconBox
 	Bold    bool   // the label is set bold (the B toggle of an edit bar)
 	Folds   bool   // the label goes when the bar is narrow; the icon stays
+	Folded  bool   // the rail group's fold toggle in its folded state: the chevron turns right
 	Aside   *Mono  // a monospaced tail after the label: ".ics", a count
 	After   string // text after the tail
 	Tick    *Tick  // a tick before the label
@@ -248,7 +250,7 @@ func (b Button) html(m mix) string {
 		state = "is-wait"
 	}
 	tag := "button"
-	cls := class(m, "tc-btn", b.Kind.class(), is("sm", b.Small), state, is("focus", b.Focus), b.Variant.class(), b.Place.class(), rank(b.Secondary), rank3(b.Tertiary), pick(b.Side, "tc-btn--side"), pick(b.ScriptOnly, "tc-js"), pick(b.NoScript, "tc-nojs"))
+	cls := class(m, "tc-btn", b.Kind.class(), is("sm", b.Small), is("folded", b.Folded), state, is("focus", b.Focus), b.Variant.class(), b.Place.class(), rank(b.Secondary), rank3(b.Tertiary), pick(b.Side, "tc-btn--side"), pick(b.ScriptOnly, "tc-js"), pick(b.NoScript, "tc-nojs"))
 	common := attr("title", title) + attr("aria-label", pick(b.Label == "", b.Title)) + attr("data-tc-open", b.Opens) +
 		attr("data-tc-key", pick(b.Kind != ButtonDanger && b.Kind != ButtonDangerSolid, b.Key)) + attr("data-tc-busy", b.Busy)
 	copies := attr("data-tc-copy", b.Copy) + attr("data-tc-copy-from", b.CopyFrom) + attr("data-tc-copied", b.Copied) +

@@ -1274,8 +1274,21 @@ func (g *gen) prose(e *El) string {
 
 func (g *gen) rub(k *El) string {
 	var items []string
+	fold := ""
 	for _, x := range k.Els() {
 		if x.Has("tc-btn") {
+			if x.Has("tc-rubric__head") && fold == "" {
+				// Шеврон свёртки с именем — одним узлом впереди рубрики.
+				if b := x.Els(); len(b) > 0 && b[0].Has("tc-btn") {
+					fold = "Fold: &" + g.button(b[0])
+				}
+				continue
+			}
+			if fold == "" && x == k.Els()[0] && x.Kid("tc-btn__label") == nil && strings.TrimSpace(x.OwnText()) == "" {
+				// Шеврон свёртки ведёт строку рубрики — первый ребёнок без подписи.
+				fold = "Fold: &" + g.button(x)
+				continue
+			}
 			items = append(items, g.button(x))
 		} else if x.Has("tc-badge") {
 			items = append(items, g.badge(x))
@@ -1286,6 +1299,9 @@ func (g *gen) rub(k *El) string {
 		}
 	}
 	s := "w.Rubric{Text: " + q(k.OwnText())
+	if fold != "" {
+		s += ", " + fold
+	}
 	if len(items) > 0 {
 		s += ", Items: []w.RubricPart{" + join(items, ", ") + "}"
 	}

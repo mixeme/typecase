@@ -41,6 +41,8 @@ func primitive(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-btn — every form of the button.
+	primitive("folded", w.Button{Icon: "chev", Variant: w.ButtonBare, Folded: true, Title: "Show the collections"}, "s-fold-1", "tc-btn"),
+	primitive("bare", w.Button{Icon: "chev", Variant: w.ButtonBare, Title: "Hide the collections"}, "s-fold-1", "tc-btn"),
 	primitive("attach", w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, "s-mailbox-6", "tc-btn"),
 	primitive("side", w.Button{Icon: "panel", Title: "Hide the side column", Side: true, Href: "/app/notes/nextcloud/zapisi/9e31-40b7-c012?side=0", Swap: "note-main"}, "s-notes-2", "tc-btn"),
 	primitive("primary-small", w.Button{Label: "Copy", Icon: "dup", Kind: w.ButtonPrimary, Small: true, Copy: "https://carrel.example/p/7Qm2c8XvLk3w", Copied: "Copied"}, "s-publish-22", "tc-btn"),

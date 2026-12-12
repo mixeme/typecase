@@ -157,6 +157,9 @@ var _ = add(
 	form("default", w.Push{Items: []w.PushPart{w.Text("Default")}}, "s-dup-3", "tc-push"),
 
 	// tc-rubric
+	form("fold", w.Rubric{Text: "", Fold: &w.Button{Icon: "chev", Variant: w.ButtonBare, Folded: true, Title: "Show the folders"}, Items: []w.RubricPart{w.Line{Items: []w.LinePart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11}, w.Text("home")}, Gap: w.LineGapNormal}}}, "s-fold-3", "tc-rubric"),
+	form("fold", w.Rubric{Text: "Subscriptions", Fold: &w.Button{Icon: "chev", Variant: w.ButtonBare, Folded: true, Title: "Show the feeds"}, Items: []w.RubricPart{w.Badge{Label: "external"}}}, "s-fold-1", "tc-rubric"),
+	form("fold", w.Rubric{Text: "nextcloud", Fold: &w.Button{Icon: "chev", Variant: w.ButtonBare, Title: "Hide the collections"}}, "s-fold-1", "tc-rubric"),
 	form("row", w.Rubric{Text: "From a WebDAV folder", Items: []w.RubricPart{w.Drop{Trigger: w.Pick{Value: "sftpgo · vps", Mark: &w.Mark{Colour: "#3F6E8C"}, Label: "Server", Variant: w.PickT12W240}, Menu: w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Mark: &w.Mark{Colour: "#3F6E8C"}, Label: "sftpgo · vps", On: true, Href: "/app/notes/nextcloud/zapisi/import?server=sftpgo"},
 		w.MenuItem{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "nextcloud", Href: "/app/notes/nextcloud/zapisi/import?server=nextcloud"},

@@ -254,6 +254,11 @@ a.tc-btn[aria-disabled=true]{opacity:.45;cursor:default}
    в тёмной теме белое на --tc-danger даёт 3.9, бумага — 5.5. */
 .tc-btn.is-danger-solid{background:var(--tc-danger);border-color:var(--tc-danger);color:var(--tc-surface)}
 .tc-btn.is-sm{height:22px;font-size:11.5px;padding:0 7px}
+/* Голая кнопка — только значок, без бумаги; коробка жмётся к значку:
+   шеврон свёртки группы у имени рубрики, как маркер дерева (владелец
+   12.12.2026: «Кнопку сворачивания надо сделать меньше. И может быть без
+   рамки, только шеврон?»). */
+.tc-btn--bare.tc-btn--bare{border:0;background:none;box-shadow:none;padding:0;height:18px;min-width:18px}
 /* Крестик — тихая кнопка в шапке, в потоке, как остальные действия. */
 .tc-close{width:24px;height:24px;padding:0;justify-content:center;flex:none;margin-left:auto;
   border-color:transparent;background:transparent;color:var(--tc-muted)}
@@ -1409,6 +1414,7 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-btn,.tc-in,.tc-seg,.tc-segfold__current{height:38px}
   /* маленькая кнопка на телефоне — той же мишенью, что остальные (Р-66) */
   .tc-btn.is-sm.is-sm{height:38px;min-width:38px;padding:0 10px;font-size:12.5px;justify-content:center}
+  .tc-btn--bare.tc-btn--bare{height:38px;min-width:38px;padding:0}
   .tc-segfold__item{height:40px}
   .tc-bar .tc-btn,.tc-docbar .tc-btn,.tc-head .tc-acts .tc-btn,.tc-formfoot .tc-btn,
   .tc-queue__head .tc-btn:not(.is-sm),.tc-sheet__head .tc-btn,
@@ -1504,6 +1510,7 @@ label.tc-menu__item{position:relative;cursor:pointer}
   :where(.tc-shell,.tc-overlay) .tc-nav--bottom svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:1}
   :where(.tc-shell,.tc-overlay) .tc-btn,:where(.tc-shell,.tc-overlay) .tc-in,:where(.tc-shell,.tc-overlay) .tc-seg,:where(.tc-shell,.tc-overlay) .tc-segfold__current{height:38px}
   :where(.tc-shell,.tc-overlay) .tc-btn.is-sm.is-sm{height:38px;min-width:38px;padding:0 10px;font-size:12.5px;justify-content:center}
+  :where(.tc-shell,.tc-overlay) .tc-btn--bare.tc-btn--bare{height:38px;min-width:38px;padding:0}
   :where(.tc-shell,.tc-overlay) .tc-segfold__item{height:40px}
   :where(.tc-shell,.tc-overlay) .tc-bar .tc-btn,:where(.tc-shell,.tc-overlay) .tc-docbar .tc-btn,:where(.tc-shell,.tc-overlay) .tc-head .tc-acts .tc-btn,:where(.tc-shell,.tc-overlay) .tc-formfoot .tc-btn,:where(.tc-shell,.tc-overlay) .tc-queue__head .tc-btn:not(.is-sm),:where(.tc-shell,.tc-overlay) .tc-sheet__head .tc-btn,:where(.tc-shell,.tc-overlay) .tc-form .tc-btn:not(.is-sm),:where(.tc-shell,.tc-overlay) .tc-fset .tc-btn:not(.is-sm),:where(.tc-shell,.tc-overlay) .tc-field .tc-btn:not(.is-sm),:where(.tc-shell,.tc-overlay) .tc-bar .tc-in,:where(.tc-shell,.tc-overlay) .tc-docbar .tc-in,:where(.tc-shell,.tc-overlay) .tc-head .tc-acts .tc-in,:where(.tc-shell,.tc-overlay) .tc-sheet__head .tc-in,:where(.tc-shell,.tc-overlay) .tc-bar .tc-seg,:where(.tc-shell,.tc-overlay) .tc-docbar .tc-seg,:where(.tc-shell,.tc-overlay) .tc-head .tc-acts .tc-seg{height:38px}
   :where(.tc-shell,.tc-overlay) .tc-table .tc-seg.tc-seg--h22{height:38px}
@@ -2208,6 +2215,11 @@ label.tc-field__swatch{position:relative;cursor:pointer}
   .tc-row--mailcols .tc-row__flag:not(.is-on){visibility:hidden}
   .tc-row--mailcols .tc-row__clip{display:none}
 }
+/* Свёртка групп источников в рейле (раздел-кандидат, 7.27): шеврон рубрики прячет строки группы источников —
+   коллекции подключения, папки ящика. Состояние — этого браузера, как Columns
+   (U-12): кука формой рейла, без сценариев. Отказ группы свёртка не прячет. */
+.tc-btn.is-folded > svg{transform:rotate(-90deg)}
+.tc-rubric__head{display:flex;align-items:center;gap:6px}
 /* Альбом (раздел-кандидат, 7.25): новый взгляд на материалы — не список
    строк, а лица родов (tc-face) в карточках доски (tc-board), плитках
    мозаики (tc-mosaic) и вклейках разворота (tc-spread). Роды не
