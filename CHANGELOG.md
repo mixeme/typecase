@@ -66,6 +66,17 @@ do, not what the authors did.
 
 ### Added
 
+- **`Rubric.Fold`, `Button.Folded`, `Button.Bare`** — the fold toggle of a
+  rail source group (the owner, 12.12.2026: «Кнопку сворачивания надо
+  сделать меньше. И может быть без рамки, только шеврон?»): a bare chevron
+  before the group's name — the tree's disclosure marker — and folded it
+  turns right. `Button.Bare` is a button without a paper frame whose box
+  hugs its icon (18 px at a 13 px icon; 38 px in the drawer, Р-66).
+  The chevron and the name print as one flex unit (`tc-rubric__head`); the
+  rubric's right edge stays the data (row counts, the rubric's tally,
+  error marks). The toggle is a submit of the rail's form — the fold state
+  is this browser's cookie (the U-12 Columns pattern), pressing works
+  without scripts.
 - **`FindRow.Icon`, `ColumnCell.Icon`, `ColumnCell.Parts`, `ColumnValue`**
   (the owner, 09.12.2026: «показывать столбцы, как в разделе»): a row of a
   mixed list carries the kind's mark beside the name — a file's type icon,
@@ -373,6 +384,20 @@ do, not what the authors did.
 
 ### Mockup
 
+- **7.27 «Свёртка групп рейла» (`s-fold-1..3`, accepted 12.12.2026)** — the
+  rubric of a source group (a connection with its collections,
+  Subscriptions, a mailbox with its folders) folds its rows behind the bare
+  chevron at its name. A folded group keeps its trouble under the rubric
+  («password · 401» with its reason and Retry, «no reply · 8 s»), the nav
+  counts stay independent, the combined row, Tags and Shortcuts do not
+  fold. 603 frames.
+- **7.25 «Альбом» (`s-album-1..3`, accepted 11.12.2026)** — three views of
+  an album: **Board** (the newest materials by kind), **Mosaic** (one tile
+  per material, tiles without a preview stand side by side at half width),
+  **By date** (the person's chronology whole: filter, typed dates, kinds
+  with counts, columns). Every material carries its collection mark as a
+  strip at the name line's start; one face per kind across the views.
+  Candidates: the section's route is not chosen yet.
 - **The object-card candidates leave the tree** (10.12.2026): `s-card-1..9`
   (7.26) are out — the six live cards carry the decision, `WantFrames` 600.
   With them leaves one interface line: `DocAttachment.Acts` — the
