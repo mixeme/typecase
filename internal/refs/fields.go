@@ -30,6 +30,7 @@ func hintOf(v w.HintVariant, parts ...w.Inline) w.FieldHint {
 var swatchColours = []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"}
 
 var _ = add(
+	form("swatches", w.Field{Label: "Colour", Parts: []w.FieldPart{w.Swatches{Colours: []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"}, Name: "colour"}, w.FieldHint{Parts: []w.Inline{w.Text("The mark goes on the album's row in the rail and its name line.")}, Variant: w.HintSmall}}, Width: w.FieldW100}, "s-album-5", "tc-field"),
 	form("swatch-second", w.Field{Label: "Colour", Parts: []w.FieldPart{w.Swatches{Colours: []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"}, On: 1, Name: "colour"}}, Width: w.FieldMD}, "s-mailbox-36", "tc-field"),
 	form("swatch-first", w.Field{Label: "Colour", Parts: []w.FieldPart{w.Swatches{Colours: []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"}, Name: "colour"}}, Width: w.FieldMD}, "s-mailbox-35", "tc-field"),
 	form("mail", w.Field{Parts: []w.FieldPart{w.Area{Text: "Анна, спасибо! Подписи поправлю к пятнице, исправленная вёрстка во вложении. В четверг буду.\n\n-- \nМихаил Енученко\nвёрстка и допечатная подготовка\n\n2026-09-24 10:12, Анна Ковалёва:\n> Прислала правки к третьей вёрстке — они в PDF, отмечены жёлтым. Главное:\n> — на с. 14 и 37 съехали подписи к иллюстрациям;\n> — в оглавлении не тот номер у главы «Переплёт»;", Variant: w.AreaLetter, Name: "text", Label: "Text"}}, Width: w.FieldW100}, "s-mailbox-15", "tc-field"),

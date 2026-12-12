@@ -57,6 +57,9 @@ var _ = add(
 	rows("error", w.TickRow{Mark: w.Mark{Colour: "#9A9280"}, Label: "Общий", Href: "/app/calendar/baikal/obshchii", Error: true}, "phone-2", "tc-tickrow"),
 
 	// tc-tree
+	rows("places", w.Tree{Rows: []w.TreeRow{
+		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "nextcloud · Альбомы", Unavailable: true, Send: w.Send{Name: "to", Value: "nextcloud/albumy", One: true}, Trail: w.Mono{Text: "already there", Variant: w.Mono10Dusty}},
+		{Mark: &w.Mark{Colour: "#6B4E7A"}, Label: "radicale · vps · Альбомы", Send: w.Send{Name: "to", Value: "radicale/albumy", One: true}, Trail: w.Mono{Text: "radicale · vps", Variant: w.Mono10Dusty}}}, On: 2}, "s-album-8", "tc-tree"),
 	rows("neighbours", w.Tree{Rows: []w.TreeRow{
 		{Icon: "note", Label: "Заметка со встречи"},
 		{Icon: "note", Label: "Что почитать про CRDT"},

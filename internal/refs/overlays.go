@@ -7,6 +7,16 @@ func overlay(state string, fixture Renderer, frame, class string) Entry {
 }
 
 var _ = add(
+	overlay("into", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "nextcloud · Альбомы", On: true, Name: "into", Value: "nextcloud/albumy"},
+		w.MenuItem{Mark: &w.Mark{Colour: "#6B4E7A"}, Label: "radicale · vps · Альбомы", Name: "into", Value: "radicale/albumy"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}, "s-album-4", "tc-menu"),
+	overlay("acts", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Icon: "move", Label: "Move"},
+		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".ics", Variant: w.Mono11}, Label: "Export"},
+		w.MenuItem{Icon: "link", Label: "Publish a link"},
+		w.MenuSep{},
+		w.MenuItem{Icon: "trash", Label: "Delete album", Tone: w.MenuToneDanger}}, Width: w.MenuWidth212}, "s-album-6", "tc-menu"),
 	overlay("neighbours", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Label: "Заметка со встречи", On: true, Href: "#"},
 		w.MenuItem{Label: "Что почитать про CRDT", Href: "#"},
@@ -926,6 +936,12 @@ var _ = add(
 		w.CheckForm{Checks: []w.Check{w.Check{Name: "compact", Value: "1", Parts: []w.CheckPart{w.Text("Compact rows")}}}, Action: "/app/calendar", Apply: w.Button{Label: "Apply", Small: true, Submit: true}}}, Pop: w.MenuUnderEnd, Inline: true}}}, Right: &w.BarRight{Items: []w.BarPart{w.CheckForm{Checks: []w.Check{w.Check{Name: "compact", Value: "1", Parts: []w.CheckPart{w.Text("Compact rows")}}}, Action: "/app/calendar", Apply: w.Button{Label: "Apply", Small: true, Submit: true}}}, Secondary: true}, Variant: w.BarWide}, "s-agenda-1", "tc-bar"),
 
 	// tc-sheet
+	overlay("fields", w.Sheet{Action: "#", Icon: "plus", Title: "New album", Body: []w.SheetPart{
+		w.Field{Label: "In which collection", Parts: []w.FieldPart{w.Drop{Trigger: w.Pick{Value: "nextcloud · Альбомы", Mark: &w.Mark{Colour: "#4A6B52"}, Variant: w.PickT12Fill}, Menu: w.Menu{Items: []w.MenuPart{
+			w.MenuItem{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "nextcloud · Альбомы", On: true, Name: "into", Value: "nextcloud/albumy"},
+			w.MenuItem{Mark: &w.Mark{Colour: "#6B4E7A"}, Label: "radicale · vps · Альбомы", Name: "into", Value: "radicale/albumy"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}}}, Width: w.FieldW100},
+		w.Field{Label: "Name", Parts: []w.FieldPart{w.Input{Name: "name", Value: "Казань", Label: "Name", Focus: true}}, Width: w.FieldW100},
+		w.Field{Label: "Colour", Parts: []w.FieldPart{w.Swatches{Colours: []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"}, On: 2, Name: "colour"}, w.FieldHint{Parts: []w.Inline{w.Text("The mark goes on the album's row in the rail and its name line.")}, Variant: w.HintSmall}}, Width: w.FieldW100}}, Foot: []w.SheetFootPart{w.Button{Label: "Create", Kind: w.ButtonPrimary, Submit: true}, w.Kbd{Keys: "Enter"}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel", Href: "#"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}, Width: w.SheetWidth480}, "s-album-4", "tc-sheet"),
 	overlay("form-only", w.Sheet{Action: "/app/settings/mailboxes/home/disconnect", Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}}, Icon: "server", Tone: w.SheetIconDanger, Title: "Disconnect", Head: []w.SheetHeadPart{w.Dim{Parts: []w.Inline{w.Text("home · mix@home.example")}, Size: w.Dim11_5, Variant: w.DimWrap, Place: w.Pushed}}, Body: []w.SheetPart{
 		w.Msg{Parts: []w.MsgPart{w.Text("Nothing is deleted on mail.home.example. Carrel removes:")}, Tone: w.MsgAlert, Space: w.MsgFlush},
 		w.Msg{Parts: []w.MsgPart{w.Text("• the saved password, name in From and signature"), w.Break{}, w.Text("• the folders you chose for 2 roles")}, Space: w.MsgFlush}}, Foot: []w.SheetFootPart{w.Button{Label: "Disconnect", Kind: w.ButtonDangerSolid, Submit: true}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel", Href: "/app/settings/connections"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}, Width: w.SheetWidth480}, "s-mailbox-38", "tc-sheet"),
