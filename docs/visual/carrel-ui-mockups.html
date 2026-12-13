@@ -12646,20 +12646,26 @@ Read  2 min ago</div>
   <div class="tc-runbar"><span class="tc-dot--dusty"></span><span class="tc-say"><span class="tc-say__full">Searched · 9 of 14 answered · 2 records · 5 stopped</span><span class="tc-say__short">9 of 14 · 2 records · 5 stopped</span></span><span class="tc-mono tc-push">just now</span></div>
   <div class="tc-list__group"><span class="tc-rubric">Contacts</span><span class="tc-num">2</span></div>
   <div class="tc-list">
-    <div class="tc-row tc-row--avatarcols">
-      <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-avatar">АК</span>
-      <span class="tc-row__title">Анна <b>Ковал</b>ёва</span><span class="tc-row__excerpt tc-mono tc-row__subtitle">+7 912 445-10-88</span>
-      <span class="tc-row__excerpt tc-row__detail">a.kovaleva@example.org</span><span class="tc-row__excerpt tc-row__caption">Издательство «Слово»</span><span class="tc-row__cell tc-row__source">nextcloud · Контакты</span>
+    <div class="tc-row tc-row--cols">
+      <span class="tc-mark" data-tc-colour="#4A6B52"></span>
+      <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Анна <b>Ковал</b>ёва</span></span>
+      <span class="tc-row__excerpt tc-mono tc-col--phone">+7 912 445-10-88</span>
+      <span class="tc-row__excerpt tc-col--email">a.kovaleva@example.org</span>
+      <span class="tc-row__excerpt tc-col--org">Издательство «Слово»</span>
+      <span class="tc-row__cell tc-col--source">nextcloud · Контакты</span>
     </div>
-    <div class="tc-row tc-row--avatarcols">
-      <span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-avatar">ПК</span>
-      <span class="tc-row__title">Пётр <b>Ковал</b>ёв</span><span class="tc-row__excerpt tc-mono tc-row__subtitle">—</span>
-      <span class="tc-row__excerpt tc-row__detail">p.kovalev@example.org</span><span class="tc-row__excerpt tc-row__caption">—</span><span class="tc-row__cell tc-row__source">radicale · vps · Команда</span>
+    <div class="tc-row tc-row--cols">
+      <span class="tc-mark" data-tc-colour="#6B4E7A"></span>
+      <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Пётр <b>Ковал</b>ёв</span></span>
+      <span class="tc-row__excerpt tc-mono tc-col--phone">—</span>
+      <span class="tc-row__excerpt tc-col--email">p.kovalev@example.org</span>
+      <span class="tc-row__excerpt tc-col--org">—</span>
+      <span class="tc-row__cell tc-col--source">radicale · vps · Команда</span>
     </div>
   </div>
   </div>
 </div>
-<figcaption>Остановленный вручную обход кончен: что нашлось — стоит, кто не успел — назван числом «5 stopped», не отказом: красного нет, ошибок не было. В рейле у остановленных числа нет. В истории запрос — с тем, что нашлось. Сегменты по родам — как у законченного: выдача есть. Строки о файлах здесь нет: хранилища были среди остановленных; ответь одно из них — строка стояла бы, как у законченного.</figcaption>
+  <figcaption>Остановленный вручную обход кончен: что нашлось — стоит, кто не успел — назван числом «5 stopped», не отказом: красного нет, ошибок не было. В рейле у остановленных числа нет. В истории запрос — с тем, что нашлось. Сегменты по родам — как у законченного: выдача есть. Строки выдачи — те же столбцы, что у законченного поиска: имя со значком рода, телефон, почта, организация, источник. Строки о файлах здесь нет: хранилища были среди остановленных; ответь одно из них — строка стояла бы, как у законченного.</figcaption>
 </figure>
 
 
@@ -33746,27 +33752,6 @@ dav: HTTP 503: the server is busy</div></div>
           <div class="tc-tickrow is-on"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-tickrow__label">Записи</span><span class="tc-tickrow__meta">16</span></div>
           <div class="tc-tickrow"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-tickrow__label">Дневник</span><span class="tc-tickrow__meta">3</span></div>
           <div class="tc-tickrow is-off"><button class="tc-tickrow__tick is-off" type="button"></button><span class="tc-mark" data-tc-colour="#3F6E8C"></span><span class="tc-tickrow__label">Общие с семьёй</span><span class="tc-tickrow__meta">—</span><span class="tc-badge">ro</span></div>
-        </div>
-        <div class="tc-railsec">
-          <div class="tc-rubric">Neighbours</div>
-          <div class="tc-tree tc-tree--padx tc-tree--scroll">
-            <div class="is-on tc-tree__row"><svg><use href="#i-note"/></svg>Заметка со встречи</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Что почитать про CRDT</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Ремонт: что осталось</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Про сроки по сборнику</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Книги на осень</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Разбор третьей главы</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Вопросы к бухгалтеру</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Как устроить резервные копии</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Хлеб на закваске</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Заметки с конференции</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>План на квартал</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Идеи для обложки</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Что взять на дачу</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Мысли о переезде</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Пароли Wi-Fi у родителей</div>
-            <div class="tc-tree__row"><svg><use href="#i-note"/></svg>Список к отпуску</div>
-          </div>
         </div>
         <div class="tc-railfoot"><svg class="tc-emblem" viewBox="0 0 16 16" role="img"><title>davloom · running · 3 devices</title><use href="#davloom-stroke" class="tc-emblem__stroke"/><use href="#davloom-fill" class="tc-emblem__fill"/><use href="#davloom-accent" class="tc-emblem__accent"/></svg><a class="tc-railfoot__about" href="#rest">Carrel <span class="tc-mono">0.0.1 · 786949a</span></a></div>
       </div>

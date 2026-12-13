@@ -240,6 +240,14 @@ do, not what the authors did.
 
 ### Fixed
 
+- **The stopped search draws its rows as columns, like the finished one**
+  (Carrel's task 325): `s-find-10` kept the old `tc-row--avatarcols` make-up
+  with a caption while `s-find-1`, `-4`…`-9` of the same batch draw
+  `tc-row--cols` — the name with the kind's icon, phone, email, organisation,
+  source. The reference record of that row redrafted to `ColumnRow`.
+- **`states-31` drops the rail's `Neighbours` section** (Carrel's task 325):
+  variant В2 and Carrel's note 258 took it away — the neighbours live in the
+  head's Drop now, as `s-notes-2`, `-20`, `-27`, `-32` draw them.
 - **A WebDAV server's menu stands at the right of the import card's rubric**
   (the owner, 01.12). `s-io-4` puts it beside «From a WebDAV folder», opens
   its menu under the right end and keeps the sources' colour marks. The drop
