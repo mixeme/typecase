@@ -925,10 +925,7 @@ func Mailbox6() Screen {
 										Items: []w.DocmetaPart{w.SecHint{Text: "The letter's text part · it also has HTML"}},
 									},
 									{
-										Title: w.Rubric{
-											Text:  "Attachments",
-											Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}},
-										},
+										Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "3"}}},
 										Items: []w.DocmetaPart{
 											w.DocAttach{
 												Name: "Встреча в издательстве · 2026-09-26 11:00",
@@ -1192,10 +1189,7 @@ func Mailbox9() Screen {
 											Items: []w.DocmetaPart{w.SecHint{Text: "The letter's text part · it also has HTML"}},
 										},
 										{
-											Title: w.Rubric{
-												Text:  "Attachments",
-												Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}},
-											},
+											Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "3"}}},
 											Items: []w.DocmetaPart{
 												w.DocAttach{
 													Name: "Встреча в издательстве · 2026-09-26 11:00",
@@ -1989,10 +1983,7 @@ func Mailbox15() Screen {
 											Items: []w.DocmetaPart{w.SecHint{Text: "The letter's text part · it also has HTML"}},
 										},
 										{
-											Title: w.Rubric{
-												Text:  "Attachments",
-												Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}},
-											},
+											Title: w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "3"}}},
 											Items: []w.DocmetaPart{
 												w.DocAttach{
 													Name: "Встреча в издательстве · 2026-09-26 11:00",

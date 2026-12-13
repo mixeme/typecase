@@ -240,6 +240,17 @@ do, not what the authors did.
 
 ### Fixed
 
+- **A read letter's Attachments rubric carries no Attach menu** (Carrel's
+  task 324): `s-mailbox-6`, `-9` and `-15` drew the same `Attachments [3]
+  [Attach ▾]` a record's card does, but a letter read from IMAP is somebody
+  else's and never changes — neither server nor client can put a file into
+  it (attaching happens in the letter sheet, M-8). The rubric is the count
+  and the parts now.
+- **The folder's head names its storage** (Carrel's task 324): `s-files-5`,
+  `s-files-15`, `dark-3`, `states-32`, `-33` and `-34` drew «sftpgo · vps ·
+  7 items» plainly while `s-files-1`, `-2` open the line with the storage's
+  mark; the client draws that mark from `FilesPage.Colour` on every folder,
+  so all six take it (`#4A6B52`, 11 px, as the rail's row).
 - **The stopped search draws its rows as columns, like the finished one**
   (Carrel's task 325): `s-find-10` kept the old `tc-row--avatarcols` make-up
   with a caption while `s-find-1`, `-4`…`-9` of the same batch draw
