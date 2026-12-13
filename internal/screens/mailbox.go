@@ -456,7 +456,7 @@ func Mailbox2() Screen {
 					w.Rubric{Text: "Mailboxes"}}, Note: "No mailbox connected yet"},
 				w.RailFoot{
 					Items: []w.RailFootPart{
-						w.Button{Icon: "plus", Title: "New folder"},
+						w.Button{Icon: "plus", Title: "Connect a mailbox first: a folder is made in one.", State: w.ButtonDisabled},
 						w.Button{Icon: "mail", Title: "Connect a mailbox"},
 						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
 					},
@@ -932,6 +932,7 @@ func Mailbox6() Screen {
 												Size: w.Dim{Parts: []w.Inline{w.Text("· .ics · 2 KB")}},
 												Acts: []w.Button{
 													w.Button{Label: "Add to calendar", Icon: "cal", Small: true},
+													w.Button{Label: "Save to files", Icon: "file", Small: true},
 													w.Button{Icon: "download", Small: true, Title: "Download"},
 												},
 												Href: "#",
@@ -941,6 +942,7 @@ func Mailbox6() Screen {
 												Size: w.Dim{Parts: []w.Inline{w.Text("· .vcf · 3 KB")}},
 												Acts: []w.Button{
 													w.Button{Label: "Add to address book", Icon: "con", Small: true},
+													w.Button{Label: "Save to files", Icon: "file", Small: true},
 													w.Button{Icon: "download", Small: true, Title: "Download"},
 												},
 												Href: "#",
@@ -1196,6 +1198,7 @@ func Mailbox9() Screen {
 													Size: w.Dim{Parts: []w.Inline{w.Text("· .ics · 2 KB")}},
 													Acts: []w.Button{
 														w.Button{Label: "Add to calendar", Icon: "cal", Small: true},
+														w.Button{Label: "Save to files", Icon: "file", Small: true},
 														w.Button{Icon: "download", Small: true, Title: "Download"},
 													},
 													Href: "#",
@@ -1205,6 +1208,7 @@ func Mailbox9() Screen {
 													Size: w.Dim{Parts: []w.Inline{w.Text("· .vcf · 3 KB")}},
 													Acts: []w.Button{
 														w.Button{Label: "Add to address book", Icon: "con", Small: true},
+														w.Button{Label: "Save to files", Icon: "file", Small: true},
 														w.Button{Icon: "download", Small: true, Title: "Download"},
 													},
 													Href: "#",
@@ -1990,6 +1994,7 @@ func Mailbox15() Screen {
 													Size: w.Dim{Parts: []w.Inline{w.Text("· .ics · 2 KB")}},
 													Acts: []w.Button{
 														w.Button{Label: "Add to calendar", Icon: "cal", Small: true},
+														w.Button{Label: "Save to files", Icon: "file", Small: true},
 														w.Button{Icon: "download", Small: true, Title: "Download"},
 													},
 													Href: "#",
@@ -1999,6 +2004,7 @@ func Mailbox15() Screen {
 													Size: w.Dim{Parts: []w.Inline{w.Text("· .vcf · 3 KB")}},
 													Acts: []w.Button{
 														w.Button{Label: "Add to address book", Icon: "con", Small: true},
+														w.Button{Label: "Save to files", Icon: "file", Small: true},
 														w.Button{Icon: "download", Small: true, Title: "Download"},
 													},
 													Href: "#",

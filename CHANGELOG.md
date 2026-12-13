@@ -240,6 +240,15 @@ do, not what the authors did.
 
 ### Fixed
 
+- **An `.ics` and a `.vcf` attachment keep «Save to files»** (Carrel's task
+  326): the card batch took it away from `s-mailbox-6`, `-9` and `-15`,
+  leaving them the import and the download, while Carrel's C-6 and M-8 give
+  «Save to files» to every attachment — the file goes into a storage, and an
+  import into a calendar is not that. The rows open the button again.
+- **`s-mailbox-2` stands New folder off** (Carrel's task 326): the frame with
+  no mailbox drew the button on, while a folder is made in a mailbox and
+  Carrel has none to make it in; the rule of the product — what cannot be
+  done is off with its reason — is the frame's now.
 - **A read letter's Attachments rubric carries no Attach menu** (Carrel's
   task 324): `s-mailbox-6`, `-9` and `-15` drew the same `Attachments [3]
   [Attach ▾]` a record's card does, but a letter read from IMAP is somebody
