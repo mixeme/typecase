@@ -2527,6 +2527,7 @@ func Mailbox21() Screen {
 									Items: []w.MenuPart{
 										w.MenuItem{Icon: "move", Label: "Move"},
 										w.MenuItem{Icon: "dup", Label: "Copy"},
+										w.MenuItem{Icon: "grid", Label: "Add to album"},
 										w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".vcf", Variant: w.Mono11}, Label: "Export"},
 										w.MenuItem{Icon: "link", Label: "Publish a link"},
 									},

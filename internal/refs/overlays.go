@@ -7,6 +7,15 @@ func overlay(state string, fixture Renderer, frame, class string) Entry {
 }
 
 var _ = add(
+	overlay("more", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Icon: "con", Trail: w.Kbd{Keys: "C"}, Label: "Contact"},
+		w.MenuItem{Icon: "cal", Trail: w.Kbd{Keys: "E"}, Label: "Event"},
+		w.MenuItem{Icon: "task", Trail: w.Kbd{Keys: "T"}, Label: "Task"},
+		w.MenuItem{Icon: "note", Trail: w.Kbd{Keys: "N"}, Label: "Note"},
+		w.MenuSep{},
+		w.MenuItem{Icon: "upload", Label: "Upload file"},
+		w.MenuSep{},
+		w.MenuItem{Icon: "mail", Label: "Letter"}}}, "s-album-13", "tc-menu"),
 	overlay("into", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "nextcloud · Альбомы", On: true, Name: "into", Value: "nextcloud/albumy"},
 		w.MenuItem{Mark: &w.Mark{Colour: "#6B4E7A"}, Label: "radicale · vps · Альбомы", Name: "into", Value: "radicale/albumy"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}, "s-album-4", "tc-menu"),
@@ -265,6 +274,7 @@ var _ = add(
 	overlay("icons", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Icon: "move", Label: "Move"},
 		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
 		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".vcf", Variant: w.Mono11}, Label: "Export"},
 		w.MenuItem{Icon: "link", Label: "Publish a link"}}, Width: w.MenuWidth212}, "s-contacts-11", "tc-menu"),
 	overlay("plain", w.Menu{Items: []w.MenuPart{
@@ -348,12 +358,14 @@ var _ = add(
 	overlay("closed", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Icon: "move", Label: "Move"},
 		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
 		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".vcf", Variant: w.Mono11}, Label: "Export"},
 		w.MenuItem{Icon: "link", Label: "Publish a link"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}, "s-contacts-7", "tc-menu"),
 	overlay("closed-end", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Icon: "print", Label: "Print", Tertiary: true},
 		w.MenuItem{Icon: "move", Label: "Move"},
 		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
 		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".vcf", Variant: w.Mono11}, Label: "Export"},
 		w.MenuItem{Icon: "link", Label: "Publish a link"}}, Width: w.MenuWidth212, Pop: w.MenuUnderEnd}, "s-contacts-6", "tc-menu"),
 	overlay("long", w.Menu{Items: []w.MenuPart{
@@ -484,6 +496,7 @@ var _ = add(
 		w.MenuItem{Icon: "print", Label: "Print", Tertiary: true},
 		w.MenuItem{Icon: "move", Label: "Move"},
 		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
 		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".vcf", Variant: w.Mono11}, Label: "Export"},
 		w.MenuItem{Icon: "link", Label: "Publish a link"}}, Width: w.MenuWidth212}, "s-contacts-8", "tc-menu"),
 	overlay("danger", w.Menu{Items: []w.MenuPart{
@@ -491,6 +504,7 @@ var _ = add(
 		w.MenuItem{Icon: "pencil", Label: "Edit"},
 		w.MenuItem{Icon: "move", Label: "Move"},
 		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
 		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".vcf", Variant: w.Mono11}, Label: "Export"},
 		w.MenuItem{Icon: "link", Label: "Publish a link"},
 		w.MenuSep{},
@@ -507,6 +521,7 @@ var _ = add(
 		w.MenuItem{Icon: "pencil", Label: "Rename"},
 		w.MenuItem{Icon: "move", Label: "Move"},
 		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
 		w.MenuItem{Icon: "link", Label: "Publish a link"},
 		w.MenuSep{},
 		w.MenuItem{Icon: "trash", Label: "Delete", Tone: w.MenuToneDanger}}, Width: w.MenuWidth212}, "components-5", "tc-menu"),
@@ -538,6 +553,7 @@ var _ = add(
 		w.MenuItem{Icon: "print", Label: "Print", Tertiary: true},
 		w.MenuItem{Icon: "move", Label: "Move"},
 		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
 		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".ics", Variant: w.Mono11}, Label: "Export"},
 		w.MenuItem{Icon: "link", Label: "Publish a link"}}, Width: w.MenuWidth212}, "s-notes-14", "tc-menu"),
 	overlay("marks", w.Menu{Items: []w.MenuPart{
@@ -678,6 +694,7 @@ var _ = add(
 	overlay("danger", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Icon: "move", Label: "Move"},
 		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
 		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".md", Variant: w.Mono11}, Label: "Export"},
 		w.MenuItem{Icon: "link", Label: "Publish a link"},
 		w.MenuSep{},
@@ -851,12 +868,14 @@ var _ = add(
 		w.MenuItem{Icon: "mail", Label: "Send", Href: "/app/mail/link?id=9c1f4e"},
 		w.MenuSep{},
 		w.MenuItem{Label: "Revoke", Tone: w.MenuToneDanger, Form: "post-revoke", Name: "id", Value: "9c1f4e"}}, Width: w.MenuWidth212, Pop: w.MenuUnderEnd}}, "s-publish-1", "tc-drop"),
-	overlay("closed", w.Drop{Trigger: w.Button{Icon: "dots", Title: "More"}, Menu: w.Menu{Items: []w.MenuPart{
-		w.MenuItem{Icon: "print", Label: "Print", Tertiary: true},
-		w.MenuItem{Icon: "move", Label: "Move"},
-		w.MenuItem{Icon: "dup", Label: "Copy"},
-		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".vcf", Variant: w.Mono11}, Label: "Export"},
-		w.MenuItem{Icon: "link", Label: "Publish a link"}}, Width: w.MenuWidth212, Pop: w.MenuUnderEnd}}, "s-contacts-6", "tc-drop"),
+	overlay("closed", w.Drop{Trigger: w.Button{Label: "2 of 8", Menu: true, Small: true, Title: "Neighbours"}, Menu: w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Label: "Анна Ковалёва", On: true, Href: "#"},
+		w.MenuItem{Label: "Михаил Енученко", Href: "#"},
+		w.MenuItem{Label: "Пётр Смирнов", Href: "#"},
+		w.MenuItem{Label: "Артём Белов", Href: "#"},
+		w.MenuItem{Label: "Алексей Смирнов", Href: "#"},
+		w.MenuItem{Label: "Вера Лебедева", Href: "#"},
+		w.MenuItem{Label: "Виктор Гончаров", Href: "#"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}, "s-contacts-6", "tc-drop"),
 	overlay("closed", w.Drop{Trigger: w.Button{Label: "1 failed", Menu: true, Kind: w.ButtonDanger, Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 		w.MenuRefusal{Mark: w.Mark{Colour: "#9A9280", Size: w.MarkH11}, Source: "baikal · Общий", Answer: "PROPFIND /dav.php/calendars/mix/ → 401 Unauthorized: the saved password was refused. Open Connections to update it.", Retry: w.Button{Label: "Retry", Small: true}}}, Width: w.MenuWidth420, Pop: w.MenuUnderEnd}}, "s-agenda-1", "tc-drop"),
 	overlay("pick", w.Drop{Trigger: w.Pick{Value: "Asia/Yekaterinburg", Aside: &w.Dim{Parts: []w.Inline{w.Text("as sent")}, Variant: w.DimIndent}, Label: "Time zone"}, Menu: w.Menu{Items: []w.MenuPart{

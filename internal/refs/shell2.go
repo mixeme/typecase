@@ -8,6 +8,7 @@ var _ = add(
 		w.MenuItem{Icon: "print", Label: "Print", Tertiary: true},
 		w.MenuItem{Icon: "move", Label: "Move"},
 		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
 		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".vcf", Variant: w.Mono11}, Label: "Export"},
 		w.MenuItem{Icon: "link", Label: "Publish a link"}}, Width: w.MenuWidth212, Pop: w.MenuUnderEnd}}}}}, "s-contacts-16", "tc-head"),
 	// tc-head
@@ -67,6 +68,7 @@ var _ = add(
 		w.MenuItem{Icon: "print", Label: "Print", Tertiary: true},
 		w.MenuItem{Icon: "move", Label: "Move"},
 		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
 		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".vcf", Variant: w.Mono11}, Label: "Export"},
 		w.MenuItem{Icon: "link", Label: "Publish a link"}}, Width: w.MenuWidth212, Pop: w.MenuUnderEnd}}}}, Pad: w.HeadRule}, "s-contacts-6", "tc-head"),
 	shell("acts", w.Head{Title: &w.HeadTitle{Mark: &w.Mark{Kind: w.MarkMulti, Size: w.MarkH20}, Text: "Combined calendar"}, Subs: []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("5 of 7 calendars · 3 accounts · 10 – 16 August 2026 · "), w.Mono{Text: "Europe/Moscow"}, w.Text(" · 7 events")}}}, Acts: &w.Acts{Items: []w.ActsPart{w.Split{Main: w.Button{Label: "New event", Icon: "plus", Kind: w.ButtonPrimary}, More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"}}, w.Button{Label: "Import", Icon: "import"}, w.Button{Label: "Export", Icon: "export"}, w.Button{Label: "Print", Icon: "print"}}}}, "s-agenda-1", "tc-head"),
@@ -102,6 +104,7 @@ var _ = add(
 	shell("photo", w.Head{Photo: &w.HeadPhoto{Initials: "АК", Large: true}, Kicker: &w.Rubric{Text: "Card"}, Tools: []w.HeadTool{w.Button{Label: "Open the card", Small: true}, w.Button{Label: "Edit", Small: true}, w.Drop{Trigger: w.Button{Icon: "dots", Small: true, Title: "More"}, Menu: w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Icon: "move", Label: "Move"},
 		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
 		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".vcf", Variant: w.Mono11}, Label: "Export"},
 		w.MenuItem{Icon: "link", Label: "Publish a link"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}}}, Acts: &w.Acts{Items: []w.ActsPart{w.Close{Label: "Close the panel"}}}, Middle: true, Pad: w.HeadSnug}, "s-contacts-7", "tc-head"),
 	shell("acts", w.Head{Back: &w.Button{Label: "Дела", Icon: "back", Href: "/app/tasks/nextcloud/dela"}, Meta: &w.HeadSub{Parts: []w.HeadSubPart{w.Mark{Colour: "#4A6B52", Size: w.MarkH11}, w.Text("nextcloud · Дела · "), w.Drop{Trigger: w.Button{Label: "3 of 4", Menu: true, Small: true, Title: "Neighbours"}, Menu: w.Menu{Items: []w.MenuPart{
