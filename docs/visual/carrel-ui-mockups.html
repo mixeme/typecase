@@ -680,9 +680,10 @@ a.tc-row__title:hover{text-decoration:underline}
 .tc-row--tickmarkcols.tc-row--single{grid-template-columns:14px 3px minmax(178px,2fr) 84px 44px}
 .tc-row--excerpt.tc-row--single{grid-template-columns:3px minmax(118px,1.2fr) minmax(170px,2fr) 80px}
 .tc-row--find{grid-template-columns:3px 76px minmax(208px,2.4fr) minmax(120px,1fr) 74px 140px}
+.tc-row--find:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 76px minmax(208px,2.4fr) minmax(120px,1fr) 74px 140px}
 .tc-row--phone{grid-template-columns:3px minmax(0,1fr) auto;align-items:center}
 .tc-list__group{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-  padding:15px var(--tc-page-gutter) 5px;border-bottom:.5px solid var(--tc-rule);background:var(--tc-bg)}
+  padding:8px var(--tc-page-gutter) 4px;border-bottom:.5px solid var(--tc-rule);background:var(--tc-bg)}
 .tc-list__group .tc-num{margin-left:0}
 .tc-tick{width:13px;height:13px;border:1px solid var(--tc-edge);border-radius:2px}
 .tc-tick.is-done{background:var(--tc-accent);border-color:var(--tc-accent)}
@@ -1189,6 +1190,7 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-row--timecols{grid-template-columns:3px 60px minmax(116px,2fr) 168px 140px}
   .tc-row--timecols .tc-row__detail{display:none}
   .tc-row--find{grid-template-columns:3px 70px minmax(136px,2.4fr) 66px 140px}
+  .tc-row--find:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 70px minmax(136px,2.4fr) 66px 140px}
   .tc-row--find .tc-row__detail{display:none}
   .tc-row--tickmarkcols{grid-template-columns:14px 3px minmax(112px,2fr) 74px 140px}
   .tc-row--tickmarkcols .tc-row__progress{display:none}
@@ -1226,6 +1228,7 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-row--timecols{grid-template-columns:3px 54px minmax(110px,1fr) 130px}
   .tc-row--timecols .tc-row__caption{display:none}
   .tc-row--find{grid-template-columns:3px 62px minmax(110px,2fr) 130px}
+  .tc-row--find:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 62px minmax(110px,2fr) 130px}
   .tc-row--find .tc-row__caption{display:none}
   .tc-row--tickmarkcols{grid-template-columns:14px 3px minmax(100px,2fr) 70px 130px}
   .tc-row--excerpt{grid-template-columns:3px minmax(100px,1.4fr) 74px 130px}
@@ -1241,6 +1244,7 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-row--timecols{grid-template-columns:3px 50px minmax(0,1fr)}
   .tc-row--timecols .tc-row__source{display:none}
   .tc-row--find{grid-template-columns:3px 58px minmax(0,1fr)}
+  .tc-row--find:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 58px minmax(0,1fr)}
   .tc-row--find .tc-row__source{display:none}
   .tc-row--excerpt{grid-template-columns:3px minmax(0,1fr) 70px}
   .tc-row--excerpt .tc-row__source{display:none}
@@ -1917,7 +1921,8 @@ label.tc-menu__item{position:relative;cursor:pointer}
 .tc-main__stage-note.tc-main__stage-note{font-size:12px;color:var(--tc-muted);max-width:44ch}
 .tc-root__compose.tc-root__compose{max-width:400px;gap:0;width:100%}
 .tc-sheet__from.tc-sheet__from{font-size:12px;line-height:1.5;color:var(--tc-muted);padding-top:2px}
-.tc-sheet__pick.tc-sheet__pick{min-height:210px;align-items:stretch}
+.tc-sheet__pick.tc-sheet__pick{min-height:210px;align-items:stretch;border-bottom:.5px solid var(--tc-hair)}
+.tc-sheet__pick-list .tc-row:last-child{border-bottom:0}
 .tc-sheet__pick-rail.tc-sheet__pick-rail{border-right:.5px solid var(--tc-hair);padding:9px 0;width:212px}
 .tc-sheet__pick-list.tc-sheet__pick-list{min-width:0;flex:1;padding:9px 0}
 .tc-sheet__pick--196.tc-sheet__pick--196{min-height:196px}
@@ -36892,6 +36897,34 @@ Read  2 min ago · changed on server 3 days ago</div>
     </div>
   </div>
   <figcaption><b>Удаление называет цену.</b> Альбом уходит со своими 15 ссылками, Carrel не хранит копию; сами материалы остаются в своих коллекциях. Delete — заливкой, как у папки.</figcaption>
+</figure>
+<figure style="flex:1 1 330px">
+  <div class="frame" data-frame="s-album-9">
+    <div class="frame-label"><span>Альбом · добавление</span><span class="frag">кандидат</span><i>лист из Add</i></div>
+    <div class="tc-root tc-root--on-bg tc-root--pad14">
+      <form class="tc-sheet tc-sheet--w900" action="#" method="post" role="dialog" aria-modal="true" aria-label="Add to album"><div class="tc-sheet__head"><svg width="15" height="15" viewBox="0 0 24 24" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" class="tc-ico--accent"><use href="#i-plus"/></svg><b class="tc-sheet__title">Add to album</b><label class="tc-in is-ph tc-in--t12-w200 tc-push"><svg width="12" height="12" viewBox="0 0 24 24" stroke-width="1.5" fill="none" class="tc-ico--dusty"><use href="#i-search"/></svg><input class="tc-q" type="search" name="q" placeholder="Filter by word" aria-label="Search"><span class="tc-q__ph" aria-hidden="true"><span class="tc-q__hint"><span class="tc-q__short">Filter</span><span class="tc-q__full">Filter by word</span></span></span></label></div><div class="tc-sheet__body"><div class="tc-line tc-sheet__pick"><div class="tc-sheet__pick-rail"><div class="tc-tree tc-tree--padx"><a class="is-on tc-tree__row" href="#"><span class="tc-mark is-multi"></span>All</a><div class="tc-tree__row"><svg><use href="#i-server"/></svg>nextcloud</div><a class="tc-tree__row tc-tree__row--padl22" href="#"><span class="tc-mark" data-tc-colour="#4A6B52"></span>Личный</a><a class="tc-tree__row tc-tree__row--padl22" href="#"><span class="tc-mark" data-tc-colour="#4A6B52"></span>Записи</a><div class="tc-tree__row"><svg><use href="#i-mail"/></svg>home</div><a class="tc-tree__row tc-tree__row--padl22" href="#"><span class="tc-mark" data-tc-colour="#A05A2C"></span>Inbox</a><div class="tc-tree__row"><svg><use href="#i-server"/></svg>sftpgo · vps</div><a class="tc-tree__row tc-tree__row--padl22" href="#"><span class="tc-mark" data-tc-colour="#A05A2C"></span>Files</a></div></div><div class="tc-sheet__pick-list"><div class="tc-list__group"><span class="tc-rubric">Found</span><span class="tc-num">5</span></div><div class="tc-list"><div class="tc-row tc-row--find"><input class="tc-tickrow__tick is-off" type="checkbox" name="add" value="vstrecha" aria-label="Встреча в издательстве"><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">26 Sep</span><span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span class="tc-row__words">Встреча в издательстве</span></span><span class="tc-row__excerpt tc-row__detail">11:00 · Тверская 12 · 1 attendee</span><span class="tc-row__cell tc-row__caption">event</span><span class="tc-row__cell tc-row__source">nextcloud · Личный</span></div><div class="tc-row tc-row--find"><input class="tc-tickrow__tick is-off" type="checkbox" name="add" value="yarmarka" aria-label="Сентябрьская рассылка: сорок новинок осени"><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">23 Sep</span><span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words">Сентябрьская рассылка: сорок новинок осени</span></span><span class="tc-row__excerpt tc-row__detail">from Книжная ярмарка</span><span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Inbox</span></div><div class="tc-row tc-row--find is-on"><input class="tc-tickrow__tick" type="checkbox" name="add" value="dokumenty" aria-label="Забрать документы" checked><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">11 Aug</span><span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span class="tc-row__words">Забрать документы</span></span><span class="tc-row__excerpt tc-row__detail">18:00 · МЦС, Мытищи 13 · 1 attendee</span><span class="tc-row__cell tc-row__caption">event</span><span class="tc-row__cell tc-row__source">nextcloud · Личный</span></div><div class="tc-row tc-row--find is-on"><input class="tc-tickrow__tick" type="checkbox" name="add" value="remont" aria-label="Ремонт: что осталось" checked><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">9 Aug</span><span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span class="tc-row__words">Ремонт: что осталось</span></span><span class="tc-row__excerpt tc-row__detail">Что доделать после переезда.</span><span class="tc-row__cell tc-row__caption">note</span><span class="tc-row__cell tc-row__source">nextcloud · Записи</span></div><div class="tc-row tc-row--find"><input class="tc-tickrow__tick is-off" type="checkbox" name="add" value="smeta" aria-label="смета.pdf"><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">8 Jul</span><span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg><span class="tc-row__words">смета.pdf</span></span><span class="tc-row__excerpt tc-row__detail">1.2 MB · 2026-07</span><span class="tc-row__cell tc-row__caption">file</span><span class="tc-row__cell tc-row__source">sftpgo · vps · Files</span></div></div></div></div></div><div class="tc-sheet__foot"><button class="tc-btn is-primary" type="submit">Add 2</button><kbd class="tc-kbd">Enter</kbd><span class="tc-line tc-line--normal tc-push"><a class="tc-btn" href="#">Cancel</a><kbd class="tc-kbd">Esc</kbd></span></div></form>
+    </div>
+  </div>
+  <figcaption><b>Добавление: отметить материалы.</b> «Add» шапки открывает лист с материалами всех родов — строки те же, что у хронологии; галка в начале строки, отмеченные входят в альбом. Материал остаётся в своей коллекции.</figcaption>
+</figure>
+<figure style="flex:1 1 330px">
+  <div class="frame" data-frame="s-album-10">
+    <div class="frame-label"><span>Альбом · убрать материал</span><span class="frag">кандидат</span><i>выделение в альбоме</i></div>
+    <div class="tc-root tc-root--on-bg tc-root--pad14">
+      <div class="tc-bar tc-bar--sel"><span class="tc-bar__count">1 selected</span><span class="tc-bar__sep"></span><button class="tc-btn" type="button">Remove from album</button><span class="tc-bar__right"><button class="tc-btn is-sm tc-js" type="button" title="Select all"><svg viewBox="0 0 24 24"><use href="#i-selectall"/></svg>Select all</button><button class="tc-btn is-sm" type="button" title="Clear selection"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg>Clear selection</button></span></div>
+      <div class="tc-list"><div class="tc-row tc-row--find is-on"><button class="tc-tickrow__tick" type="button" aria-label="Вёрстка сборника: правки и встреча в четверг" aria-pressed="true"></button><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">24 Sep</span><span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words">Вёрстка сборника: правки и встреча в четверг</span></span><span class="tc-row__excerpt tc-row__detail">from Анна Ковалёва</span><span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Inbox</span></div><div class="tc-row tc-row--find"><button class="tc-tickrow__tick is-off" type="button" aria-label="Смета по второму этапу" aria-pressed="false"></button><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-mono tc-row__lead">24 Sep</span><span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="tc-row__words">Смета по второму этапу</span></span><span class="tc-row__excerpt tc-row__detail">from Пётр Смирнов</span><span class="tc-row__cell tc-row__caption">letter</span><span class="tc-row__cell tc-row__source">home · Inbox</span></div><div class="tc-row tc-row--find"><button class="tc-tickrow__tick is-off" type="button" aria-label="Продлить страховку" aria-pressed="false"></button><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">30 Aug</span><span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg><span class="tc-row__words">Продлить страховку</span></span><span class="tc-row__excerpt tc-row__detail">not done</span><span class="tc-row__cell tc-row__caption">task</span><span class="tc-row__cell tc-row__source">nextcloud · Дела</span></div></div>
+    </div>
+  </div>
+  <figcaption><b>Убрать материал.</b> Выделение в самом альбоме даёт «Remove from album»: ссылка уходит, материал остаётся в своей коллекции. Select all и Clear selection — как везде.</figcaption>
+</figure>
+<figure style="flex:1 1 330px">
+  <div class="frame" data-frame="s-album-11">
+    <div class="frame-label"><span>Материал · в альбомы</span><span class="frag">кандидат</span><i>лист из Add to album карточки</i></div>
+    <div class="tc-root tc-root--on-bg tc-root--pad14">
+      <form class="tc-sheet tc-sheet--w480" action="#" method="post" role="dialog" aria-modal="true" aria-label="Add to albums"><div class="tc-sheet__head"><svg width="15" height="15" viewBox="0 0 24 24" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" class="tc-ico--accent"><use href="#i-plus"/></svg><b class="tc-sheet__title">Add to albums</b><span class="tc-dim tc-dim--t11-5 tc-dim--wrap tc-push">Артём Белов · from radicale · vps · Команда</span></div><div class="tc-sheet__body"><div class="tc-rubric">In which albums</div><div class="tc-tickrow"><input class="tc-tickrow__tick" type="checkbox" name="albums" value="druzha" aria-label="Друзья" checked><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-tickrow__label">Друзья</span><span class="tc-tickrow__meta">15</span></div><div class="tc-tickrow"><input class="tc-tickrow__tick" type="checkbox" name="albums" value="poezdki" aria-label="Поездки" checked><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-tickrow__label">Поездки</span><span class="tc-tickrow__meta">8</span></div><div class="tc-tickrow"><input class="tc-tickrow__tick is-off" type="checkbox" name="albums" value="dom" aria-label="Дом"><span class="tc-mark" data-tc-colour="#3F6E8C"></span><span class="tc-tickrow__label">Дом</span><span class="tc-tickrow__meta">5</span></div></div><div class="tc-sheet__foot"><button class="tc-btn is-primary" type="submit">Add</button><kbd class="tc-kbd">Enter</kbd><span class="tc-line tc-line--normal tc-push"><a class="tc-btn" href="#">Cancel</a><kbd class="tc-kbd">Esc</kbd></span></div></form>
+    </div>
+  </div>
+  <figcaption><b>Материал — в альбомы.</b> «Add to album» с карточки материала открывает альбомы их метками и счётом: отметить можно несколько. Материал входит в темы, оставаясь в своей коллекции.</figcaption>
 </figure>
 </div>
 <h2 id="s-fold">7.27 Свёртка групп рейла — кандидат</h2>

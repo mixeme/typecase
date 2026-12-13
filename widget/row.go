@@ -255,7 +255,7 @@ func (r FaceRow) html(m mix) string {
 // FindRow — tc-row
 //
 // Роль. Найденная запись: дата, название, строка с найденным, что это и где лежит.
-// Вход. FindRow{Mark, Date, Icon, Title, Detail, What, Source, Href}.
+// Вход. FindRow{Ticked, Send, On, Mark, Date, Icon, Title, Detail, What, Source, Href}.
 // Состояния. plain | found.
 // Инварианты. Колонки строки — её тип; найденное выделено акцентом внутри строки, а не отдельной колонкой; строка печатает фрагмент своего кадра.
 // Поведение. Нажатие открывает запись.
@@ -263,6 +263,9 @@ func (r FaceRow) html(m mix) string {
 // Содержимое. Метка, дата моноширинным, значок рода у имени, название, строка с найденным, род записи, источник.
 // Чего нет. Своих кнопок.
 type FindRow struct {
+	Ticked *Ticked // the selection tick in front of the row: the list's choice, or a form's checkbox
+	Send   Send    // what pressing the tick sends
+	On     bool    // the row is chosen
 	Mark   Mark
 	Date   string
 	Icon   Icon // the kind's mark beside the name (the owner, 09.12.2026)
@@ -270,7 +273,7 @@ type FindRow struct {
 	Detail []Inline
 	What   string // what kind of record it is
 	Source string
-	Href   string // the row is a link to its record
+	Href   string // the row is a link to its record; a row with a tick is not one
 }
 
 // Render prints the row.
@@ -281,9 +284,15 @@ func (r FindRow) html(m mix) string {
 	if r.Icon != "" {
 		name = `<span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24">` + r.Icon.use() + `</svg><span class="tc-row__words">` + inlines(r.Title) + `</span></span>`
 	}
-	return `<` + rowTag(r.Href) + class(m, "tc-row", "tc-row--find") + attr("href", r.Href) + `>` + r.Mark.html(nil) + cell(r.Date, "tc-mono", "tc-row__lead") +
+	tag, href := rowTag(r.Href), r.Href
+	tick := ""
+	if r.Ticked != nil {
+		tag, href = "div", ""
+		tick = r.Ticked.box(plain(r.Title), r.Send)
+	}
+	return `<` + tag + class(m, "tc-row", "tc-row--find", is("on", r.On)) + attr("href", href) + `>` + tick + r.Mark.html(nil) + cell(r.Date, "tc-mono", "tc-row__lead") +
 		name + `<span class="tc-row__excerpt tc-row__detail">` + inlines(r.Detail) + `</span>` +
-		cell(r.What, "tc-row__cell", "tc-row__caption") + source(r.Source, "", nil) + `</` + rowTag(r.Href) + `>`
+		cell(r.What, "tc-row__cell", "tc-row__caption") + source(r.Source, "", nil) + `</` + tag + `>`
 }
 
 // LinkedRow — tc-row

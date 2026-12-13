@@ -45,6 +45,7 @@ var _ = add(
 	form("variant", w.Input{Value: "mix@example.org", Variant: w.InputFill, Label: "Address"}, "account-1", "tc-in"),
 	form("variant", w.Input{Value: "https://carrel.example", Mono: true, Variant: w.Input11_5, Label: "Address"}, "s-admin-4", "tc-in"),
 	form("variant", w.Input{Value: "https://carrel.example/dav/", Mono: true, Variant: w.Input11_5Fill, Label: "Address"}, "components-20", "tc-in"),
+	form("filter", w.Filter{Query: w.Query{Placeholder: "Filter by word", Short: "Filter", Label: "Search", Name: "q"}, Waiting: true, Quiet: true, Variant: w.FilterT12W200}, "s-album-9", "tc-in"),
 	form("plain", w.Filter{Query: w.Query{Placeholder: "Filter by word", Short: "Filter", Label: "Filter by word", Name: "filter"}, Waiting: true, Action: "/app/calendar", Swap: "list-main", Variant: w.FilterH26W200}, "s-agenda-1", "tc-in"),
 	form("plain", w.Filter{Query: w.Query{Value: "синк", Label: "Filter by word", Name: "filter"}, Clear: "/p/a41d07", Action: "/p/a41d07", Swap: "list-main", Variant: w.FilterH26W190}, "s-publish-39", "tc-in"),
 	form("plain", w.Filter{Query: w.Query{Value: "синк", Label: "Filter by word", Name: "filter"}, Clear: "/app/calendar/nextcloud/lichnyj", Action: "/app/calendar/nextcloud/lichnyj", Swap: "list-main", Variant: w.FilterH26W200}, "s-agenda-31", "tc-in"),

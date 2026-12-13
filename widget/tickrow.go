@@ -26,6 +26,10 @@ type Send struct {
 	One   bool   // one of several under the Name: a radio button, not a checkbox
 }
 
+// TickOf names a row's tick state as a pointer: a row carries its box only
+// sometimes, and the records print the state whole.
+func TickOf(t Ticked) *Ticked { return &t }
+
 // box prints the tick box; label is what is ticked.
 func (t Ticked) box(label string, send Send, more ...string) string {
 	if send.Name != "" && send.Form == "" {

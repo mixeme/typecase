@@ -936,6 +936,21 @@ var _ = add(
 		w.CheckForm{Checks: []w.Check{w.Check{Name: "compact", Value: "1", Parts: []w.CheckPart{w.Text("Compact rows")}}}, Action: "/app/calendar", Apply: w.Button{Label: "Apply", Small: true, Submit: true}}}, Pop: w.MenuUnderEnd, Inline: true}}}, Right: &w.BarRight{Items: []w.BarPart{w.CheckForm{Checks: []w.Check{w.Check{Name: "compact", Value: "1", Parts: []w.CheckPart{w.Text("Compact rows")}}}, Action: "/app/calendar", Apply: w.Button{Label: "Apply", Small: true, Submit: true}}}, Secondary: true}, Variant: w.BarWide}, "s-agenda-1", "tc-bar"),
 
 	// tc-sheet
+	overlay("picker", w.Sheet{Action: "#", Icon: "plus", Title: "Add to album", Head: []w.SheetHeadPart{w.Filter{Query: w.Query{Placeholder: "Filter by word", Short: "Filter", Label: "Search", Name: "q"}, Waiting: true, Quiet: true, Variant: w.FilterT12W200, Place: w.Pushed}}, Body: []w.SheetPart{
+		w.SheetPick{Rail: []w.SheetPickRail{w.Tree{Rows: []w.TreeRow{
+			{Mark: &w.Mark{Kind: w.MarkMulti}, Label: "All", Href: "#"},
+			{Icon: "server", Label: "nextcloud"},
+			{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Личный", Indent: w.TreeLevel22, Href: "#"},
+			{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Записи", Indent: w.TreeLevel22, Href: "#"},
+			{Icon: "mail", Label: "home"},
+			{Mark: &w.Mark{Colour: "#A05A2C"}, Label: "Inbox", Indent: w.TreeLevel22, Href: "#"},
+			{Icon: "server", Label: "sftpgo · vps"},
+			{Mark: &w.Mark{Colour: "#A05A2C"}, Label: "Files", Indent: w.TreeLevel22, Href: "#"}}, On: 1, Variant: w.TreePadded}}, List: []w.SheetPickList{w.ListGroup{Title: w.Rubric{Text: "Found", Form: w.RubricInline}, Count: &w.Num{Value: 5}}, w.List{Rows: []w.ListRow{
+			w.FindRow{Ticked: w.TickOf(w.TickedOff), Send: w.Send{Name: "add", Value: "vstrecha"}, Mark: w.Mark{Colour: "#4A6B52"}, Date: "26 Sep", Icon: "cal", Title: []w.Inline{w.Text("Встреча в издательстве")}, Detail: []w.Inline{w.Text("11:00 · Тверская 12 · 1 attendee")}, What: "event", Source: "nextcloud · Личный"},
+			w.FindRow{Ticked: w.TickOf(w.TickedOff), Send: w.Send{Name: "add", Value: "yarmarka"}, Mark: w.Mark{Colour: "#A05A2C"}, Date: "23 Sep", Icon: "mail", Title: []w.Inline{w.Text("Сентябрьская рассылка: сорок новинок осени")}, Detail: []w.Inline{w.Text("from Книжная ярмарка")}, What: "letter", Source: "home · Inbox"},
+			w.FindRow{Ticked: w.TickOf(w.TickedOn), Send: w.Send{Name: "add", Value: "dokumenty"}, On: true, Mark: w.Mark{Colour: "#4A6B52"}, Date: "11 Aug", Icon: "cal", Title: []w.Inline{w.Text("Забрать документы")}, Detail: []w.Inline{w.Text("18:00 · МЦС, Мытищи 13 · 1 attendee")}, What: "event", Source: "nextcloud · Личный"},
+			w.FindRow{Ticked: w.TickOf(w.TickedOn), Send: w.Send{Name: "add", Value: "remont"}, On: true, Mark: w.Mark{Colour: "#4A6B52"}, Date: "9 Aug", Icon: "note", Title: []w.Inline{w.Text("Ремонт: что осталось")}, Detail: []w.Inline{w.Text("Что доделать после переезда.")}, What: "note", Source: "nextcloud · Записи"},
+			w.FindRow{Ticked: w.TickOf(w.TickedOff), Send: w.Send{Name: "add", Value: "smeta"}, Mark: w.Mark{Colour: "#A05A2C"}, Date: "8 Jul", Icon: "doc", Title: []w.Inline{w.Text("смета.pdf")}, Detail: []w.Inline{w.Text("1.2 MB · 2026-07")}, What: "file", Source: "sftpgo · vps · Files"}}}}}}, Foot: []w.SheetFootPart{w.Button{Label: "Add 2", Kind: w.ButtonPrimary, Submit: true}, w.Kbd{Keys: "Enter"}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel", Href: "#"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}, Width: w.SheetWidth900}, "s-album-9", "tc-sheet"),
 	overlay("fields", w.Sheet{Action: "#", Icon: "plus", Title: "New album", Body: []w.SheetPart{
 		w.Field{Label: "In which collection", Parts: []w.FieldPart{w.Drop{Trigger: w.Pick{Value: "nextcloud · Альбомы", Mark: &w.Mark{Colour: "#4A6B52"}, Variant: w.PickT12Fill}, Menu: w.Menu{Items: []w.MenuPart{
 			w.MenuItem{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "nextcloud · Альбомы", On: true, Name: "into", Value: "nextcloud/albumy"},

@@ -930,7 +930,19 @@ func (g *gen) row0(e *El) string {
 		return "w.FaceRow{" + join(f, ", ") + "}"
 	case e.Has("tc-row--find"):
 		lead := e.Kid("tc-row__lead")
-		f = append(f, "Mark: "+g.mark(els[0]))
+		at := 0
+		if len(els) > 0 && els[0].Has("tc-tickrow__tick") {
+			at = 1
+			tk := els[0]
+			f = append(f, "Ticked: w.TickOf("+tickedOf(tk)+")")
+			if tk.Tag == "input" {
+				f = append(f, "Send: w.Send{Name: "+q(tk.Attr("name"))+", Value: "+q(tk.Attr("value"))+"}")
+			}
+			if on {
+				f = append(f, "On: true")
+			}
+		}
+		f = append(f, "Mark: "+g.mark(els[at]))
 		if lead.Tag == "svg" {
 			f = append(f, "Icon: "+icon(lead), "Title: "+text("tc-row__title"), "Detail: "+text("tc-row__detail"))
 			return "w.LinkedRow{" + join(f, ", ") + "}"
