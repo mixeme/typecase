@@ -324,4 +324,5 @@ var Routes = []Route{
 	{Frame: "desktop-14", Caption: "Обновление · скачано и ждёт", Screen: Desktop14},
 	{Frame: "desktop-15", Caption: "Обновление · сервер отстал", Screen: Desktop15},
 	{Frame: "desktop-16", Caption: "Папка на бумаге", Screen: Desktop16},
+	{Frame: "s-album-14", Caption: "Альбом на бумаге", Screen: Album14},
 }
