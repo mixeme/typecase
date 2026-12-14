@@ -414,7 +414,10 @@ label.tc-check{position:relative;cursor:pointer}
 .tc-form.is-tight{padding-top:4px}
 .tc-field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .tc-field > label,.tc-field__label{font-size:11px;letter-spacing:.04em;color:var(--tc-muted);text-transform:none}
-.tc-field .tc-field__hint,.tc-field__hint{font-size:11px;color:var(--tc-dusty);line-height:1.45}
+/* Пояснение поля — колонкой 580 px, как в настройках: строка длиннее
+   меры читается хуже, где бы поле ни стояло (задача Carrel, «Ждёт
+   рабочей версии», п. 1; владелец 27.10). */
+.tc-field .tc-field__hint,.tc-field__hint{font-size:11px;color:var(--tc-dusty);line-height:1.45;max-width:580px}
 .tc-field--xs{width:96px}
 .tc-field--sm{width:140px}
 .tc-field--md{width:210px}
