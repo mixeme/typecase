@@ -133,6 +133,7 @@ body:has(#w390:checked) .tc-root{width:100%}
 /* native desktop chrome around the product */
 /* настольное приложение: нативное окно вокруг того же интерфейса */
 .mk-win{border:.5px solid var(--tc-edge);border-radius:7px;overflow:hidden;background:var(--tc-bg)}
+.mk-win--card{width:620px;max-width:100%;margin:0 auto}
 .mk-titlebar{height:34px;display:flex;align-items:center;gap:10px;padding:0 4px 0 12px;background:var(--tc-card);border-bottom:.5px solid var(--tc-edge)}
 .mk-titlebar__title{font-size:12px;color:var(--tc-muted)}
 .mk-winbtns{margin-left:auto;display:flex}
@@ -15755,12 +15756,13 @@ dav: HTTP 503: the server is busy</div>
           <div class="tc-field"><button class="tc-btn" type="button">Change password</button></div>
         </div>
         <div class="tc-fset">
-          <div class="tc-rubric">Sessions <span class="tc-plain">2 active</span></div>
+          <div class="tc-rubric">Sessions <span class="tc-plain">3 active</span></div>
           <table class="tc-table tc-grow tc-table--mx-20">
             <thead><tr><th>Where</th><th>Started</th><th class="tc-table__n3 tc-table__main">Last seen</th><th class="tc-table__n4 tc-table__col--w120"></th></tr></thead>
             <tbody>
               <tr><td>Firefox · Windows <span class="tc-badge">this one</span></td><td class="tc-mono">2026-08-16 09:02</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">just now</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" title="This is the session you are using: sign out instead." type="button" disabled>End</button></td></tr>
-              <tr><td>Carrel desktop · Windows</td><td class="tc-mono">2026-08-14 18:40</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">2 hours ago</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" type="button">End</button></td></tr>
+              <tr><td>Edge · Windows<br><span class="tc-dim tc-dim--t11">this browser no longer enters without the password</span></td><td class="tc-mono">2026-08-14 18:40</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">2 hours ago</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" type="button">End</button></td></tr>
+              <tr><td>Carrel desktop · Windows<br><span class="tc-dim tc-dim--t11">this device no longer enters without the password</span></td><td class="tc-mono">2026-08-11 10:15</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">yesterday</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" type="button">End</button></td></tr>
             </tbody>
           </table>
           <div class="tc-field"><button class="tc-btn is-danger" type="button">End every other session</button></div>
@@ -15775,7 +15777,7 @@ dav: HTTP 503: the server is busy</div>
     </div></div>
   </div>
 </div>
-<figcaption>Здесь собрано то, что относится к самой учётной записи: адрес почты с ожидающим подтверждением, смена пароля с честной оговоркой (перевязывается только обёртка ключа), <b>список сеансов</b>, которого в продукте пока нет ни в каком виде, и депонирование ключа. Кнопка «Deposit my key» не молчит: следующий кадр — лист с предупреждением и паролем. Удаление внизу говорит то, что человек в этот момент хочет знать: на серверах DAV ничего не пропадёт.</figcaption>
+<figcaption>Здесь собрано то, что относится к самой учётной записи: адрес почты с ожидающим подтверждением, смена пароля с честной оговоркой (перевязывается только обёртка ключа), <b>список сеансов</b>, которого в продукте пока нет ни в каком виде, и депонирование ключа. <b>Сеанс с секретом зовёт, что кончает End</b> — «this browser no longer enters without the password»: End отзывает сам секрет, а не только «эта сессия кончилась». Строка запомненного браузера и строка приложения стоят рядом с обычной. Кнопка «Deposit my key» не молчит: следующий кадр — лист с предупреждением и паролем. Удаление внизу говорит то, что человек в этот момент хочет знать: на серверах DAV ничего не пропадёт.</figcaption>
 </figure>
 
 <figure>
@@ -15904,12 +15906,13 @@ dav: HTTP 503: the server is busy</div>
             <div class="tc-field"><button class="tc-btn" type="button">Change password</button></div>
           </div>
           <div class="tc-fset">
-            <div class="tc-rubric">Sessions <span class="tc-plain">2 active</span></div>
+            <div class="tc-rubric">Sessions <span class="tc-plain">3 active</span></div>
             <table class="tc-table tc-grow tc-table--mx-20">
               <thead><tr><th>Where</th><th>Started</th><th class="tc-table__n3 tc-table__main">Last seen</th><th class="tc-table__n4 tc-table__col--w120"></th></tr></thead>
               <tbody>
                 <tr><td>Firefox · Windows <span class="tc-badge">this one</span></td><td class="tc-mono">2026-08-16 09:02</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">just now</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" title="This is the session you are using: sign out instead." type="button" disabled>End</button></td></tr>
-                <tr><td>Carrel desktop · Windows</td><td class="tc-mono">2026-08-14 18:40</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">2 hours ago</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" type="button">End</button></td></tr>
+                <tr><td>Edge · Windows<br><span class="tc-dim tc-dim--t11">this browser no longer enters without the password</span></td><td class="tc-mono">2026-08-14 18:40</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">2 hours ago</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" type="button">End</button></td></tr>
+                <tr><td>Carrel desktop · Windows<br><span class="tc-dim tc-dim--t11">this device no longer enters without the password</span></td><td class="tc-mono">2026-08-11 10:15</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">yesterday</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" type="button">End</button></td></tr>
               </tbody>
             </table>
             <div class="tc-field"><button class="tc-btn is-danger" type="button">End every other session</button></div>
@@ -20193,12 +20196,13 @@ dav: HTTP 503: the server is busy</div>
           <div class="tc-field"><button class="tc-btn" type="button">Change password</button></div>
         </div>
         <div class="tc-fset">
-          <div class="tc-rubric">Sessions <span class="tc-plain">2 active</span></div>
+          <div class="tc-rubric">Sessions <span class="tc-plain">3 active</span></div>
           <table class="tc-table tc-grow tc-table--mx-20">
             <thead><tr><th>Where</th><th>Started</th><th class="tc-table__n3 tc-table__main">Last seen</th><th class="tc-table__n4 tc-table__col--w120"></th></tr></thead>
             <tbody>
               <tr><td>Firefox · Windows <span class="tc-badge">this one</span></td><td class="tc-mono">2026-08-16 09:02</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">just now</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" title="This is the session you are using: sign out instead." type="button" disabled>End</button></td></tr>
-              <tr><td>Carrel desktop · Windows</td><td class="tc-mono">2026-08-14 18:40</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">2 hours ago</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" type="button">End</button></td></tr>
+              <tr><td>Edge · Windows<br><span class="tc-dim tc-dim--t11">this browser no longer enters without the password</span></td><td class="tc-mono">2026-08-14 18:40</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">2 hours ago</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" type="button">End</button></td></tr>
+              <tr><td>Carrel desktop · Windows<br><span class="tc-dim tc-dim--t11">this device no longer enters without the password</span></td><td class="tc-mono">2026-08-11 10:15</td><td class="tc-mono tc-table__n3 tc-table__main" data-tc-label="Last seen">yesterday</td><td class="tc-acts tc-table__n4"><button class="tc-btn is-sm is-danger" type="button">End</button></td></tr>
             </tbody>
           </table>
           <div class="tc-field"><button class="tc-btn is-danger" type="button">End every other session</button></div>
@@ -27647,7 +27651,7 @@ password  9f2-brick-lamp</div>
           <div class="tc-auth__stack">
           <div class="tc-form tc-form--col tc-form--pad0">
             <div class="tc-field tc-field--w100"><label>Login</label><input class="tc-in is-focus" type="text" value="mix" aria-label="Login"></div>
-            <div class="tc-field tc-field--w100"><label>Password</label><input class="tc-in" type="text" value="••••••••••" aria-label="Password"></div>
+            <div class="tc-field tc-field--w100"><label>Password</label><input class="tc-in" type="text" value="••••••••••" aria-label="Password"><label class="tc-check"><input class="tc-check__box" type="checkbox" name="remember" value="1"><span class="tc-tickrow__tick is-off"></span>Remember this browser</label></div>
           </div>
           <button class="tc-btn is-primary" type="button">Sign in</button>
           <div class="tc-auth__links">
@@ -27659,7 +27663,7 @@ password  9f2-brick-lamp</div>
       </div>
     </div>
   </div>
-  <figcaption>Знак вместо заголовка «Sign in», под знаком — теглайн. <b>Мест, где он стоит, ровно два — здесь и на «о программе» (7.21):</b> в верхней панели рядом со знаком слогана нет (§5.1), потому что там он читался бы каждый рабочий день и перестал бы что-либо значить. На входе человек либо видит Carrel впервые, либо возвращается к нему после перерыва — и одна строка «One desk. Every server.» отвечает на вопрос, к чему он подключается, раньше, чем он введёт логин. Формулировка каноническая, из <a href="carrel-brand-guide.html">визуального стиля</a> и C-1; в коде это <code>Tagline1</code> и <code>Tagline2</code>, те же две строки, что уходят в <code>/about</code>, в манифест и в мета-описание. Второй строкой — перечисление, потому что первая строка сама по себе не говорит, что именно лежит на этом столе.<br><br>Ссылка на регистрацию есть только тогда, когда форма действительно открыта: закрытый экземпляр отвечает 404, а не рекламирует форму, которая всё отклонит. «Forgotten your password?» ведёт на <code>/forgot</code>: сброса пароля с сохранением данных нет, потому что ключ шифрования выводится из пароля. Поля, кнопка и две ссылки стоят в одной стопке: вертикальный зазор везде 13&nbsp;px, тот же, что между полями. Ссылки рядом, не по краям карточки.</figcaption>
+  <figcaption>Знак вместо заголовка «Sign in», под знаком — теглайн. <b>Мест, где он стоит, ровно два — здесь и на «о программе» (7.21):</b> в верхней панели рядом со знаком слогана нет (§5.1), потому что там он читался бы каждый рабочий день и перестал бы что-либо значить. На входе человек либо видит Carrel впервые, либо возвращается к нему после перерыва — и одна строка «One desk. Every server.» отвечает на вопрос, к чему он подключается, раньше, чем он введёт логин. Формулировка каноническая, из <a href="carrel-brand-guide.html">визуального стиля</a> и C-1; в коде это <code>Tagline1</code> и <code>Tagline2</code>, те же две строки, что уходят в <code>/about</code>, в манифест и в мета-описание. Второй строкой — перечисление, потому что первая строка сама по себе не говорит, что именно лежит на этом столе.<br><br>Ссылка на регистрацию есть только тогда, когда форма действительно открыта: закрытый экземпляр отвечает 404, а не рекламирует форму, которая всё отклонит. «Forgotten your password?» ведёт на <code>/forgot</code>: сброса пароля с сохранением данных нет, потому что ключ шифрования выводится из пароля. Поля, кнопка и две ссылки стоят в одной стопке: вертикальный зазор везде 13&nbsp;px, тот же, что между полями. Ссылки рядом, не по краям карточки.<br><br><b>«Remember this browser» стоит под Password, до кнопки:</b> браузер держит секрет и открывается без пароля после перезапуска; по умолчанию галочка выключена. У настольного приложения та же галочка, но «Remember this device» (первый запуск, `desktop-7`): секрет держит устройство, а не браузер.</figcaption>
   </figure>
 
 <figure style="flex:1 1 100%">
@@ -27678,7 +27682,7 @@ password  9f2-brick-lamp</div>
           <div class="tc-auth__stack">
           <div class="tc-form tc-form--col tc-form--pad0">
             <div class="tc-field tc-field--w100"><label>Login</label><input class="tc-in" type="text" value="mix" aria-label="Login"></div>
-            <div class="tc-field tc-field--w100"><label>Password</label><input class="tc-in is-error is-focus" type="text" aria-label="Password"><span class="tc-field__hint tc-dim--danger">Login or password is wrong.</span></div>
+            <div class="tc-field tc-field--w100"><label>Password</label><input class="tc-in is-error is-focus" type="text" aria-label="Password"><span class="tc-field__hint tc-dim--danger">Login or password is wrong.</span><label class="tc-check"><input class="tc-check__box" type="checkbox" name="remember" value="1"><span class="tc-tickrow__tick is-off"></span>Remember this browser</label></div>
           </div>
           <button class="tc-btn is-primary" type="button">Sign in</button>
           <div class="tc-auth__links">
@@ -36121,30 +36125,30 @@ Read  2 min ago · changed on server 3 days ago</div>
   <figure style="flex:1 1 400px">
   <div class="frame" data-frame="desktop-7">
     <div class="frame-label"><span>Первый запуск · к какому экземпляру</span></div>
-    <div class="tc-root">
-      <div class="mk-win">
+    <div class="tc-root tc-root--on-bg tc-root--pad18">
+      <div class="mk-win mk-win--card">
         <div class="mk-titlebar"><span class="mk-titlebar__title">Carrel</span><span class="mk-winbtns"><span class="mk-winbtns__btn"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span></span></div>
         <div class="tc-stack tc-stack--wide tc-win__body--pad">
           <svg class="tc-brand__logo tc-brand__logo--h42-w104" viewBox="4.79 -31.36 291.08 116.63" role="img" aria-label="Carrel"><use href="#logo-word" class="tc-logo__word"/><use href="#logo-shade" class="tc-logo__shade"/></svg>
-          <div class="tc-win__note">The app needs the address of your Carrel instance. The data stays there: the app is a window, not a second copy.</div>
+          <div class="tc-win__note">The app needs the address of your Carrel instance.</div>
           <div class="tc-form tc-form--col tc-form--gap-wide tc-form--pad0">
-            <div class="tc-field tc-field--w100"><label>Address</label><input class="tc-in is-mono is-focus" type="text" value="https://carrel.example" aria-label="Address"></div>
-            <div class="tc-field tc-field--w100"><label>Login</label><input class="tc-in" type="text" value="mix" aria-label="Login"></div>
-            <div class="tc-field tc-field--w100"><label>Password</label><input class="tc-in" type="text" value="••••••••••" aria-label="Password"></div>
-            <button class="tc-check" type="button"><span class="tc-tickrow__tick"></span>Start at sign-in</button>
+            <div class="tc-field tc-field--w580"><label>Address</label><input class="tc-in is-mono is-focus" type="text" value="https://carrel.example" aria-label="Address"></div>
+            <div class="tc-field tc-field--w580"><label>Login</label><input class="tc-in" type="text" value="mix" aria-label="Login"></div>
+            <div class="tc-field tc-field--w580"><label>Password</label><input class="tc-in" type="text" value="••••••••••" aria-label="Password"></div>
+            <div class="tc-field is-own-line tc-grow tc-field--gap"><label class="tc-check"><input class="tc-check__box" type="checkbox" name="remember" value="1"><span class="tc-tickrow__tick is-off"></span>Remember this device</label><button class="tc-check" type="button"><span class="tc-tickrow__tick"></span>Start at sign-in</button></div>
           </div>
-          <div class="tc-diag">[connect]  GET /healthz → 200
-[tls]      Let's Encrypt certificate, valid until 2026-11-02
-[version]  0.8.0 · compatible</div>
           <div class="tc-line tc-line--normal">
             <button class="tc-btn is-primary" type="button">Connect</button><button class="tc-btn" type="button">Check</button>
             <span class="tc-push tc-dim--accent tc-dim--t11-5">Add a second instance</span>
           </div>
+          <div class="tc-diag">[connect]  GET /healthz → 200
+[tls]      Let's Encrypt certificate, valid until 2026-11-02
+[version]  0.8.0 · compatible</div>
         </div>
       </div>
     </div>
   </div>
-  <figcaption>Второй из двух путей первого запуска. Тот же приём, что при подключении сервера DAV: не «не удалось соединиться», а что именно ответили — включая срок сертификата, потому что на самодельном сертификате спотыкается каждый второй self-hosted. Экземпляров может быть несколько — локальный, домашний и рабочий, — и переключение между ними стоит в меню пользователя, там же, где вход в настройки приложения.</figcaption>
+  <figcaption>Второй из двух путей первого запуска. Тот же приём, что при подключении сервера DAV: не «не удалось соединиться», а что именно ответили — включая срок сертификата, потому что на самодельном сертификате спотыкается каждый второй self-hosted. Экземпляров может быть несколько — локальный, домашний и рабочий, — и переключение между ними стоит в меню пользователя, там же, где вход в настройки приложения.<br><br><b>«Remember this device»</b> — та же галочка секрета, что на входе в браузере, но словом устройства: после перезапуска приложение открывается без пароля, и End отзывает именно этот секрет.</figcaption>
   </figure>
 
   <figure style="flex:1 1 340px">

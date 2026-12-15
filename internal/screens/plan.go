@@ -1008,7 +1008,7 @@ func Account15() Screen {
 									},
 								},
 								w.FieldSet{
-									Rubric: w.Rubric{Text: "Sessions", Items: []w.RubricPart{w.Plain{Text: "2 active"}}},
+									Rubric: w.Rubric{Text: "Sessions", Items: []w.RubricPart{w.Plain{Text: "3 active"}}},
 									Items: []w.FieldSetPart{
 										w.Table{
 											Cols: []w.TableCol{
@@ -1039,9 +1039,29 @@ func Account15() Screen {
 												},
 												{
 													Cells: []w.TableCell{
-														{Parts: []w.CellPart{w.Text("Carrel desktop · Windows")}},
+														{
+															Parts: []w.CellPart{
+																w.Text("Edge · Windows"),
+																w.Break{},
+																w.Dim{Parts: []w.Inline{w.Text("this browser no longer enters without the password")}, Size: w.Dim11},
+															},
+														},
 														{Parts: []w.CellPart{w.Text("2026-08-14 18:40")}, Mono: true},
 														{Parts: []w.CellPart{w.Text("2 hours ago")}, Mono: true},
+														{Parts: []w.CellPart{w.Button{Label: "End", Kind: w.ButtonDanger, Small: true}}, Acts: true},
+													},
+												},
+												{
+													Cells: []w.TableCell{
+														{
+															Parts: []w.CellPart{
+																w.Text("Carrel desktop · Windows"),
+																w.Break{},
+																w.Dim{Parts: []w.Inline{w.Text("this device no longer enters without the password")}, Size: w.Dim11},
+															},
+														},
+														{Parts: []w.CellPart{w.Text("2026-08-11 10:15")}, Mono: true},
+														{Parts: []w.CellPart{w.Text("yesterday")}, Mono: true},
 														{Parts: []w.CellPart{w.Button{Label: "End", Kind: w.ButtonDanger, Small: true}}, Acts: true},
 													},
 												},

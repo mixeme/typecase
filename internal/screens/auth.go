@@ -28,7 +28,10 @@ func Auth1() Screen {
 										},
 										w.Field{
 											Label: "Password",
-											Parts: []w.FieldPart{w.Input{Value: "••••••••••", Label: "Password"}},
+											Parts: []w.FieldPart{
+												w.Input{Value: "••••••••••", Label: "Password"},
+												w.Check{Name: "remember", Value: "1", Parts: []w.CheckPart{w.Text("Remember this browser")}},
+											},
 											Width: w.FieldW100,
 										},
 									},
@@ -69,6 +72,7 @@ func Auth13() Screen {
 											Parts: []w.FieldPart{
 												w.Input{Label: "Password", Focus: true, Error: true},
 												w.FieldHint{Parts: []w.Inline{w.Text("Login or password is wrong.")}, Variant: w.HintDanger},
+												w.Check{Name: "remember", Value: "1", Parts: []w.CheckPart{w.Text("Remember this browser")}},
 											},
 											Width: w.FieldW100,
 										},

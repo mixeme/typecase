@@ -1867,7 +1867,7 @@ var _ = add(
 	overlay("narrow", w.Dialog{Items: []w.DialogPart{
 		w.DialogLogo{Logo: w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63", Size: w.Logo60}},
 		w.Tagline{Lead: "One desk. Every server.", Text: "Contacts, calendars, tasks, notes and files — one place.", Centered: true},
-		w.AuthStack{Items: []w.AuthStackPart{w.Form{Items: []w.FormPart{w.Field{Label: "Login", Parts: []w.FieldPart{w.Input{Value: "mix", Label: "Login", Focus: true}}, Width: w.FieldW100}, w.Field{Label: "Password", Parts: []w.FieldPart{w.Input{Value: "••••••••••", Label: "Password"}}, Width: w.FieldW100}}, Variant: w.FormColumnFlush}, w.Button{Label: "Sign in", Kind: w.ButtonPrimary}}, Links: []w.Link{{Text: "Create an account"}, {Text: "Forgotten your password?"}}}}, Variant: w.DialogNarrow}, "s-auth-1", "tc-dialog"),
+		w.AuthStack{Items: []w.AuthStackPart{w.Form{Items: []w.FormPart{w.Field{Label: "Login", Parts: []w.FieldPart{w.Input{Value: "mix", Label: "Login", Focus: true}}, Width: w.FieldW100}, w.Field{Label: "Password", Parts: []w.FieldPart{w.Input{Value: "••••••••••", Label: "Password"}, w.Check{Name: "remember", Value: "1", Parts: []w.CheckPart{w.Text("Remember this browser")}}}, Width: w.FieldW100}}, Variant: w.FormColumnFlush}, w.Button{Label: "Sign in", Kind: w.ButtonPrimary}}, Links: []w.Link{{Text: "Create an account"}, {Text: "Forgotten your password?"}}}}, Variant: w.DialogNarrow}, "s-auth-1", "tc-dialog"),
 	overlay("page", w.Dialog{Items: []w.DialogPart{
 		w.DialogTitle{Text: "Forgotten your password?", Gap: w.DialogTitleGapNormal},
 		w.Prose{Parts: []w.Inline{w.Text("Enter the login or the confirmed email of the account. There is no way to set a new password and keep the data stored here: the encryption key is derived from the password, and the server never has that key.")}, Variant: w.ProseMutedClose},
@@ -1891,7 +1891,7 @@ var _ = add(
 	overlay("plain", w.Auth{Dialog: w.Dialog{Items: []w.DialogPart{
 		w.DialogLogo{Logo: w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63", Size: w.Logo60}},
 		w.Tagline{Lead: "One desk. Every server.", Text: "Contacts, calendars, tasks, notes and files — one place.", Centered: true},
-		w.AuthStack{Items: []w.AuthStackPart{w.Form{Items: []w.FormPart{w.Field{Label: "Login", Parts: []w.FieldPart{w.Input{Value: "mix", Label: "Login", Focus: true}}, Width: w.FieldW100}, w.Field{Label: "Password", Parts: []w.FieldPart{w.Input{Value: "••••••••••", Label: "Password"}}, Width: w.FieldW100}}, Variant: w.FormColumnFlush}, w.Button{Label: "Sign in", Kind: w.ButtonPrimary}}, Links: []w.Link{{Text: "Create an account"}, {Text: "Forgotten your password?"}}}}, Variant: w.DialogNarrow}}, "s-auth-1", "tc-auth"),
+		w.AuthStack{Items: []w.AuthStackPart{w.Form{Items: []w.FormPart{w.Field{Label: "Login", Parts: []w.FieldPart{w.Input{Value: "mix", Label: "Login", Focus: true}}, Width: w.FieldW100}, w.Field{Label: "Password", Parts: []w.FieldPart{w.Input{Value: "••••••••••", Label: "Password"}, w.Check{Name: "remember", Value: "1", Parts: []w.CheckPart{w.Text("Remember this browser")}}}, Width: w.FieldW100}}, Variant: w.FormColumnFlush}, w.Button{Label: "Sign in", Kind: w.ButtonPrimary}}, Links: []w.Link{{Text: "Create an account"}, {Text: "Forgotten your password?"}}}}, Variant: w.DialogNarrow}}, "s-auth-1", "tc-auth"),
 )
 
 func init() {

@@ -611,28 +611,31 @@ func Desktop7() Screen {
 			w.Window{
 				Items: []w.WindowPart{
 					w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63", Size: w.Logo42},
-					w.WindowNote{
-						Text: "The app needs the address of your Carrel instance. The data stays there: the app is a window, not a second copy.",
-					},
+					w.WindowNote{Text: "The app needs the address of your Carrel instance."},
 					w.Form{
 						Items: []w.FormPart{
 							w.Field{
 								Label: "Address",
 								Parts: []w.FieldPart{w.Input{Value: "https://carrel.example", Label: "Address", Mono: true, Focus: true}},
-								Width: w.FieldW100,
+								Width: w.FieldW580,
 							},
-							w.Field{Label: "Login", Parts: []w.FieldPart{w.Input{Value: "mix", Label: "Login"}}, Width: w.FieldW100},
+							w.Field{Label: "Login", Parts: []w.FieldPart{w.Input{Value: "mix", Label: "Login"}}, Width: w.FieldW580},
 							w.Field{
 								Label: "Password",
 								Parts: []w.FieldPart{w.Input{Value: "••••••••••", Label: "Password"}},
-								Width: w.FieldW100,
+								Width: w.FieldW580,
 							},
-							w.Check{On: true, Parts: []w.CheckPart{w.Text("Start at sign-in")}},
+							w.Field{
+								Parts: []w.FieldPart{
+									w.Check{Name: "remember", Value: "1", Parts: []w.CheckPart{w.Text("Remember this device")}},
+									w.Check{On: true, Parts: []w.CheckPart{w.Text("Start at sign-in")}},
+								},
+								Gapped:  true,
+								OwnLine: true,
+								Place:   w.Grown,
+							},
 						},
 						Variant: w.FormColumnWide,
-					},
-					w.Diag{
-						Text: "[connect]  GET /healthz → 200\n[tls]      Let's Encrypt certificate, valid until 2026-11-02\n[version]  0.8.0 · compatible",
 					},
 					w.Line{
 						Items: []w.LinePart{
@@ -643,10 +646,14 @@ func Desktop7() Screen {
 						Gap:   w.LineGapNormal,
 						Block: true,
 					},
+					w.Diag{
+						Text: "[connect]  GET /healthz → 200\n[tls]      Let's Encrypt certificate, valid until 2026-11-02\n[version]  0.8.0 · compatible",
+					},
 				},
 				Gap: w.WindowGapWide,
 			},
 		},
+		Variant: w.PageOnBackground,
 	}
 }
 

@@ -11,6 +11,7 @@ func page(state string, fixture Renderer, frame, class string) Entry {
 }
 
 var _ = add(
+	page("on-background-window", w.Page{Items: []w.PagePart{w.Window{Items: []w.WindowPart{w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63", Size: w.Logo42}, w.WindowNote{Text: "The app needs the address of your Carrel instance."}, w.Form{Items: []w.FormPart{w.Field{Label: "Address", Parts: []w.FieldPart{w.Input{Value: "https://carrel.example", Label: "Address", Mono: true, Focus: true}}, Width: w.FieldW580}, w.Field{Label: "Login", Parts: []w.FieldPart{w.Input{Value: "mix", Label: "Login"}}, Width: w.FieldW580}, w.Field{Label: "Password", Parts: []w.FieldPart{w.Input{Value: "••••••••••", Label: "Password"}}, Width: w.FieldW580}, w.Field{Parts: []w.FieldPart{w.Check{Name: "remember", Value: "1", Parts: []w.CheckPart{w.Text("Remember this device")}}, w.Check{On: true, Parts: []w.CheckPart{w.Text("Start at sign-in")}}}, Gapped: true, OwnLine: true, Place: w.Grown}}, Variant: w.FormColumnWide}, w.Line{Items: []w.LinePart{w.Button{Label: "Connect", Kind: w.ButtonPrimary}, w.Button{Label: "Check"}, w.Push{Items: []w.PushPart{w.Text("Add a second instance")}, Face: faceOf(w.FaceAccent11_5)}}, Gap: w.LineGapNormal, Block: true}, w.Diag{Text: "[connect]  GET /healthz → 200\n[tls]      Let's Encrypt certificate, valid until 2026-11-02\n[version]  0.8.0 · compatible"}}, Gap: w.WindowGapWide}}, Variant: w.PageOnBackground}, "desktop-7", "tc-root"),
 	page("album", w.Page{Variant: w.PagePrint, Items: []w.PagePart{
 		w.PrintTitle{Text: "Друзья · 15 materials"},
 		w.PrintSources{Text: "nextcloud · Личный, Контакты, Дела, Записи · radicale · vps · Команда · home · Inbox · sftpgo · vps · Files"},
@@ -44,7 +45,7 @@ var _ = add(
 	page("plain", w.Page{Items: []w.PagePart{w.Auth{Dialog: w.Dialog{Items: []w.DialogPart{
 		w.DialogLogo{Logo: w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63", Size: w.Logo60}},
 		w.Tagline{Lead: "One desk. Every server.", Text: "Contacts, calendars, tasks, notes and files — one place.", Centered: true},
-		w.AuthStack{Items: []w.AuthStackPart{w.Form{Items: []w.FormPart{w.Field{Label: "Login", Parts: []w.FieldPart{w.Input{Value: "mix", Label: "Login", Focus: true}}, Width: w.FieldW100}, w.Field{Label: "Password", Parts: []w.FieldPart{w.Input{Value: "••••••••••", Label: "Password"}}, Width: w.FieldW100}}, Variant: w.FormColumnFlush}, w.Button{Label: "Sign in", Kind: w.ButtonPrimary}}, Links: []w.Link{{Text: "Create an account"}, {Text: "Forgotten your password?"}}}}, Variant: w.DialogNarrow}}}}, "s-auth-1", "tc-root"),
+		w.AuthStack{Items: []w.AuthStackPart{w.Form{Items: []w.FormPart{w.Field{Label: "Login", Parts: []w.FieldPart{w.Input{Value: "mix", Label: "Login", Focus: true}}, Width: w.FieldW100}, w.Field{Label: "Password", Parts: []w.FieldPart{w.Input{Value: "••••••••••", Label: "Password"}, w.Check{Name: "remember", Value: "1", Parts: []w.CheckPart{w.Text("Remember this browser")}}}, Width: w.FieldW100}}, Variant: w.FormColumnFlush}, w.Button{Label: "Sign in", Kind: w.ButtonPrimary}}, Links: []w.Link{{Text: "Create an account"}, {Text: "Forgotten your password?"}}}}, Variant: w.DialogNarrow}}}}, "s-auth-1", "tc-root"),
 	page("plain", w.Page{Items: []w.PagePart{w.Auth{Dialog: w.Dialog{Items: []w.DialogPart{
 		w.DialogTitle{Text: "Create an account", Gap: w.DialogTitleGapTight},
 		w.DialogSub{Parts: []w.Inline{w.Text("A confirmation link will be sent to the address you give; the account cannot be used until you open it.")}},
@@ -268,48 +269,6 @@ var _ = add(
 		},
 	}, "desktop-5", "tc-root"),
 	page("plain", w.Page{Items: []w.PagePart{w.Window{Items: []w.WindowPart{w.Form{Items: []w.FormPart{w.Field{Label: "Data folder", Parts: []w.FieldPart{w.Input{Value: "C:\\Users\\mix\\AppData\\Local\\Carrel", Label: "Data folder", Mono: true, Variant: w.Input11_5}, w.FieldHint{Parts: []w.Inline{w.Text("Your connections and settings, encrypted. Records stay on the servers.")}}}, Place: w.Grown}, w.Field{Label: "Port", Parts: []w.FieldPart{w.Input{Value: "chosen at every start · now 51734", Label: "Port", Mono: true}, w.FieldHint{Parts: []w.Inline{w.Text("A free one at every start; its number is in the status bar.")}}}, Width: w.FieldFill300}, w.Field{Parts: []w.FieldPart{w.Check{On: true, Parts: []w.CheckPart{w.Text("Stop the server on exit")}}}}, w.Field{Parts: []w.FieldPart{w.Check{Parts: []w.CheckPart{w.Text("Allow other devices on this network")}}, w.FieldHint{Parts: []w.Inline{w.Text("Turning it on "), w.Strong("pins the port"), w.Text(": a phone and DAVx5 reach "), w.Mono{Text: "http://192.168.1.14:8765"}, w.Text(" with your password.")}}}, Gapped: true, OwnLine: true, Place: w.Grown}}, Variant: w.FormGapFields}, w.FieldSet{Rubric: w.Rubric{Text: "Account"}, Items: []w.FieldSetPart{w.Field{Label: "Login", Parts: []w.FieldPart{w.Input{Value: "mix", Label: "Login"}}, Width: w.FieldMD}, w.Field{Label: "Password", Parts: []w.FieldPart{w.Input{Value: "••••••••••••", Label: "Password"}}, Width: w.FieldMD}, w.Msg{Parts: []w.MsgPart{w.Text("Nobody can recover the password, not even this app; without it the saved connections are lost.")}, Tone: w.MsgAlert, Space: w.MsgFlushTop2, Place: w.Grown}}, Variant: w.FieldSetRule}, w.Msg{Icon: "shield", Parts: []w.MsgPart{w.Strong("Not reachable from the internet."), w.Text(" "), w.Strong("Published links"), w.Text(", "), w.Strong("devices over davloom"), w.Text(", "), w.Strong("external backup triggers"), w.Text(" and "), w.Strong("invitation links"), w.Text(" work on this machine only, until you set up port forwarding, a tunnel or your own domain.")}, Tone: w.MsgAlert, Space: w.MsgFlush}, w.Line{Items: []w.LinePart{w.Button{Label: "Run", Kind: w.ButtonPrimary}, w.Button{Label: "Back"}, w.Dim{Parts: []w.Inline{w.Dot{Tone: w.DotAccent}, w.Text("server stopped")}, Size: w.Dim11_5, Variant: w.DimWrap, Place: w.Pushed}}, Gap: w.LineGapNormal, Block: true}}, Gap: w.WindowGapWide}}}, "desktop-6", "tc-root"),
-	page("plain", w.Page{
-		Items: []w.PagePart{
-			w.Window{
-				Items: []w.WindowPart{
-					w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63", Size: w.Logo42},
-					w.WindowNote{
-						Text: "The app needs the address of your Carrel instance. The data stays there: the app is a window, not a second copy.",
-					},
-					w.Form{
-						Items: []w.FormPart{
-							w.Field{
-								Label: "Address",
-								Parts: []w.FieldPart{w.Input{Value: "https://carrel.example", Label: "Address", Mono: true, Focus: true}},
-								Width: w.FieldW100,
-							},
-							w.Field{Label: "Login", Parts: []w.FieldPart{w.Input{Value: "mix", Label: "Login"}}, Width: w.FieldW100},
-							w.Field{
-								Label: "Password",
-								Parts: []w.FieldPart{w.Input{Value: "••••••••••", Label: "Password"}},
-								Width: w.FieldW100,
-							},
-							w.Check{On: true, Parts: []w.CheckPart{w.Text("Start at sign-in")}},
-						},
-						Variant: w.FormColumnWide,
-					},
-					w.Diag{
-						Text: "[connect]  GET /healthz → 200\n[tls]      Let's Encrypt certificate, valid until 2026-11-02\n[version]  0.8.0 · compatible",
-					},
-					w.Line{
-						Items: []w.LinePart{
-							w.Button{Label: "Connect", Kind: w.ButtonPrimary},
-							w.Button{Label: "Check"},
-							w.Push{Items: []w.PushPart{w.Text("Add a second instance")}, Face: faceOf(w.FaceAccent11_5)},
-						},
-						Gap:   w.LineGapNormal,
-						Block: true,
-					},
-				},
-				Gap: w.WindowGapWide,
-			},
-		},
-	}, "desktop-7", "tc-root"),
 	page("on-background", w.Page{
 		Items: []w.PagePart{
 			w.Window{

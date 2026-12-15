@@ -193,7 +193,7 @@ var _ = add(
 	primitive("default", w.Kbd{Keys: "Ctrl+S"}, "components-29", "tc-kbd"),
 	primitive("normal", w.Num{Value: 3}, "components-12", "tc-num"),
 	primitive("alert", w.Num{Value: 2, Alert: true}, "s-tasks-1", "tc-num"),
-	primitive("default", w.Plain{Text: "2 active"}, "account-1", "tc-plain"),
+	primitive("default", w.Plain{Text: "3 active"}, "account-1", "tc-plain"),
 
 	// tc-avatar
 	primitive("image-44", w.Avatar{Src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%238C7B6A'/%3E%3Ccircle cx='20' cy='16' r='7' fill='%23E8DFCB'/%3E%3Cpath d='M6 40c2-9 8-13 14-13s12 4 14 13z' fill='%23E8DFCB'/%3E%3C/svg%3E", Size: w.Avatar44}, "components-40", "tc-avatar"),
