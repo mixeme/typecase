@@ -66,6 +66,10 @@ do, not what the authors did.
 
 ### Added
 
+- **`SheetTickRows`** — a column of tick rows in a sheet's body (the sources
+  or albums the sheet acts on: `Items []TickRow`), the part beside
+  `SheetChecks`. Its run keeps the rail's row gap — 3 px, 29 px pitch — and
+  the sheet body's gap goes on the step (`--tc-gap`, 8 px, was 10 px).
 - **`Rubric.Fold`, `Button.Folded`, `Button.Bare`** — the fold toggle of a
   rail source group (the owner, 12.12.2026: «Кнопку сворачивания надо
   сделать меньше. И может быть без рамки, только шеврон?»): a bare chevron
@@ -412,6 +416,24 @@ do, not what the authors did.
 
 ### Mockup
 
+- **The export of a combined view asks which collections (`s-agenda-30`,
+  `s-agenda-33`, accepted 15.12.2026)** — tick rows with the rail's
+  collections (mark, server), ticked as the rail chose them; the calendar's
+  span stands with From and To in one line (whole — the dates off — or
+  dates; a book, tasks and notes take no dates). The button names the
+  result: one collection — `.ics` (`.vcf` for a book, `.zip` for notes),
+  several — `.zip` with one file per collection («Один файл со всеми»
+  отвергнут: границы коллекций теряются при обратном импорте). With one
+  collection chosen in the rail there is no sheet — Export gives the file
+  at once. 615 frames.
+- **The tick rows of a sheet stand at the rail's step** (the owner,
+  15.12.2026: «А зазор между строками коллекций чем определяется?» …
+  «Приводить, конечно, надо»): the run keeps the rail's row gap (3 px —
+  29 px pitch; the bare rows stood 36 px apart on the body's 10 px) and
+  the sheet body's gap goes on the step (`--tc-gap`, 8 px). Only sheet
+  rows stood wide — the tree 27, the choice grids 28, the menu 28, the
+  rail 29; the body gap moves the 108 sheet-family frames 2 px tighter,
+  named by strays and by the commit. Witness `s-album-11`.
 - **7.27 «Свёртка групп рейла» (`s-fold-1..3`, accepted 12.12.2026)** — the
   rubric of a source group (a connection with its collections,
   Subscriptions, a mailbox with its folders) folds its rows behind the bare
