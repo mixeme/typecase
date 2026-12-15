@@ -416,6 +416,17 @@ do, not what the authors did.
 
 ### Mockup
 
+- **The login remembers where it runs (`s-auth-1`, `s-auth-13`, `desktop-7`,
+  `account-1`, accepted 15.12.2026)** — the tick «Remember this browser» in
+  the Password field of the login («Remember this device» in the desktop
+  app's first launch), off by default, the server's `remember`; the
+  sessions table names what End revokes under a secret session's name
+  («this browser no longer enters without the password» / «this device
+  no longer…»), with a row for the remembered browser («3 active»). The
+  first launch is a card window (620: the 580 measure plus the body's
+  gutters) centred on the desktop area; its beige strips are the window's
+  own head and response and run the card; the server's response stands
+  under Connect and Check. 615 frames.
 - **The export of a combined view asks which collections (`s-agenda-30`,
   `s-agenda-33`, accepted 15.12.2026)** — tick rows with the rail's
   collections (mark, server), ticked as the rail chose them; the calendar's
