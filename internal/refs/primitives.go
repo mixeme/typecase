@@ -41,6 +41,7 @@ func primitive(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-btn — every form of the button.
+	primitive("download", w.Button{Label: "Download", Icon: "download", Kind: w.ButtonPrimary, Submit: true, Aside: &w.Mono{Text: ".ics", Variant: w.Mono11}}, "s-agenda-33", "tc-btn"),
 	primitive("folded", w.Button{Icon: "chev", Variant: w.ButtonBare, Folded: true, Title: "Show the collections"}, "s-fold-1", "tc-btn"),
 	primitive("bare", w.Button{Icon: "chev", Variant: w.ButtonBare, Title: "Hide the collections"}, "s-fold-1", "tc-btn"),
 	primitive("attach", w.Button{Label: "Open the Timeline", Icon: "all", Small: true}, "s-mailbox-6", "tc-btn"),
@@ -54,7 +55,6 @@ var _ = add(
 	primitive("menu", w.Button{Label: "Take one out", Menu: true}, "s-dup-9", "tc-btn"),
 	primitive("small-icon-label", w.Button{Folds: true, Label: "Select all", Icon: "selectall", Small: true, Title: "Select all"}, "components-16", "tc-btn"),
 	primitive("plain", w.Button{Label: "How to mount", Menu: true, Small: true, Focus: true}, "s-publish-32", "tc-btn"),
-	primitive("plain", w.Button{Label: "Download", Icon: "download", Kind: w.ButtonPrimary, Submit: true, Aside: &w.Mono{Text: ".ics", Variant: w.Mono11}}, "s-agenda-30", "tc-btn"),
 	primitive("plain", w.Button{Icon: "dots", Variant: w.ButtonPadX3, Title: "More"}, "s-contacts-33", "tc-btn"),
 	primitive("plain", w.Button{Label: "Merge on the server", Kind: w.ButtonDanger, State: w.ButtonDisabled}, "s-dup-1", "tc-btn"),
 	primitive("danger-off", w.Button{Label: "End", Kind: w.ButtonDanger, Small: true, Title: "This is the session you are using: sign out instead.", State: w.ButtonDisabled}, "account-1", "tc-btn"),

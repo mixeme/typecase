@@ -119,13 +119,6 @@ var _ = add(
 		{Mark: &w.Mark{Colour: "#6B4E7A"}, Label: "Команда", Unavailable: true, Send: w.Send{Name: "to", Value: "radicale/komanda", One: true}, Trail: w.Mono{Text: "already there", Variant: w.Mono10Dusty}},
 		{Mark: &w.Mark{Colour: "#8C6239"}, Label: "Рассылки", Send: w.Send{Name: "to", Value: "radicale/rassylki", One: true}, Trail: w.Mono{Text: "radicale · vps", Variant: w.Mono10Dusty}}}, On: 4}, "s-contacts-17", "tc-tree"),
 	rows("plain", w.Tree{Rows: []w.TreeRow{
-		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Личный", Send: w.Send{Name: "c", Value: "nextcloud/lichnyj", One: true}, Trail: w.Mono{Text: "nextcloud", Variant: w.Mono10Dusty}},
-		{Mark: &w.Mark{Colour: "#3F6E8C"}, Label: "Работа", Send: w.Send{Name: "c", Value: "nextcloud/rabota", One: true}, Trail: w.Mono{Text: "nextcloud", Variant: w.Mono10Dusty}},
-		{Mark: &w.Mark{Colour: "#A05A2C"}, Label: "Дни рождения", Send: w.Send{Name: "c", Value: "nextcloud/dni-rozhdeniya", One: true}, Trail: w.Mono{Text: "nextcloud", Variant: w.Mono10Dusty}},
-		{Mark: &w.Mark{Colour: "#6B4E7A"}, Label: "Проекты", Send: w.Send{Name: "c", Value: "radicale/proekty", One: true}, Trail: w.Mono{Text: "radicale · vps", Variant: w.Mono10Dusty}},
-		{Mark: &w.Mark{Colour: "#8C6239"}, Label: "Дежурства", Send: w.Send{Name: "c", Value: "radicale/dezhurstva", One: true}, Trail: w.Mono{Text: "radicale · vps", Variant: w.Mono10Dusty}},
-		{Mark: &w.Mark{Colour: "#9A9280"}, Label: "Общий", Unavailable: true, Send: w.Send{Name: "c", Value: "baikal/obshchij", One: true}, Trail: w.Mono{Text: "password · 401", Variant: w.Mono10Dusty}}}, On: 1}, "s-agenda-30", "tc-tree"),
-	rows("plain", w.Tree{Rows: []w.TreeRow{
 		{Mark: &w.Mark{Colour: "#6B4E7A"}, Label: "Проекты", Unavailable: true, Send: w.Send{Name: "to", Value: "radicale/proekty", One: true}, Trail: w.Mono{Text: "already there", Variant: w.Mono10Dusty}},
 		{Mark: &w.Mark{Colour: "#8C6239"}, Label: "Дежурства", Send: w.Send{Name: "to", Value: "radicale/dezhurstva", One: true}, Trail: w.Mono{Text: "radicale · vps", Variant: w.Mono10Dusty}},
 		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Личный", Send: w.Send{Name: "to", Value: "nextcloud/lichnyj", One: true}, Trail: w.Mono{Text: "nextcloud", Variant: w.Mono10Dusty}},

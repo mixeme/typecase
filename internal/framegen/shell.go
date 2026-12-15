@@ -1266,6 +1266,8 @@ func (g *gen) sheet(e *El) string {
 			bp = append(bp, g.check(x))
 		case x.Has("tc-sheet__checks"):
 			bp = append(bp, "w.SheetChecks{Items: []w.Check{"+g.each(x.Els(), g.barItem)+"}}")
+		case x.Has("tc-sheet__tickrows"):
+			bp = append(bp, "w.SheetTickRows{Items: []w.TickRow{"+g.each(x.Els(), g.tickrow)+"}}")
 		case x.Has("tc-sheet__from"):
 			item := x.Kid("tc-line__item")
 			var lines [][]any

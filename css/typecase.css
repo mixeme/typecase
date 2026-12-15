@@ -677,8 +677,10 @@ label.tc-tree__row{cursor:pointer}
 [data-tc-theme="dark"] .tc-scrim{background:rgba(0,0,0,.42)}
 .tc-sheet{--tc-page-gutter:var(--tc-page-gutter-narrow);width:560px;max-width:92%;background:var(--tc-surface);border:.5px solid var(--tc-edge);border-radius:5px;display:flex;flex-direction:column;position:relative;container:tcbox / inline-size}
 .tc-sheet__head{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:.5px solid var(--tc-hair);position:relative}
-.tc-sheet__body{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.tc-sheet__body{padding:12px 14px;display:flex;flex-direction:column;gap:var(--tc-gap)}
 .tc-sheet__foot{display:flex;align-items:center;gap:8px;padding:11px 14px;border-top:.5px solid var(--tc-hair)}
+/* Ряд строк-отметок в листе держит зазор ряда — 3 px, как в рейле: шаг строки тот же. */
+.tc-sheet__tickrows{display:flex;flex-direction:column;gap:3px}
 /* Кнопка с клавишей не сжимается: в тесной строке переносятся слова, а не «Cancel · Esc». */
 .tc-sheet__foot > .tc-line, .tc-sheet__foot > .tc-btn, .tc-sheet__foot > .tc-kbd{flex:none}
 .tc-kbd{font-family:var(--tc-font-mono);font-size:10.5px;border:.5px solid var(--tc-edge);border-radius:3px;

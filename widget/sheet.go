@@ -54,25 +54,26 @@ type SheetPart interface {
 	sheetPart()
 }
 
-func (Rubric) sheetPart()      {}
-func (Tree) sheetPart()        {}
-func (Field) sheetPart()       {}
-func (Area) sheetPart()        {}
-func (Line) sheetPart()        {}
-func (Dim) sheetPart()         {}
-func (Form) sheetPart()        {}
-func (SheetFields) sheetPart() {}
-func (SheetKeys) sheetPart()   {}
-func (SheetHint) sheetPart()   {}
-func (SheetNote) sheetPart()   {}
-func (SheetBlock) sheetPart()  {}
-func (SheetChecks) sheetPart() {}
-func (TickRow) sheetPart()     {}
-func (Check) sheetPart()       {}
-func (SheetFrom) sheetPart()   {}
-func (SheetPick) sheetPart()   {}
-func (Tally) sheetPart()       {}
-func (Fields) sheetPart()      {}
+func (Rubric) sheetPart()        {}
+func (Tree) sheetPart()          {}
+func (Field) sheetPart()         {}
+func (Area) sheetPart()          {}
+func (Line) sheetPart()          {}
+func (Dim) sheetPart()           {}
+func (Form) sheetPart()          {}
+func (SheetFields) sheetPart()   {}
+func (SheetKeys) sheetPart()     {}
+func (SheetHint) sheetPart()     {}
+func (SheetNote) sheetPart()     {}
+func (SheetBlock) sheetPart()    {}
+func (SheetChecks) sheetPart()   {}
+func (SheetTickRows) sheetPart() {}
+func (TickRow) sheetPart()       {}
+func (Check) sheetPart()         {}
+func (SheetFrom) sheetPart()     {}
+func (SheetPick) sheetPart()     {}
+func (Tally) sheetPart()         {}
+func (Fields) sheetPart()        {}
 
 // SheetFields is a row of fields in a sheet: the first takes the rest of it.
 type SheetFields struct {
@@ -161,6 +162,23 @@ func (c SheetChecks) html(mix) string {
 	var s strings.Builder
 	s.WriteString(`<div class="tc-stack tc-stack--tight tc-sheet__checks">`)
 	for _, it := range c.Items {
+		s.WriteString(it.html(nil))
+	}
+	s.WriteString(`</div>`)
+	return s.String()
+}
+
+// SheetTickRows is a column of tick rows in a sheet's body: the sources or
+// albums the sheet acts on. The run keeps the rail's row gap (3 px) so these
+// rows stand at the same step as in the rail (s-agenda-30).
+type SheetTickRows struct {
+	Items []TickRow
+}
+
+func (t SheetTickRows) html(mix) string {
+	var s strings.Builder
+	s.WriteString(`<div class="tc-sheet__tickrows">`)
+	for _, it := range t.Items {
 		s.WriteString(it.html(nil))
 	}
 	s.WriteString(`</div>`)
@@ -264,7 +282,7 @@ func (w SheetWidth) class() string {
 // Инварианты. Заголовок — один, жирным; главная кнопка — первой в подвале, отмена — в конце; ширина — перечисление; лист печатает фрагмент своего кадра.
 // Поведение. Esc закрывает лист и возвращает фокус тому, что его открыло; Enter делает главное.
 // Эталон. кадр `s-contacts-2`, фрагмент `.tc-sheet`.
-// Содержимое. Значок и заголовок, прижатое к концу шапки (пояснение, выбор, фильтр, кнопка, предмет), крестик; тело — поля, дерево, выбор, таблица клавиш, списки, сообщения; подвал — кнопки, клавиши, пояснение.
+// Содержимое. Значок и заголовок, прижатое к концу шапки (пояснение, выбор, фильтр, кнопка, предмет), крестик; тело — поля, дерево, выбор, строки-отметки, таблица клавиш, списки, сообщения; подвал — кнопки, клавиши, пояснение.
 // Чего нет. Второго листа поверх: следующий шаг открывается вместо него.
 type Sheet struct {
 	Icon  Icon // none: a sheet that only asks
