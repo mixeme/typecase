@@ -7,6 +7,15 @@ func overlay(state string, fixture Renderer, frame, class string) Entry {
 }
 
 var _ = add(
+	overlay("names", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Label: "Анна Ковалёва", Href: "#"},
+		w.MenuItem{Label: "Михаил Енученко", Href: "#"},
+		w.MenuItem{Label: "Пётр Смирнов", Href: "#"},
+		w.MenuItem{Label: "Артём Белов", Href: "#"},
+		w.MenuItem{Label: "Алексей Смирнов", Href: "#"},
+		w.MenuItem{Label: "Вера Лебедева", Href: "#"},
+		w.MenuItem{Label: "Виктор Гончаров", Href: "#"},
+		w.MenuItem{Label: "Редакция «Слово»", On: true, Href: "#"}}, Width: w.MenuWidth212, Pop: w.MenuUnder}, "mentions-9", "tc-menu"),
 	overlay("ops", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Icon: "pencil", Label: "Rename and colour"},
 		w.MenuItem{Icon: "move", Label: "Move to another server"},

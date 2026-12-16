@@ -7,6 +7,17 @@ func document(state string, fixture Renderer, frame, class string) Entry {
 }
 
 var _ = add(
+	document("initials", w.Doc{Items: []w.DocPart{
+		w.DocPhoto{Photo: &w.HeadPhoto{Initials: "РС", Large: true}, Title: &w.DocTitle{Text: "Редакция «Слово»"}, Sub: &w.DocSub{Parts: []w.DocSubPart{w.Text("Group · 4 members")}}},
+		w.Fields{Items: []w.FieldsItem{
+			{Term: "Email · work", Value: []w.ValuePart{w.Text("redaktsiya@slovo.example")}, Href: "mailto:redaktsiya@slovo.example"},
+			{Term: "Note", Value: []w.ValuePart{w.Text("Кто готовит сборник к печати.")}}}, Variant: w.FieldsLetter},
+		w.ListGroup{Title: w.Rubric{Text: "Members", Form: w.RubricInline}, Count: &w.Num{Value: 4}},
+		w.List{Rows: []w.ListRow{
+			w.FaceRow{Mark: w.Mark{Colour: "#4A6B52"}, Avatar: w.Avatar{Initials: "АК"}, Title: []w.Inline{w.Text("Анна Ковалёва")}, Subtitle: "+7 912 445-10-88", Detail: "a.kovaleva@example.org", Caption: "Издательство «Слово»", Source: "nextcloud · Контакты"},
+			w.FaceRow{Mark: w.Mark{Colour: "#4A6B52"}, Avatar: w.Avatar{Initials: "ПК"}, Title: []w.Inline{w.Text("Пётр Ковалёв")}, Subtitle: "+7 912 445-10-89", Detail: "p.kovalev@example.org", Caption: "Издательство «Слово»", Source: "nextcloud · Контакты"},
+			w.FaceRow{Mark: w.Mark{Colour: "#6B4E7A"}, Avatar: w.Avatar{Photo: true}, Title: []w.Inline{w.Text("Артём Белов")}, Subtitle: "+7 903 118-22-04", Detail: "a.belov@example.org", Caption: "Тензор", Source: "radicale · vps · Команда"},
+			w.FaceRow{Mark: w.Mark{Colour: "#4A6B52"}, Avatar: w.Avatar{Initials: "ВС"}, Title: []w.Inline{w.Text("Виктор Смирнов")}, Subtitle: "—", Detail: "v.smirnov@slovo.example", Caption: "Издательство «Слово»", Source: "nextcloud · Контакты"}}}}}, "mentions-9", "tc-doc"),
 	document("read", w.Doc{Items: []w.DocPart{
 		w.DocPhoto{Photo: &w.HeadPhoto{Large: true}, Title: &w.DocTitle{Text: "Анна Ковалёва"}, Sub: &w.DocSub{Parts: []w.DocSubPart{w.Text("Издательство «Слово» · Выпускающий редактор")}}},
 		w.Fields{Items: []w.FieldsItem{

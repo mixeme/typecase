@@ -2571,6 +2571,10 @@ func Mailbox21() Screen {
 								Text:  "The same person in other books",
 								Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}},
 							},
+							w.SecHint{
+								Text:  "Linked on the duplicates screen. The records stay on their own servers; here they are shown as one person.",
+								Apart: true,
+							},
 							w.SecList{
 								Items: [][]w.SecItemPart{
 									[]w.SecItemPart{
@@ -2589,10 +2593,6 @@ func Mailbox21() Screen {
 									},
 								},
 								Gap: w.StackGapTight,
-							},
-							w.SecHint{
-								Text:  "Linked on the duplicates screen. The records stay on their own servers; here they are shown as one person.",
-								Apart: true,
 							},
 						},
 					},

@@ -10,9 +10,11 @@ func ptr(t w.Ticked) *w.Ticked { return &t }
 
 var _ = add(
 	cards("end", w.Danger{Button: w.Button{Label: "Delete contact", Icon: "trash", Kind: w.ButtonDangerSolid}}, "s-contacts-16", "tc-danger"),
+	cards("thin", w.Docmeta{Sections: []w.DocmetaSec{
+		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "Path  /dav.php/addressbooks/mix/contacts/\n      9c1e.vcf\nRead  2 min ago · not changed on server"}}}}, Danger: &w.Danger{Button: w.Button{Label: "Delete contact", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}}, "mentions-9", "tc-docmeta"),
 	cards("read", w.Docmeta{Sections: []w.DocmetaSec{
 		{Title: w.Rubric{Text: "The same person in other books", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Mark: &w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline}, Name: "nextcloud · Архив", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}, {Mark: &w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, Name: "radicale · vps · Команда", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}}}}},
-		{Title: w.Rubric{Text: "Timeline", Items: []w.RubricPart{w.Badge{Label: "10", Tone: w.BadgeLinked}, w.Button{Label: "Open the Timeline", Icon: "all", Small: true}}}, Items: []w.DocmetaPart{w.DocRefs{Items: []w.DocRef{{Name: "Синк-ап по релизу", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}}, {Name: "Согласовать обложку", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· event · 04 Aug")}}}}}, w.SecHint{Text: "All records where Anna takes part."}}},
+		{Title: w.Rubric{Text: "Timeline", Items: []w.RubricPart{w.Badge{Label: "10", Tone: w.BadgeLinked}, w.Button{Label: "Open the Timeline", Icon: "all", Small: true}}}, Items: []w.DocmetaPart{w.SecHint{Text: "All records where Anna takes part."}, w.DocRefs{Items: []w.DocRef{{Name: "Синк-ап по релизу", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}}, {Name: "Согласовать обложку", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· event · 04 Aug")}}}}}}},
 		{Title: w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Show", Small: true}}}, Items: []w.DocmetaPart{w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}},
 		{Title: w.Rubric{Text: "Source"}, Items: []w.DocmetaPart{w.Diag{Text: "Path  /dav.php/addressbooks/mix/contacts/\n      2b7e.vcf\nRead  2 min ago · not changed on server"}}}}, Danger: &w.Danger{Button: w.Button{Label: "Delete contact", Kind: w.ButtonDangerSolid}, Space: w.DangerAtEnd}}, "s-contacts-6", "tc-docmeta"),
 	// tc-msg
@@ -246,6 +248,9 @@ var _ = add(
 	cards("plain", w.Pad{Items: []w.PadPart{w.Thumb{Icon: "img", Form: w.ThumbPreview}}}, "s-files-1", "tc-pad"),
 
 	// tc-fields
+	cards("two", w.Fields{Items: []w.FieldsItem{
+		{Term: "Email · work", Value: []w.ValuePart{w.Text("redaktsiya@slovo.example")}, Href: "mailto:redaktsiya@slovo.example"},
+		{Term: "Note", Value: []w.ValuePart{w.Text("Кто готовит сборник к печати.")}}}, Variant: w.FieldsLetter}, "mentions-9", "tc-fields"),
 	cards("mail", w.Fields{Items: []w.FieldsItem{
 		{Term: "From", Value: []w.ValuePart{w.Text("Анна Ковалёва "), w.Dim{Parts: []w.Inline{w.Text("a.kovaleva@example.org")}}}},
 		{Term: "To", Value: []w.ValuePart{w.Text("Михаил Енученко "), w.Dim{Parts: []w.Inline{w.Text("mix@home.example")}}}},
@@ -315,9 +320,6 @@ var _ = add(
 		{Term: "Birthday", Value: []w.ValuePart{w.Text("1987-03-14 "), w.Dim{Parts: []w.Inline{w.Text("· in 7 months")}}}, Face: w.ValueMono},
 		{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "работа"}, w.Text(" "), w.Tag{Label: "издательство"}}},
 		{Term: "Note", Value: []w.ValuePart{w.Text("Пишет по вторникам, отвечает в тот же день.")}}}}, "s-contacts-16", "tc-fields"),
-	cards("plain-two", w.Fields{Items: []w.FieldsItem{
-		{Term: "Email · work", Value: []w.ValuePart{w.Text("redaktsiya@slovo.example")}},
-		{Term: "Note", Value: []w.ValuePart{w.Text("Кто готовит сборник к печати.")}}}}, "mentions-9", "tc-fields"),
 	cards("related", w.Fields{Items: []w.FieldsItem{
 		{Term: "Related · colleague", Value: []w.ValuePart{w.Text("Артём Белов")}, Face: w.ValueAccent},
 		{Term: "Related · spouse", Value: []w.ValuePart{w.Text("urn:uuid:9c1e-07f2-b4a1 "), w.Dim{Parts: []w.Inline{w.Text("· not in the books you look in")}}}, Face: w.ValueMono},
@@ -428,6 +430,9 @@ var _ = add(
 		{Term: "Where", Value: []w.ValuePart{w.Text("Переговорная 2")}}}}, "desktop-1", "tc-fields"),
 
 	// tc-sec
+	cards("list", w.Sec{Items: []w.SecPart{
+		w.Rubric{Text: "The same person in other books", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}},
+		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "nextcloud · Архив", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}, []w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "radicale · vps · Команда", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}}, Gap: w.StackGapTight}}}, "s-contacts-16", "tc-sec"),
 	cards("hint", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Kept as the server sent them", Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Show", Small: true}}},
 		w.SecHint{Text: "Properties Carrel does not edit are stored byte for byte and go back untouched."}}}, "s-contacts-1", "tc-sec"),
@@ -501,8 +506,8 @@ var _ = add(
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Link{Text: "release-checklist.md", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("text/markdown · 3 KB")}}, w.Text(" "), w.Badge{Label: "in the event"}}}, Gap: w.StackGapTight}}}, "s-agenda-1", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "The same person in other books", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}},
-		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "nextcloud · Архив", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}, []w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "radicale · vps · Команда", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}}, Gap: w.StackGapTight},
-		w.SecHint{Text: "Linked on the duplicates screen. The records stay on their own servers; here they are shown as one person.", Apart: true}}}, "s-contacts-7", "tc-sec"),
+		w.SecHint{Text: "Linked on the duplicates screen. The records stay on their own servers; here they are shown as one person.", Apart: true},
+		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "nextcloud · Архив", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}, []w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "radicale · vps · Команда", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}}, Gap: w.StackGapTight}}}, "s-contacts-7", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Attendees", Items: []w.RubricPart{w.Mono{Text: "4", Variant: w.MonoTight}}},
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "Михаил Енученко", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· organiser")}}}, []w.SecItemPart{w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "Анна Ковалёва", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· accepted")}}}, []w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "Артём Белов", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· tentative")}}}, []w.SecItemPart{w.Mono{Text: "v@example.org"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· no reply")}}}}, Columns: true}}}, "s-agenda-1", "tc-sec"),
@@ -544,9 +549,6 @@ var _ = add(
 	cards("flush", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "The letter carries"},
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Text("The link and your line — nothing of the calendar itself")}, []w.SecItemPart{w.Text("Revoking the link closes it for this recipient too")}, []w.SecItemPart{w.Text("It expires on 8 September, as the link does")}}, Gap: w.StackGapTight, Muted: true}}, Flush: true}, "s-mail-4", "tc-sec"),
-	cards("list", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "The same person in other books", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}},
-		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "nextcloud · Архив", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}, []w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "radicale · vps · Команда", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}}, Gap: w.StackGapTight}}}, "mentions-1", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Attendees 4"},
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "Михаил Енученко", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· organiser")}}}, []w.SecItemPart{w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "Анна Ковалёва", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· accepted")}}}, []w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "Артём Белов", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· tentative")}}}, []w.SecItemPart{w.Mono{Text: "v@example.org"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· no reply")}}}}, Columns: true}}}, "phone-3", "tc-sec"),

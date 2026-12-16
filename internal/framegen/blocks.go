@@ -1343,6 +1343,10 @@ func (g *gen) docParts(e *El) ([]string, []*El) {
 	var hidden []*El
 	for _, k := range e.Els() {
 		switch {
+		case k.Has("tc-list__group"):
+			items = append(items, g.listGroup(k))
+		case k.Has("tc-list"):
+			items = append(items, g.list(k))
 		case k.Has("tc-fields"):
 			// a letter's headers
 			items = append(items, g.fields(k))

@@ -1996,13 +1996,13 @@ func Contacts6() Screen {
 											},
 										},
 										Items: []w.DocmetaPart{
+											w.SecHint{Text: "All records where Anna takes part."},
 											w.DocRefs{
 												Items: []w.DocRef{
 													{Name: "Синк-ап по релизу", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}}},
 													{Name: "Согласовать обложку", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· event · 04 Aug")}}},
 												},
 											},
-											w.SecHint{Text: "All records where Anna takes part."},
 										},
 									},
 									{
@@ -3316,6 +3316,10 @@ func Contacts7() Screen {
 								Text:  "The same person in other books",
 								Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}},
 							},
+							w.SecHint{
+								Text:  "Linked on the duplicates screen. The records stay on their own servers; here they are shown as one person.",
+								Apart: true,
+							},
 							w.SecList{
 								Items: [][]w.SecItemPart{
 									[]w.SecItemPart{
@@ -3334,10 +3338,6 @@ func Contacts7() Screen {
 									},
 								},
 								Gap: w.StackGapTight,
-							},
-							w.SecHint{
-								Text:  "Linked on the duplicates screen. The records stay on their own servers; here they are shown as one person.",
-								Apart: true,
 							},
 						},
 					},
