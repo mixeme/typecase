@@ -417,3 +417,19 @@ func TestBite_invChecks(t *testing.T) {
 		})
 	}
 }
+
+// TestBite_invDropDisabledTriggerReadsAttributes: the check reads the
+// attributes of a summary, not its words — «disabled» in a title is not a
+// disabled trigger (the review of 16.12.2026: the regex matched the word
+// inside a quoted value and failed a valid drop).
+func TestBite_invDropDisabledTriggerReadsAttributes(t *testing.T) {
+	root, err := gate.FindModuleRoot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	html := `<details class="tc-drop"><summary class="tc-btn" title="Download disabled rows"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w212" role="menu"><a class="tc-menu__item" href="#" role="menuitem">Download</a></div></details>`
+	cat := []gate.CatalogEntry{{Widget: "tc-drop", State: "title", HTML: html}}
+	if err := gate.CheckInvGate("inv-drop-disabled-trigger", "tc-drop", cat, filepath.Join(root, "widget")); err != nil {
+		t.Fatalf("the word disabled in a title is not a disabled trigger: %v", err)
+	}
+}

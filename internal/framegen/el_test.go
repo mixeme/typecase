@@ -64,3 +64,25 @@ func TestUnknownIsAGap(t *testing.T) {
 		t.Errorf("page with a message: %s %s", expr, why)
 	}
 }
+
+// TestRubricHeadKeepsChevronAndName: the chevron of a fold and the name stand
+// as one node in front of the rubric (tc-rubric__head, the s-fold rubrics of a
+// rail group) — a section's title keeps the toggle and takes the name the head
+// carries (the review of 16.12.2026: the branch looked for tc-btn on the head
+// itself and dropped both).
+func TestRubricHeadKeepsChevronAndName(t *testing.T) {
+	en, err := loadEnums(filepath.Join("..", "..", "widget"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := &gen{en: en, faces: en.faces()}
+	expr, why := g.translate(`<div class="tc-shell"><div class="tc-shell__body"><main class="tc-main"><div class="tc-docmeta"><div class="tc-docmeta__sec"><div class="tc-rubric"><span class="tc-rubric__head"><button class="tc-btn is-folded tc-btn--bare" type="button" title="Show the collections" aria-label="Show the collections of nextcloud"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button> nextcloud</span> <span class="tc-badge">external</span></div></div></div></main></div></div>`)
+	if why != "" {
+		t.Fatal(why)
+	}
+	for _, want := range []string{`Fold: &w.Button{`, `Folded: true`, `Text: "nextcloud"`, `w.Badge{Label: "external"}`} {
+		if !strings.Contains(expr, want) {
+			t.Errorf("the draft is missing %s:\n%s", want, expr)
+		}
+	}
+}

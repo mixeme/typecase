@@ -1417,9 +1417,12 @@ func (g *gen) rubric(e *El, form string) string {
 	if head != nil {
 		if b := head.Els(); len(b) > 0 && b[0].Has("tc-btn") {
 			fold = "Fold: &" + g.button(b[0])
+			// Имя из узла — своим порядком, как узел его держит.
+			var name []string
 			for _, y := range b[1:] {
-				items = append([]string{g.rubricItem(y)}, items...)
+				name = append(name, g.rubricItem(y))
 			}
+			items = append(name, items...)
 		}
 	}
 	text := e.OwnText()

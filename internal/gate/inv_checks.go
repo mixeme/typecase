@@ -960,13 +960,22 @@ func extractBetween(h, startMarker, endMarker string) string {
 	return strings.TrimSpace(rest[open+1 : open+close])
 }
 
-var summaryDisabledRe = regexp.MustCompile(`<summary[^>]*\sdisabled`)
-
 // checkInvDropDisabledTrigger: a disabled trigger stays a button and opens
 // nothing (Carrel's task 312) — the browser ignores disabled on a summary.
+// The attribute is read as an attribute: «disabled» inside a title or another
+// value is not one.
 func checkInvDropDisabledTrigger(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if summaryDisabledRe.MatchString(h) {
+		var bad bool
+		forEachHTMLStartTag(h, func(name string, attrs map[string]string) {
+			if name != "summary" {
+				return
+			}
+			if _, off := attrs["disabled"]; off {
+				bad = true
+			}
+		})
+		if bad {
 			return fmt.Errorf("%s: a disabled trigger must stay a button, not a summary", widget)
 		}
 		return nil

@@ -1275,15 +1275,14 @@ func (g *gen) prose(e *El) string {
 func (g *gen) rub(k *El) string {
 	var items []string
 	fold := ""
+	head := (*El)(nil)
 	for _, x := range k.Els() {
+		if x.Has("tc-rubric__head") && head == nil {
+			// Шеврон свёртки с именем — одним узлом впереди рубрики.
+			head = x
+			continue
+		}
 		if x.Has("tc-btn") {
-			if x.Has("tc-rubric__head") && fold == "" {
-				// Шеврон свёртки с именем — одним узлом впереди рубрики.
-				if b := x.Els(); len(b) > 0 && b[0].Has("tc-btn") {
-					fold = "Fold: &" + g.button(b[0])
-				}
-				continue
-			}
 			if fold == "" && x == k.Els()[0] && x.Kid("tc-btn__label") == nil && strings.TrimSpace(x.OwnText()) == "" {
 				// Шеврон свёртки ведёт строку рубрики — первый ребёнок без подписи.
 				fold = "Fold: &" + g.button(x)
@@ -1295,10 +1294,24 @@ func (g *gen) rub(k *El) string {
 		} else if x.Has("tc-drop") {
 			items = append(items, g.drop(x))
 		} else if x.Has("tc-num") {
-			items = append(items, "w.Num{Value: "+strings.TrimSpace(x.Text())+"}")
+			items = append(items, g.num(x))
 		}
 	}
-	s := "w.Rubric{Text: " + q(k.OwnText())
+	if head != nil {
+		if b := head.Els(); len(b) > 0 && b[0].Has("tc-btn") {
+			fold = "Fold: &" + g.button(b[0])
+			var name []string
+			for _, y := range b[1:] {
+				name = append(name, g.rubricItem(y))
+			}
+			items = append(name, items...)
+		}
+	}
+	text := k.OwnText()
+	if head != nil && strings.TrimSpace(text) == "" {
+		text = head.OwnText()
+	}
+	s := "w.Rubric{Text: " + q(text)
 	if fold != "" {
 		s += ", " + fold
 	}
