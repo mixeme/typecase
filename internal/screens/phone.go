@@ -486,7 +486,7 @@ func Phone2() Screen {
 						},
 						Acts: &w.Acts{
 							Items: []w.ActsPart{
-								w.Button{Label: "Edit", Small: true},
+								w.Button{Label: "Edit", Icon: "pencil", Small: true},
 								w.Button{Icon: "dots", Small: true, Title: "More"},
 								w.Close{Label: "Close the panel"},
 							},
@@ -633,7 +633,7 @@ func Phone3() Screen {
 		Top: &w.Top{
 			Lead:    &w.Button{Icon: "back", IconBox: w.IconBox19, Variant: w.ButtonPadX4, Title: "Back"},
 			Brand:   w.Brand{Title: "Event"},
-			Actions: []w.TopAction{w.Button{Label: "Edit", Small: true}},
+			Actions: []w.TopAction{w.Button{Label: "Edit", Icon: "pencil", Small: true}},
 		},
 		Body: w.ShellBody{
 			Main: w.Main{
@@ -827,7 +827,7 @@ func Phone5() Screen {
 		Top: &w.Top{
 			Lead:    &w.Button{Icon: "back", IconBox: w.IconBox19, Variant: w.ButtonPadX4, Title: "Back"},
 			Brand:   w.Brand{Title: "Анна Ковалёва"},
-			Actions: []w.TopAction{w.Button{Label: "Edit", Small: true}},
+			Actions: []w.TopAction{w.Button{Label: "Edit", Icon: "pencil", Small: true}},
 		},
 		Body: w.ShellBody{
 			Main: w.Main{
@@ -1394,7 +1394,7 @@ func Phone10() Screen {
 														Form:  "conn-picks",
 														To:    "/app/settings/connections?op=rediscover&account=nextcloud",
 													},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -1592,7 +1592,7 @@ func Phone10() Screen {
 														Form:  "conn-picks",
 														To:    "/app/settings/connections?op=rediscover&account=radicale",
 													},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -1680,7 +1680,7 @@ func Phone10() Screen {
 												Items: []w.LinePart{
 													w.Button{Label: "Show password", Small: true},
 													w.Button{Label: "Test again", Small: true},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -1720,7 +1720,7 @@ func Phone10() Screen {
 														Form:  "conn-picks",
 														To:    "/app/settings/connections?op=rediscover&account=sftpgo",
 													},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -1773,7 +1773,7 @@ func Phone10() Screen {
 											w.Line{
 												Items: []w.LinePart{
 													w.Button{Label: "Check", Small: true},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Unsubscribe", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -1827,7 +1827,7 @@ func Phone10() Screen {
 												Items: []w.LinePart{
 													w.Button{Label: "Show password", Small: true},
 													w.Button{Label: "Check again", Small: true},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Unsubscribe", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,

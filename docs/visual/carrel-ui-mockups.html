@@ -510,6 +510,8 @@ label.tc-seg__opt{position:relative;cursor:pointer}
 :is(.tc-btn,.tc-seg__opt,.tc-segfold__current,.tc-in:not(input,textarea,.tc-in--tags,.tc-in--cols)):not(#_){padding-top:2px;padding-bottom:0}
 :is(.tc-btn,.tc-seg__opt,.tc-segfold__current,.tc-in) > svg{margin-top:-2px}
 :is(.tc-btn,.tc-seg__opt,.tc-segfold__current,.tc-in) > svg:not(.tc-ico--alone){translate:0 1px}
+/* is-sm несёт подпись 11.5px: сдвиг +1px, выверенный под 12.5px, едет вниз. */
+.tc-btn.is-sm > svg:not(.tc-ico--alone){translate:none}
 /* Отметка-флажок в поле формы — отметка, а не подпись поля. */
 .tc-field > label.tc-check{font-size:12.5px;letter-spacing:normal;color:inherit}
 /* Стрелка в правых 24 px; маска цвета поля закрывает хвост текста. */
@@ -739,6 +741,8 @@ a.tc-row__title:hover{text-decoration:underline}
 .tc-prose{max-width:72ch;font-size:13.5px;line-height:1.65;white-space:pre-wrap}
 .tc-diag{font-family:var(--tc-font-mono);font-size:11px;line-height:1.65;background:var(--tc-card);border-radius:3px;
   padding:9px 11px;color:var(--tc-muted);white-space:pre-wrap;overflow-x:auto}
+/* Полоса хранения под текстом встаёт в его меру (72ch прозы = 85ch моно 11px, шрифты вшиты). */
+.tc-prose + .tc-diag{max-width:85ch}
 /* панель подробностей */
 .tc-root .tc-fields{display:grid;grid-template-columns:104px minmax(0,1fr);gap:7px var(--tc-fields-gap);padding:12px var(--tc-page-gutter);font-size:13px}
 .tc-fields dt{color:var(--tc-dusty);font-size:11.5px;padding-top:1px}
@@ -3060,7 +3064,7 @@ label.tc-field__swatch{position:relative;cursor:pointer}
         <div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Контакты</div>
       </div>
     </div>
-    <div class="tc-acts"><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm" type="button">Timeline</button></div>
+    <div class="tc-acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-all"/></svg>Timeline</button></div>
   </div>
 </div>
 </div>
@@ -3936,7 +3940,7 @@ label.tc-field__swatch{position:relative;cursor:pointer}
             <div class="tc-head__text">
               <div class="tc-head__title tc-head__title--t19">Анна Ковалёва</div>
               <div class="tc-head__sub">in 3 books</div>
-              <div class="tc-line tc-line--normal tc-sec__acts"><a class="tc-btn is-sm" href="/app/contacts/linked/4f2b-9c31-a0e7/copies">Edit</a><button class="tc-btn is-sm" type="button">Timeline</button><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button></div>
+              <div class="tc-line tc-line--normal tc-sec__acts"><a class="tc-btn is-sm" href="/app/contacts/linked/4f2b-9c31-a0e7/copies"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</a><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-all"/></svg>Timeline</button><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button></div>
             </div>
           </div>
           <div class="tc-acts"><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
@@ -5574,7 +5578,13 @@ Read  2 min ago · not changed on server</div>
           <div class="tc-tickrow is-ext"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#8C6239"></span><span class="tc-tickrow__label">Праздники РФ</span><span class="tc-tickrow__meta">0</span><span class="tc-badge">ro</span></div>
           <div class="tc-tickrow is-ext is-off"><button class="tc-tickrow__tick is-off" type="button"></button><span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-tickrow__label">Расписание лиги</span><span class="tc-tickrow__meta">—</span><span class="tc-badge">ro</span></div>
         </div>
-        <div class="tc-railfoot"><svg class="tc-emblem" viewBox="0 0 16 16" role="img"><title>davloom · running · 3 devices</title><use href="#davloom-stroke" class="tc-emblem__stroke"/><use href="#davloom-fill" class="tc-emblem__fill"/><use href="#davloom-accent" class="tc-emblem__accent"/></svg><a class="tc-railfoot__about" href="#rest">Carrel <span class="tc-mono">0.0.1 · 786949a</span></a></div>
+        <div class="tc-railfoot">
+          <button class="tc-btn" title="New address book" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
+          <button class="tc-btn" title="Connect account" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-server"/></svg></button>
+          <button class="tc-btn" title="Subscribe to a feed" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-link"/></svg></button>
+          <svg class="tc-emblem" viewBox="0 0 16 16" role="img"><title>davloom · running · 3 devices</title><use href="#davloom-stroke" class="tc-emblem__stroke"/><use href="#davloom-fill" class="tc-emblem__fill"/><use href="#davloom-accent" class="tc-emblem__accent"/></svg>
+          <a class="tc-railfoot__about" href="#rest">Carrel <span class="tc-mono">0.0.1 · 786949a</span></a>
+        </div>
       </div>
 
       <div class="tc-main" id="list-main">
@@ -5645,7 +5655,7 @@ Read  2 min ago · not changed on server</div>
             <span class="tc-avatar--photo is-ph tc-avatar--photo--sq76-t20">АК</span>
             <div class="tc-head__text">
               <div class="tc-rubric">Card</div>
-              <div class="tc-line tc-line--normal tc-sec__acts"><button class="tc-btn is-sm" type="button">Open the card</button><button class="tc-btn is-sm" type="button">Edit</button><details class="tc-drop"><summary class="tc-btn is-sm" title="More"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></summary><div class="tc-menu is-pop tc-menu--w212"><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-move"/></svg>Move</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-dup"/></svg>Copy</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-grid"/></svg>Add to album</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-export"/></svg>Export <span class="tc-mono tc-mono--t11">.vcf</span></button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-link"/></svg>Publish a link</button></div></details></div>
+              <div class="tc-line tc-line--normal tc-sec__acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg>Open the card</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><details class="tc-drop"><summary class="tc-btn is-sm" title="More"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></summary><div class="tc-menu is-pop tc-menu--w212"><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-move"/></svg>Move</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-dup"/></svg>Copy</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-grid"/></svg>Add to album</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-export"/></svg>Export <span class="tc-mono tc-mono--t11">.vcf</span></button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-link"/></svg>Publish a link</button></div></details></div>
             </div>
           </div>
           <div class="tc-acts"><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
@@ -5931,7 +5941,7 @@ Read  2 min ago</div>
             <div class="tc-head__title tc-head__title--t19">Синк-ап по релизу</div>
             <div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Личный</div>
           </div>
-          <div class="tc-acts"><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+          <div class="tc-acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
         </div>
         <dl class="tc-fields">
           <dt>When</dt><dd><span class="tc-mono">10:00 – 11:00</span>, Monday, 10 August
@@ -8158,7 +8168,7 @@ SEQUENCE  2</div>
       <div class="tc-side" data-part="panel">
         <div class="tc-head">
           <div class="tc-head__titles"><div class="tc-head__title tc-head__title--t19">Собрать чемодан</div><div class="tc-head__sub">in 2 lists</div></div>
-          <div class="tc-acts"><a class="tc-btn is-sm" href="/app/tasks/linked/c41a/copies">Edit</a><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+          <div class="tc-acts"><a class="tc-btn is-sm" href="/app/tasks/linked/c41a/copies"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</a><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
         </div>
         <dl class="tc-fields">
           <dt>Status</dt><dd>Needs action</dd>
@@ -8315,7 +8325,7 @@ SEQUENCE  2</div>
       <div class="tc-side" data-part="panel">
         <div class="tc-head">
           <div class="tc-head__titles"><div class="tc-head__title tc-head__title--t19">Отправить документы в МФЦ</div><div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Дела · <span class="tc-badge is-alert">overdue by 3 days</span></div></div>
-          <div class="tc-acts"><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+          <div class="tc-acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
         </div>
         <dl class="tc-fields">
           <dt>Status</dt><dd>Needs action</dd>
@@ -9384,7 +9394,7 @@ SEQUENCE  1</div>
           <div class="tc-head__titles">
             <div class="tc-head__title tc-head__title--t19">Про дорогу до дачи</div>
             <div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#6B4E7A"></span>nextcloud · Дневник · <span class="tc-mono">3 August 2026, 19:40</span></div>
-            <div class="tc-line tc-line--normal tc-sec__acts"><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm" title="Open the note page" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-expand"/></svg></button><button class="tc-btn is-sm" title="More" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button></div>
+            <div class="tc-line tc-line--normal tc-sec__acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm" title="Open the note page" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-expand"/></svg></button><button class="tc-btn is-sm" title="More" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button></div>
           </div>
           <div class="tc-acts"><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
         </div>
@@ -13219,7 +13229,7 @@ Read  2 min ago</div>
     <div class="tc-head__titles"><div class="tc-head__title">«дача»</div><div class="tc-head__sub">nothing found</div></div>
   </div>
   <div class="tc-runbar"><span class="tc-dot--accent"></span><span class="tc-say"><span class="tc-say__full">Searched · 14 of 14 answered · 0 records</span><span class="tc-say__short">14 of 14 · 0 records</span></span><span class="tc-mono tc-push">just now</span></div>
-  <div class="tc-empty">Nothing found for «дача» in 14 collections.</div>
+  <div class="tc-empty">Nothing found for «дача».</div>
   <div class="tc-msg">Files are found by their names; what is inside them is not searched.</div>
   </div>
 </div>
@@ -15382,7 +15392,7 @@ dav: HTTP 503: the server is busy</div>
             <div class="tc-head__title tc-head__title--t19">Синк-ап по релизу</div>
             <div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Личный</div>
           </div>
-          <div class="tc-acts"><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+          <div class="tc-acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
         </div>
         <dl class="tc-fields">
           <dt>When</dt><dd><span class="tc-mono">10:00 – 11:00</span>, Monday, 10 August</dd>
@@ -17367,7 +17377,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">nextcloud
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
             <table class="tc-table">
@@ -17428,7 +17438,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">radicale · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://dav.vps.example/radicale/ · mix · last answer 4 min ago</div>
             <table class="tc-table">
@@ -17456,7 +17466,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">baikal
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">https://dav.office.example/dav.php/ · m.yenuchenko · last answer refused</div>
             <div class="tc-diag">[well-known]  GET /.well-known/caldav → 404
@@ -17468,7 +17478,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">sftpgo · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://files.example.org/dav/ · mix · plain WebDAV, no principal · last answer 5 min ago</div>
             <table class="tc-table">
@@ -17486,7 +17496,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">Праздники РФ <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://feeds.example/ru-holidays.ics · no password · read 2 min ago · 34 KB · 0.4 s</div>
             <table class="tc-table">
@@ -17505,7 +17515,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">Расписание лиги <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">webcal://league.example/season.ics · password saved · last read yesterday</div>
             <div class="tc-diag">[fetch]   GET /season.ics → 401 Unauthorized
@@ -17612,7 +17622,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">nextcloud
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
             <table class="tc-table">
@@ -17668,7 +17678,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">radicale · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://dav.vps.example/radicale/ · mix · last answer 4 min ago</div>
             <table class="tc-table">
@@ -17696,7 +17706,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">baikal
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">https://dav.office.example/dav.php/ · m.yenuchenko · last answer refused</div>
             <div class="tc-diag">[well-known]  GET /.well-known/caldav → 404
@@ -17708,7 +17718,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">sftpgo · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://files.example.org/dav/ · mix · plain WebDAV, no principal · last answer 5 min ago</div>
             <table class="tc-table">
@@ -17726,7 +17736,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">Праздники РФ <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://feeds.example/ru-holidays.ics · no password · read 2 min ago · 34 KB · 0.4 s</div>
             <table class="tc-table">
@@ -17745,7 +17755,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">Расписание лиги <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">webcal://league.example/season.ics · password saved · last read yesterday</div>
             <div class="tc-diag">[fetch]   GET /season.ics → 401 Unauthorized
@@ -17865,7 +17875,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">nextcloud
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
             <table class="tc-table">
@@ -17917,7 +17927,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">radicale · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://dav.vps.example/radicale/ · mix · last answer 4 min ago</div>
             <table class="tc-table">
@@ -17945,7 +17955,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">baikal
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">https://dav.office.example/dav.php/ · m.yenuchenko · last answer refused</div>
             <div class="tc-diag">[well-known]  GET /.well-known/caldav → 404
@@ -17957,7 +17967,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">sftpgo · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://files.example.org/dav/ · mix · plain WebDAV, no principal · last answer 5 min ago</div>
             <table class="tc-table">
@@ -17975,7 +17985,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">Праздники РФ <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://feeds.example/ru-holidays.ics · no password · read 2 min ago · 34 KB · 0.4 s</div>
             <table class="tc-table">
@@ -17994,7 +18004,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">Расписание лиги <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">webcal://league.example/season.ics · password saved · last read yesterday</div>
             <div class="tc-diag">[fetch]   GET /season.ics → 401 Unauthorized
@@ -18301,7 +18311,7 @@ dav: HTTP 503: the server is busy</div>
       <div class="tc-card">
         <div class="tc-rubric">xandikos</div>
         <div class="tc-card__line">https://xandikos.home.example/ · mix · no password · last answer 2 min ago</div>
-        <div class="tc-card__acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></div>
+        <div class="tc-card__acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></div>
       </div>
     </div>
   </div>
@@ -18888,7 +18898,7 @@ dav: HTTP 503: the server is busy</div>
           <div class="tc-pad">
             <div class="tc-card">
               <div class="tc-rubric">nextcloud
-                <span class="tc-line tc-line--normal"><button class="tc-btn is-sm is-focus" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="button">Edit</button></span>
+                <span class="tc-line tc-line--normal"><button class="tc-btn is-sm is-focus" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button></span>
               </div>
               <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
             </div>
@@ -18981,7 +18991,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card tc-card--edge-accent">
             <div class="tc-rubric">nextcloud
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><a class="tc-btn is-sm" href="/app/settings/connections">Hide password</a><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><a class="tc-btn is-sm" href="/app/settings/connections">Hide password</a><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
             <div class="tc-line tc-line--normal tc-card__top8"><input class="tc-in is-mono tc-in--key-sm tc-in--fill" type="text" value="z3-brick-lamp-9f2" aria-label="Password" id="pw-nextcloud" readonly><button class="tc-btn is-sm" type="button" data-tc-copy-from="pw-nextcloud" data-tc-copied="Copied">Copy</button></div>
@@ -19034,7 +19044,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">radicale · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://dav.vps.example/radicale/ · mix · last answer 4 min ago</div>
             <table class="tc-table">
@@ -19062,7 +19072,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">baikal
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">https://dav.office.example/dav.php/ · m.yenuchenko · last answer refused</div>
             <div class="tc-diag">[well-known]  GET /.well-known/caldav → 404
@@ -19074,7 +19084,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">sftpgo · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://files.example.org/dav/ · mix · plain WebDAV, no principal · last answer 5 min ago</div>
             <table class="tc-table">
@@ -19092,7 +19102,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">Праздники РФ <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://feeds.example/ru-holidays.ics · no password · read 2 min ago · 34 KB · 0.4 s</div>
             <table class="tc-table">
@@ -19111,7 +19121,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">Расписание лиги <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">webcal://league.example/season.ics · password saved · last read yesterday</div>
             <div class="tc-diag">[fetch]   GET /season.ics → 401 Unauthorized
@@ -19579,7 +19589,7 @@ dav: HTTP 503: the server is busy</div>
             <div class="tc-pad">
               <div class="tc-card">
                 <div class="tc-rubric">nextcloud
-                  <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Edit</button></span>
+                  <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button></span>
                 </div>
                 <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
                 <table class="tc-table">
@@ -19674,7 +19684,7 @@ dav: HTTP 503: the server is busy</div>
             <div class="tc-pad">
               <div class="tc-card">
                 <div class="tc-rubric">nextcloud
-                  <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Edit</button></span>
+                  <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button></span>
                 </div>
                 <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
                 <table class="tc-table">
@@ -19764,7 +19774,7 @@ dav: HTTP 503: the server is busy</div>
             <div class="tc-pad">
               <div class="tc-card">
                 <div class="tc-rubric">nextcloud
-                  <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Edit</button></span>
+                  <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button></span>
                 </div>
                 <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
                 <table class="tc-table">
@@ -19873,7 +19883,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">nextcloud
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
             <table class="tc-table">
@@ -19925,7 +19935,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">radicale · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://dav.vps.example/radicale/ · mix · last answer 4 min ago</div>
             <table class="tc-table">
@@ -19953,7 +19963,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">baikal
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">https://dav.office.example/dav.php/ · m.yenuchenko · last answer refused</div>
             <div class="tc-diag">[well-known]  GET /.well-known/caldav → 404
@@ -19965,7 +19975,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">sftpgo · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://files.example.org/dav/ · mix · plain WebDAV, no principal · last answer 5 min ago</div>
             <table class="tc-table">
@@ -19983,7 +19993,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card">
             <div class="tc-rubric">Праздники РФ <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://feeds.example/ru-holidays.ics · no password · read 2 min ago · 34 KB · 0.4 s</div>
             <table class="tc-table">
@@ -20002,7 +20012,7 @@ dav: HTTP 503: the server is busy</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">Расписание лиги <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">webcal://league.example/season.ics · password saved · last read yesterday</div>
             <div class="tc-diag">[fetch]   GET /season.ics → 401 Unauthorized
@@ -23300,7 +23310,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">nextcloud
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
             <table class="tc-table">
@@ -23352,7 +23362,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">radicale · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://dav.vps.example/radicale/ · mix · last answer 4 min ago</div>
             <table class="tc-table">
@@ -23380,7 +23390,7 @@ jobs:
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">baikal
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">https://dav.office.example/dav.php/ · m.yenuchenko · last answer refused</div>
             <div class="tc-diag">[well-known]  GET /.well-known/caldav → 404
@@ -23392,7 +23402,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">sftpgo · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://files.example.org/dav/ · mix · plain WebDAV, no principal · last answer 5 min ago</div>
             <table class="tc-table">
@@ -23410,7 +23420,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">Праздники РФ <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://feeds.example/ru-holidays.ics · no password · read 2 min ago · 34 KB · 0.4 s</div>
             <table class="tc-table">
@@ -23429,7 +23439,7 @@ jobs:
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">Расписание лиги <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">webcal://league.example/season.ics · password saved · last read yesterday</div>
             <div class="tc-diag">[fetch]   GET /season.ics → 401 Unauthorized
@@ -23543,7 +23553,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">nextcloud
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
             <table class="tc-table">
@@ -23595,7 +23605,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">radicale · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://dav.vps.example/radicale/ · mix · last answer 4 min ago</div>
             <table class="tc-table">
@@ -23623,7 +23633,7 @@ jobs:
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">baikal
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">https://dav.office.example/dav.php/ · m.yenuchenko · last answer refused</div>
             <div class="tc-diag">[well-known]  GET /.well-known/caldav → 404
@@ -23635,7 +23645,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">sftpgo · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://files.example.org/dav/ · mix · plain WebDAV, no principal · last answer 5 min ago</div>
             <table class="tc-table">
@@ -23653,7 +23663,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">Праздники РФ <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://feeds.example/ru-holidays.ics · no password · read 2 min ago · 34 KB · 0.4 s</div>
             <table class="tc-table">
@@ -23672,7 +23682,7 @@ jobs:
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">Расписание лиги <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">webcal://league.example/season.ics · password saved · last read yesterday</div>
             <div class="tc-diag">[fetch]   GET /season.ics → 401 Unauthorized
@@ -23752,7 +23762,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">nextcloud
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
             <table class="tc-table">
@@ -23804,7 +23814,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">radicale · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://dav.vps.example/radicale/ · mix · last answer 4 min ago</div>
             <table class="tc-table">
@@ -23832,7 +23842,7 @@ jobs:
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">baikal
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">https://dav.office.example/dav.php/ · m.yenuchenko · last answer refused</div>
             <div class="tc-diag">[well-known]  GET /.well-known/caldav → 404
@@ -23844,7 +23854,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">sftpgo · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://files.example.org/dav/ · mix · plain WebDAV, no principal · last answer 5 min ago</div>
             <table class="tc-table">
@@ -23862,7 +23872,7 @@ jobs:
 
           <div class="tc-card">
             <div class="tc-rubric">Праздники РФ <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://feeds.example/ru-holidays.ics · no password · read 2 min ago · 34 KB · 0.4 s</div>
             <table class="tc-table">
@@ -23881,7 +23891,7 @@ jobs:
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">Расписание лиги <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">webcal://league.example/season.ics · password saved · last read yesterday</div>
             <div class="tc-diag">[fetch]   GET /season.ics → 401 Unauthorized
@@ -28865,7 +28875,7 @@ Read  2 min ago · not changed on server</div>
         <button class="tc-usermenu" type="button">mix<svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><use href="#i-chev"/></svg></button>
       </div>
     </div>
-    <div class="tc-shell__body">
+    <div class="tc-shell__body tc-shell__body--side">
       <div class="tc-shell__rail">
         <div class="tc-nav">
           <a class="is-on tc-nav__item" href="#"><svg><use href="#i-con"/></svg>Contacts<span class="tc-num">8</span></a>
@@ -28884,9 +28894,16 @@ Read  2 min ago · not changed on server</div>
           <div class="tc-tickrow"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-tickrow__label">Записи</span><span class="tc-tickrow__meta">2</span></div>
           <div class="tc-tickrow"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-tickrow__label">Личный</span><span class="tc-tickrow__meta">1</span></div>
           <div class="tc-tickrow"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#3F6E8C"></span><span class="tc-tickrow__label">Дела</span><span class="tc-tickrow__meta">1</span></div>
+          <div class="tc-tickrow"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#A05A2C"></span><span class="tc-tickrow__label">Архив</span><span class="tc-tickrow__meta">0</span><span class="tc-badge" title="This server does not keep links between cards. @ mentions in its records are still searched.">no links</span></div>
           <div class="tc-tickrow is-error"><button class="tc-tickrow__tick" type="button"></button><span class="tc-mark" data-tc-colour="#9A9280"></span><span class="tc-tickrow__label">Общий</span><span class="tc-tickrow__err" role="img" aria-label="401 Unauthorized — the saved password was refused. Open Connections to update it." title="401 Unauthorized — the saved password was refused. Open Connections to update it."><svg viewBox="0 0 24 24"><use href="#i-alert"/></svg></span></div>
         </div>
-        <div class="tc-railfoot"><svg class="tc-emblem" viewBox="0 0 16 16" role="img"><title>davloom · running · 3 devices</title><use href="#davloom-stroke" class="tc-emblem__stroke"/><use href="#davloom-fill" class="tc-emblem__fill"/><use href="#davloom-accent" class="tc-emblem__accent"/></svg><a class="tc-railfoot__about" href="#rest">Carrel <span class="tc-mono">0.0.1 · 786949a</span></a></div>
+        <div class="tc-railfoot">
+          <button class="tc-btn" title="New address book" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
+          <button class="tc-btn" title="Connect account" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-server"/></svg></button>
+          <button class="tc-btn" title="Subscribe to a feed" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-link"/></svg></button>
+          <svg class="tc-emblem" viewBox="0 0 16 16" role="img"><title>davloom · running · 3 devices</title><use href="#davloom-stroke" class="tc-emblem__stroke"/><use href="#davloom-fill" class="tc-emblem__fill"/><use href="#davloom-accent" class="tc-emblem__accent"/></svg>
+          <a class="tc-railfoot__about" href="#rest">Carrel <span class="tc-mono">0.0.1 · 786949a</span></a>
+        </div>
       </div>
 
       <div class="tc-main">
@@ -28906,7 +28923,8 @@ Read  2 min ago · not changed on server</div>
         </div>
         <div class="tc-bar">
           <span class="tc-segfold"><span class="tc-seg"><a class="is-on tc-seg__opt" href="/app/contacts/nextcloud/kontakty/4f2b-9c31-a0e7/mentions">All 8</a><a class="tc-seg__opt" href="/app/contacts/nextcloud/kontakty/4f2b-9c31-a0e7/mentions?kind=contact">Cards 4</a><a class="tc-seg__opt" href="/app/contacts/nextcloud/kontakty/4f2b-9c31-a0e7/mentions?kind=event">Events 1</a><a class="tc-seg__opt" href="/app/contacts/nextcloud/kontakty/4f2b-9c31-a0e7/mentions?kind=task">Tasks 1</a><a class="tc-seg__opt" href="/app/contacts/nextcloud/kontakty/4f2b-9c31-a0e7/mentions?kind=note">Notes 2</a></span><details class="tc-segfold__pick"><summary class="tc-segfold__current">All 8</summary><div class="tc-segfold__menu"><a class="is-on tc-segfold__item" href="/app/contacts/nextcloud/kontakty/4f2b-9c31-a0e7/mentions">All<span class="tc-segfold__count">8</span></a><a class="tc-segfold__item" href="/app/contacts/nextcloud/kontakty/4f2b-9c31-a0e7/mentions?kind=contact">Cards<span class="tc-segfold__count">4</span></a><a class="tc-segfold__item" href="/app/contacts/nextcloud/kontakty/4f2b-9c31-a0e7/mentions?kind=event">Events<span class="tc-segfold__count">1</span></a><a class="tc-segfold__item" href="/app/contacts/nextcloud/kontakty/4f2b-9c31-a0e7/mentions?kind=task">Tasks<span class="tc-segfold__count">1</span></a><a class="tc-segfold__item" href="/app/contacts/nextcloud/kontakty/4f2b-9c31-a0e7/mentions?kind=note">Notes<span class="tc-segfold__count">2</span></a></div></details></span>
-          <button class="tc-btn" type="button"><svg viewBox="0 0 24 24"><use href="#i-cols"/></svg>Columns</button>
+          <button class="tc-btn is-2nd" type="button"><svg viewBox="0 0 24 24"><use href="#i-cols"/></svg>Columns</button>
+          <details class="tc-drop"><summary class="tc-btn tc-bar__more" title="More"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></summary><span class="tc-menu is-pop is-right" role="menu"><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-cols"/></svg>Columns</button></span></details>
           <span class="tc-bar__right is-2nd"><span class="tc-mono">newest first</span></span>
         </div>
         <div class="tc-runbar"><span class="tc-dot--danger"></span><span class="tc-say"><span class="tc-say__full">Searched · 6 of 7 answered · 8 records ·</span><span class="tc-say__short">6 of 7 · 8 records ·</span></span><details class="tc-drop"><summary class="tc-btn is-sm is-danger">1 failed<svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w420"><div class="tc-menu__refusal"><span class="tc-mark tc-mark--h11" data-tc-colour="#9A9280"></span><span class="tc-menu__what"><span class="tc-menu__source">baikal · Общий</span><span class="tc-menu__answer">PROPFIND /dav.php/calendars/mix/ → 401 Unauthorized: the saved password was refused. Open Connections to update it.</span></span><button class="tc-btn is-sm" type="button">Retry</button></div></div></details><span class="tc-mono tc-push">2 min ago</span></div>
@@ -28915,17 +28933,17 @@ Read  2 min ago · not changed on server</div>
         <div class="tc-list">
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-mono tc-row__lead">—</span>
-            <span class="tc-row__title">Артём Белов</span><span class="tc-row__excerpt tc-row__detail">names her as colleague</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Артём Белов</span></span><span class="tc-row__excerpt tc-row__detail">names her as colleague</span>
             <span class="tc-row__cell tc-row__caption">contact</span><span class="tc-row__cell tc-row__source">radicale · vps · Команда</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">—</span>
-            <span class="tc-row__title">Пётр Ковалёв</span><span class="tc-row__excerpt tc-row__detail">names her as spouse</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Пётр Ковалёв</span></span><span class="tc-row__excerpt tc-row__detail">names her as spouse</span>
             <span class="tc-row__cell tc-row__caption">contact</span><span class="tc-row__cell tc-row__source">nextcloud · Контакты</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">—</span>
-            <span class="tc-row__title">Редакция «Слово»</span><span class="tc-row__excerpt tc-row__detail">lists her as a member</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Редакция «Слово»</span></span><span class="tc-row__excerpt tc-row__detail">lists her as a member</span>
             <span class="tc-row__cell tc-row__caption">group</span><span class="tc-row__cell tc-row__source">nextcloud · Контакты</span>
           </div>
         </div>
@@ -28934,35 +28952,71 @@ Read  2 min ago · not changed on server</div>
         <div class="tc-list">
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">10 Aug</span>
-            <span class="tc-row__title">Заметка со встречи 10.08</span><span class="tc-row__excerpt tc-row__detail">…пишет <span class="tc-dim--accent">@Анна Ковалёва</span> к вторнику черновик письма…</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span class="tc-row__words">Заметка со встречи 10.08</span></span><span class="tc-row__excerpt tc-row__detail">…пишет <span class="tc-dim--accent">@Анна Ковалёва</span> к вторнику черновик письма…</span>
             <span class="tc-row__cell tc-row__caption">note</span><span class="tc-row__cell tc-row__source">nextcloud · Записи</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">10 Aug</span>
-            <span class="tc-row__title">Синк-ап по релизу</span><span class="tc-row__excerpt tc-row__detail">…текст — <span class="tc-dim--accent">@Анна Ковалёва</span>, Виктор — миграция…</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span class="tc-row__words">Синк-ап по релизу</span></span><span class="tc-row__excerpt tc-row__detail">…текст — <span class="tc-dim--accent">@Анна Ковалёва</span>, Виктор — миграция…</span>
             <span class="tc-row__cell tc-row__caption">event</span><span class="tc-row__cell tc-row__source">nextcloud · Личный</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#3F6E8C"></span><span class="tc-mono tc-row__lead">8 Aug</span>
-            <span class="tc-row__title">Ответить по смете</span><span class="tc-row__excerpt tc-row__detail">…уточнить у <span class="tc-dim--accent">@Анна Ковалёва</span> курс и сроки…</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-task"/></svg><span class="tc-row__words">Ответить по смете</span></span><span class="tc-row__excerpt tc-row__detail">…уточнить у <span class="tc-dim--accent">@Анна Ковалёва</span> курс и сроки…</span>
             <span class="tc-row__cell tc-row__caption">task</span><span class="tc-row__cell tc-row__source">nextcloud · Дела</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">—</span>
-            <span class="tc-row__title">Виктор Смирнов</span><span class="tc-row__excerpt tc-row__detail">note: познакомила <span class="tc-dim--accent">@Анна Ковалёва</span> на ярмарке…</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Виктор Смирнов</span></span><span class="tc-row__excerpt tc-row__detail">note: познакомила <span class="tc-dim--accent">@Анна Ковалёва</span> на ярмарке…</span>
             <span class="tc-row__cell tc-row__caption">contact</span><span class="tc-row__cell tc-row__source">nextcloud · Контакты</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">21 Jul</span>
-            <span class="tc-row__title">Про сроки по сборнику</span><span class="tc-row__excerpt tc-row__detail">…согласует <span class="tc-dim--accent">@Анна Ковалёва</span>, не редакция…</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span class="tc-row__words">Про сроки по сборнику</span></span><span class="tc-row__excerpt tc-row__detail">…согласует <span class="tc-dim--accent">@Анна Ковалёва</span>, не редакция…</span>
             <span class="tc-row__cell tc-row__caption">note</span><span class="tc-row__cell tc-row__source">nextcloud · Записи</span>
           </div>
         </div>
       </div>
+      <div class="tc-side">
+        <div class="tc-head tc-head--snug tc-head--mid">
+          <div class="tc-head__titles tc-line">
+            <span class="tc-avatar--photo is-ph tc-avatar--photo--sq76-t20">АК</span>
+            <div class="tc-head__text">
+              <div class="tc-rubric">Card</div>
+              <div class="tc-line tc-line--normal tc-sec__acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg>Open the card</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><details class="tc-drop"><summary class="tc-btn is-sm" title="More"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></summary><div class="tc-menu is-pop tc-menu--w212"><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-move"/></svg>Move</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-dup"/></svg>Copy</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-grid"/></svg>Add to album</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-export"/></svg>Export <span class="tc-mono tc-mono--t11">.vcf</span></button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-link"/></svg>Publish a link</button></div></details></div>
+            </div>
+          </div>
+          <div class="tc-acts"><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+        </div>
+        <dl class="tc-fields">
+          <dt>Phone · mobile</dt><dd class="tc-mono">+7 912 445-10-88</dd>
+          <dt>Phone · work</dt><dd class="tc-mono">+7 495 120-45-00</dd>
+          <dt>Email · work</dt><dd>a.kovaleva@example.org</dd>
+          <dt>Email · second</dt><dd>anna.kovaleva@slovo.example</dd>
+          <dt>Address · work</dt><dd>Тверская 12, стр. 3, Москва, 123001, Россия</dd>
+          <dt>Birthday</dt><dd class="tc-mono">1987-03-14 <span class="tc-dim">· in 7 months</span></dd>
+          <dt>Tags</dt><dd><span class="tc-tag">работа</span> <span class="tc-tag">издательство</span></dd>
+          <dt>Note</dt><dd>Пишет по вторникам, отвечает в тот же день.</dd>
+        </dl>
+        <div class="tc-sec">
+          <div class="tc-rubric">The same person in other books <span class="tc-badge is-linked">2</span></div>
+          <ul class="tc-stack tc-stack--tight tc-sec__list">
+            <li><span class="tc-mark tc-mark--h11 tc-mark--inline" data-tc-colour="#A05A2C"></span> <a class="tc-dim--accent" href="/app/contacts/nextcloud/arhiv/4f2b-9c31-a0e7">nextcloud · Архив</a> <span class="tc-dim">· Phone, email differ</span></li>
+            <li><span class="tc-mark tc-mark--h11 tc-mark--inline" data-tc-colour="#6B4E7A"></span> <a class="tc-dim--accent" href="/app/contacts/radicale/komanda/4f2b-9c31-a0e7">radicale · vps · Команда</a> <span class="tc-dim">· Phone, email differ</span></li>
+          </ul>
+          <div class="tc-field__hint tc-field__hint--above-normal">Linked on the duplicates screen. The records stay on their own servers; here they are shown as one person.</div>
+        </div>
+        <div class="tc-sec">
+          <div class="tc-rubric">Source</div>
+          <div class="tc-diag">UID   4f2b-9c31-a0e7
+Read  2 min ago</div>
+        </div>
+        <div class="tc-danger"><button class="tc-btn is-danger-solid" type="button">Delete contact</button></div>
+      </div>
     </div>
   </div>
 </div>
-<figcaption><b>Две группы, потому что это два разных факта.</b> «In other cards» — другая карточка называет её через <code>RELATED</code> или числит в группе через <code>MEMBER</code>; строка говорит, кем называет, с точки зрения той карточки. «Named with @» — текст записи со ссылкой на её карточку; в строке фрагмент вокруг упоминания. «Синк-ап по релизу» стоит и здесь, и в хронологии: там она участница, здесь её назвали в описании. Ищем по ссылке карточки, а не по имени, поэтому полоса опроса её показывает. «Write a note» открывает заметку, где <code>@Анна Ковалёва</code> уже стоит в тексте. Строка группы («lists her as a member») ведёт на карточку группы; показ участников группы — отдельная функция-кандидат «Группы». Ищем в отмеченных коллекциях, как хронология; маршрут и возврат — как у неё, и Columns тот же: Title всегда, Date, Kind, Source. Связь на карточку, которой в отмеченных книгах нет, — кадры ниже.</figcaption>
+<figcaption><b>Две группы, потому что это два разных факта.</b> «In other cards» — другая карточка называет её через <code>RELATED</code> или числит в группе через <code>MEMBER</code>; строка говорит, кем называет, с точки зрения той карточки. «Named with @» — текст записи со ссылкой на её карточку; в строке фрагмент вокруг упоминания. «Синк-ап по релизу» стоит и здесь, и в хронологии: там она участница, здесь её назвали в описании. Ищем по ссылке карточки, а не по имени, поэтому полоса опроса её показывает. «Write a note» открывает заметку, где <code>@Анна Ковалёва</code> уже стоит в тексте. Строка группы («lists her as a member») ведёт на карточку группы; показ участников группы — отдельная функция-кандидат «Группы». Связь на карточку, которой в отмеченных книгах нет, — кадры ниже.<br><br><b>Экран устроен как хронология</b>: тот же маршрут с <code>mentions</code>, «Back to list», тот же Columns (Title всегда, Date, Kind, Source) и карточка справа — как контекст, а не второй экран: закрыли её, список не изменился. Полоса держит род записей и Columns; диапазон дат и фильтр по слову ей не нужны — в «In other cards» даты нет, а словами ищет поиск из шапки. <b>Архив помечен у источника «no links»</b>: он отдаёт vCard 3.0 и не хранит связи между карточками, искать их там неоткуда, а <code>@</code> в его записях ищутся.</figcaption>
 </figure>
 
 <figure>
@@ -28996,10 +29050,10 @@ Read  2 min ago · not changed on server</div>
   <div class="frame-label"><span>Упоминаний нет · и где не искали</span><span class="frag">отложена</span><i>пусто — не то же, что «не знаем»</i></div>
   <div class="tc-root tc-root--on-surface tc-root--flat tc-root--col">
   <div class="tc-runbar"><span class="tc-dot--danger"></span><span class="tc-say"><span class="tc-say__full">Searched · 6 of 7 answered · 0 records ·</span><span class="tc-say__short">6 of 7 · 0 records ·</span></span><details class="tc-drop"><summary class="tc-btn is-sm is-danger">1 failed<svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w420"><div class="tc-menu__refusal"><span class="tc-mark tc-mark--h11" data-tc-colour="#9A9280"></span><span class="tc-menu__what"><span class="tc-menu__source">baikal · Общий</span><span class="tc-menu__answer">PROPFIND /dav.php/calendars/mix/ → 401 Unauthorized: the saved password was refused. Open Connections to update it.</span></span><button class="tc-btn is-sm" type="button">Retry</button></div></div></details><span class="tc-mono tc-push">2 min ago</span></div>
-  <div class="tc-empty">Nobody names Анна Ковалёва in five sources. Type @ in a note, an event, a task or a card's note to name her. Общий did not answer, and Архив does not keep links between cards; neither is counted.</div>
+  <div class="tc-empty tc-empty--max580">No mentions. Type @ in a note, an event, a task or a card's note to name her.</div>
   </div>
 </div>
-<figcaption><b>Пусто — не то же, что «не знаем».</b> Шесть источников ответили и ничего не нашли; седьмой не ответил, и об этом сказано отдельно, а не растворено в нуле. Сервер, который отдаёт vCard 3.0 и теряет <code>RELATED</code>, назван у источника: «does not keep links» — связей там не может быть, а не «нет». Упоминания через <code>@</code> в его записях при этом ищутся.</figcaption>
+<figcaption><b>Пусто — не то же, что «не знаем».</b> Шесть источников ответили и ничего не нашли; седьмой не ответил, и об этом сказала полоса («1 failed»), а не ноль. Сервер, который отдаёт vCard 3.0 и теряет <code>RELATED</code>, помечен у источника «no links»: связей там не может быть, а не «нет». Упоминания через <code>@</code> в его записях при этом ищутся. Слова — две фразы в колонке 580, как пустые слова почты.</figcaption>
 </figure>
 
 <figure style="flex:1 1 420px">
@@ -30854,7 +30908,7 @@ DATA                → 550 5.7.1 Daily sending limit reached
             <span class="tc-avatar--photo is-ph tc-avatar--photo--sq76-t20">АК</span>
             <div class="tc-head__text">
               <div class="tc-rubric">Card</div>
-              <div class="tc-line tc-line--normal tc-sec__acts"><button class="tc-btn is-sm" type="button">Open the card</button><button class="tc-btn is-sm" type="button">Edit</button><details class="tc-drop"><summary class="tc-btn is-sm" title="More"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></summary><div class="tc-menu is-pop tc-menu--w212"><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-move"/></svg>Move</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-dup"/></svg>Copy</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-grid"/></svg>Add to album</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-export"/></svg>Export <span class="tc-mono tc-mono--t11">.vcf</span></button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-link"/></svg>Publish a link</button></div></details></div>
+              <div class="tc-line tc-line--normal tc-sec__acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg>Open the card</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><details class="tc-drop"><summary class="tc-btn is-sm" title="More"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></summary><div class="tc-menu is-pop tc-menu--w212"><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-move"/></svg>Move</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-dup"/></svg>Copy</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-grid"/></svg>Add to album</button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-export"/></svg>Export <span class="tc-mono tc-mono--t11">.vcf</span></button><button class="tc-menu__item" type="button" role="menuitem"><svg><use href="#i-link"/></svg>Publish a link</button></div></details></div>
             </div>
           </div>
           <div class="tc-acts"><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
@@ -31316,7 +31370,7 @@ SMTP  smtp.yandex.ru:465  TLS
 
           <div class="tc-card">
             <div class="tc-rubric">nextcloud
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
             <table class="tc-table">
@@ -31368,7 +31422,7 @@ SMTP  smtp.yandex.ru:465  TLS
 
           <div class="tc-card">
             <div class="tc-rubric">radicale · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://dav.vps.example/radicale/ · mix · last answer 4 min ago</div>
             <table class="tc-table">
@@ -31396,7 +31450,7 @@ SMTP  smtp.yandex.ru:465  TLS
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">baikal
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">https://dav.office.example/dav.php/ · m.yenuchenko · last answer refused</div>
             <div class="tc-diag">[well-known]  GET /.well-known/caldav → 404
@@ -31408,7 +31462,7 @@ SMTP  smtp.yandex.ru:465  TLS
 
           <div class="tc-card">
             <div class="tc-rubric">sftpgo · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://files.example.org/dav/ · mix · plain WebDAV, no principal · last answer 5 min ago</div>
             <table class="tc-table">
@@ -31426,7 +31480,7 @@ SMTP  smtp.yandex.ru:465  TLS
 
           <div class="tc-card">
             <div class="tc-rubric"><span class="tc-line tc-line--normal"><span class="tc-mark tc-mark--h11" data-tc-colour="#A05A2C"></span>home</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">mix@home.example · IMAP mail.home.example:993 · SMTP mail.home.example:465 · up to 25 MB · last answer 1 min ago</div>
             <table class="tc-table">
@@ -31444,7 +31498,7 @@ SMTP  smtp.yandex.ru:465  TLS
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger"><span class="tc-line tc-line--normal"><span class="tc-mark tc-mark--h11" data-tc-colour="#3F6E8C"></span>office <span class="tc-badge is-alert">sending does not work</span></span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">m.yenuchenko@office.example · IMAP mail.office.example:993 · SMTP mail.office.example:587 · reading works</div>
             <div class="tc-diag">[smtp]  mail.office.example:587  EHLO → 250 · STARTTLS → 220
@@ -31456,7 +31510,7 @@ SMTP  smtp.yandex.ru:465  TLS
 
           <div class="tc-card">
             <div class="tc-rubric">Праздники РФ <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://feeds.example/ru-holidays.ics · no password · read 2 min ago · 34 KB · 0.4 s</div>
             <table class="tc-table">
@@ -31475,7 +31529,7 @@ SMTP  smtp.yandex.ru:465  TLS
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">Расписание лиги <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">webcal://league.example/season.ics · password saved · last read yesterday</div>
             <div class="tc-diag">[fetch]   GET /season.ics → 401 Unauthorized
@@ -34938,7 +34992,7 @@ dav: HTTP 503: the server is busy</div></div>
         </div>
       </div>
       <div class="tc-side">
-        <div class="tc-head"><div class="tc-head__titles"><div class="tc-head__title tc-head__title--t19">Синк-ап по релизу</div><div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Личный</div></div><div class="tc-acts"><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div></div>
+        <div class="tc-head"><div class="tc-head__titles"><div class="tc-head__title tc-head__title--t19">Синк-ап по релизу</div><div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Личный</div></div><div class="tc-acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div></div>
         <dl class="tc-fields">
           <dt>When</dt><dd><span class="tc-mono">10:00 – 11:00</span></dd>
           <dt>Repeats</dt><dd>Weekly on Mon</dd>
@@ -35448,7 +35502,7 @@ dav: HTTP 503: the server is busy</div></div>
             <div class="tc-head__title tc-head__title--t19">Синк-ап по релизу</div>
             <div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Личный</div>
           </div>
-          <div class="tc-acts"><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+          <div class="tc-acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
         </div>
         <dl class="tc-fields">
           <dt>When</dt><dd><span class="tc-mono">10:00 – 11:00</span>, Monday, 10 August
@@ -35497,7 +35551,7 @@ Read  2 min ago · changed on server 3 days ago</div>
       <div class="tc-top">
         <button class="tc-btn tc-btn--padx4" type="button"><svg viewBox="0 0 24 24" class="tc-ico--sq19 tc-ico--alone"><use href="#i-back"/></svg></button>
         <div class="tc-brand tc-brand--t16">Event</div>
-        <div class="tc-top__actions"><button class="tc-btn is-sm" type="button">Edit</button></div>
+        <div class="tc-top__actions"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button></div>
       </div>
       <div class="tc-shell__body tc-shell__body--no-rail"><div class="tc-main">
         <div class="tc-head tc-head--snug">
@@ -35622,7 +35676,7 @@ Read  2 min ago · changed on server 3 days ago</div>
       <div class="tc-top">
         <button class="tc-btn tc-btn--padx4" type="button"><svg viewBox="0 0 24 24" class="tc-ico--sq19 tc-ico--alone"><use href="#i-back"/></svg></button>
         <div class="tc-brand tc-brand--t16">Анна Ковалёва</div>
-        <div class="tc-top__actions"><button class="tc-btn is-sm" type="button">Edit</button></div>
+        <div class="tc-top__actions"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button></div>
       </div>
       <div class="tc-shell__body tc-shell__body--no-rail"><div class="tc-main">
         <div class="tc-line tc-line--wide tc-main__person">
@@ -35993,7 +36047,7 @@ Read  2 min ago · changed on server 3 days ago</div>
 
           <div class="tc-card">
             <div class="tc-rubric">nextcloud
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=nextcloud">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://cloud.example.org/remote.php/dav/ · mix · last answer 2 min ago</div>
             <table class="tc-table">
@@ -36054,7 +36108,7 @@ Read  2 min ago · changed on server 3 days ago</div>
 
           <div class="tc-card">
             <div class="tc-rubric">radicale · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>New collection</button><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=radicale">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://dav.vps.example/radicale/ · mix · last answer 4 min ago</div>
             <table class="tc-table">
@@ -36082,7 +36136,7 @@ Read  2 min ago · changed on server 3 days ago</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">baikal
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">https://dav.office.example/dav.php/ · m.yenuchenko · last answer refused</div>
             <div class="tc-diag">[well-known]  GET /.well-known/caldav → 404
@@ -36094,7 +36148,7 @@ Read  2 min ago · changed on server 3 days ago</div>
 
           <div class="tc-card">
             <div class="tc-rubric">sftpgo · vps
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Test</button><button class="tc-btn is-sm" type="submit" form="conn-picks" formaction="/app/settings/connections?op=rediscover&amp;account=sftpgo">Update collection list</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Disconnect</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://files.example.org/dav/ · mix · plain WebDAV, no principal · last answer 5 min ago</div>
             <table class="tc-table">
@@ -36112,7 +36166,7 @@ Read  2 min ago · changed on server 3 days ago</div>
 
           <div class="tc-card">
             <div class="tc-rubric">Праздники РФ <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Check</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty">https://feeds.example/ru-holidays.ics · no password · read 2 min ago · 34 KB · 0.4 s</div>
             <table class="tc-table">
@@ -36131,7 +36185,7 @@ Read  2 min ago · changed on server 3 days ago</div>
 
           <div class="tc-card tc-card--alert">
             <div class="tc-rubric tc-rubric--danger">Расписание лиги <span class="tc-badge">feed</span>
-              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
+              <span class="tc-line tc-line--normal"><button class="tc-btn is-sm" type="button">Show password</button><button class="tc-btn is-sm" type="button">Check again</button><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm is-danger" type="button">Unsubscribe</button></span>
             </div>
             <div class="tc-mono tc-mono--t11-5-dusty tc-mono--below-normal">webcal://league.example/season.ics · password saved · last read yesterday</div>
             <div class="tc-diag">[fetch]   GET /season.ics → 401 Unauthorized
@@ -36518,7 +36572,7 @@ Read  2 min ago · changed on server 3 days ago</div>
         </div>
         <div class="tc-side">
           <div class="tc-head tc-head--snug"><div class="tc-head__titles"><div class="tc-head__title tc-head__title--t17">Синк-ап по релизу</div><div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Личный</div></div>
-            <div class="tc-acts"><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div></div>
+            <div class="tc-acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div></div>
           <dl class="tc-fields">
             <dt>When</dt><dd><span class="tc-mono">10:00 – 11:00</span></dd>
             <dt>Where</dt><dd>Переговорная 2</dd>
@@ -37804,7 +37858,7 @@ Read  2 min ago · changed on server 3 days ago</div>
             <div class="tc-head__title tc-head__title--t19">Синк-ап по релизу</div>
             <div class="tc-head__sub"><span class="tc-mark tc-mark--h11" data-tc-colour="#4A6B52"></span>nextcloud · Личный</div>
           </div>
-          <div class="tc-acts"><button class="tc-btn is-sm" type="button">Edit</button><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+          <div class="tc-acts"><button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Edit</button><button class="tc-btn is-sm" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button><button class="tc-btn tc-close" title="Close the panel" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
         </div>
         <dl class="tc-fields">
           <dt>When</dt><dd><span class="tc-mono">10:00 – 11:00</span>, Monday, 10 August

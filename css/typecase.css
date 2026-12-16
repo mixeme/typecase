@@ -328,6 +328,8 @@ label.tc-seg__opt{position:relative;cursor:pointer}
 :is(.tc-btn,.tc-seg__opt,.tc-segfold__current,.tc-in:not(input,textarea,.tc-in--tags,.tc-in--cols)):not(#_){padding-top:2px;padding-bottom:0}
 :is(.tc-btn,.tc-seg__opt,.tc-segfold__current,.tc-in) > svg{margin-top:-2px}
 :is(.tc-btn,.tc-seg__opt,.tc-segfold__current,.tc-in) > svg:not(.tc-ico--alone){translate:0 1px}
+/* is-sm несёт подпись 11.5px: сдвиг +1px, выверенный под 12.5px, едет вниз. */
+.tc-btn.is-sm > svg:not(.tc-ico--alone){translate:none}
 /* Отметка-флажок в поле формы — отметка, а не подпись поля. */
 .tc-field > label.tc-check{font-size:12.5px;letter-spacing:normal;color:inherit}
 /* Стрелка в правых 24 px; маска цвета поля закрывает хвост текста. */
@@ -557,6 +559,8 @@ a.tc-row__title:hover{text-decoration:underline}
 .tc-prose{max-width:72ch;font-size:13.5px;line-height:1.65;white-space:pre-wrap}
 .tc-diag{font-family:var(--tc-font-mono);font-size:11px;line-height:1.65;background:var(--tc-card);border-radius:3px;
   padding:9px 11px;color:var(--tc-muted);white-space:pre-wrap;overflow-x:auto}
+/* Полоса хранения под текстом встаёт в его меру (72ch прозы = 85ch моно 11px, шрифты вшиты). */
+.tc-prose + .tc-diag{max-width:85ch}
 /* панель подробностей */
 .tc-root .tc-fields{display:grid;grid-template-columns:104px minmax(0,1fr);gap:7px var(--tc-fields-gap);padding:12px var(--tc-page-gutter);font-size:13px}
 .tc-fields dt{color:var(--tc-dusty);font-size:11.5px;padding-top:1px}

@@ -2525,8 +2525,8 @@ func Mailbox21() Screen {
 						Photo:  &w.HeadPhoto{Initials: "АК", Large: true},
 						Kicker: &w.Rubric{Text: "Card"},
 						Tools: []w.HeadTool{
-							w.Button{Label: "Open the card", Small: true},
-							w.Button{Label: "Edit", Small: true},
+							w.Button{Label: "Open the card", Icon: "expand", Small: true},
+							w.Button{Label: "Edit", Icon: "pencil", Small: true},
 							w.Drop{
 								Trigger: w.Button{Icon: "dots", Small: true, Title: "More"},
 								Menu: w.Menu{
@@ -3413,7 +3413,7 @@ func Mailbox26() Screen {
 														Form:  "conn-picks",
 														To:    "/app/settings/connections?op=rediscover&account=nextcloud",
 													},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -3593,7 +3593,7 @@ func Mailbox26() Screen {
 														Form:  "conn-picks",
 														To:    "/app/settings/connections?op=rediscover&account=radicale",
 													},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -3681,7 +3681,7 @@ func Mailbox26() Screen {
 												Items: []w.LinePart{
 													w.Button{Label: "Show password", Small: true},
 													w.Button{Label: "Test again", Small: true},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -3721,7 +3721,7 @@ func Mailbox26() Screen {
 														Form:  "conn-picks",
 														To:    "/app/settings/connections?op=rediscover&account=sftpgo",
 													},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -3778,7 +3778,7 @@ func Mailbox26() Screen {
 												Items: []w.LinePart{
 													w.Button{Label: "Show password", Small: true},
 													w.Button{Label: "Test", Small: true},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -3868,7 +3868,7 @@ func Mailbox26() Screen {
 												Items: []w.LinePart{
 													w.Button{Label: "Show password", Small: true},
 													w.Button{Label: "Test again", Small: true},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Disconnect", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -3902,7 +3902,7 @@ func Mailbox26() Screen {
 											w.Line{
 												Items: []w.LinePart{
 													w.Button{Label: "Check", Small: true},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Unsubscribe", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,
@@ -3956,7 +3956,7 @@ func Mailbox26() Screen {
 												Items: []w.LinePart{
 													w.Button{Label: "Show password", Small: true},
 													w.Button{Label: "Check again", Small: true},
-													w.Button{Label: "Edit", Small: true},
+													w.Button{Label: "Edit", Icon: "pencil", Small: true},
 													w.Button{Label: "Unsubscribe", Kind: w.ButtonDanger, Small: true},
 												},
 												Gap: w.LineGapNormal,

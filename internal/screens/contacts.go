@@ -252,8 +252,8 @@ func Contacts1() Screen {
 						Photo: &w.HeadPhoto{Initials: "АК"},
 						Title: &w.HeadTitle{Text: "Анна Ковалёва", Size: w.HeadTitle19},
 						Tools: []w.HeadTool{
-							w.Button{Label: "Edit", Small: true, Href: "/app/contacts/linked/4f2b-9c31-a0e7/copies"},
-							w.Button{Label: "Timeline", Small: true},
+							w.Button{Label: "Edit", Icon: "pencil", Small: true, Href: "/app/contacts/linked/4f2b-9c31-a0e7/copies"},
+							w.Button{Label: "Timeline", Icon: "all", Small: true},
 							w.Button{Icon: "dots", Small: true, Title: "More"},
 						},
 						Subs:   []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("in 3 books")}}},
@@ -3094,7 +3094,12 @@ func Contacts7() Screen {
 					},
 				},
 				w.RailFoot{
-					Items: []w.RailFootPart{w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}},
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New address book"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
 					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
 				},
 			},
@@ -3265,8 +3270,8 @@ func Contacts7() Screen {
 						Photo:  &w.HeadPhoto{Initials: "АК", Large: true},
 						Kicker: &w.Rubric{Text: "Card"},
 						Tools: []w.HeadTool{
-							w.Button{Label: "Open the card", Small: true},
-							w.Button{Label: "Edit", Small: true},
+							w.Button{Label: "Open the card", Icon: "expand", Small: true},
+							w.Button{Label: "Edit", Icon: "pencil", Small: true},
 							w.Drop{
 								Trigger: w.Button{Icon: "dots", Small: true, Title: "More"},
 								Menu: w.Menu{

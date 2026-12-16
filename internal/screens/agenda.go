@@ -348,7 +348,7 @@ func Agenda1() Screen {
 						},
 						Acts: &w.Acts{
 							Items: []w.ActsPart{
-								w.Button{Label: "Edit", Small: true},
+								w.Button{Label: "Edit", Icon: "pencil", Small: true},
 								w.Button{Icon: "dots", Small: true, Title: "More"},
 								w.Close{Label: "Close the panel"},
 							},

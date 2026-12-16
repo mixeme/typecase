@@ -450,7 +450,9 @@ func Io2() Screen {
 						Subs: []w.HeadSub{
 							w.HeadSub{Parts: []w.HeadSubPart{w.Mark{Colour: "#4A6B52", Size: w.MarkH11}, w.Text("nextcloud · Личный")}},
 						},
-						Acts: &w.Acts{Items: []w.ActsPart{w.Button{Label: "Edit", Small: true}, w.Close{Label: "Close the panel"}}},
+						Acts: &w.Acts{
+							Items: []w.ActsPart{w.Button{Label: "Edit", Icon: "pencil", Small: true}, w.Close{Label: "Close the panel"}},
+						},
 					},
 					w.Fields{
 						Items: []w.FieldsItem{

@@ -448,7 +448,7 @@ func Notes33() Screen {
 					w.Head{
 						Title: &w.HeadTitle{Text: "Про дорогу до дачи", Size: w.HeadTitle19},
 						Tools: []w.HeadTool{
-							w.Button{Label: "Edit", Small: true},
+							w.Button{Label: "Edit", Icon: "pencil", Small: true},
 							w.Button{Icon: "expand", Small: true, Title: "Open the note page"},
 							w.Button{Icon: "dots", Small: true, Title: "More"},
 						},
