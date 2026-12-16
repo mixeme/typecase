@@ -416,6 +416,15 @@ do, not what the authors did.
 
 ### Mockup
 
+- **The collection's menu in its list's head (`s-agenda-34`…`-37`, accepted
+  16.12.2026)** — the «⋯» beside Import, Export and Print carries the
+  Connections operations (Rename and colour, Move to another server, Copy to
+  another server, Delete on the server…); the rename, move and delete
+  sheets stand over the collection's own list (their routes), carrying the
+  collection's name, mark and address — the same sheets from the settings
+  stay as fragments. The server icon reads as a server: each rack unit gains
+  an indicator and a slot (one icon for the product, 172 frames). 619
+  frames.
 - **The login remembers where it runs (`s-auth-1`, `s-auth-13`, `desktop-7`,
   `account-1`, accepted 15.12.2026)** — the tick «Remember this browser» in
   the Password field of the login («Remember this device» in the desktop
