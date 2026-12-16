@@ -30,6 +30,7 @@ func hintOf(v w.HintVariant, parts ...w.Inline) w.FieldHint {
 var swatchColours = []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"}
 
 var _ = add(
+	form("swatch-first-w100", w.Field{Label: "Colour", Parts: []w.FieldPart{w.Swatches{Colours: []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"}, Name: "colour"}}, Width: w.FieldW100}, "s-agenda-35", "tc-field"),
 	form("w580", w.Field{Label: "Address", Parts: []w.FieldPart{w.Input{Value: "https://carrel.example", Label: "Address", Mono: true, Focus: true}}, Width: w.FieldW580}, "desktop-7", "tc-field"),
 	form("hint-check", w.Field{Label: "Password", Parts: []w.FieldPart{w.Input{Label: "Password", Focus: true, Error: true}, w.FieldHint{Parts: []w.Inline{w.Text("Login or password is wrong.")}, Variant: w.HintDanger}, w.Check{Name: "remember", Value: "1", Parts: []w.CheckPart{w.Text("Remember this browser")}}}, Width: w.FieldW100}, "s-auth-13", "tc-field"),
 	form("swatches", w.Field{Label: "Colour", Parts: []w.FieldPart{w.Swatches{Colours: []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"}, Name: "colour"}, w.FieldHint{Parts: []w.Inline{w.Text("The mark goes on the album's row in the rail and its name line.")}, Variant: w.HintSmall}}, Width: w.FieldW100}, "s-album-5", "tc-field"),

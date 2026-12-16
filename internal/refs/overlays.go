@@ -7,6 +7,12 @@ func overlay(state string, fixture Renderer, frame, class string) Entry {
 }
 
 var _ = add(
+	overlay("ops", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Icon: "pencil", Label: "Rename and colour"},
+		w.MenuItem{Icon: "move", Label: "Move to another server"},
+		w.MenuItem{Icon: "dup", Label: "Copy to another server"},
+		w.MenuSep{},
+		w.MenuItem{Icon: "trash", Label: "Delete on the server…", Tone: w.MenuToneDanger}}, Width: w.MenuWidth212, Pop: w.MenuUnderEnd}, "s-agenda-34", "tc-menu"),
 	overlay("more", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Icon: "con", Trail: w.Kbd{Keys: "C"}, Label: "Contact"},
 		w.MenuItem{Icon: "cal", Trail: w.Kbd{Keys: "E"}, Label: "Event"},

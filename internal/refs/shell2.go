@@ -910,6 +910,51 @@ var _ = add(
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Span{Face: w.FaceAccent, Text: "Заметка со встречи 10.08"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· note")}}}}}}}}, Variant: w.SideDrop}, "s-io-2", "tc-side"),
 
 	// tc-shell
+	shell("scrim", w.Shell{Top: &w.Top{Brand: w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}}, Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}}, Actions: []w.TopAction{w.Split{Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary}, More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"}}, w.Button{Label: "2 min ago", Icon: "refresh"}, w.UserMenu{Name: "mix"}}}, Body: w.Overlay{Body: w.OverlayBody{Rail: []w.OverlayRailPart{w.Nav{Items: []w.NavItem{
+		{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+		{Icon: "file", Label: "Files", Href: "#"},
+		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 2}, w.RailSec{Items: []w.RailSecPart{
+		w.TickRow{Ticked: w.TickedPart, Kind: w.TickRowAll, Mark: w.Mark{Kind: w.MarkMulti}, Label: "Combined calendar", Href: "/app/calendar", Meta: "10"}}}, w.RailSec{Items: []w.RailSecPart{
+		w.Rubric{Text: "nextcloud"},
+		w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Личный", Href: "/app/calendar/nextcloud/lichnyi", Meta: "5", Current: true},
+		w.TickRow{Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Работа", Href: "/app/calendar/nextcloud/rabota", Meta: "2"},
+		w.TickRow{Ticked: w.TickedOff, Mark: w.Mark{Colour: "#A05A2C"}, Label: "Дни рождения", Href: "/app/calendar/nextcloud/dni-rozhdeniya", Meta: "—", Hidden: true}}}, w.RailSec{Items: []w.RailSecPart{
+		w.Rubric{Text: "radicale · vps"},
+		w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Проекты", Href: "/app/calendar/radicale/proekty", Meta: "2"},
+		w.TickRow{Mark: w.Mark{Colour: "#8C6239"}, Label: "Дежурства", Href: "/app/calendar/radicale/dezhurstva", Meta: "1"}}}, w.RailSec{Items: []w.RailSecPart{
+		w.Rubric{Text: "baikal"},
+		w.TickRow{Mark: w.Mark{Colour: "#9A9280"}, Label: "Общий", Href: "/app/calendar/baikal/obshchii", Error: true}}}, w.RailSec{Items: []w.RailSecPart{
+		w.Rubric{Text: "Subscriptions", Items: []w.RubricPart{w.Badge{Label: "external"}}},
+		w.TickRow{Kind: w.TickRowExternal, Mark: w.Mark{Colour: "#8C6239"}, Label: "Праздники РФ", Href: "/app/calendar/prazdniki-rf/feed", Meta: "3", Trail: w.Badge{Label: "ro"}},
+		w.TickRow{Ticked: w.TickedOff, Kind: w.TickRowExternal, Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Расписание лиги", Href: "/app/calendar/raspisanie-ligi/feed", Meta: "—", Hidden: true, Trail: w.Badge{Label: "ro"}}}}, w.RailSec{Items: []w.RailSecPart{
+		w.Rubric{Text: "Tags"}}, Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "релиз"}, w.Tag{Label: "работа"}}}, w.RailFoot{Items: []w.RailFootPart{w.Button{Icon: "plus", Title: "New calendar"}, w.Button{Icon: "server", Title: "Connect account"}, w.Button{Icon: "link", Title: "Subscribe to a feed"}, w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"}}, About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"}}}, Main: w.Main{Items: []w.MainPart{
+		w.Head{Title: &w.HeadTitle{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH20}, Text: "Личный"}, Subs: []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("nextcloud · 10 – 16 August 2026 · "), w.Mono{Text: "Europe/Moscow"}, w.Text(" · 3 events")}}}, Acts: &w.Acts{Items: []w.ActsPart{w.Button{Label: "New event", Icon: "plus", Kind: w.ButtonPrimary}, w.Button{Label: "Import", Icon: "import"}, w.Button{Label: "Export", Icon: "export"}, w.Button{Label: "Print", Icon: "print"}}}},
+		w.Bar{Items: []w.BarPart{w.Filter{Query: w.Query{Placeholder: "Filter by word", Short: "Filter", Label: "Filter by word", Name: "filter"}, Waiting: true, Action: "/app/calendar/nextcloud/lichnyj", Swap: "list-main", Variant: w.FilterH26W200}, w.Button{Icon: "back", Title: "Previous week", Href: "/app/calendar/nextcloud/lichnyj?from=2026-08-03"}, w.Button{Label: "Today", Href: "/app/calendar/nextcloud/lichnyj"}, w.Button{Icon: "next", Title: "Next week", Href: "/app/calendar/nextcloud/lichnyj?from=2026-08-17"}, w.SegFold{Seg: w.Seg{Options: []w.SegOption{{Label: "Day", Href: "/app/calendar?view=day"}, {Label: "Week", Href: "/app/calendar?view=week", On: true}, {Label: "Month", Href: "/app/calendar?view=month"}, {Label: "Range", Href: "/app/calendar?view=range"}}}, Phone: true}, w.Range{From: w.Input{Name: "from", Value: "10.08.2026", Label: "From", Mono: true, Numeric: true}, To: w.Input{Name: "to", Value: "16.08.2026", Label: "To", Mono: true, Numeric: true}, Show: w.Button{Label: "Show", Submit: true}, Hidden: []w.Hidden{{Name: "view", Value: "range"}}, Secondary: true, Action: "/app/calendar"}, w.Button{Label: "Columns", Icon: "cols"}, w.Drop{Trigger: w.Button{Icon: "dots", Title: "More"}, More: true, Menu: w.Menu{Items: []w.MenuPart{
+			w.Range{From: w.Input{Name: "from", Value: "10.08.2026", Label: "From", Mono: true, Numeric: true}, To: w.Input{Name: "to", Value: "16.08.2026", Label: "To", Mono: true, Numeric: true}, Show: w.Button{Label: "Show", Submit: true}, Hidden: []w.Hidden{{Name: "view", Value: "range"}}, Action: "/app/calendar", Wrap: true},
+			w.MenuSep{},
+			w.CheckForm{Checks: []w.Check{w.Check{Name: "compact", Value: "1", Parts: []w.CheckPart{w.Text("Compact rows")}}}, Action: "/app/calendar", Apply: w.Button{Label: "Apply", Small: true, Submit: true}}}, Pop: w.MenuUnderEnd, Inline: true}}}, Right: &w.BarRight{Items: []w.BarPart{w.CheckForm{Checks: []w.Check{w.Check{Name: "compact", Value: "1", Parts: []w.CheckPart{w.Text("Compact rows")}}}, Action: "/app/calendar", Apply: w.Button{Label: "Apply", Small: true, Submit: true}}}, Secondary: true}, Variant: w.BarWide},
+		w.ListGroup{Title: w.Rubric{Text: "Monday · 10 August", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+		w.List{Rows: []w.ListRow{
+			w.TimeRow{Mark: w.Mark{Colour: "#4A6B52"}, Time: "10:00", Title: []w.Inline{w.Text("Синк-ап по релизу")}, Detail: "Переговорная 2", Badges: []w.Badge{w.Badge{Label: "4 attendees"}, w.Badge{Label: "repeats weekly"}}, Single: true}}},
+		w.ListGroup{Title: w.Rubric{Text: "Tuesday · 11 August", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+		w.List{Rows: []w.ListRow{
+			w.TimeRow{Mark: w.Mark{Colour: "#4A6B52"}, Time: "18:00", Title: []w.Inline{w.Text("Забрать документы")}, Detail: "МФЦ, Мясницкая 13", Single: true}}},
+		w.ListGroup{Title: w.Rubric{Text: "Wednesday · 12 August", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+		w.List{Rows: []w.ListRow{
+			w.TimeRow{Mark: w.Mark{Colour: "#4A6B52"}, Time: "all day", Title: []w.Inline{w.Text("Поездка в Казань")}, Detail: "—", Badges: []w.Badge{w.Badge{Label: "day 1 of 3"}}, Single: true}}},
+		w.ListGroup{Title: w.Rubric{Text: "Thursday · 13 August", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+		w.List{Rows: []w.ListRow{
+			w.TimeRow{Mark: w.Mark{Colour: "#4A6B52"}, Time: "all day", Title: []w.Inline{w.Text("Поездка в Казань")}, Detail: "—", Badges: []w.Badge{w.Badge{Label: "day 2 of 3"}}, Single: true}}},
+		w.ListGroup{Title: w.Rubric{Text: "Friday · 14 August", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+		w.List{Rows: []w.ListRow{
+			w.TimeRow{Mark: w.Mark{Colour: "#4A6B52"}, Time: "all day", Title: []w.Inline{w.Text("Поездка в Казань")}, Detail: "—", Badges: []w.Badge{w.Badge{Label: "day 3 of 3"}}, Single: true}}}}}, Height: w.ShellHeight560}, Scrim: w.Scrim{Content: w.Sheet{Action: "/app/collections/rename?a=nextcloud&c=lichnyj", Icon: "pencil", Title: "Rename and colour", Head: []w.SheetHeadPart{w.Dim{Parts: []w.Inline{w.Text("nextcloud")}, Size: w.Dim11_5, Variant: w.DimWrap, Place: w.Pushed}}, Body: []w.SheetPart{
+		w.Field{Label: "Name", Parts: []w.FieldPart{w.Input{Name: "name", Value: "Личный", Label: "Name", Focus: true}}, Width: w.FieldW100},
+		w.Field{Label: "Colour", Parts: []w.FieldPart{w.Swatches{Colours: []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"}, Name: "colour"}}, Width: w.FieldW100},
+		w.Field{Label: "Address", LabelAside: w.Dim{Parts: []w.Inline{w.Text("— stays as it is")}}, Parts: []w.FieldPart{w.Input{Value: "…/remote.php/dav/calendars/mix/lichnyj/", Label: "Address", Mono: true, ReadOnly: true, Variant: w.InputDusty}}, Width: w.FieldW100},
+		w.Msg{Parts: []w.MsgPart{w.Text("The address stays: links, devices and backups keep working.")}, Space: w.MsgFlushTop2}}, Foot: []w.SheetFootPart{w.Button{Label: "Save", Kind: w.ButtonPrimary, Submit: true}, w.Kbd{Keys: "Enter"}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel", Href: "/app/settings/connections"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}, Width: w.SheetWidth520}, Pad: w.ScrimPad26}}}, "s-agenda-35", "tc-shell"),
 	shell("bare", w.Shell{Top: &w.Top{Brand: w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}}, Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}}, Actions: []w.TopAction{w.Split{Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary}, More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"}}, w.Button{Label: "2 min ago", Icon: "refresh", Secondary: true}, w.TopDrop{Open: true, Trigger: w.Button{Icon: "dots", Title: "More"}, Menu: w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Icon: "refresh", Detail: &w.Mono{Text: "2 min ago", Variant: w.Mono11Dusty}, Label: "Refresh"}}}, More: true}, w.UserMenu{Name: "mix"}}}, Body: w.ShellBody{Main: w.Main{Items: []w.MainPart{
 		w.Empty{Parts: []w.EmptyPart{w.Text("Connect an account to see address books, calendars and notebooks.")}}}}, Height: w.ShellHeight340}}, "components-44", "tc-shell"),
