@@ -416,6 +416,13 @@ do, not what the authors did.
 
 ### Mockup
 
+- **«Упоминания» cards (`mentions-1`, `mentions-6`, `mentions-9`, batch 2
+  accepted 17.12.2026)** — the card rebuilds on the object-card skeleton;
+  the Mentions inset stands beside the Timeline one as its companion, the
+  section-description hints stand under their rubrics (the whole family),
+  and the group card's members join the card's body (Doc gained the
+  list parts; the void of the thin doc over). 619 frames.
+
 - **«Упоминания» up to date (`mentions-2`, `mentions-5`, `mentions-4`,
   batch 1 accepted 16.12.2026)** — the screen rebuilds on the current
   family: kind icons at the row names, «Where to look» of seven sources
