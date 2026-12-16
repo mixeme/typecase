@@ -416,6 +416,20 @@ do, not what the authors did.
 
 ### Mockup
 
+- **«Упоминания» up to date (`mentions-2`, `mentions-5`, `mentions-4`,
+  batch 1 accepted 16.12.2026)** — the screen rebuilds on the current
+  family: kind icons at the row names, «Where to look» of seven sources
+  with the Архив row's «no links» badge (vCard 3.0 keeps no links between
+  cards — named at the source), the rail foot's three buttons, the
+  person's card at the right as context (the timeline's construction).
+  The empty states speak straight without the source count («No
+  mentions.», «Nothing found for «дача».») — the polling bar counts
+  (Р-77); the storage band under a prose stands in the text's measure
+  (72ch of the prose = 85ch of the mono band). Panel heads' buttons gain
+  icons family-wide (Edit — the pencil in 83 faces, Open the card — the
+  expand, the neighbour Timeline — the all); the is-sm icon seating drops
+  the +1px nudge tuned for the 12.5px label (29 frames). 619 frames.
+
 - **The collection's menu in its list's head (`s-agenda-34`…`-37`, accepted
   16.12.2026)** — the «⋯» beside Import, Export and Print carries the
   Connections operations (Rename and colour, Move to another server, Copy to
