@@ -416,6 +416,12 @@ do, not what the authors did.
 
 ### Mockup
 
+- **«Упоминания» inputs (`mentions-3`, `mentions-7`, `mentions-8`, batch 3
+  accepted 17.12.2026)** — the form's own links stand as a block on the
+  To/Related-to face (the collection's mark in the pill, the cross is the
+  remove), the form's fold opens with the seven empty fields; the @ hint
+  and the Kind list ride unchanged. Section 7.23 is whole. 619 frames.
+
 - **«Упоминания» cards (`mentions-1`, `mentions-6`, `mentions-9`, batch 2
   accepted 17.12.2026)** — the card rebuilds on the object-card skeleton;
   the Mentions inset stands beside the Timeline one as its companion, the
