@@ -416,6 +416,13 @@ do, not what the authors did.
 
 ### Mockup
 
+- **«Альбомы» section opens (`s-album-15`…`-17`, accepted 18.12.2026)** —
+  the section lists its albums grouped by collection (the rail holds the
+  collections; the page title repeats the rail's «Combined album»), the
+  first-run empty keeps the create in the empty (the combined creates
+  split), the album's mark colour lives in `X-CARREL-ALBUM-COLOR` on the
+  task record. 622 frames.
+
 - **«Упоминания» inputs (`mentions-3`, `mentions-7`, `mentions-8`, batch 3
   accepted 17.12.2026)** — the form's own links stand as a block on the
   To/Related-to face (the collection's mark in the pill, the cross is the
