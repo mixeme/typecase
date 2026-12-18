@@ -341,6 +341,8 @@ func (g *gen) empty(e *El) string {
 					refused = of
 				}
 				refusals = append(refusals, "w.Refusal{Of: "+q(of)+", Parts: []w.Inline{"+join(its, ", ")+"}}")
+			case v.Has("tc-split"):
+				ps = append(ps, g.split(v))
 			case v.Has("tc-btn"):
 				ps = append(ps, g.button(v))
 			case v.Has("tc-line"):

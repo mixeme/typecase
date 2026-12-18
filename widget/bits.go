@@ -628,6 +628,7 @@ type EmptyPart interface {
 }
 
 func (Button) emptyPart()   {}
+func (Split) emptyPart()    {}
 func (Span) emptyPart()     {}
 func (Mono) emptyPart()     {}
 func (Strong) emptyPart()   {}

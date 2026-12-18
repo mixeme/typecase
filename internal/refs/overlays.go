@@ -7,6 +7,11 @@ func overlay(state string, fixture Renderer, frame, class string) Entry {
 }
 
 var _ = add(
+	overlay("ops", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Icon: "move", Label: "Move"},
+		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "export", Detail: &w.Mono{Text: ".ics", Variant: w.Mono11}, Label: "Export"},
+		w.MenuItem{Icon: "link", Label: "Publish a link"}}, Width: w.MenuWidth212, Pop: w.MenuUnderEnd}, "s-album-15", "tc-menu"),
 	overlay("names", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Label: "Анна Ковалёва", Href: "#"},
 		w.MenuItem{Label: "Михаил Енученко", Href: "#"},

@@ -484,8 +484,8 @@ a.tc-row__title:hover{text-decoration:underline}
 /* Плашки события по важности: стоят те, что умещаются целыми, — следующая уходит на вторую строку ячейки и не видна, а не обрезается; подсказка ячейки называет все. */
 .tc-row--timecols > .tc-row__caption,.tc-row--cols > .tc-col--badges{white-space:normal;max-height:18px}
 .tc-row--cols > .tc-col--excerpt{flex:1.6 1 160px;min-width:0}
-.tc-row--cols > .tc-col--date{width:62px}
-.tc-row--cols > .tc-col--value{width:72px}
+.tc-row--cols > .tc-col--date{width:96px}
+.tc-row--cols > .tc-col--value{width:110px}
 .tc-row--cols > .tc-col--detail{flex:1 1 120px;min-width:0}
 .tc-row--cols > .tc-col--kind{width:56px}
 /* Просрочен срок, а не всё дело: остальные числа строки своего цвета. */
