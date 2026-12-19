@@ -24,14 +24,27 @@ type Send struct {
 	Value string
 	Of    string // the ID of the form a checkbox belongs to without standing in it
 	One   bool   // one of several under the Name: a radio button, not a checkbox
+	// Hidden carries the value along with the row and shows no box: the rows
+	// of an arrange sheet send their order, not a choice (the owner,
+	// 19.12.2026: «Не понял зачем в Arrange галочки»).
+	Hidden bool
 }
 
 // TickOf names a row's tick state as a pointer: a row carries its box only
 // sometimes, and the records print the state whole.
 func TickOf(t Ticked) *Ticked { return &t }
 
+// hidden prints the send's hidden field: the row carries its value with the
+// form and shows no box.
+func (s Send) hidden() string {
+	return `<input type="hidden"` + attr("name", s.Name) + attr("value", s.Value) + `>`
+}
+
 // box prints the tick box; label is what is ticked.
 func (t Ticked) box(label string, send Send, more ...string) string {
+	if send.Hidden {
+		return send.hidden()
+	}
 	if send.Name != "" && send.Form == "" {
 		own := append([]string{"tc-tickrow__tick", [...]string{"", "is-part", "is-off"}[t]}, more...)
 		kind := "checkbox"

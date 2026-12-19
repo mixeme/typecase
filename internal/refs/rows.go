@@ -8,7 +8,7 @@ func rows(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-tickrow
-	rows("ro", w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Альбомы", Meta: "4", Trail: w.Badge{Label: "ro"}}, "s-album-15", "tc-tickrow"),
+	rows("ro", w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Альбомы", Href: "/app/albums/radicale/albumy", Meta: "4"}, "s-album-15", "tc-tickrow"),
 	rows("unticked", w.TickRow{Ticked: w.TickedOff, Send: w.Send{Name: "albums", Value: "dom"}, Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Дом", Meta: "5"}, "s-album-11", "tc-tickrow"),
 	rows("ticked", w.TickRow{Send: w.Send{Name: "albums", Value: "druzha"}, Mark: w.Mark{Colour: "#4A6B52"}, Label: "Друзья", Meta: "15"}, "s-album-11", "tc-tickrow"),
 	rows("all", w.TickRow{Ticked: w.TickedPart, Kind: w.TickRowAll, Mark: w.Mark{Kind: w.MarkMulti}, Label: "Combined address book", Href: "/app/contacts", Meta: "10"}, "s-contacts-6", "tc-tickrow"),
@@ -63,12 +63,12 @@ var _ = add(
 	rows("sources", w.Tree{Rows: []w.TreeRow{
 		{Mark: &w.Mark{Kind: w.MarkMulti}, Label: "All", Href: "#"},
 		{Icon: "server", Label: "nextcloud"},
-		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Личный", Indent: w.TreeLevel22, Href: "#"},
-		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Записи", Indent: w.TreeLevel22, Href: "#"},
+		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Личный", Indent: w.TreeLevel22, Href: "/app/albums/nextcloud/albumy/2b41-9c07-6e5d/add?c=lichnyj"},
+		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Записи", Indent: w.TreeLevel22, Href: "/app/albums/nextcloud/albumy/2b41-9c07-6e5d/add?c=zapisi"},
 		{Icon: "mail", Label: "home"},
-		{Mark: &w.Mark{Colour: "#A05A2C"}, Label: "Inbox", Indent: w.TreeLevel22, Href: "#"},
+		{Mark: &w.Mark{Colour: "#A05A2C"}, Label: "Inbox", Indent: w.TreeLevel22, Href: "/app/albums/nextcloud/albumy/2b41-9c07-6e5d/add?c=inbox"},
 		{Icon: "server", Label: "sftpgo · vps"},
-		{Mark: &w.Mark{Colour: "#A05A2C"}, Label: "Files", Indent: w.TreeLevel22, Href: "#"}}, On: 1, Variant: w.TreePadded}, "s-album-9", "tc-tree"),
+		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Files", Indent: w.TreeLevel22, Href: "/app/albums/nextcloud/albumy/2b41-9c07-6e5d/add?c=files"}}, On: 1, Variant: w.TreePadded}, "s-album-9", "tc-tree"),
 	rows("places", w.Tree{Rows: []w.TreeRow{
 		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "nextcloud · Альбомы", Unavailable: true, Send: w.Send{Name: "to", Value: "nextcloud/albumy", One: true}, Trail: w.Mono{Text: "already there", Variant: w.Mono10Dusty}},
 		{Mark: &w.Mark{Colour: "#6B4E7A"}, Label: "radicale · vps · Альбомы", Send: w.Send{Name: "to", Value: "radicale/albumy", One: true}, Trail: w.Mono{Text: "radicale · vps", Variant: w.Mono10Dusty}}}, On: 2}, "s-album-8", "tc-tree"),
@@ -270,6 +270,7 @@ var _ = add(
 		w.FaceRow{Mark: w.Mark{Colour: "#A05A2C"}, Avatar: w.Avatar{Initials: "ВЛ"}, Title: []w.Inline{w.Text("Вера Лебедева")}, Subtitle: "+7 905 331-09-42", Detail: "vera@example.net", Caption: "—", Source: "nextcloud · Архив", Inset: true}}, Inset: true}, "s-dup-1", "tc-list"),
 
 	// tc-row
+	rows("", w.FindRow{Drag: true, Send: w.Send{Hidden: true, Name: "m", Value: "obekt-1"}, Mark: w.Mark{Colour: "#4A6B52"}, Date: "28 Jul", Icon: "img", Title: []w.Inline{w.Text("объект-1.jpg")}, Detail: []w.Inline{w.Text("2.1 MB · Сканы")}, What: "file", Source: "sftpgo · vps · Files"}, "s-album-19", "tc-row"),
 	rows("check", w.FindRow{Ticked: w.TickOf(w.TickedOff), Send: w.Send{Name: "add", Value: "vstrecha"}, Mark: w.Mark{Colour: "#4A6B52"}, Date: "26 Sep", Icon: "cal", Title: []w.Inline{w.Text("Встреча в издательстве")}, Detail: []w.Inline{w.Text("11:00 · Тверская 12 · 1 attendee")}, What: "event", Source: "nextcloud · Личный"}, "s-album-9", "tc-row"),
 	rows("checked", w.FindRow{Ticked: w.TickOf(w.TickedOn), Send: w.Send{Name: "add", Value: "dokumenty"}, On: true, Mark: w.Mark{Colour: "#4A6B52"}, Date: "11 Aug", Icon: "cal", Title: []w.Inline{w.Text("Забрать документы")}, Detail: []w.Inline{w.Text("18:00 · МЦС, Мытищи 13 · 1 attendee")}, What: "event", Source: "nextcloud · Личный"}, "s-album-9", "tc-row"),
 	rows("pick", w.FindRow{Ticked: w.TickOf(w.TickedOff), Mark: w.Mark{Colour: "#A05A2C"}, Date: "24 Sep", Icon: "mail", Title: []w.Inline{w.Text("Смета по второму этапу")}, Detail: []w.Inline{w.Text("from Пётр Смирнов")}, What: "letter", Source: "home · Inbox"}, "s-album-10", "tc-row"),
@@ -277,7 +278,7 @@ var _ = add(
 	rows("plain", w.FindRow{Mark: w.Mark{Colour: "#4A6B52"}, Date: "21 Jul", Icon: "note", Title: []w.Inline{w.Text("Про сроки по сборнику")}, Detail: []w.Inline{w.Text("related to this person")}, What: "note", Source: "nextcloud · Записи"}, "s-mailbox-21", "tc-row"),
 	rows("sign", w.FindRow{Mark: w.Mark{Colour: "#4A6B52"}, Date: "4 Aug", Icon: "task", Title: []w.Inline{w.Text("Согласовать обложку")}, Detail: []w.Inline{w.Text("organiser · done")}, What: "task", Source: "nextcloud · Работа"}, "s-mailbox-21", "tc-row"),
 	rows("found", w.FindRow{Mark: w.Mark{Colour: "#4A6B52"}, Date: "6 Aug", Icon: "doc", Title: []w.Inline{w.Text("ковалёва-обложка-v2.pdf")}, Detail: []w.Inline{w.Text("in the file name")}, What: "file", Source: "sftpgo · vps · Files"}, "s-mailbox-21", "tc-row"),
-	rows("cols", w.ColumnRow{Mark: w.Mark{Colour: "#4A6B52"}, Cells: []w.ColumnCell{{Column: w.ColumnName, Parts: []w.Inline{w.Text("Друзья")}, Icon: "grid"}, {Column: w.ColumnValue, Text: "15 materials"}, {Column: w.ColumnDate, Text: "2 min ago"}, {Column: w.ColumnSource, Text: "nextcloud · Альбомы"}}}, "s-album-15", "tc-row"),
+	rows("cols", w.ColumnRow{Mark: w.Mark{Colour: "#4A6B52"}, Cells: []w.ColumnCell{{Column: w.ColumnName, Parts: []w.Inline{w.Text("Друзья")}, Icon: "grid"}, {Column: w.ColumnValue, Text: "15 materials"}, {Column: w.ColumnDate, Text: "2 min ago"}, {Column: w.ColumnSource, Text: "nextcloud · Альбомы"}}, Href: "/app/albums/nextcloud/albumy/2b41-9c07-6e5d"}, "s-album-15", "tc-row"),
 	rows("found-detail", w.ColumnRow{Mark: w.Mark{Colour: "#6B4E7A"}, Cells: []w.ColumnCell{{Column: w.ColumnName, Parts: []w.Inline{w.Text("Пётр Смирнов")}, Icon: "con"}, {Column: w.ColumnPhone, Text: "+7 916 330-41-27"}, {Column: w.ColumnEmail, Text: "p.smirnov@example.org"}, {Column: w.ColumnOrg, Parts: []w.Inline{w.Strong("Смет"), w.Text("а-Проект")}}, {Column: w.ColumnSource, Text: "radicale · vps · Команда"}}}, "s-mailbox-14", "tc-row"),
 	rows("mail-found-mid", w.ColumnRow{Mark: w.Mark{Colour: "#A05A2C"}, Cells: []w.ColumnCell{{Column: w.ColumnDate, Text: "12 Aug"}, {Column: w.ColumnName, Parts: []w.Inline{w.Text("Re: "), w.Strong("Смет"), w.Text("а подрядчика")}, Icon: "mail"}, {Column: w.ColumnDetail, Text: "to Пётр Смирнов"}, {Column: w.ColumnSource, Text: "home · Sent"}}}, "s-mailbox-14", "tc-row"),
 	rows("mail-found", w.ColumnRow{Mark: w.Mark{Colour: "#A05A2C"}, Cells: []w.ColumnCell{{Column: w.ColumnDate, Text: "24 Sep"}, {Column: w.ColumnName, Parts: []w.Inline{w.Strong("Смет"), w.Text("а по второму этапу")}, Icon: "mail"}, {Column: w.ColumnDetail, Text: "from Пётр Смирнов"}, {Column: w.ColumnSource, Text: "home · Inbox"}}}, "s-mailbox-14", "tc-row"),

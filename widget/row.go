@@ -255,7 +255,7 @@ func (r FaceRow) html(m mix) string {
 // FindRow — tc-row
 //
 // Роль. Найденная запись: дата, название, строка с найденным, что это и где лежит.
-// Вход. FindRow{Ticked, Send, On, Mark, Date, Icon, Title, Detail, What, Source, Href}.
+// Вход. FindRow{Ticked, Send, Drag, On, Mark, Date, Icon, Title, Detail, What, Source, Href}.
 // Состояния. plain | on | found.
 // Инварианты. Колонки строки — её тип; найденное выделено акцентом внутри строки, а не отдельной колонкой; строка печатает фрагмент своего кадра.
 // Поведение. Нажатие открывает запись.
@@ -265,7 +265,11 @@ func (r FaceRow) html(m mix) string {
 type FindRow struct {
 	Ticked *Ticked // the selection tick in front of the row: the list's choice, or a form's checkbox
 	Send   Send    // what pressing the tick sends
-	On     bool    // the row is chosen
+	// Drag puts a drag handle before the row's tick: the row can be pulled
+	// into place, as a Columns menu item (компонент 42) — the order of the
+	// rows is what the form sends.
+	Drag   bool
+	On     bool // the row is chosen
 	Mark   Mark
 	Date   string
 	Icon   Icon // the kind's mark beside the name (the owner, 09.12.2026)
@@ -289,8 +293,14 @@ func (r FindRow) html(m mix) string {
 	if r.Ticked != nil {
 		tag, href = "div", ""
 		tick = r.Ticked.box(plain(r.Title), r.Send)
+	} else if r.Send.Hidden {
+		tick = r.Send.hidden()
 	}
-	return `<` + tag + class(m, "tc-row", "tc-row--find", is("on", r.On)) + attr("href", href) + `>` + tick + r.Mark.html(nil) + cell(r.Date, "tc-mono", "tc-row__lead") +
+	drag := ""
+	if r.Drag {
+		drag = `<svg class="tc-row__drag"><use href="#i-drag"/></svg>`
+	}
+	return `<` + tag + class(m, "tc-row", "tc-row--find", is("on", r.On)) + attr("href", href) + `>` + drag + tick + r.Mark.html(nil) + cell(r.Date, "tc-mono", "tc-row__lead") +
 		name + `<span class="tc-row__excerpt tc-row__detail">` + inlines(r.Detail) + `</span>` +
 		cell(r.What, "tc-row__cell", "tc-row__caption") + source(r.Source, "", nil) + `</` + tag + `>`
 }

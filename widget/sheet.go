@@ -69,6 +69,7 @@ func (SheetBlock) sheetPart()    {}
 func (SheetChecks) sheetPart()   {}
 func (SheetTickRows) sheetPart() {}
 func (TickRow) sheetPart()       {}
+func (List) sheetPart()          {}
 func (Check) sheetPart()         {}
 func (SheetFrom) sheetPart()     {}
 func (SheetPick) sheetPart()     {}

@@ -931,9 +931,18 @@ func (g *gen) row0(e *El) string {
 	case e.Has("tc-row--find"):
 		lead := e.Kid("tc-row__lead")
 		at := 0
-		if len(els) > 0 && els[0].Has("tc-tickrow__tick") {
+		if len(els) > 0 && els[0].Tag == "svg" {
+			f = append(f, "Drag: true")
 			at = 1
-			tk := els[0]
+		}
+		if len(els) > at && els[at].Tag == "input" && els[at].Attr("type") == "hidden" {
+			tk := els[at]
+			at++
+			f = append(f, "Send: w.Send{Hidden: true, Name: "+q(tk.Attr("name"))+", Value: "+q(tk.Attr("value"))+"}")
+		}
+		if len(els) > at && els[at].Has("tc-tickrow__tick") {
+			tk := els[at]
+			at++
 			f = append(f, "Ticked: w.TickOf("+tickedOf(tk)+")")
 			if tk.Tag == "input" {
 				f = append(f, "Send: w.Send{Name: "+q(tk.Attr("name"))+", Value: "+q(tk.Attr("value"))+"}")
