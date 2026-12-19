@@ -66,6 +66,14 @@ do, not what the authors did.
 
 ### Added
 
+- **`FindRow.Drag`, `Send.Hidden`** — the row of an arrange sheet (the
+  owner, 19.12.2026: «Не понял зачем в Arrange галочки»): a drag handle
+  before the row (`tc-row__drag`, the Columns menu's handle — pull the row
+  into place, or Alt+↑ / Alt+↓) and a hidden field carrying the row's value
+  instead of a tick box. The rows send their order, not a choice: the form
+  takes the values in the order the rows stand.
+- **`List` is a `SheetPart`** — a sheet's body holds a list of rows: the
+  arrange sheet lists its materials as the picker's found list does.
 - **`SheetTickRows`** — a column of tick rows in a sheet's body (the sources
   or albums the sheet acts on: `Items []TickRow`), the part beside
   `SheetChecks`. Its run keeps the rail's row gap — 3 px, 29 px pitch — and
@@ -415,6 +423,21 @@ do, not what the authors did.
   no page and do not change. Nothing to do.
 
 ### Mockup
+
+- **«Альбомы»: перенос, порядок, пустой альбом (`s-album-18`…`-20`,
+  accepted 19.12.2026)** — the Move sheet stands in the record family (the
+  targets are the album's collections in rail order, the current one is
+  visible and off — «already there»), the Arrange sheet lists the materials
+  in the album's order — the one Mosaic shows — with drag handles and no
+  ticks («Не понял зачем в Arrange галочки»: the rows send their order,
+  «Apply» takes them as they stand), and the empty album keeps its action
+  in the empty («две кнопки»). The album page's rail is the collections
+  where albums live («Должны быть коллекции, где есть альбомы») — the
+  list's rail, the whole family; «Arrange» stands first in the «⋯» menus;
+  the routes are chosen and written through the frames (`/app/albums`,
+  `/app/albums/{account}/{col}/{uid}` with `?view=board|mosaic|date`, the
+  sheets `new`/`edit`/`arrange`/`move`/`copy`/`add`/`delete`), the frames
+  keep the candidate badge. 625 frames.
 
 - **«Альбомы» section opens (`s-album-15`…`-17`, accepted 18.12.2026)** —
   the section lists its albums grouped by collection (the rail holds the
