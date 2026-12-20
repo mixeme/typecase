@@ -32,7 +32,7 @@ func untilJS(expr string) chromedp.Action {
 		deadline := time.Now().Add(30 * time.Second)
 		for {
 			var ok bool
-			if err := chromedp.Evaluate(expr, &ok).Do(ctx); err != nil {
+			if err := chromedp.Evaluate("!!("+expr+")", &ok).Do(ctx); err != nil {
 				select {
 				case <-ctx.Done():
 					return ctx.Err()
@@ -89,6 +89,25 @@ func untilState(expr, want string) chromedp.Action {
 			case <-time.After(50 * time.Millisecond):
 			}
 		}
+	})
+}
+
+// untilCounter polls a server-side counter: a stream opens and closes
+// behind the page (the review of 20.12.2026).
+func untilCounter(n *int32, want int) chromedp.Action {
+	return chromedp.ActionFunc(func(ctx context.Context) error {
+		deadline := time.Now().Add(30 * time.Second)
+		for atomic.LoadInt32(n) != int32(want) {
+			if time.Now().After(deadline) {
+				return fmt.Errorf("untilCounter: got %d, want %d", atomic.LoadInt32(n), want)
+			}
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			case <-time.After(50 * time.Millisecond):
+			}
+		}
+		return nil
 	})
 }
 
@@ -913,7 +932,6 @@ func TestAttendeesSuggest(t *testing.T) {
 		chromedp.Evaluate(`[...document.querySelectorAll(".tc-in--tags .tc-tag")].map(e => e.textContent.trim()).join("|")`, &after),
 		chromedp.Focus(`.tc-in__add`, chromedp.ByQuery),
 		chromedp.KeyEvent("\r"),
-		untilJS(`!!document.querySelector(".tc-drop .tc-menu") && document.querySelector(".tc-drop .tc-menu").checkVisibility()`),
 		chromedp.Evaluate(`location.pathname`, &where),
 		chromedp.Evaluate(`!!document.querySelector(".tc-drop .tc-menu") && document.querySelector(".tc-drop .tc-menu").checkVisibility()`, &open),
 	); err != nil {
@@ -2486,18 +2504,18 @@ func TestZoneSheet(t *testing.T) {
 	if err := h.Run(url, 900, 600,
 		chromedp.Evaluate(spy, nil),
 		chromedp.Click(`a.tc-btn`, chromedp.ByQuery),
-		chromedp.Sleep(1200*time.Millisecond),
+		untilJS(`(`+state+`).startsWith("open Rename 1")`),
 		chromedp.Evaluate(`document.querySelector(".tc-sheet input").focus(); true`, nil),
 		chromedp.Evaluate(state, &opened),
 		chromedp.Evaluate(`document.querySelector(".tc-scrim").click(); true`, nil),
 		chromedp.Evaluate(state, &closed),
 		chromedp.Click(`a.tc-btn`, chromedp.ByQuery),
-		chromedp.Sleep(1200*time.Millisecond),
+		untilJS(`(`+state+`).startsWith("open Rename 2")`),
 		chromedp.Evaluate(state, &again),
 		chromedp.KeyEvent("\x1b"),
 		chromedp.Evaluate(state, &esc),
 		chromedp.Click(`a.tc-btn`, chromedp.ByQuery),
-		chromedp.Sleep(1200*time.Millisecond),
+		untilJS(`(`+state+`).startsWith("open Rename 3")`),
 		chromedp.Click(`.tc-sheet__foot a.tc-btn`, chromedp.ByQuery),
 		chromedp.Evaluate(state+` + " " + location.pathname.split("/").pop()`, &cancelled),
 	); err != nil {
@@ -2541,15 +2559,15 @@ func TestZonePanel(t *testing.T) {
 		chromedp.Evaluate(spy, nil),
 		chromedp.Evaluate(state, &before),
 		chromedp.Click(`.tc-row:nth-child(1)`, chromedp.ByQuery),
-		chromedp.Sleep(1200*time.Millisecond),
+		untilState(state, "open room | msg diag | 1"),
 		chromedp.Evaluate(state, &opened),
 		chromedp.Evaluate(`document.querySelector(".tc-side .tc-close").click(); true`, nil),
 		chromedp.Evaluate(state, &closed),
 		chromedp.Click(`.tc-row:nth-child(1)`, chromedp.ByQuery),
-		chromedp.Sleep(1200*time.Millisecond),
+		untilState(state, "open room | msg diag | 2"),
 		chromedp.Evaluate(state, &again),
 		chromedp.Click(`.tc-row:nth-child(2)`, chromedp.ByQuery),
-		chromedp.Sleep(1200*time.Millisecond),
+		untilState(state, "closed no room | msg diag | 3"),
 		chromedp.Evaluate(state, &emptied),
 	); err != nil {
 		t.Fatal(err)
@@ -2560,7 +2578,7 @@ func TestZonePanel(t *testing.T) {
 	if err := h.Run(url, 900, 700,
 		chromedp.Evaluate(spy, nil),
 		chromedp.Click(`.tc-row:nth-child(1)`, chromedp.ByQuery),
-		chromedp.Sleep(1200*time.Millisecond),
+		untilState(`location.pathname.split("/").pop() + " " + (window.__asked === undefined ? "loaded" : "kept")`, "panel-part loaded"),
 		chromedp.Evaluate(`location.pathname.split("/").pop() + " " + (window.__asked === undefined ? "loaded" : "kept")`, &narrow),
 	); err != nil {
 		t.Fatal(err)
@@ -2593,7 +2611,6 @@ func TestRunFollows(t *testing.T) {
 		return strings.ReplaceAll(page.Fragment{Body: []page.Part{b}}.Render(), "\n", " ")
 	}
 	const text = `(document.querySelector(".tc-runbar") || {textContent: "no line"}).textContent.trim()`
-	wait := chromedp.Sleep(2600 * time.Millisecond)
 
 	// a stream: two events, the second ends the run
 	var opened int32
@@ -2609,7 +2626,7 @@ func TestRunFollows(t *testing.T) {
 	})
 	var got string
 	if err := h.Run(h.RegisterPage("run-stream", browser.PageHTML(`<div class="tc-root">`+bar("0 of 6", stream, "").Render()+`</div>`, "")), 900, 400,
-		wait, chromedp.Evaluate(text, &got)); err != nil {
+		untilState(text, "6 of 6"), chromedp.Evaluate(text, &got)); err != nil {
 		t.Fatal(err)
 	}
 	if got != "6 of 6" || atomic.LoadInt32(&opened) != 1 {
@@ -2633,7 +2650,7 @@ func TestRunFollows(t *testing.T) {
 			h.RegisterPage("run-poll", frag(w.Runbar{Zone: "run", Meter: w.Meter{Percent: 100, Track: 100}, Parts: []w.RunbarPart{w.Text("done")}}))
 			return nil
 		}),
-		wait, chromedp.Evaluate(text, &last)); err != nil {
+		untilState(text, "done"), chromedp.Evaluate(text, &last)); err != nil {
 		t.Fatal(err)
 	}
 	first = strings.Trim(first, `"`)
@@ -2645,7 +2662,7 @@ func TestRunFollows(t *testing.T) {
 	h.RegisterPage("run-poll", frag(w.Runbar{Zone: "run", Meter: w.Meter{Percent: 100, Track: 100}, Parts: []w.RunbarPart{w.Text("polled")}}))
 	refused := strings.Replace(stream, "/stream/run", "/stream/none", 1)
 	if err := h.Run(h.RegisterPage("run-refused", browser.PageHTML(`<div class="tc-root">`+bar("0 of 6", refused, pollURL).Render()+`</div>`, "")), 900, 400,
-		wait, chromedp.Evaluate(text, &got)); err != nil {
+		untilState(text, "polled"), chromedp.Evaluate(text, &got)); err != nil {
 		t.Fatal(err)
 	}
 	if got != "polled" {
@@ -2664,7 +2681,7 @@ func TestRunFollows(t *testing.T) {
 	})
 	var mid string
 	if err := h.Run(h.RegisterPage("run-breaking", browser.PageHTML(`<div class="tc-root">`+bar("0 of 6", breaking, pollURL).Render()+`</div>`, "")), 900, 400,
-		wait, chromedp.Evaluate(text, &mid)); err != nil {
+		untilState(text, "polled"), chromedp.Evaluate(text, &mid)); err != nil {
 		t.Fatal(err)
 	}
 	if mid != "polled" || atomic.LoadInt32(&broke) != 1 {
@@ -2673,7 +2690,7 @@ func TestRunFollows(t *testing.T) {
 
 	// without the layer the line stays as printed
 	bare := strings.Replace(browser.PageHTML(`<div class="tc-root">`+bar("0 of 6", stream, pollURL).Render()+`</div>`, ""), `<script src="/tc-live.js"></script>`, "", 1)
-	if err := h.Run(h.RegisterPage("run-bare", bare), 900, 400, wait, chromedp.Evaluate(text, &got)); err != nil {
+	if err := h.Run(h.RegisterPage("run-bare", bare), 900, 400, untilState(text, "0 of 6"), chromedp.Evaluate(text, &got)); err != nil {
 		t.Fatal(err)
 	}
 	if got != "0 of 6" {
@@ -2714,16 +2731,16 @@ func TestNoticesWatch(t *testing.T) {
 	// a test tab counts as hidden: it is made seen first
 	if err := h.Run(h.RegisterPage("notices-watch", doc), 900, 400,
 		chromedp.Evaluate(show, nil),
-		chromedp.Sleep(1500*time.Millisecond),
+		untilState(state, "2 new lettersShow | Inbox 14"),
 		chromedp.Evaluate(state, &got),
 		chromedp.Evaluate(hide, nil),
-		chromedp.Sleep(800*time.Millisecond),
+		untilCounter(&closed, 1),
 		chromedp.ActionFunc(func(context.Context) error {
 			hiddenOpen, hiddenClosed = fmt.Sprint(atomic.LoadInt32(&opened)), fmt.Sprint(atomic.LoadInt32(&closed))
 			return nil
 		}),
 		chromedp.Evaluate(show, nil),
-		chromedp.Sleep(1500*time.Millisecond),
+		untilCounter(&opened, 2),
 	); err != nil {
 		t.Fatal(err)
 	}
@@ -2737,7 +2754,7 @@ func TestNoticesWatch(t *testing.T) {
 		t.Errorf("the tab seen again: the stream opened %d times in all; want 2", n)
 	}
 	bare := strings.Replace(doc, `<script src="/tc-live.js"></script>`, "", 1)
-	if err := h.Run(h.RegisterPage("notices-watch-bare", bare), 900, 400, chromedp.Sleep(1500*time.Millisecond), chromedp.Evaluate(state, &got)); err != nil {
+	if err := h.Run(h.RegisterPage("notices-watch-bare", bare), 900, 400, untilState(state, "hidden | Inbox 12"), chromedp.Evaluate(state, &got)); err != nil {
 		t.Fatal(err)
 	}
 	if want := "hidden | Inbox 12"; got != want {
@@ -2768,7 +2785,7 @@ func TestRunHiddenRests(t *testing.T) {
 	const state = `(() => { const b = document.querySelector(".tc-runbar"); return (b.hidden ? "hidden" : "shown") + " " + JSON.stringify(b.textContent.trim()) })()`
 	var got string
 	if err := h.Run(h.RegisterPage("run-ends-empty-page", browser.PageHTML(`<div class="tc-root">`+bar.Render()+`</div>`, "")), 900, 400,
-		chromedp.Sleep(2600*time.Millisecond), chromedp.Evaluate(state, &got)); err != nil {
+		untilState(state, `hidden ""`), chromedp.Evaluate(state, &got)); err != nil {
 		t.Fatal(err)
 	}
 	if got != `hidden ""` || atomic.LoadInt32(&opened) != 1 {
@@ -2781,7 +2798,7 @@ func TestRunHiddenRests(t *testing.T) {
 		t.Fatalf("the interval is not printed in milliseconds: %s", fast.Render())
 	}
 	if err := h.Run(h.RegisterPage("run-fast-page", browser.PageHTML(`<div class="tc-root">`+fast.Render()+`</div>`, "")), 900, 400,
-		chromedp.Sleep(1800*time.Millisecond), chromedp.Evaluate(state, &got)); err != nil {
+		untilState(state, `shown "fast"`), chromedp.Evaluate(state, &got)); err != nil {
 		t.Fatal(err)
 	}
 	if got != `shown "fast"` {
@@ -2811,7 +2828,7 @@ func TestZoneAnswerForms(t *testing.T) {
 	var got string
 	if err := h.Run(h.RegisterPage("forms-page", doc), 900, 500,
 		chromedp.Click(`a.tc-btn`, chromedp.ByQuery),
-		chromedp.Sleep(1200*time.Millisecond),
+		untilJS(`document.querySelector('.tc-side .tc-head__title') && document.querySelector('.tc-side .tc-head__title').textContent === 'Новая'`),
 		chromedp.Evaluate(`[document.querySelectorAll(".tc-side").length, document.querySelector(".tc-side .tc-head__title").textContent,
 			document.querySelectorAll("#post-del").length, new URL(document.getElementById("post-del").action).pathname,
 			document.getElementById("post-move") ? "move" : "no move", document.querySelector(".tc-side form") ? "a form in the panel" : "no form in the panel",
@@ -2938,7 +2955,6 @@ func TestButtonBusy(t *testing.T) {
 		chromedp.Evaluate(prep, nil),
 		chromedp.Evaluate(`(() => { const b = document.querySelector("[data-tc-busy]"); return b.textContent.trim() + "|" + b.disabled })()`, &before),
 		chromedp.Evaluate(`document.querySelector("[data-tc-busy]").click(); true`, nil),
-		chromedp.Sleep(100*time.Millisecond),
 		chromedp.Evaluate(`(() => { const b = document.querySelector("[data-tc-busy]"); return b.textContent.trim() + "|" + b.disabled + "|" + b.getAttribute("aria-busy") + "|" + !!b.querySelector("svg") })()`, &after),
 		chromedp.Evaluate(`(() => { const b = document.querySelector("button[value=preview]"); b.click(); return b.textContent.trim() + "|" + b.disabled })()`, &preview),
 		chromedp.Evaluate(`__sent.join(",")`, &sent),
@@ -2983,18 +2999,14 @@ func TestButtonBusyBack(t *testing.T) {
 	if err := h.Run(h.RegisterPage("busy-back", browser.PageHTML(body, "")), 900, 500,
 		chromedp.Evaluate(`window.__state = `+state+`; document.addEventListener("submit", e => { if (e.target.id === "plain") e.preventDefault() }); true`, nil),
 		chromedp.Evaluate(`document.querySelector("#letter .is-primary").click(); true`, nil),
-		chromedp.Sleep(100*time.Millisecond),
 		chromedp.Evaluate(`__state("#letter .is-primary")`, &sending),
-		chromedp.Sleep(700*time.Millisecond),
+		untilJS(`document.querySelector(".got")`),
 		chromedp.Evaluate(`__state("#letter .is-primary") + "|" + document.querySelector(".got").textContent`, &back),
 		chromedp.Evaluate(`document.querySelector("button[value=save]").click(); true`, nil),
-		chromedp.Sleep(100*time.Millisecond),
 		chromedp.Evaluate(`__state("button[value=save] .tc-btn__label")`, &folds),
 		// the plain way again, as the live layer does when its asking fails
 		chromedp.Evaluate(`document.querySelector("#plain button").click(); true`, nil),
-		chromedp.Sleep(100*time.Millisecond),
 		chromedp.Evaluate(`(() => { const f = document.getElementById("plain"); f.requestSubmit(f.querySelector("button")); return true })()`, nil),
-		chromedp.Sleep(100*time.Millisecond),
 		chromedp.Evaluate(`(() => { window.dispatchEvent(new PageTransitionEvent("pageshow", {persisted: true})); return __state("#plain button") })()`, &again),
 	); err != nil {
 		t.Fatal(err)
@@ -3053,7 +3065,7 @@ func TestPasteAndQueue(t *testing.T) {
 		chromedp.Evaluate(`__paste(document.querySelector("textarea"), ["p.png"])`, &picture),
 		chromedp.Evaluate(state, &before),
 		chromedp.Evaluate(`__paste(document.body, ["a.txt", "b.txt"]); true`, nil),
-		chromedp.Sleep(1200*time.Millisecond),
+		untilState(state, "a.txt,b.txt main | shown Uploading 26 BHide | a.txt3 B · 100% 100,b.txt3 B · 100% 100 | kept"),
 		chromedp.Evaluate(state, &after),
 	); err != nil {
 		t.Fatal(err)
@@ -3070,7 +3082,7 @@ func TestPasteAndQueue(t *testing.T) {
 	if err := h.Run(h.RegisterPage("paste-bare", strings.Replace(doc, `<script src="/tc-live.js"></script>`, "", 1)), 900, 600,
 		chromedp.Evaluate(prep, nil),
 		chromedp.Evaluate(`__paste(document.body, ["a.txt"]); true`, nil),
-		chromedp.Sleep(1200*time.Millisecond),
+		untilState(`document.body.textContent.trim() + " | " + (window.__kept ? "kept" : "loaded")`, "a.txt | loaded"),
 		chromedp.Evaluate(`document.body.textContent.trim() + " | " + (window.__kept ? "kept" : "loaded")`, &bare),
 	); err != nil {
 		t.Fatal(err)
@@ -3286,15 +3298,14 @@ func TestSearchSuggestAsks(t *testing.T) {
 	const state = `(() => { const box = document.querySelector(".tc-top__suggest"); if (!box || !box.getClientRects().length) return "hidden";
 		const b = box.querySelector(".tc-menu__label b");
 		return [...box.querySelectorAll(".tc-menu > *")].filter(e => e.getClientRects().length && !e.classList.contains("tc-menu__sep")).map(e => e.textContent.trim()).join(",") + (b ? " bold:" + b.textContent : "") })()`
-	wait := chromedp.Sleep(600 * time.Millisecond)
 	var before, empty, typed, down, esc, away string
 	if err := h.Run(h.RegisterPage("search-suggest", doc), 900, 600,
 		chromedp.Evaluate(state, &before),
 		chromedp.Click(`.tc-top .tc-q`, chromedp.ByQuery),
-		wait,
+		untilState(state, "Recent searches,смета,Type to search everything"),
 		chromedp.Evaluate(state, &empty),
 		chromedp.SendKeys(`.tc-top .tc-q`, "ковал", chromedp.ByQuery),
-		wait,
+		untilState(state, "Recent searches,смета,Jump to,Анна Ковалёва,Show all results for «ковал» bold:Ковал"),
 		chromedp.Evaluate(state, &typed),
 		chromedp.KeyEvent(kb.ArrowDown),
 		chromedp.Evaluate(`document.activeElement.textContent.trim()`, &down),
@@ -3322,7 +3333,7 @@ func TestSearchSuggestAsks(t *testing.T) {
 	if err := h.Run(h.RegisterPage("search-suggest-none", browser.PageHTML(body, "")), 900, 600,
 		chromedp.Click(`.tc-top .tc-q`, chromedp.ByQuery),
 		chromedp.SendKeys(`.tc-top .tc-q`, "ковал", chromedp.ByQuery),
-		wait,
+		untilState(state, "hidden"),
 		chromedp.Evaluate(state, &none),
 	); err != nil {
 		t.Fatal(err)
@@ -3465,7 +3476,7 @@ func TestTagEnter(t *testing.T) {
 		if err := h.Run(h.RegisterPage("tag-enter-"+strconv.FormatBool(c.live), doc), 900, 600,
 			chromedp.Evaluate(catch, nil),
 			chromedp.SendKeys(`.tc-in__add`, "anna@example.org\r", chromedp.ByQuery),
-			chromedp.Sleep(500*time.Millisecond),
+			untilState(`window.__sent || ""`, c.want),
 			chromedp.Evaluate(`window.__sent || ""`, &sent),
 		); err != nil {
 			t.Fatal(err)

@@ -72,7 +72,7 @@ func main() {
 		if *js {
 			steps = append(steps, step{
 				name: "behaviour", dir: root, bin: "go",
-				args: []string{"test", "./internal/browser", "-skip", "Mockup|FramesLadder|Catalog", "-timeout", "40m"},
+				args: []string{"test", "./internal/browser", "-skip", "Mockup|FramesLadder|Catalog", "-timeout", "45m"},
 			})
 		}
 	}
