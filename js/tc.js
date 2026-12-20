@@ -125,7 +125,8 @@
 			onInput({ target: q });
 		}
 		placeMenu(trigger, pop);
-		if (pop.classList.contains("tc-menu") && pop.classList.contains("is-pop")) fitMenu(pop);
+		var placed = menuIn(pop);
+		if (placed && (pop.classList.contains("is-pop") || pop.classList.contains("tc-drop__panel--right"))) fitMenu(placed);
 		var first = pop.querySelector('.tc-menu > input[type="search"], [role="menuitem"], [role="menuitemradio"]');
 		if (first) first.focus();
 	}
@@ -636,6 +637,16 @@
 	}
 
 	function onClick(e) {
+		// A press outside the open menu closes it — before everything else,
+		// so a row's own action cannot leave the menu standing (the review of
+		// 20.12.2026: the close was the last word of the handler and the early
+		// returns never reached it).
+		if (openTrigger) {
+			var pop = popupOf(openTrigger);
+			var inPop = pop && pop.contains(e.target);
+			var onTrigger = openTrigger.contains(e.target) || e.target === openTrigger;
+			if (!inPop && !onTrigger) closeMenu(false);
+		}
 		// A row that opens its record in the panel goes to the record's own
 		// page where this width draws no panel (Carrel's task 290).
 		var paged = closest(e.target, "a[data-tc-page]");
@@ -673,7 +684,7 @@
 		// is the tag it adds.
 		var cross = closest(e.target, "svg");
 		var pill = cross && closest(cross, ".tc-in--tags > .tc-tag--pill");
-		if (pill && pill.querySelector(".tc-check__box")) {
+		if (pill && cross.querySelector('use[href="#i-close"]')) {
 			e.preventDefault();
 			var line = pill.parentElement.querySelector(".tc-in__add");
 			pill.remove();
@@ -716,7 +727,6 @@
 			closeMenu(true);
 			return;
 		}
-		if (openTrigger && !closest(e.target, ".tc-menu")) closeMenu(false);
 
 		var opt = closest(e.target, ".tc-seg__opt");
 		if (opt) {
@@ -849,6 +859,12 @@
 
 	function initTheme(root) {
 		var kept = serverTheme();
+		if (!kept) {
+			try {
+				var q = new URLSearchParams(window.location.search).get("theme");
+				if (q === "light" || q === "dark") kept = q;
+			} catch (e) {}
+		}
 		if (!kept) {
 			try {
 				kept = localStorage.getItem("tc-theme");
@@ -1196,23 +1212,33 @@
 	// drags an item along the menu; Alt+↑ / Alt+↓ on an item moves it.
 	var dragged = null;
 
-	function formItems(item) {
-		return Array.prototype.slice.call(closest(item, "form.tc-menu").querySelectorAll("label.tc-menu__item"));
+	// the reorderable rows: the items of a form menu (Columns) and the
+	// rows of a list (an album's Arrange) — the review of 20.12.2026: the
+	// rows' handle was drawn and the order stood still
+	function orderables(item) {
+		if (item.matches("label.tc-menu__item")) {
+			var f = closest(item, "form.tc-menu");
+			return f ? Array.prototype.slice.call(f.querySelectorAll("label.tc-menu__item")) : [];
+		}
+		var list = item.parentElement;
+		return list ? Array.prototype.filter.call(list.children, function (k) {
+			return k.classList.contains("tc-row--find");
+		}) : [];
 	}
 
 	function onDragStart(e) {
-		var handle = closest(e.target, "form.tc-menu label.tc-menu__item > svg");
+		var handle = closest(e.target, "form.tc-menu label.tc-menu__item > svg, .tc-row--find > .tc-row__drag");
 		if (!handle) return;
 		e.preventDefault();
-		dragged = closest(handle, "label.tc-menu__item");
+		dragged = closest(handle, "label.tc-menu__item, .tc-row--find");
 		dragged.classList.add("is-drag");
 	}
 
 	function onDragMove(e) {
 		if (!dragged) return;
 		var over = document.elementFromPoint(e.clientX, e.clientY);
-		var target = over && closest(over, "label.tc-menu__item");
-		if (!target || target === dragged || formItems(target).indexOf(dragged) < 0) return;
+		var target = over && closest(over, "label.tc-menu__item, .tc-row--find");
+		if (!target || target === dragged || orderables(target).indexOf(dragged) < 0) return;
 		var r = target.getBoundingClientRect();
 		target.parentNode.insertBefore(dragged, e.clientY < r.top + r.height / 2 ? target : target.nextSibling);
 	}
@@ -1225,15 +1251,15 @@
 
 	function onMoveKey(e) {
 		if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return false;
-		var item = closest(e.target, "form.tc-menu label.tc-menu__item");
+		var item = closest(e.target, "form.tc-menu label.tc-menu__item, .tc-row--find");
 		if (!item) return false;
-		var items = formItems(item);
+		var items = orderables(item);
 		var i = items.indexOf(item) + (e.key === "ArrowUp" ? -1 : 1);
 		if (i < 0 || i >= items.length) return true;
 		e.preventDefault();
 		var other = items[i];
 		other.parentNode.insertBefore(item, e.key === "ArrowUp" ? other : other.nextSibling);
-		var box = item.querySelector("input");
+		var box = item.querySelector("input, .tc-row__drag");
 		if (box) box.focus();
 		return true;
 	}
@@ -1873,6 +1899,18 @@
 		var next = opts[(opts.indexOf(opt) + step + opts.length) % opts.length];
 		e.preventDefault();
 		chooseSeg(next);
+		// the arrows carry no native choice: the radio is the one checked
+		// and its change goes out (the review of 20.12.2026). A press moves
+		// the radio on its own — pre-empting it would eat its change.
+		var seg = closest(next, ".tc-seg");
+		var picked = null;
+		seg.querySelectorAll(".tc-seg__opt").forEach(function (o) {
+			var box = o.querySelector('input[type="radio"]');
+			if (!box) return;
+			box.checked = o === next;
+			if (box.checked) picked = box;
+		});
+		if (picked) picked.dispatchEvent(new Event("change", { bubbles: true }));
 		next.focus();
 		return true;
 	}
@@ -1888,7 +1926,7 @@
 			return true;
 		}
 		if (e.key === "Backspace" && !line.value) {
-			var pills = field.querySelectorAll(":scope > .tc-tag--pill:has(> .tc-check__box)");
+			var pills = field.querySelectorAll(':scope > .tc-tag--pill:has(use[href="#i-close"])');
 			if (pills.length) {
 				e.preventDefault();
 				pills[pills.length - 1].remove();
@@ -2410,7 +2448,10 @@
 
 	function watch(root) {
 		if (!sizes) return;
-		root.querySelectorAll(".tc-shell, .tc-top, .tc-bar, .tc-docbar, .tc-head, table.tc-table").forEach(function (el) {
+		// one watch over the page as it stands: the nodes the live layer took
+		// out go with it (the review of 20.12.2026)
+		sizes.disconnect();
+		document.querySelectorAll(".tc-shell, .tc-top, .tc-bar, .tc-docbar, .tc-head, table.tc-table").forEach(function (el) {
 			sizes.observe(el);
 		});
 	}

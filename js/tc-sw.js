@@ -68,7 +68,7 @@
 			);
 			return;
 		}
-		if (!base || url.pathname.indexOf(base) !== 0) return;
+		if (files.indexOf(url.pathname) < 0) return;
 		e.respondWith(
 			fetch(r)
 				.then(function (res) {

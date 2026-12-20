@@ -13,19 +13,19 @@
 	// A tag field's suggestions (attendees, Carrel's task 77): typing asks
 	// data-tc-suggest?q=… and the server answers with menu items; an item's
 	// template is the tag it adds (the core adds it).
-	var timer = 0;
+	var timers = new WeakMap();
 
 	function suggest(line) {
 		var field = line.closest("[data-tc-suggest]");
 		var menu = field && tc.menuOf(field);
 		if (!menu) return;
-		clearTimeout(timer);
+		clearTimeout(timers.get(field));
 		var q = line.value.trim();
 		if (!q) {
 			tc.closeMenu(field);
 			return;
 		}
-		timer = setTimeout(function () {
+		timers.set(field, setTimeout(function () {
 			var url = field.getAttribute("data-tc-suggest");
 			url += (url.indexOf("?") < 0 ? "?" : "&") + "q=" + encodeURIComponent(q);
 			fetch(url, { credentials: "same-origin", headers: { Accept: "text/html" } })
@@ -39,7 +39,7 @@
 					else tc.closeMenu(field);
 				})
 				.catch(function () {});
-		}, 150);
+		}, 150));
 	}
 
 	// The search line's suggestions (Carrel's task 227): the page names
@@ -47,7 +47,7 @@
 	// the focus and each pause in typing ask it ?q=…, and the answer — the
 	// menu, its items saying when they show — stands under the line, where
 	// the core filters it, walks it with the arrows and hides it.
-	var searchTimer = 0;
+	var searchTimers = new WeakMap();
 
 	function searchSuggest(line) {
 		var url = document.documentElement.getAttribute("data-tc-search-suggest");
@@ -69,9 +69,9 @@
 			box.style.display = "none";
 			wrap.appendChild(box);
 		}
-		clearTimeout(searchTimer);
+		clearTimeout(searchTimers.get(search));
 		var q = line.value.trim();
-		searchTimer = setTimeout(function () {
+		searchTimers.set(search, setTimeout(function () {
 			fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "q=" + encodeURIComponent(q), { credentials: "same-origin", headers: { Accept: "text/html" } })
 				.then(function (r) {
 					return r.ok ? r.text() : "";
@@ -82,7 +82,7 @@
 					tc.suggest(line);
 				})
 				.catch(function () {});
-		}, 120);
+		}, 120));
 	}
 
 	document.addEventListener("focusin", function (e) {
@@ -302,6 +302,11 @@
 
 	document.addEventListener("submit", function (e) {
 		var form = e.target, by = e.submitter || null;
+		if (form.__tcGo) {
+			// the fallback's own submit: the browser carries it from here
+			delete form.__tcGo;
+			return;
+		}
 		if (e.defaultPrevented || sentPlain || !window.FormData || !window.XMLHttpRequest) return;
 		var line = form.id ? document.querySelector('[data-tc-progress="' + form.id + '"]') : null;
 		var action = (by && by.getAttribute("formaction")) || form.action;
@@ -382,7 +387,16 @@
 			document.close();
 		};
 		x.onerror = function () {
-			form.submit();
+			buttons.forEach(function (b) {
+				b.disabled = false;
+			});
+			tc.unbusy(form);
+			// the browser sends it with the button that pressed (the review
+			// of 20.12.2026: form.submit() lost the submitter and the buttons
+			// stayed off)
+			form.__tcGo = true;
+			if (form.requestSubmit) form.requestSubmit(by);
+			else form.submit();
 		};
 		x.send(data);
 	});

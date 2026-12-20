@@ -252,6 +252,20 @@ do, not what the authors did.
 
 ### Fixed
 
+- **The script keeps what the markup draws** (the review of 20.12.2026): the
+  rows of an arrange sheet reorder by their handle and by Alt+↑ / Alt+↓ like
+  the Columns menu (`FindRow.Drag` was drawn and the order stood still —
+  «Apply» sent it as it stood); a press outside an open menu closes it
+  whatever else the press does; the arrows of a switch move the choice
+  itself — the input is checked and its change goes with it; a tag pill's
+  cross takes the tag away with or without its tick box; a panel's menu is
+  placed like a pop's at the opening and not only on resize; the switch
+  shows the theme the address names (`?theme=`); each field keeps its own
+  suggest timer; the network's fallback sends the form with the button that
+  pressed and returns the buttons it turned off; the worker keeps the files
+  it was named and not every same-origin get (a base of `/` matched the
+  whole site); the resize watcher lets go of the nodes the live layer took
+  out.
 - **The widgets keep the promises their markup makes** (the review of
   20.12.2026): `CheckForm`'s Apply is the form's submit (the mockup draws
   `type="submit"` and the button sent nothing without a script), a

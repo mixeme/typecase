@@ -931,7 +931,7 @@ func (g *gen) row0(e *El) string {
 	case e.Has("tc-row--find"):
 		lead := e.Kid("tc-row__lead")
 		at := 0
-		if len(els) > 0 && els[0].Tag == "svg" {
+		if len(els) > 0 && els[0].Tag == "svg" && els[0].Has("tc-row__drag") {
 			f = append(f, "Drag: true")
 			at = 1
 		}
