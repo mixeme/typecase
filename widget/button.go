@@ -257,7 +257,7 @@ func (b Button) html(m mix) string {
 		attr("data-tc-count", b.Count) + attr("data-tc-count-1", b.CountOne)
 	if b.File != nil {
 		tag = "label"
-		s.WriteString(`<label` + cls + common + `>`)
+		s.WriteString(`<label` + cls + common + flag("aria-disabled", b.State == ButtonDisabled) + `>`)
 	} else if b.Href != "" {
 		tag = "a"
 		if b.State == ButtonDisabled {
@@ -297,7 +297,13 @@ func (b Button) html(m mix) string {
 		s.WriteString(`<svg viewBox="0 0 24 24">` + Icon("chev").use() + `</svg>`)
 	}
 	if b.File != nil {
-		s.WriteString(b.File.input())
+		file := b.File
+		if file != nil && b.State == ButtonDisabled {
+			off := *file
+			off.Disabled = true
+			file = &off
+		}
+		s.WriteString(file.input())
 	}
 	s.WriteString(`</` + tag + `>`)
 	return s.String()

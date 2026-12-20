@@ -253,17 +253,35 @@ func (t Table) html(m mix) string {
 		s.WriteString(`</tr></thead>`)
 	}
 	s.WriteString(`<tbody>`)
+	over := map[int]int{} // columns a rowspan above still holds
 	for _, r := range t.Rows {
 		s.WriteString(`<tr` + class(nil, r.State.class()) + `>`)
-		for i, c := range r.Cells {
-			col := t.col(i, c)
-			s.WriteString(`<td` + class(nil, c.classes(col)...) + attr("data-tc-label", pick(col.Main, col.Label)) + attr("colspan", pick(c.Span > 1, strconv.Itoa(c.Span))) + attr("rowspan", pick(c.Rows > 1, strconv.Itoa(c.Rows))) + `>`)
+		x := 0
+		for _, c := range r.Cells {
+			for over[x] > 0 {
+				x++
+			}
+			span, rows := c.Span, c.Rows
+			if span < 1 {
+				span = 1
+			}
+			if rows < 1 {
+				rows = 1
+			}
+			col := t.col(x, c)
+			s.WriteString(`<td` + class(nil, c.classes(col)...) + attr("data-tc-label", pick(col.Main, col.Label)) + attr("colspan", pick(span > 1, strconv.Itoa(span))) + attr("rowspan", pick(rows > 1, strconv.Itoa(rows))) + `>`)
 			if c.Pick != nil {
 				s.WriteString(c.Pick.box("Pick", c.Send))
 			}
 			for _, p := range c.Parts {
 				s.WriteString(p.html(nil))
 			}
+			for k := 0; k < span; k++ {
+				if rows > 1 {
+					over[x+k] = rows - 1
+				}
+			}
+			x += span
 			if c.More != nil {
 				s.WriteString(c.More.html(mix{"tc-acts__more"}))
 			}

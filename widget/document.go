@@ -347,7 +347,11 @@ type DocPhoto struct {
 }
 
 func (p DocPhoto) html(mix) string {
-	s := `<div class="tc-doc__photo">` + p.Photo.html() + `<div class="tc-doc__titles">`
+	s := `<div class="tc-doc__photo">`
+	if p.Photo != nil {
+		s += p.Photo.html()
+	}
+	s += `<div class="tc-doc__titles">`
 	if p.Title != nil {
 		s += p.Title.html(nil)
 	}

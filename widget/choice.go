@@ -100,7 +100,7 @@ func (f SegFold) Render() string { return f.html(nil) }
 
 func (f SegFold) html(m mix) string {
 	var s strings.Builder
-	s.WriteString(`<span` + class(m, "tc-segfold", pick(f.Phone, "tc-segfold--phone")) + `>` + f.Seg.seg(nil))
+	s.WriteString(`<span` + class(m, "tc-segfold", pick(f.Phone, "tc-segfold--phone")) + attr("data-tc-target", f.Seg.Target) + `>` + f.Seg.seg(nil))
 	cur := ""
 	for _, o := range f.Seg.Options {
 		if o.On {
@@ -109,7 +109,8 @@ func (f SegFold) html(m mix) string {
 	}
 	s.WriteString(`<details class="tc-segfold__pick"><summary class="tc-segfold__current">` + esc(cur) + `</summary><div class="tc-segfold__menu">`)
 	for _, o := range f.Seg.Options {
-		s.WriteString(`<a` + class(nil, is("on", o.On), "tc-segfold__item") + attr("href", o.Href) + attr("aria-current", pick(o.On, "true")) + `>` + esc(o.Label))
+		s.WriteString(`<a` + class(nil, is("on", o.On), "tc-segfold__item") + attr("href", o.Href) + attr("data-tc-swap", f.Seg.Swap) + attr("aria-current", pick(o.On, "true")) +
+			attr("aria-label", pick(o.Label == "", o.Title)) + attr("title", pick(o.Label == "", o.Title)) + `>` + esc(o.Label))
 		if o.Count != "" {
 			s.WriteString(`<span class="tc-segfold__count">` + esc(o.Count) + `</span>`)
 		}
@@ -132,6 +133,11 @@ func (g Seg) seg(m mix) string {
 	// radios make a radiogroup; links and buttons that send a form are no
 	// radios, and a radiogroup of them names no radio to a reader
 	role := "radiogroup"
+	if g.Multiple {
+		// «у ряда флажков (Multiple) — любые»: a checkbox row is no
+		// radiogroup (the review of 20.12.2026)
+		role = "group"
+	}
 	for _, o := range g.Options {
 		if g.Name == "" && (o.Href != "" || o.Form != "") {
 			role = "group"
@@ -149,7 +155,7 @@ func (g Seg) seg(m mix) string {
 			if o.Icon != "" {
 				s.WriteString(`<svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" fill="none"` + class(nil, pick(o.Label == "", iconAlone)) + `>` + o.Icon.use() + `</svg>`)
 			}
-			s.WriteString(esc(o.Label) + `</label>`)
+			s.WriteString(esc(o.label()) + `</label>`)
 			continue
 		}
 		if o.Href != "" {
@@ -165,7 +171,7 @@ func (g Seg) seg(m mix) string {
 		}
 		if o.Form != "" {
 			s.WriteString(`<button` + class(nil, is("on", o.On), "tc-seg__opt") + ` type="submit"` + attr("form", o.Form) + attr("formaction", o.To) +
-				attr("aria-pressed", boolText(o.On)) + attr("aria-label", pick(o.Label == "", o.Title)) + `>` + esc(o.Label) + `</button>`)
+				attr("aria-pressed", boolText(o.On)) + attr("aria-label", pick(o.Label == "", o.Title)) + `>` + esc(o.label()) + `</button>`)
 			continue
 		}
 		s.WriteString(`<button` + class(nil, is("on", o.On), "tc-seg__opt") + ` type="button" role="radio"` +
@@ -173,7 +179,7 @@ func (g Seg) seg(m mix) string {
 		if o.Icon != "" {
 			s.WriteString(`<svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" fill="none"` + class(nil, pick(o.Label == "", iconAlone)) + `>` + o.Icon.use() + `</svg>`)
 		}
-		s.WriteString(esc(o.Label) + `</button>`)
+		s.WriteString(esc(o.label()) + `</button>`)
 	}
 	s.WriteString(`</span>`)
 	return s.String()
@@ -317,12 +323,30 @@ func (f CheckForm) html(m mix) string {
 	for _, h := range f.Hidden {
 		s.WriteString(h.html(nil))
 	}
-	s.WriteString(`<span class="tc-checkform__apply">` + f.Apply.html(nil) + `</span></form>`)
+	apply := f.Apply
+	apply.Submit = true // the mockup's Apply is type="submit" (the review of 20.12.2026)
+	s.WriteString(`<span class="tc-checkform__apply">` + apply.html(nil) + `</span></form>`)
 	return s.String()
 }
 
 // inMenu prints the form inside a menu — the twin of a bar's checks under
 // «⋯»: the same GET form, its checks menu items with tick boxes.
+// plainChecks is the label of a check as one line of words: the menu twin
+// carries no parts of its own (the review of 20.12.2026).
+func plainChecks(p CheckPart) string {
+	switch v := p.(type) {
+	case Text:
+		return string(v)
+	case Dim:
+		return plain(v.Parts)
+	case Mono:
+		return v.Text
+	case Choice:
+		return v.Source + " " + v.Value
+	}
+	return ""
+}
+
 func (f CheckForm) inMenu() string {
 	var s strings.Builder
 	s.WriteString(`<form` + class(nil, "tc-checkform", rank3(f.Tertiary)) + attr("action", f.Action) + ` method="get">`)
@@ -334,12 +358,11 @@ func (f CheckForm) inMenu() string {
 		label := c.Label
 		if label == "" {
 			for _, p := range c.Parts {
-				if x, ok := p.(Text); ok {
-					label += string(x)
-				}
+				label += plainChecks(p)
 			}
 		}
-		s.WriteString(MenuItem{Name: c.Name, Value: c.Value, Tick: &TickBox{Ticked: t}, Label: label}.html(nil))
+		s.WriteString(MenuItem{Name: c.Name, Value: c.Value, Tick: &TickBox{Ticked: t}, Label: label,
+			Reason: c.Reason, Required: c.Required, Of: c.Of, Tertiary: c.Tertiary}.html(nil))
 	}
 	for _, h := range f.Hidden {
 		s.WriteString(h.html(nil))

@@ -252,6 +252,19 @@ do, not what the authors did.
 
 ### Fixed
 
+- **The widgets keep the promises their markup makes** (the review of
+  20.12.2026): `CheckForm`'s Apply is the form's submit (the mockup draws
+  `type="submit"` and the button sent nothing without a script), a
+  `SegFold` keeps its swap and its zone and names a label-less option, the
+  count rides every kind of option and not only the links, a checkbox row is
+  no radiogroup, the menu twin of the checks keeps the reason and the rest
+  of what a menu item carries, a message's end stands beside it with or
+  without the icon, a link's span keeps its title, a file button that is off
+  is off (the label says so and the picker stays shut), a row with a hidden
+  send is no link (an `<input>` inside `<a>` is not HTML), an unavailable
+  tree node is no link to follow, the hidden send of a row names its form,
+  a sheet without a form names its zone, and a table cell takes its column
+  from its place in the grid — a span or a rowspan moves the places.
 - **A form holds no form, by one trait** (the review of 20.12.2026): the rule
   lived in four places and each was incomplete — `Form` killed one nested
   case, `Dialog` and `Sheet` searched their own output for the `"<form"`

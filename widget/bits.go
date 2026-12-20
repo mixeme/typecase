@@ -189,16 +189,17 @@ type Msg struct {
 func (g Msg) Render() string { return g.html(nil) }
 
 func (g Msg) html(m mix) string {
-	s := `<div` + class(m, "tc-msg", g.Tone.class(), is("row", g.Icon != ""), g.Space.class(), g.Place.class(), pick(g.Column, "tc-msg--max580"), pick(g.ScriptOnly, "tc-js"), pick(g.NoScript, "tc-nojs")) + `>`
+	s := `<div` + class(m, "tc-msg", g.Tone.class(), is("row", g.Icon != "" || g.End != nil), g.Space.class(), g.Place.class(), pick(g.Column, "tc-msg--max580"), pick(g.ScriptOnly, "tc-js"), pick(g.NoScript, "tc-nojs")) + `>`
 	if g.Icon != "" {
 		s += `<svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" fill="none">` +
 			g.Icon.use() + `</svg><span class="tc-msg__aside">` + joined(g.Parts) + `</span>`
-		if g.End != nil {
-			s += g.End.html(nil)
-		}
-		return s + `</div>`
+	} else {
+		s += joined(g.Parts)
 	}
-	return s + joined(g.Parts) + `</div>`
+	if g.End != nil {
+		s += g.End.html(nil)
+	}
+	return s + `</div>`
 }
 
 // DiagVariant is the drawn form of a diagnostics block.

@@ -151,8 +151,8 @@ func (it MenuItem) html(mix) string {
 	key := attr("data-tc-key", pick(it.Tone != MenuToneDanger, it.Key)) + it.When.attr()
 	if it.Name != "" && it.Tick != nil {
 		cls = class(nil, is("on", it.On), is("drag", it.Drag), "tc-menu__item", it.Tone.class(), rank3(it.Tertiary))
-		s.WriteString(`<label` + cls + ` role="menuitem"><input class="tc-check__box" type="checkbox"` + attr("name", it.Name) + attr("value", it.Value) +
-			flag("checked", it.Tick != nil && it.Tick.Ticked != TickedOff) + flag("disabled", it.Fixed) + `>`)
+		s.WriteString(`<label` + cls + ` role="menuitem"` + attr("title", it.Reason) + `><input class="tc-check__box" type="checkbox"` + attr("name", it.Name) + attr("value", it.Value) +
+			flag("checked", it.Tick != nil && it.Tick.Ticked != TickedOff) + flag("disabled", it.Fixed || it.Reason != "") + `>`)
 		if it.Icon != "" {
 			s.WriteString(`<svg` + class(nil, pick(it.Faint, "tc-ico--op-35")) + `>` + it.Icon.use() + `</svg>`)
 		}

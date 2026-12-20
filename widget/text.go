@@ -130,7 +130,7 @@ type Span struct {
 
 func (s Span) html(mix) string {
 	if s.Href != "" {
-		return `<a class="` + s.Face.class() + `"` + attr("href", s.Href) + `>` + esc(s.Text) + `</a>`
+		return `<a class="` + s.Face.class() + `"` + attr("href", s.Href) + attr("title", s.Title) + `>` + esc(s.Text) + `</a>`
 	}
 	return `<span class="` + s.Face.class() + `"` + attr("title", s.Title) + `>` + esc(s.Text) + `</span>`
 }

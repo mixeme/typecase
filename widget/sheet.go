@@ -346,7 +346,7 @@ func (h Sheet) html(m mix) string {
 		}
 		s.WriteString(`<div class="tc-sheet__head">`)
 	} else {
-		s.WriteString(`<div` + class(m, "tc-sheet", h.Width.class()) + attr("id", h.ID) + ` role="dialog" aria-modal="true"` + attr("aria-label", h.Title) + `><div class="tc-sheet__head">`)
+		s.WriteString(`<div` + class(m, "tc-sheet", h.Width.class()) + attr("id", h.ID) + attr("data-tc-target", h.Target) + ` role="dialog" aria-modal="true"` + attr("aria-label", h.Title) + `><div class="tc-sheet__head">`)
 	}
 	s.WriteString(in.String())
 	s.WriteString(`</` + tag + `>`)

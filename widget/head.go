@@ -174,7 +174,10 @@ func (h Head) html(m mix) string {
 		}
 		left += h.Meta.html("tc-head__sub--top0")
 	case h.Grouped:
-		left += h.Photo.html() + `<div class="tc-head__titles">` + h.titles() + `</div>`
+		if h.Photo != nil {
+			left += h.Photo.html()
+		}
+		left += `<div class="tc-head__titles">` + h.titles() + `</div>`
 	case h.Photo != nil:
 		left += `<div class="tc-head__titles tc-line">` + h.Photo.html() + `<div class="tc-head__text">` + h.titles() + `</div></div>`
 	case h.Avatar != nil:

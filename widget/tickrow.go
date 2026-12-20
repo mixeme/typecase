@@ -37,7 +37,7 @@ func TickOf(t Ticked) *Ticked { return &t }
 // hidden prints the send's hidden field: the row carries its value with the
 // form and shows no box.
 func (s Send) hidden() string {
-	return `<input type="hidden"` + attr("name", s.Name) + attr("value", s.Value) + `>`
+	return `<input type="hidden"` + attr("form", s.Of) + attr("name", s.Name) + attr("value", s.Value) + `>`
 }
 
 // box prints the tick box; label is what is ticked.

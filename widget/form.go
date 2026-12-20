@@ -601,6 +601,9 @@ type FileField struct {
 	// in it goes, named by its path inside the folder — the browser does it
 	// without a script.
 	Folder bool
+	// Disabled keeps the picker shut: the button that picks the file is off
+	// (the review of 20.12.2026: the label stayed active).
+	Disabled bool
 	// Size is the name of the fields that tell each file's length before
 	// the files themselves: «size» sends «size.<name>» in bytes, the name
 	// being the file's — its path inside the folder for a Folder. Only the
@@ -637,7 +640,7 @@ func (DocAttach) pickedRow() {}
 func (Line) pickedRow()      {}
 
 func (f FileField) input() string {
-	return `<input class="tc-file" type="file"` + attr("name", f.Name) + attr("form", f.Form) + attr("accept", f.Accept) + attr("aria-label", f.Label) +
+	return `<input class="tc-file" type="file"` + attr("name", f.Name) + attr("form", f.Form) + attr("accept", f.Accept) + attr("aria-label", f.Label) + flag("disabled", f.Disabled) +
 		attr("data-tc-to", f.To) + attr("data-tc-list", f.List) + attr("data-tc-preview", f.Preview) + attr("data-tc-shows", f.Shows) +
 		attr("data-tc-size", f.Size) + attr("data-tc-ranges", f.Ranges) + attr("data-tc-taken", f.Taken) + flag("multiple", f.Many || f.Folder) + flag("webkitdirectory", f.Folder) + `>`
 }

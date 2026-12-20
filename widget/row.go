@@ -57,11 +57,21 @@ func plain(parts []Inline) string {
 			s.WriteString(string(v))
 		case Strong:
 			s.WriteString(string(v))
+		case Em:
+			s.WriteString(string(v))
 		case Mono:
 			s.WriteString(v.Text)
 		case Span:
 			s.WriteString(v.Text)
 		case Hint:
+			s.WriteString(v.Text)
+		case Dot:
+			s.WriteString("")
+		case Mention:
+			s.WriteString(v.Name)
+		case Link:
+			s.WriteString(v.Text)
+		case SlugOf:
 			s.WriteString(v.Text)
 		}
 	}
@@ -290,11 +300,14 @@ func (r FindRow) html(m mix) string {
 	}
 	tag, href := rowTag(r.Href), r.Href
 	tick := ""
-	if r.Ticked != nil {
+	if r.Ticked != nil || r.Send.Hidden {
+		// a hidden send inside an <a> is not HTML (the review of 20.12.2026)
 		tag, href = "div", ""
-		tick = r.Ticked.box(plain(r.Title), r.Send)
-	} else if r.Send.Hidden {
-		tick = r.Send.hidden()
+		if r.Ticked != nil {
+			tick = r.Ticked.box(plain(r.Title), r.Send)
+		} else {
+			tick = r.Send.hidden()
+		}
 	}
 	drag := ""
 	if r.Drag {
