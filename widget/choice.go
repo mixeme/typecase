@@ -385,8 +385,8 @@ func (r Range) html(m mix) string {
 			hidden += h.html(nil)
 		}
 	}
-	return `<` + tag + class(m, "tc-range", pick(r.Wrap, "tc-range--wrap"), rank(r.Secondary)) + form + `>` + hidden + r.From.html(nil) +
-		`<i class="tc-range__dash">→</i>` + r.To.html(nil) + r.Show.html(nil) + `</` + tag + `>`
+	return multipart(`<` + tag + class(m, "tc-range", pick(r.Wrap, "tc-range--wrap"), rank(r.Secondary)) + form + `>` + hidden + r.From.html(nil) +
+		`<i class="tc-range__dash">→</i>` + r.To.html(nil) + r.Show.html(nil) + `</` + tag + `>`)
 }
 
 func boolText(on bool) string {

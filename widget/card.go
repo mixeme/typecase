@@ -393,7 +393,10 @@ func (c Card) Render() string { return c.html(nil) }
 func (c Card) html(m mix) string {
 	var s strings.Builder
 	tag := "div"
-	if c.Action != "" {
+	// A form holds no form: a card one of whose parts is a form of its own
+	// is printed plain, and that part sends (the review of 20.12.2026: the
+	// card did not look at all).
+	if c.Action != "" && !anyForm(c.Items) {
 		tag = "form"
 		s.WriteString(`<form` + class(m, "tc-card", c.Place.class(), c.Variant.class()) + attr("id", c.ID) + attr("action", c.Action) + ` method="` + method(c.Method) + `">`)
 		for _, f := range c.Fields {

@@ -428,7 +428,7 @@ func (u Menu) shown(m mix, open bool) string {
 		s.WriteString(it.html(nil))
 	}
 	s.WriteString(`</` + tag + `>`)
-	return s.String()
+	return multipart(s.String())
 }
 
 // DropTrigger is what opens a drop.

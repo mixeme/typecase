@@ -950,7 +950,7 @@ func (d Diff) html(m mix) string {
 		s.WriteString(`</div></div>`)
 	}
 	s.WriteString(`</` + tag + `>`)
-	return s.String()
+	return multipart(s.String())
 }
 
 // DiffAgree is what two versions agree on, above their differences.

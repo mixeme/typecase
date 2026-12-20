@@ -226,6 +226,7 @@ func (d Dialog) Render() string { return d.html(nil) }
 func (d Dialog) html(m mix) string {
 	var s strings.Builder
 	var body, posts strings.Builder
+	var held []DialogPart
 	for _, it := range d.Items {
 		// a footer button's hidden form stands after the dialog's own form,
 		// not in it: a form holds no form
@@ -233,12 +234,14 @@ func (d Dialog) html(m mix) string {
 			posts.WriteString(f.html(nil))
 			continue
 		}
+		held = append(held, it)
 		body.WriteString(it.html(nil))
 	}
 	// A form holds no form: a dialog one of whose parts is a form of its
-	// own is printed plain, and that part sends.
+	// own is printed plain, and that part sends (the trait of the review of
+	// 20.12.2026 — the string search for "<form" is gone).
 	tag := "div"
-	if d.Action != "" && !strings.Contains(body.String(), "<form") {
+	if d.Action != "" && !anyForm(held) {
 		tag = "form"
 		s.WriteString(`<form` + class(m, "tc-dialog", d.Variant.class()) + attr("id", d.ID) + attr("action", d.Action) + ` method="` + method(d.Method) + `"` + attr("data-tc-ranges", d.Ranges) + attr("data-tc-ranges-of", d.RangesOf) + `>`)
 		for _, h := range d.Fields {

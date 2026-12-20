@@ -252,6 +252,18 @@ do, not what the authors did.
 
 ### Fixed
 
+- **A form holds no form, by one trait** (the review of 20.12.2026): the rule
+  lived in four places and each was incomplete — `Form` killed one nested
+  case, `Dialog` and `Sheet` searched their own output for the `"<form"`
+  string (so any part with a form of its own silently demoted the whole
+  sheet), `Card` did not look at all. Now `opensForm` says «часть — форма»
+  and `demoteForm` is the one place a nested form stands down: inside a
+  `Form` that sends, an acting `Field`, `Card`, `Menu` or group prints its
+  plain tag with its hidden sends dropped (they would go with the form
+  around it), while a dialog, a sheet or a card with a form of its own among
+  its parts prints plain and that part sends. `Field.Sends` prints only with
+  the field's own action; `Field`, `Menu`, `Range` and `Diff` send multipart
+  like the rest of the forms.
 - **The markup invariant gates run against the real catalog, and their
   expectations are the mockup's** (the review of 20.12.2026): 69 of 74 checks
   lived only in their bite fixtures — and once wired to the catalog, thirty

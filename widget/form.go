@@ -247,8 +247,12 @@ func (f Field) html(m mix) string {
 		verb = ` method="post"`
 	}
 	s.WriteString(`<` + tag + class(m, "tc-field", is("own-line", f.OwnLine), f.Width.class(), gap, f.Place.class()) + attr("action", f.Action) + pick(f.Action != "", verb) + attr("data-tc-changed", strings.Join(f.Changed, " ")) + flag("hidden", f.Hidden) + `>`)
-	for _, h := range f.Sends {
-		s.WriteString(h.html(nil))
+	if f.Action != "" {
+		// the sends go with the field's own form: without one they would go
+		// with the form around it (the review of 20.12.2026)
+		for _, h := range f.Sends {
+			s.WriteString(h.html(nil))
+		}
 	}
 	aside := ""
 	if f.LabelAside != nil {
@@ -264,7 +268,7 @@ func (f Field) html(m mix) string {
 		s.WriteString(p.html(nil))
 	}
 	s.WriteString(`</` + tag + `>`)
-	return s.String()
+	return multipart(s.String())
 }
 
 // FieldSetPart is what a group of fields holds after its rubric.
@@ -532,10 +536,11 @@ func (f Form) html(m mix) string {
 		s.WriteString(`<div` + class(m, "tc-form", is("tight", f.Tight), f.Variant.class()) + `>`)
 	}
 	for _, it := range f.Items {
-		// a form holds no form: inside a form that sends, a group is a group
-		if g, ok := it.(FieldSet); ok && f.Action != "" {
-			g.Action = ""
-			it = g
+		// a form holds no form: inside a form that sends, every nested form
+		// stands down and prints its plain tag (the review of 20.12.2026);
+		// a Form that sends nothing holds them as they are
+		if f.Action != "" {
+			it = demoteForm(it).(FormPart)
 		}
 		s.WriteString(it.html(nil))
 	}

@@ -337,8 +337,8 @@ func (h Sheet) html(m mix) string {
 	tag := "div"
 	// A form holds no form: a sheet one of whose parts is a form of its own
 	// (the days of a calendar to attach, Carrel's task 194) is printed plain,
-	// as a dialog is.
-	if h.Action != "" && !strings.Contains(in.String(), "<form") {
+	// as a dialog is (the trait of the review of 20.12.2026).
+	if h.Action != "" && !anyForm(h.Head) && !anyForm(h.Body) && !anyForm(h.Foot) {
 		tag = "form"
 		s.WriteString(`<form` + class(m, "tc-sheet", h.Width.class()) + attr("id", h.ID) + attr("action", h.Action) + ` method="` + method(h.Method) + `"` + attr("data-tc-target", h.Target) + ` role="dialog" aria-modal="true"` + attr("aria-label", h.Title) + `>`)
 		for _, f := range h.Fields {
