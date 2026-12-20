@@ -125,7 +125,12 @@ func moduleRoot() (string, error) {
 // browserlessPkgs is the suite without internal/browser: the browser steps
 // run on their own, one at a time.
 func browserlessPkgs(root string) ([]string, error) {
-	out, err := exec.Command("go", "list", "./...").Output()
+	// from the module root: `go list ./...` names the packages under the
+	// working directory, and a run from a subdirectory would test one
+	// package and print all green (the review of 20.12.2026)
+	cmd := exec.Command("go", "list", "./...")
+	cmd.Dir = root
+	out, err := cmd.Output()
 	if err != nil {
 		return nil, fmt.Errorf("go list: %w", err)
 	}

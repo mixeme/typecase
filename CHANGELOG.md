@@ -252,6 +252,31 @@ do, not what the authors did.
 
 ### Fixed
 
+- **The markup invariant gates run against the real catalog, and their
+  expectations are the mockup's** (the review of 20.12.2026): 69 of 74 checks
+  lived only in their bite fixtures — and once wired to the catalog, thirty
+  went red on the real widget output, most waiting for classes the mockup
+  never draws (`tc-card__body`, `data-tc-seg`, `tc-stat__value`). Seventeen
+  fossils leave with their fixtures; fifteen checks are taught the real
+  markup on an element parse («Последний шаг — не ссылка» — by the children's
+  order, «Заголовок — один» — by counting `tc-head__title`, «Зон четыре» —
+  by the shell's zone order). Every check runs on every catalog entry now,
+  and the registries hold each other both ways — a check with no binding, a
+  binding with no check, a fixture with no bite are all red
+  (`TestInvRegistriesParity`). `inv-rail-foot` reads the rail the shell draws
+  (`tc-shell__rail`): there is no `tc-rail` class.
+- **`domain-naming` can fail again** (the review of 20.12.2026): the type and
+  constant names fed the very whitelist that checked them, so `TaskPicker`
+  was green by construction. The shipped vocabulary — `TreeNote`, `SecFile`,
+  `FileField` and thirteen more — is listed as accepted; a new type, a
+  constant or a record state with a domain word is red. A state takes the
+  generic word («sign», «found», «mail-found»).
+- **The CI suite is the list `go test ./...` sees** (the review of
+  20.12.2026): the job named `./layout` and `./internal/proof`, neither of
+  which exists — the tests never loaded — and skipped `page`, `shape`,
+  `internal/refs`, `internal/framegen` and the rest of the public surface.
+  `cmd/check` asks `go list` from the module root: run from a subdirectory it
+  used to test one package and print all green.
 - **An `.ics` and a `.vcf` attachment keep «Save to files»** (Carrel's task
   326): the card batch took it away from `s-mailbox-6`, `-9` and `-15`,
   leaving them the import and the download, while Carrel's C-6 and M-8 give

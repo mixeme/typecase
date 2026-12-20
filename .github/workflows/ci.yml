@@ -35,7 +35,9 @@ jobs:
 
       - name: go test
         run: |
-          go test . ./widget ./css ./token ./layout ./internal/gate ./internal/catalog ./internal/screens ./internal/mockcss/... ./internal/proof -count=1
+          # every package go list sees, minus the browser steps below: the
+          # suite and the CI run the same surface (the review of 20.12.2026)
+          go test $(go list ./... | grep -v internal/browser) -count=1
           # 8 min locally and the default is 10: give it room rather than
           # learn on a slower runner that it was close
           go test ./internal/browser -count=1 -timeout 25m -skip '^TestMockupLadder$'

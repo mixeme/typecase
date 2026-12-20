@@ -449,15 +449,21 @@ func CheckEnumerations(widgetDir string) error {
 	return err
 }
 
+// knownDomainNames are the accepted identifiers that carry a domain word:
+// the vocabulary the library shipped with. The gate flags new ones and does
+// not ask for these to be renamed (a rename is the owner's scope).
+var knownDomainNames = map[string]bool{
+	"DocFile": true, "DocFiles": true, "DocNote": true, "DocTask": true,
+	"DocTasks": true, "DraftNote": true, "FileField": true, "FilePick": true,
+	"SecFile": true, "SecFiles": true, "SecNote": true, "SecTasks": true,
+	"SheetNote": true, "TableFile": true, "TreeNote": true, "WindowNote": true,
+}
+
 // CheckDomainNaming scans identifiers for forbidden domain words.
 func CheckDomainNaming(widgetDir string, catalog []CatalogEntry) error {
-	whitelist, err := exportedNames(widgetDir)
-	if err != nil {
-		return err
-	}
 	var hits []string
 	checkWhitelisted := func(id string) {
-		if whitelist[id] {
+		if knownDomainNames[id] {
 			return
 		}
 		if containsDomainWord(id) {
@@ -633,38 +639,6 @@ func CheckDocSections(sections map[string]string) error {
 		}
 	}
 	return nil
-}
-
-func exportedNames(widgetDir string) (map[string]bool, error) {
-	fset := token.NewFileSet()
-	pkgs, err := parser.ParseDir(fset, widgetDir, nil, 0)
-	if err != nil {
-		return nil, err
-	}
-	out := make(map[string]bool)
-	for _, pkg := range pkgs {
-		for _, f := range pkg.Files {
-			for _, decl := range f.Decls {
-				gen, ok := decl.(*ast.GenDecl)
-				if !ok {
-					continue
-				}
-				for _, spec := range gen.Specs {
-					switch s := spec.(type) {
-					case *ast.TypeSpec:
-						if s.Name != nil {
-							out[s.Name.Name] = true
-						}
-					case *ast.ValueSpec:
-						for _, n := range s.Names {
-							out[n.Name] = true
-						}
-					}
-				}
-			}
-		}
-	}
-	return out, nil
 }
 
 func exprString(e ast.Expr) string {

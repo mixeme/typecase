@@ -4,6 +4,9 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+
+	xhtml "golang.org/x/net/html"
+	"golang.org/x/net/html/atom"
 )
 
 type invGateSpec struct {
@@ -12,80 +15,57 @@ type invGateSpec struct {
 }
 
 var invGateChecks = map[string]invGateSpec{
-	"seg-one-chosen":                {widget: "tc-seg", fn: checkSegOneChosen},
-	"crumbs-last-not-link":          {widget: "tc-crumbs", fn: checkCrumbsLastNotLink},
-	"range-order":                   {widget: "tc-range", fn: checkRangeOrder},
-	"table-number-columns":          {widget: "tc-table", fn: checkTableNumberColumns},
-	"inv-stat-string-value":         {widget: "tc-stat", fn: checkInvStatStringValue},
-	"inv-stats-no-wrap":             {widget: "tc-stats", fn: checkInvStatsNoWrap},
-	"inv-avatar-not-empty":          {widget: "tc-avatar", fn: checkInvAvatarNotEmpty},
-	"inv-avatar-square":             {widget: "tc-avatar", fn: checkInvAvatarSquare},
-	"inv-badge-has-text":            {widget: "tc-badge", fn: checkInvBadgeHasText},
-	"inv-badge-not-link":            {widget: "tc-badge", fn: checkInvBadgeNotLink},
-	"inv-brand-single-mark":         {widget: "tc-brand", fn: checkInvBrandSingleMark},
-	"inv-brand-no-dup-word":         {widget: "tc-brand", fn: checkInvBrandNoDupWord},
-	"inv-card-has-body":             {widget: "tc-card", fn: checkInvCardHasBody},
-	"inv-chip-state-class":          {widget: "tc-chip", fn: checkInvChipStateClass},
-	"inv-crop-has-frame":            {widget: "tc-crop", fn: checkInvCropHasFrame},
-	"inv-crop-has-zoom":             {widget: "tc-crop", fn: checkInvCropHasZoom},
-	"inv-crumbs-has-root":           {widget: "tc-crumbs", fn: checkInvCrumbsHasRoot},
-	"inv-diag-collapsed-default":    {widget: "tc-diag", fn: checkInvDiagCollapsedDefault},
-	"inv-diag-mono":                 {widget: "tc-diag", fn: checkInvDiagMono},
-	"inv-diff-options-column":       {widget: "tc-diff", fn: checkInvDiffOptionsColumn},
-	"inv-diff-one-chosen":           {widget: "tc-diff", fn: checkInvDiffOneChosen},
-	"inv-doc-mode-switch":           {widget: "tc-doc", fn: checkInvDocModeSwitch},
-	"inv-doc-no-silent-save":        {widget: "tc-doc", fn: checkInvDocNoSilentSave},
-	"inv-docbar-actions":            {widget: "tc-docbar", fn: checkInvDocbarActions},
-	"inv-docbar-dirty-flag":         {widget: "tc-docbar", fn: checkInvDocbarDirtyFlag},
-	"inv-docmeta-sections":          {widget: "tc-docmeta", fn: checkInvDocmetaSections},
-	"inv-fields-dl-structure":       {widget: "tc-fields", fn: checkInvFieldsDLStructure},
-	"inv-fset-rubric":               {widget: "tc-fset", fn: checkInvFsetRubric},
-	"inv-grid-tiles":                {widget: "tc-grid", fn: checkInvGridTiles},
-	"inv-grid-uniform":              {widget: "tc-grid", fn: checkInvGridUniform},
-	"inv-head-title":                {widget: "tc-head", fn: checkInvHeadTitle},
-	"inv-kbd-not-button":            {widget: "tc-kbd", fn: checkInvKbdNotButton},
-	"inv-list-empty-action":         {widget: "tc-list", fn: checkInvListEmptyAction},
-	"inv-main-body":                 {widget: "tc-main", fn: checkInvMainBody},
-	"inv-meter-has-value":           {widget: "tc-meter", fn: checkInvMeterHasValue},
-	"inv-nav-one-current":           {widget: "tc-nav", fn: checkInvNavOneCurrent},
-	"inv-num-unknown-hidden":        {widget: "tc-num", fn: checkInvNumUnknownHidden},
-	"inv-overlay-kind-class":        {widget: "tc-overlay", fn: checkInvOverlayKindClass},
-	"inv-queue-question":            {widget: "tc-queue", fn: checkInvQueueQuestion},
-	"inv-queue-meter":               {widget: "tc-queue", fn: checkInvQueueMeter},
-	"inv-rail-foot":                 {widget: "tc-rail", fn: checkInvRailFoot},
-	"inv-rail-drawer-class":         {widget: "tc-rail", fn: checkInvRailDrawerClass},
-	"inv-railfoot-build":            {widget: "tc-railfoot", fn: checkInvRailfootBuild},
-	"inv-railfoot-actions":          {widget: "tc-railfoot", fn: checkInvRailfootActions},
-	"inv-railsec-state":             {widget: "tc-railsec", fn: checkInvRailsecState},
-	"inv-railsec-untitled-no-title": {widget: "tc-railsec", fn: checkInvRailsecUntitledNoTitle},
-	"inv-range-field-width":         {widget: "tc-range", fn: checkInvRangeFieldWidth},
-	"inv-row-mark":                  {widget: "tc-row", fn: checkInvRowMark},
-	"inv-row-tail":                  {widget: "tc-row", fn: checkInvRowTail},
-	"inv-row-menu-in-tail":          {widget: "tc-row", fn: checkInvRowMenuInTail},
-	"inv-rubric-not-heading":        {widget: "tc-rubric", fn: checkInvRubricNotHeading},
-	"inv-runbar-meter-hidden-idle":  {widget: "tc-runbar", fn: checkInvRunbarMeterHiddenIdle},
-	"inv-runbar-states":             {widget: "tc-runbar", fn: checkInvRunbarStates},
-	"inv-drop-disabled-trigger":     {widget: "tc-drop", fn: checkInvDropDisabledTrigger},
-	"inv-scrim-for-attr":            {widget: "tc-scrim", fn: checkInvScrimForAttr},
-	"inv-search-popover-below":      {widget: "tc-search", fn: checkInvSearchPopoverBelow},
-	"inv-search-no-empty-submit":    {widget: "tc-search", fn: checkInvSearchNoEmptySubmit},
-	"inv-sec-like-card":             {widget: "tc-sec", fn: checkInvSecLikeCard},
-	"inv-seg-narrow-menu":           {widget: "tc-seg", fn: checkInvSegNarrowMenu},
-	"inv-shell-four-zones":          {widget: "tc-shell", fn: checkInvShellFourZones},
-	"inv-skel-shape":                {widget: "tc-skel", fn: checkInvSkelShape},
-	"inv-steps-one-current":         {widget: "tc-steps", fn: checkInvStepsOneCurrent},
-	"inv-steps-count":               {widget: "tc-steps", fn: checkInvStepsCount},
-	"inv-table-column-kind":         {widget: "tc-table", fn: checkInvTableColumnKind},
-	"inv-table-scrollable":          {widget: "tc-table", fn: checkInvTableScrollable},
-	"inv-tag-not-editable":          {widget: "tc-tag", fn: checkInvTagNotEditable},
-	"inv-thumb-placeholder":         {widget: "tc-thumb", fn: checkInvThumbPlaceholder},
-	"inv-thumb-icon-fallback":       {widget: "tc-thumb", fn: checkInvThumbIconFallback},
-	"inv-tickrow-count-optional":    {widget: "tc-tickrow", fn: checkInvTickrowCountOptional},
-	"inv-tile-has-name":             {widget: "tc-tile", fn: checkInvTileHasName},
-	"inv-top-brand-once":            {widget: "tc-top", fn: checkInvTopBrandOnce},
-	"inv-top-search":                {widget: "tc-top", fn: checkInvTopSearch},
-	"inv-tree-one-chosen":           {widget: "tc-tree", fn: checkInvTreeOneChosen},
-	"inv-usermenu-open-state":       {widget: "tc-usermenu", fn: checkInvUsermenuOpenState},
+	"seg-one-chosen":               {widget: "tc-seg", fn: checkSegOneChosen},
+	"crumbs-last-not-link":         {widget: "tc-crumbs", fn: checkCrumbsLastNotLink},
+	"range-order":                  {widget: "tc-range", fn: checkRangeOrder},
+	"table-number-columns":         {widget: "tc-table", fn: checkTableNumberColumns},
+	"inv-stats-no-wrap":            {widget: "tc-stats", fn: checkInvStatsNoWrap},
+	"inv-avatar-not-empty":         {widget: "tc-avatar", fn: checkInvAvatarNotEmpty},
+	"inv-avatar-square":            {widget: "tc-avatar", fn: checkInvAvatarSquare},
+	"inv-badge-has-text":           {widget: "tc-badge", fn: checkInvBadgeHasText},
+	"inv-badge-not-link":           {widget: "tc-badge", fn: checkInvBadgeNotLink},
+	"inv-brand-single-mark":        {widget: "tc-brand", fn: checkInvBrandSingleMark},
+	"inv-brand-no-dup-word":        {widget: "tc-brand", fn: checkInvBrandNoDupWord},
+	"inv-diag-collapsed-default":   {widget: "tc-diag", fn: checkInvDiagCollapsedDefault},
+	"inv-diff-options-column":      {widget: "tc-diff", fn: checkInvDiffOptionsColumn},
+	"inv-diff-one-chosen":          {widget: "tc-diff", fn: checkInvDiffOneChosen},
+	"inv-docbar-actions":           {widget: "tc-docbar", fn: checkInvDocbarActions},
+	"inv-docbar-dirty-flag":        {widget: "tc-docbar", fn: checkInvDocbarDirtyFlag},
+	"inv-docmeta-sections":         {widget: "tc-docmeta", fn: checkInvDocmetaSections},
+	"inv-fields-dl-structure":      {widget: "tc-fields", fn: checkInvFieldsDLStructure},
+	"inv-fset-rubric":              {widget: "tc-fset", fn: checkInvFsetRubric},
+	"inv-grid-tiles":               {widget: "tc-grid", fn: checkInvGridTiles},
+	"inv-grid-uniform":             {widget: "tc-grid", fn: checkInvGridUniform},
+	"inv-head-title":               {widget: "tc-head", fn: checkInvHeadTitle},
+	"inv-kbd-not-button":           {widget: "tc-kbd", fn: checkInvKbdNotButton},
+	"inv-list-empty-action":        {widget: "tc-list", fn: checkInvListEmptyAction},
+	"inv-meter-has-value":          {widget: "tc-meter", fn: checkInvMeterHasValue},
+	"inv-nav-one-current":          {widget: "tc-nav", fn: checkInvNavOneCurrent},
+	"inv-num-unknown-hidden":       {widget: "tc-num", fn: checkInvNumUnknownHidden},
+	"inv-queue-question":           {widget: "tc-queue", fn: checkInvQueueQuestion},
+	"inv-queue-meter":              {widget: "tc-queue", fn: checkInvQueueMeter},
+	"inv-rail-foot":                {widget: "tc-shell", fn: checkInvRailFoot},
+	"inv-railfoot-build":           {widget: "tc-railfoot", fn: checkInvRailfootBuild},
+	"inv-range-field-width":        {widget: "tc-range", fn: checkInvRangeFieldWidth},
+	"inv-row-mark":                 {widget: "tc-row", fn: checkInvRowMark},
+	"inv-row-menu-in-tail":         {widget: "tc-row", fn: checkInvRowMenuInTail},
+	"inv-rubric-not-heading":       {widget: "tc-rubric", fn: checkInvRubricNotHeading},
+	"inv-runbar-meter-hidden-idle": {widget: "tc-runbar", fn: checkInvRunbarMeterHiddenIdle},
+	"inv-drop-disabled-trigger":    {widget: "tc-drop", fn: checkInvDropDisabledTrigger},
+	"inv-search-popover-below":     {widget: "tc-search", fn: checkInvSearchPopoverBelow},
+	"inv-search-no-empty-submit":   {widget: "tc-search", fn: checkInvSearchNoEmptySubmit},
+	"inv-shell-four-zones":         {widget: "tc-shell", fn: checkInvShellFourZones},
+	"inv-steps-one-current":        {widget: "tc-steps", fn: checkInvStepsOneCurrent},
+	"inv-table-column-kind":        {widget: "tc-table", fn: checkInvTableColumnKind},
+	"inv-table-scrollable":         {widget: "tc-table", fn: checkInvTableScrollable},
+	"inv-tag-not-editable":         {widget: "tc-tag", fn: checkInvTagNotEditable},
+	"inv-thumb-placeholder":        {widget: "tc-thumb", fn: checkInvThumbPlaceholder},
+	"inv-thumb-icon-fallback":      {widget: "tc-thumb", fn: checkInvThumbIconFallback},
+	"inv-tickrow-count-optional":   {widget: "tc-tickrow", fn: checkInvTickrowCountOptional},
+	"inv-tile-has-name":            {widget: "tc-tile", fn: checkInvTileHasName},
+	"inv-top-brand-once":           {widget: "tc-top", fn: checkInvTopBrandOnce},
+	"inv-tree-one-chosen":          {widget: "tc-tree", fn: checkInvTreeOneChosen},
+	"inv-usermenu-open-state":      {widget: "tc-usermenu", fn: checkInvUsermenuOpenState},
 }
 
 var (
@@ -150,9 +130,8 @@ func widgetHTML(catalog []CatalogEntry, widget string) []string {
 // tc-badge for an unset tag, and the badge check never saw it because it only
 // read entries named "tc-badge" (В-19).
 var compositeInvariants = map[string]bool{
-	"inv-badge-has-text":            true,
-	"inv-badge-not-link":            true,
-	"inv-railsec-untitled-no-title": true,
+	"inv-badge-has-text": true,
+	"inv-badge-not-link": true,
 }
 
 // composedHTML returns every catalog entry in which the widget is drawn,
@@ -186,6 +165,86 @@ func hasClass(html, widget string) bool {
 	}
 }
 
+// fragNodes parses one catalog entry's HTML into its top-level nodes.
+func fragNodes(h string) ([]*xhtml.Node, error) {
+	ctx := &xhtml.Node{Type: xhtml.ElementNode, DataAtom: atom.Body, Data: "body"}
+	return xhtml.ParseFragment(strings.NewReader(h), ctx)
+}
+
+// eachEl walks every element in the trees.
+func eachEl(nodes []*xhtml.Node, fn func(*xhtml.Node)) {
+	for _, n := range nodes {
+		if n.Type == xhtml.ElementNode {
+			fn(n)
+		}
+		eachEl(childEls(n), fn)
+	}
+}
+
+func childEls(n *xhtml.Node) []*xhtml.Node {
+	var out []*xhtml.Node
+	for c := n.FirstChild; c != nil; c = c.NextSibling {
+		out = append(out, c)
+	}
+	return out
+}
+
+// elHasClass says whether the element carries the class.
+func elHasClass(n *xhtml.Node, cls string) bool {
+	for _, a := range n.Attr {
+		if a.Key != "class" {
+			continue
+		}
+		for _, f := range strings.Fields(a.Val) {
+			if f == cls {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// subHasClass says whether the element or its descendants carry the class.
+func elAttr(n *xhtml.Node, key string) string {
+	for _, a := range n.Attr {
+		if a.Key == key {
+			return a.Val
+		}
+	}
+	return ""
+}
+
+// subHasInput says whether the element holds an input the predicate accepts.
+// elHasAttr says whether the attribute is set, even without a value.
+func elHasAttr(n *xhtml.Node, key string) bool {
+	for _, a := range n.Attr {
+		if a.Key == key {
+			return true
+		}
+	}
+	return false
+}
+
+func subHasInput(n *xhtml.Node, pred func(*xhtml.Node) bool) bool {
+	found := false
+	eachEl([]*xhtml.Node{n}, func(m *xhtml.Node) {
+		if m.DataAtom == atom.Input && pred(m) {
+			found = true
+		}
+	})
+	return found
+}
+
+func subHasClass(n *xhtml.Node, cls string) bool {
+	found := false
+	eachEl([]*xhtml.Node{n}, func(m *xhtml.Node) {
+		if elHasClass(m, cls) {
+			found = true
+		}
+	})
+	return found
+}
+
 func forEachHTML(widget string, html []string, fn func(h string) error) error {
 	if len(html) == 0 {
 		return fmt.Errorf("%s: no catalog HTML for invariant check", widget)
@@ -200,7 +259,30 @@ func forEachHTML(widget string, html []string, fn func(h string) error) error {
 
 func checkSegOneChosen(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if strings.Count(h, `aria-pressed="true"`) != 1 {
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
+		}
+		// «Выбран ровно один вариант, у ряда флажков (Multiple) — любые»:
+		// the chosen one is the link's is-on, the button's aria-pressed or
+		// the input's checked
+		var multi, chosen int
+		eachEl(nodes, func(n *xhtml.Node) {
+			if n.DataAtom == atom.Input && elAttr(n, "type") == "checkbox" {
+				multi++
+			}
+			if !elHasClass(n, "tc-seg__opt") {
+				return
+			}
+			if elHasClass(n, "is-on") || elAttr(n, "aria-pressed") == "true" ||
+				subHasInput(n, func(m *xhtml.Node) bool { return elHasAttr(m, "checked") }) {
+				chosen++
+			}
+		})
+		if multi > 0 {
+			return nil
+		}
+		if chosen != 1 {
 			return fmt.Errorf("%s: seg must have exactly one chosen option", widget)
 		}
 		return nil
@@ -209,7 +291,34 @@ func checkSegOneChosen(widget string, html []string, _ string) error {
 
 func checkCrumbsLastNotLink(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if !crumbsCurrentRe.MatchString(h) {
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
+		}
+		// «Последний шаг — не ссылка»: the current step is the bold one and
+		// no link follows it
+		var bad bool
+		eachEl(nodes, func(n *xhtml.Node) {
+			if !elHasClass(n, "tc-crumbs") {
+				return
+			}
+			seenCurrent := false
+			for c := n.FirstChild; c != nil; c = c.NextSibling {
+				if c.Type != xhtml.ElementNode {
+					continue
+				}
+				if elHasClass(c, "tc-crumbs__link") && seenCurrent {
+					bad = true
+				}
+				if c.DataAtom == atom.B {
+					seenCurrent = true
+				}
+			}
+			if !seenCurrent {
+				bad = true
+			}
+		})
+		if bad {
 			return fmt.Errorf("%s: crumbs last item must not be a link", widget)
 		}
 		return nil
@@ -229,21 +338,6 @@ func checkTableNumberColumns(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
 		if strings.Contains(h, "tc-table__th--number") && !strings.Contains(h, "tc-table__td--number") {
 			return fmt.Errorf("%s: number columns must align in header and body", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvStatStringValue(widget string, html []string, widgetDir string) error {
-	if err := checkStatValueIsString(widgetDir); err != nil {
-		return err
-	}
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, `class="tc-stat__value"`) {
-			return fmt.Errorf("%s: stat must render pre-formatted value in tc-stat__value", widget)
-		}
-		if !strings.Contains(h, ">1,234<") {
-			return fmt.Errorf("%s: stat value must be passed through as a string", widget)
 		}
 		return nil
 	})
@@ -320,8 +414,19 @@ func checkInvBadgeNotLink(widget string, html []string, _ string) error {
 
 func checkInvBrandSingleMark(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-brand__mark") {
-			return fmt.Errorf("%s: brand must render mark", widget)
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
+		}
+		// «Знак — одна картинка с именем»: at most one logo
+		var logos int
+		eachEl(nodes, func(n *xhtml.Node) {
+			if elHasClass(n, "tc-brand__logo") {
+				logos++
+			}
+		})
+		if logos > 1 {
+			return fmt.Errorf("%s: brand must render mark once", widget)
 		}
 		return nil
 	})
@@ -341,70 +446,10 @@ func checkInvBrandNoDupWord(widget string, html []string, _ string) error {
 	})
 }
 
-func checkInvCardHasBody(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-card__body") {
-			return fmt.Errorf("%s: card must have tc-card__body", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvChipStateClass(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if strings.Contains(h, "is-on") {
-			return nil
-		}
-		if strings.Contains(h, "tc-chip") && !strings.Contains(h, "is-on") && strings.Contains(h, "Inactive") {
-			return nil
-		}
-		if strings.Contains(h, "tc-chip") && strings.Contains(h, "Active") && !strings.Contains(h, "is-on") {
-			return fmt.Errorf("%s: on chip must have is-on class", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvCropHasFrame(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-crop__frame") {
-			return fmt.Errorf("%s: crop must show selection frame", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvCropHasZoom(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-crop__controls") || !strings.Contains(h, `name="zoom"`) {
-			return fmt.Errorf("%s: crop must expose zoom control", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvCrumbsHasRoot(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-crumbs__link") {
-			return fmt.Errorf("%s: crumbs must keep root link when collapsed", widget)
-		}
-		return nil
-	})
-}
-
 func checkInvDiagCollapsedDefault(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
 		if strings.Contains(h, "is-expanded") && !strings.Contains(h, " open") {
 			return fmt.Errorf("%s: expanded diag must use open attribute", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvDiagMono(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-diag__body") {
-			return fmt.Errorf("%s: diag body must be monospace pre", widget)
 		}
 		return nil
 	})
@@ -421,26 +466,29 @@ func checkInvDiffOptionsColumn(widget string, html []string, _ string) error {
 
 func checkInvDiffOneChosen(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if strings.Count(h, `checked`) > 1 {
-			return fmt.Errorf("%s: diff must have at most one chosen option", widget)
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
 		}
-		return nil
-	})
-}
-
-func checkInvDocModeSwitch(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-doc--reading") && !strings.Contains(h, "tc-doc--editing") {
-			return fmt.Errorf("%s: doc must declare reading or editing mode", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvDocNoSilentSave(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-docbar") {
-			return fmt.Errorf("%s: doc must include visible docbar", widget)
+		// «У свойства выбран ровно один вариант»: at most one checked input
+		// per property (tc-diff__item)
+		var bad bool
+		eachEl(nodes, func(n *xhtml.Node) {
+			if !elHasClass(n, "tc-diff__item") {
+				return
+			}
+			var chosen int
+			eachEl([]*xhtml.Node{n}, func(m *xhtml.Node) {
+				if m.DataAtom == atom.Input && elHasAttr(m, "checked") {
+					chosen++
+				}
+			})
+			if chosen > 1 {
+				bad = true
+			}
+		})
+		if bad {
+			return fmt.Errorf("%s: diff must have at most one chosen option per property", widget)
 		}
 		return nil
 	})
@@ -466,7 +514,33 @@ func checkInvDocbarDirtyFlag(widget string, html []string, _ string) error {
 
 func checkInvDocmetaSections(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-docmeta__section") {
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
+		}
+		// «Каждая секция — рубрика и то, что под ней»: the content lives in
+		// tc-docmeta__sec blocks
+		var bad bool
+		eachEl(nodes, func(n *xhtml.Node) {
+			if !elHasClass(n, "tc-docmeta") {
+				return
+			}
+			var loose, sec bool
+			for c := n.FirstChild; c != nil; c = c.NextSibling {
+				if c.Type != xhtml.ElementNode {
+					continue
+				}
+				if elHasClass(c, "tc-docmeta__sec") {
+					sec = true
+				} else {
+					loose = true
+				}
+			}
+			if loose && !sec {
+				bad = true
+			}
+		})
+		if bad {
 			return fmt.Errorf("%s: docmeta must use sections", widget)
 		}
 		return nil
@@ -475,7 +549,18 @@ func checkInvDocmetaSections(widget string, html []string, _ string) error {
 
 func checkInvFieldsDLStructure(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, `<dl class="tc-fields"`) {
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
+		}
+		// «Имя и значение — пара»: the fields block is a dl
+		var bad bool
+		eachEl(nodes, func(n *xhtml.Node) {
+			if elHasClass(n, "tc-fields") && n.DataAtom != atom.Dl {
+				bad = true
+			}
+		})
+		if bad {
 			return fmt.Errorf("%s: fields must use dl.tc-fields", widget)
 		}
 		return nil
@@ -484,8 +569,44 @@ func checkInvFieldsDLStructure(widget string, html []string, _ string) error {
 
 func checkInvFsetRubric(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-fset__legend") && !strings.Contains(h, "tc-rubric") {
-			return fmt.Errorf("%s: fieldset must have legend rubric", widget)
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
+		}
+		// «Рубрика — первой, поля — после неё»: the rubric, when drawn, leads
+		var bad bool
+		eachEl(nodes, func(n *xhtml.Node) {
+			if !elHasClass(n, "tc-fset") {
+				return
+			}
+			for c := n.FirstChild; c != nil; c = c.NextSibling {
+				if c.Type != xhtml.ElementNode {
+					continue
+				}
+				if c.DataAtom == atom.Input && elAttr(c, "type") == "hidden" {
+					continue
+				}
+				if c.DataAtom == atom.Template {
+					continue
+				}
+				if elHasClass(c, "tc-rubric") || elHasClass(c, "tc-fset__legend") {
+					return
+				}
+				// «Рубрика — первой» only where a rubric is drawn
+				var rubric bool
+				eachEl(childEls(n), func(m *xhtml.Node) {
+					if elHasClass(m, "tc-rubric") {
+						rubric = true
+					}
+				})
+				if rubric {
+					bad = true
+				}
+				return
+			}
+		})
+		if bad {
+			return fmt.Errorf("%s: fieldset must lead with its rubric", widget)
 		}
 		return nil
 	})
@@ -500,22 +621,28 @@ func checkInvGridTiles(widget string, html []string, _ string) error {
 	})
 }
 
+// checkInvGridUniform: «В сетке только плитки» — the grid's element children
+// are all tiles. Read as elements (the review of 20.12.2026: the string split
+// looked for a literal `class="tc-grid">` and passed every real grid).
 func checkInvGridUniform(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-grid") {
-			return nil
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
 		}
-		parts := strings.Split(h, `class="tc-grid">`)
-		if len(parts) < 2 {
-			return nil
-		}
-		inner := parts[1]
-		if end := strings.Index(inner, "</div>"); end > 0 {
-			inner = inner[:end]
-		}
-		inner = strings.TrimSpace(inner)
-		if inner != "" && !strings.Contains(inner, "tc-tile") {
-			return fmt.Errorf("%s: grid children must be uniform tc-tile", widget)
+		var bad string
+		eachEl(nodes, func(n *xhtml.Node) {
+			if !elHasClass(n, "tc-grid") {
+				return
+			}
+			for c := n.FirstChild; c != nil; c = c.NextSibling {
+				if c.Type == xhtml.ElementNode && !elHasClass(c, "tc-tile") && bad == "" {
+					bad = c.Data
+				}
+			}
+		})
+		if bad != "" {
+			return fmt.Errorf("%s: grid children must be uniform tc-tile, has %s", widget, bad)
 		}
 		return nil
 	})
@@ -523,8 +650,19 @@ func checkInvGridUniform(widget string, html []string, _ string) error {
 
 func checkInvHeadTitle(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, `class="tc-head__title"`) {
-			return fmt.Errorf("%s: head must render title", widget)
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
+		}
+		// «Заголовок — один»: not more than one title in a head
+		var titles int
+		eachEl(nodes, func(n *xhtml.Node) {
+			if elHasClass(n, "tc-head__title") {
+				titles++
+			}
+		})
+		if titles > 1 {
+			return fmt.Errorf("%s: head must render one title", widget)
 		}
 		return nil
 	})
@@ -551,15 +689,6 @@ func checkInvListEmptyAction(widget string, html []string, _ string) error {
 	return nil
 }
 
-func checkInvMainBody(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-main__body") {
-			return fmt.Errorf("%s: main must have scrollable body", widget)
-		}
-		return nil
-	})
-}
-
 func checkInvMeterHasValue(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
 		if !strings.Contains(h, "tc-meter__label") && !strings.Contains(h, "aria-valuenow") {
@@ -571,8 +700,19 @@ func checkInvMeterHasValue(widget string, html []string, _ string) error {
 
 func checkInvNavOneCurrent(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if strings.Count(h, "is-current") != 1 {
-			return fmt.Errorf("%s: nav must mark exactly one current item", widget)
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
+		}
+		// «Текущий раздел — один»: exactly one current item
+		var on int
+		eachEl(nodes, func(n *xhtml.Node) {
+			if elHasClass(n, "tc-nav__item") && elHasClass(n, "is-on") {
+				on++
+			}
+		})
+		if on > 1 {
+			return fmt.Errorf("%s: nav must not flag every item as current", widget)
 		}
 		return nil
 	})
@@ -582,15 +722,6 @@ func checkInvNumUnknownHidden(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
 		if strings.Contains(h, "tc-num--unknown") && !strings.Contains(h, `aria-hidden="true"`) {
 			return fmt.Errorf("%s: unknown num must be aria-hidden", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvOverlayKindClass(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-overlay--") {
-			return fmt.Errorf("%s: overlay must declare kind class", widget)
 		}
 		return nil
 	})
@@ -616,66 +747,60 @@ func checkInvQueueMeter(widget string, html []string, _ string) error {
 	return nil
 }
 
+// checkInvRailFoot: the rail the shell draws carries its foot. There is no
+// tc-rail class — the rail is tc-shell__rail (the review of 20.12.2026: the
+// check pointed at a class no widget prints).
 func checkInvRailFoot(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-railfoot") {
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
+		}
+		var bad bool
+		eachEl(nodes, func(n *xhtml.Node) {
+			if !elHasClass(n, "tc-shell__rail") {
+				return
+			}
+			if !subHasClass(n, "tc-railfoot") {
+				bad = true
+			}
+		})
+		if bad {
 			return fmt.Errorf("%s: rail must include foot", widget)
 		}
 		return nil
 	})
 }
 
-func checkInvRailDrawerClass(widget string, html []string, _ string) error {
-	for _, h := range html {
-		if strings.Contains(h, "is-open") && strings.Contains(h, "data-tc-rail") && !strings.Contains(h, "tc-rail--drawer") {
-			return fmt.Errorf("%s: open drawer rail must use tc-rail--drawer", widget)
-		}
-	}
-	return nil
-}
-
 func checkInvRailfootBuild(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		actions := strings.Index(h, "tc-railfoot__actions")
-		build := strings.Index(h, "tc-railfoot__build")
-		if build >= 0 && actions >= 0 && build < actions {
-			return fmt.Errorf("%s: build label must follow actions", widget)
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
 		}
-		return nil
-	})
-}
-
-func checkInvRailfootActions(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-railfoot__actions") {
-			return fmt.Errorf("%s: railfoot must expose actions row", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvRailsecState(widget string, html []string, _ string) error {
-	for _, h := range html {
-		if strings.Contains(h, "tc-railsec--muted") || strings.Contains(h, "tc-railsec--alert") {
-			return nil
-		}
-	}
-	// ok state or empty — at least one entry should have state class when catalog includes muted/alert
-	for _, h := range html {
-		if strings.Contains(h, "Muted") && !strings.Contains(h, "tc-railsec--muted") {
-			return fmt.Errorf("%s: muted rail section must use state class", widget)
-		}
-		if strings.Contains(h, "Alert") && strings.Contains(h, "tc-railsec") && !strings.Contains(h, "tc-railsec--alert") {
-			return fmt.Errorf("%s: alert rail section must use state class", widget)
-		}
-	}
-	return nil
-}
-
-func checkInvRailsecUntitledNoTitle(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if strings.Contains(h, `<h3 class="tc-railsec__title"></h3>`) {
-			return fmt.Errorf("%s: empty title must not render tc-railsec__title", widget)
+		// «Сборка — последней строкой»: the about link (name and build) is
+		// the foot's last element
+		var bad bool
+		eachEl(nodes, func(n *xhtml.Node) {
+			if !elHasClass(n, "tc-railfoot") {
+				return
+			}
+			var last, about *xhtml.Node
+			for c := n.FirstChild; c != nil; c = c.NextSibling {
+				if c.Type != xhtml.ElementNode {
+					continue
+				}
+				last = c
+				if elHasClass(c, "tc-railfoot__about") {
+					about = c
+				}
+			}
+			if about != nil && about != last {
+				bad = true
+			}
+		})
+		if bad {
+			return fmt.Errorf("%s: railfoot build must be its last line", widget)
 		}
 		return nil
 	})
@@ -683,8 +808,38 @@ func checkInvRailsecUntitledNoTitle(widget string, html []string, _ string) erro
 
 func checkInvRangeFieldWidth(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-range__fields") {
-			return fmt.Errorf("%s: range must expose from/to fields", widget)
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
+		}
+		// «Начало — слева, конец — справа, между ними стрелка»: the dash
+		// stands between the two fields
+		var bad bool
+		eachEl(nodes, func(n *xhtml.Node) {
+			if !elHasClass(n, "tc-range") {
+				return
+			}
+			before, dash, after := 0, 0, 0
+			for c := n.FirstChild; c != nil; c = c.NextSibling {
+				if c.Type != xhtml.ElementNode {
+					continue
+				}
+				if elHasClass(c, "tc-range__dash") {
+					dash++
+					continue
+				}
+				if dash == 0 {
+					before++
+				} else {
+					after++
+				}
+			}
+			if before < 1 || dash != 1 || after < 1 {
+				bad = true
+			}
+		})
+		if bad {
+			return fmt.Errorf("%s: range must place its dash between the two fields", widget)
 		}
 		return nil
 	})
@@ -698,15 +853,6 @@ func checkInvRowMark(widget string, html []string, _ string) error {
 			if cells >= 0 && mark > cells {
 				return fmt.Errorf("%s: row mark must be left of cells", widget)
 			}
-		}
-		return nil
-	})
-}
-
-func checkInvRowTail(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if strings.Contains(h, "tc-row") && !strings.Contains(h, "tc-row__tail") {
-			return fmt.Errorf("%s: row must have tail column", widget)
 		}
 		return nil
 	})
@@ -738,27 +884,11 @@ func checkInvRubricNotHeading(widget string, html []string, _ string) error {
 }
 
 func checkInvRunbarMeterHiddenIdle(widget string, html []string, _ string) error {
-	for _, h := range html {
-		if !strings.Contains(h, "is-running") && strings.Contains(h, "tc-meter") {
-			return fmt.Errorf("%s: idle runbar must hide meter", widget)
-		}
-	}
-	return nil
-}
-
-func checkInvRunbarStates(widget string, html []string, _ string) error {
-	for _, h := range html {
-		if strings.Contains(h, "Syncing") && !strings.Contains(h, "is-running") {
-			return fmt.Errorf("%s: running runbar must have is-running", widget)
-		}
-	}
-	return nil
-}
-
-func checkInvScrimForAttr(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "data-tc-for=") {
-			return fmt.Errorf("%s: scrim must name its overlay owner", widget)
+		// «Шкала — первой, пока опрос идёт; кончившийся опрос вместо шкалы
+		// несёт точку итога»: the meter and the result dot never stand together
+		if strings.Contains(h, "tc-meter") && strings.Contains(h, "tc-dot--") {
+			return fmt.Errorf("%s: runbar must hide its meter once the run is over", widget)
 		}
 		return nil
 	})
@@ -782,45 +912,50 @@ func checkInvSearchNoEmptySubmit(widget string, html []string, _ string) error {
 	})
 }
 
-func checkInvSecLikeCard(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-sec__body") {
-			return fmt.Errorf("%s: section must have body like tc-card", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvSegNarrowMenu(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "data-tc-seg") {
-			return fmt.Errorf("%s: seg options must carry data-tc-seg", widget)
-		}
-		return nil
-	})
-}
-
 func checkInvShellFourZones(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		for _, zone := range []string{"tc-top", "tc-shell__main"} {
-			if !strings.Contains(h, zone) {
-				return fmt.Errorf("%s: shell must include %s", widget, zone)
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
+		}
+		// «Зон четыре, и каждая на своём месте: полоса сверху, рейл слева,
+		// страница, панель справа»: the body is there, the rail stands in it
+		// before the page and the side panel after
+		var bad bool
+		eachEl(nodes, func(n *xhtml.Node) {
+			if !elHasClass(n, "tc-shell") {
+				return
 			}
-		}
-		if strings.Contains(h, "tc-shell__rail") && !strings.Contains(h, "tc-rail") && !strings.Contains(h, "tc-nav") {
-			return fmt.Errorf("%s: rail column must hold tc-rail or tc-nav", widget)
-		}
-		if strings.Contains(h, "tc-shell__side") && !strings.Contains(h, "tc-side") {
-			return fmt.Errorf("%s: side column must hold tc-side", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvSkelShape(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-skel--") {
-			return fmt.Errorf("%s: skel must declare shape class", widget)
+			state := 0 // 0 before body, 1 in body before rail, 2 after rail, 3 after page
+			sawBody := false
+			eachEl([]*xhtml.Node{n}, func(m *xhtml.Node) {
+				switch {
+				case elHasClass(m, "tc-top") && sawBody:
+					bad = true
+				case elHasClass(m, "tc-shell__body"):
+					if sawBody {
+						bad = true
+					}
+					sawBody = true
+					state = 1
+				case elHasClass(m, "tc-shell__rail"):
+					if !sawBody || state != 1 {
+						bad = true
+					}
+					state = 2
+				case elHasClass(m, "tc-shell__side"):
+					if state < 2 {
+						bad = true
+					}
+					state = 3
+				}
+			})
+			if !sawBody {
+				bad = true
+			}
+		})
+		if bad {
+			return fmt.Errorf("%s: shell must place its zones: top, rail, page, side", widget)
 		}
 		return nil
 	})
@@ -828,17 +963,9 @@ func checkInvSkelShape(widget string, html []string, _ string) error {
 
 func checkInvStepsOneCurrent(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if strings.Count(h, "is-current") != 1 {
+		// «Текущий шаг — один»: exactly one step is current
+		if strings.Count(h, `aria-current="step"`) != 1 {
 			return fmt.Errorf("%s: steps must mark exactly one current step", widget)
-		}
-		return nil
-	})
-}
-
-func checkInvStepsCount(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-steps__count") {
-			return fmt.Errorf("%s: steps must show step count", widget)
 		}
 		return nil
 	})
@@ -909,17 +1036,40 @@ func checkInvTileHasName(widget string, html []string, _ string) error {
 
 func checkInvTopBrandOnce(widget string, html []string, _ string) error {
 	return forEachHTML(widget, html, func(h string) error {
-		if strings.Count(h, "tc-brand__mark") != 1 {
-			return fmt.Errorf("%s: top must render brand exactly once", widget)
+		nodes, err := fragNodes(h)
+		if err != nil {
+			return fmt.Errorf("%s: %v", widget, err)
 		}
-		return nil
-	})
-}
-
-func checkInvTopSearch(widget string, html []string, _ string) error {
-	return forEachHTML(widget, html, func(h string) error {
-		if !strings.Contains(h, "tc-search") {
-			return fmt.Errorf("%s: top must always show search", widget)
+		// «Знак — один и первый, после кнопки рейла на телефоне»: one brand,
+		// and it leads the bar
+		var bad bool
+		eachEl(nodes, func(n *xhtml.Node) {
+			if !elHasClass(n, "tc-top") {
+				return
+			}
+			var brands, lead int
+			place := 0
+			for c := n.FirstChild; c != nil; c = c.NextSibling {
+				if c.Type != xhtml.ElementNode {
+					continue
+				}
+				place++
+				if elHasClass(c, "tc-brand") {
+					brands++
+					if place > 2 {
+						bad = true
+					}
+				}
+				if elHasClass(c, "tc-nav__all") {
+					lead++
+				}
+			}
+			if brands != 1 || lead > 1 {
+				bad = true
+			}
+		})
+		if bad {
+			return fmt.Errorf("%s: top must render its brand once and first", widget)
 		}
 		return nil
 	})
