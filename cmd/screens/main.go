@@ -10,6 +10,7 @@ import (
 	"log"
 	"net/http"
 	"strings"
+	"time"
 
 	"carrel.dev/typecase"
 	"carrel.dev/typecase/internal/screens"
@@ -23,7 +24,7 @@ func main() {
 		log.Fatal(err)
 	}
 	log.Printf("screens on http://localhost%s/", *addr)
-	log.Fatal(http.ListenAndServe(*addr, h))
+	log.Fatal((&http.Server{Addr: *addr, Handler: h, ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 60 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 120 * time.Second}).ListenAndServe())
 }
 
 func handler() (http.Handler, error) {

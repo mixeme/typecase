@@ -17,10 +17,6 @@ func check(on bool, parts ...w.CheckPart) w.Check {
 	return w.Check{On: on, Parts: spacedParts(parts, w.CheckPart(w.Text(" ")))}
 }
 
-func hint(parts ...w.Inline) w.FieldHint {
-	return w.FieldHint{Parts: spacedParts(parts, w.Inline(w.Text(" ")))}
-}
-
 func spacedParts[T any](parts []T, space T) []T {
 	var out []T
 	for i, p := range parts {
@@ -31,8 +27,6 @@ func spacedParts[T any](parts []T, space T) []T {
 	}
 	return out
 }
-
-var btn = w.Button{Label: "x"}
 
 var _ = add(
 	// tc-seg

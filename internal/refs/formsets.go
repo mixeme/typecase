@@ -2,19 +2,6 @@ package refs
 
 import w "carrel.dev/typecase/widget"
 
-var (
-	rub   = w.Rubric{Text: "x"}
-	fld   = w.Field{}
-	grown = w.Field{Place: w.Grown}
-	fs    = w.FieldSet{}
-)
-
-func fsItems(items ...w.FieldSetPart) []w.FieldSetPart { return items }
-func formItems(items ...w.FormPart) []w.FormPart       { return items }
-func footItems(items ...w.FormFootPart) []w.FormFootPart {
-	return items
-}
-
 // Forms whose children come from later families (message, card, table,
 // fields, tick row, diagnostics) get their records with those families.
 var _ = add(

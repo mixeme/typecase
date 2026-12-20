@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 
 	"carrel.dev/typecase/internal/catalog"
 )
@@ -20,5 +21,5 @@ func main() {
 	}
 	addr := ":" + port
 	fmt.Fprintf(os.Stderr, "catalog listening on http://localhost%s\n", addr)
-	log.Fatal(http.ListenAndServe(addr, mux))
+	log.Fatal((&http.Server{Addr: addr, Handler: mux, ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 60 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 120 * time.Second}).ListenAndServe())
 }

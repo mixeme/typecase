@@ -2,6 +2,7 @@ package refs
 
 import (
 	"fmt"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -32,6 +33,28 @@ func Place(m *fragment.Mockup, e Entry) (fragment.Ref, error) {
 	return m.Locate(e.Ref, e.Fixture.Render())
 }
 
+// widgetClasses is the root class of every widget of the inventory: the
+// blocks that have a widget type, whether or not a record speaks for them.
+func widgetClasses() map[string]bool {
+	out := map[string]bool{}
+	for _, w := range Widgets {
+		if got := w.Render(); len(got) > 0 {
+			open := strings.Index(got, ">")
+			if open < 0 {
+				open = len(got)
+			}
+			if m := classAttrRe.FindStringSubmatch(got[:open]); m != nil {
+				if fields := strings.Fields(m[1]); len(fields) > 0 {
+					out[fields[0]] = true
+				}
+			}
+		}
+	}
+	return out
+}
+
+var classAttrRe = regexp.MustCompile(`class="([^"]*)"`)
+
 // Uncovered returns, for every block that has a widget type, the forms that
 // have neither a record nor a pending entry.
 func Uncovered(m *fragment.Mockup, entries []Entry, waiting []Pending) []string {
@@ -60,11 +83,19 @@ func Uncovered(m *fragment.Mockup, entries []Entry, waiting []Pending) []string 
 		mark(p.Ref)
 	}
 	var out []string
+	classes := map[string]bool{}
 	for class := range covered {
+		classes[class] = true
+	}
+	for class := range widgetClasses() {
+		classes[class] = true
+	}
+	for class := range classes {
 		for _, s := range m.Shapes(class) {
-			if !covered[class][s.Key] {
-				out = append(out, fmt.Sprintf("%s ×%d first %s: %s", class, s.Count, s.First, s.Key))
+			if covered[class][s.Key] {
+				continue
 			}
+			out = append(out, fmt.Sprintf("%s ×%d first %s: %s", class, s.Count, s.First, s.Key))
 		}
 	}
 	sort.Strings(out)
@@ -89,7 +120,7 @@ func WaitingSummary(waiting []Pending) string {
 // with tick boxes, in the same form (Carrel's task 82).
 var checkFormInMenu = wait("printed by Menu: a bar's check form as its twin under «⋯»",
 	fragment.Ref{Frame: "s-contacts-1", Class: "tc-checkform", N: 1},
-	fragment.Ref{Frame: "s-agenda-1", Class: "tc-checkform", N: 2})
+	fragment.Ref{Frame: "s-agenda-1", Class: "tc-checkform", N: 1})
 
 // The Albums concept (a candidate section): the forms of its variant frames
 // wait for the owner's pick of a variant — a record comes with the chosen

@@ -94,7 +94,7 @@ var _ = add(
 	form("variant", w.Pick{Value: "nextcloud · Записи", Mark: &w.Mark{Colour: "#4A6B52"}, Variant: w.PickT12W200}, "s-notes-5", "tc-in"),
 	form("variant", w.Pick{Value: "nextcloud · Записи", Variant: w.PickT12Fill, Label: "Where to write"}, "desktop-9", "tc-in"),
 	form("variant", w.Pick{Value: "sftpgo · vps", Label: "Server", Variant: w.PickT12W240}, "s-notes-11", "tc-in"),
-	form("focus", w.Pick{Value: "nextcloud · Личный", Mark: &w.Mark{Colour: "#4A6B52"}}, "s-backup-8", "tc-in"),
+	form("variant", w.Pick{Value: "nextcloud · Личный", Mark: &w.Mark{Colour: "#4A6B52"}}, "s-backup-8", "tc-in"),
 	form("unset", w.Pick{Value: "All actions", Unset: true, Variant: w.PickH26W190, Label: "Action"}, "s-admin-7", "tc-in"),
 
 	// tc-in as a filter, with the query line in it

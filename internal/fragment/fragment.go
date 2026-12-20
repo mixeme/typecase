@@ -261,6 +261,16 @@ func (f *Frame) all(cls string) []*html.Node {
 }
 
 // Node is a normalized element or text.
+// sliceHas says whether the list holds the word.
+func sliceHas(list []string, s string) bool {
+	for _, x := range list {
+		if x == s {
+			return true
+		}
+	}
+	return false
+}
+
 type Node struct {
 	Tag      string // "" for text
 	Classes  []string
@@ -371,7 +381,21 @@ func (m *Mockup) own(n *html.Node, pre, root, anonymous bool) *Node {
 	for _, c := range children(n) {
 		switch c.Type {
 		case html.ElementNode:
-			out.Children = append(out.Children, m.own(c, pre, false, anonymous))
+			place := m.own(c, pre, false, anonymous)
+			if len(out.Children) > 0 {
+				if prev := out.Children[len(out.Children)-1]; prev.Tag == "*" && place.Tag == "*" {
+					// подряд идущие места — одно место: сколько детей в
+					// слоте и какие — содержимое, а не форма (mockup.md)
+					for _, cl := range place.Classes {
+						if !sliceHas(prev.Classes, cl) {
+							prev.Classes = append(prev.Classes, cl)
+						}
+					}
+					sort.Strings(prev.Classes)
+					continue
+				}
+			}
+			out.Children = append(out.Children, place)
 		case html.TextNode:
 			t := c.Data
 			if !pre {

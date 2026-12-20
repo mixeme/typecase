@@ -6,9 +6,10 @@ import (
 )
 
 // Shape is one form of a block: every occurrence of the class whose own tree,
-// without text, is the same. A nested block counts as a placeholder with its
-// name and mixins, not with its insides: the insides are that block's forms.
-// Each shape is one reference record (step 4).
+// without text, is the same. A nested block is a place with its mixins, not
+// with its insides (the insides are that block's forms); consecutive places
+// are one place — how many children stand in a slot and which is content,
+// not form (mockup.md, «Форма»). Each shape is one reference record (step 4).
 type Shape struct {
 	Key   string // the tree without text, one line
 	Count int    // occurrences in all frames

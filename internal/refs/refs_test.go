@@ -169,6 +169,9 @@ func TestWidgetsList(t *testing.T) {
 			t.Fatalf("%s listed twice", name)
 		}
 		seen[name] = true
+		if got := w.Render(); !strings.Contains(got, "tc-") {
+			t.Errorf("%s prints no tc- class", name)
+		}
 	}
 }
 

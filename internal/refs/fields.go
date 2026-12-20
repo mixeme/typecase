@@ -6,26 +6,9 @@ func field(label string, width w.FieldWidth, parts ...w.FieldPart) w.Field {
 	return w.Field{Label: label, Width: width, Parts: parts}
 }
 
-func t(s string) w.Text       { return w.Text(s) }
-func mono(s string) w.Mono    { return w.Mono{Text: s} }
-func b(s string) w.Strong     { return w.Strong(s) }
 func dimText(s string) *w.Dim { return &w.Dim{Parts: []w.Inline{w.Text(s)}} }
 
-var (
-	in    = w.Input{Label: "x"}
-	pk    = w.Pick{Label: "x"}
-	chk   = w.Check{Parts: []w.CheckPart{w.Text("Option")}}
-	sg    = w.Seg{}
-	ln    = w.Line{}
-	bt    = w.Button{Label: "x"}
-	area  = w.Area{Label: "x"}
-	tags  = w.TagInput{}
-	dimBt = w.Dim{}
-)
-
-func hintOf(v w.HintVariant, parts ...w.Inline) w.FieldHint {
-	return w.FieldHint{Variant: v, Parts: parts}
-}
+var in = w.Input{Label: "x"}
 
 var swatchColours = []string{"#4A6B52", "#3F6E8C", "#6B4E7A", "#A05A2C", "#8C6239", "#9A9280"}
 

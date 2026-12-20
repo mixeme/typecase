@@ -44,15 +44,6 @@ func Bundle() (string, error) {
 	return out, nil
 }
 
-// MustBundle is Bundle that panics on error; for init-time wiring only.
-func MustBundle() string {
-	s, err := Bundle()
-	if err != nil {
-		panic(err)
-	}
-	return s
-}
-
 // Files returns the embedded CSS filesystem for static serving.
 func Files() fs.FS {
 	return files

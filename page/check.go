@@ -177,6 +177,9 @@ func fileForm(c *checker, n *html.Node) string {
 		if found {
 			return
 		}
+		if k.Type == html.ElementNode && k.Data == "template" {
+			return // inert until a script takes it (the review of 20.12.2026)
+		}
 		if k.Type == html.ElementNode && k.Data == "input" {
 			if t, _ := attrOf(k, "type"); t == "file" {
 				f, has := attrOf(k, "form")
@@ -318,9 +321,9 @@ func (c *checker) names(n *html.Node, inTemplate bool) {
 
 	// a file field's form sends multipart, or a browser sends only the
 	// file's name (Carrel's task 249): the field may stand outside it
-	if t, _ := attrOf(n, "type"); n.Data == "input" && t == "file" && !inTemplate {
+	if t, _ := attrOf(n, "type"); n.Data == "input" && strings.EqualFold(t, "file") && !inTemplate {
 		if f := c.formOf(n); f != nil {
-			if e, _ := attrOf(f, "enctype"); e != "multipart/form-data" {
+			if e, _ := attrOf(f, "enctype"); !strings.EqualFold(e, "multipart/form-data") {
 				if id, outside := attrOf(n, "form"); outside {
 					c.add(n, "form", id, "names a form that sends no files: only the file's name goes")
 				} else {

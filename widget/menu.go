@@ -473,13 +473,17 @@ func (d Drop) html(m mix) string {
 	if d.Row {
 		t = mix{"tc-acts__more"}
 	}
+	trigger := ""
+	if d.Trigger != nil {
+		trigger = d.Trigger.html(t)
+	}
 	if !d.Open {
-		if sum, ok := summaryOf(d.Trigger.html(t)); ok {
+		if sum, ok := summaryOf(trigger); ok {
 			// Closed, the menu opens without a script (U-8): details and its summary.
 			return `<details` + class(m, "tc-drop", d.Place.class()) + `>` + sum + d.Menu.shown(nil, true) + `</details>`
 		}
 	}
-	return `<span` + class(m, "tc-drop", d.Place.class()) + `>` + d.Trigger.html(t) + d.Menu.shown(nil, d.Open) + `</span>`
+	return `<span` + class(m, "tc-drop", d.Place.class()) + `>` + trigger + d.Menu.shown(nil, d.Open) + `</span>`
 }
 
 // summaryOf turns a trigger button into the summary of a details: the same

@@ -26,4 +26,12 @@ func TestAssets(t *testing.T) {
 	if err != nil || len(sprite) == 0 {
 		t.Fatalf("sprite: %v", err)
 	}
+	live, err := typecase.LiveJS()
+	if err != nil || len(live) == 0 {
+		t.Fatalf("live js: %v", err)
+	}
+	worker, err := typecase.WorkerJS()
+	if err != nil || len(worker) == 0 {
+		t.Fatalf("worker js: %v", err)
+	}
 }
