@@ -133,15 +133,16 @@ var _ = add(
 	form("area-empty", w.Area{Label: "Text"}, "s-contacts-27", "tc-in"),
 	form("body", w.Area{Text: "Позвонить в МФЦ во вторник до 12:00 — уточнить, нужен ли оригинал доверенности.", Variant: w.AreaBodySm, Focus: true, Label: "Text"}, "s-notes-5", "tc-in"),
 	form("title", w.Area{Text: "Заметка со встречи 10.08", Variant: w.AreaTitle, Label: "Title"}, "s-notes-20", "tc-in"),
-	form("body", w.Area{Text: noteBody, Variant: w.AreaBody, Focus: true, Label: "Text"}, "s-notes-20", "tc-in"),
+	form("body", w.Area{Text: NoteBody, Variant: w.AreaBody, Focus: true, Label: "Text"}, "s-notes-20", "tc-in"),
 	form("title", w.Area{Text: "Заметка со встречи 10.08", Variant: w.AreaTitle, Focus: true, Label: "Title"}, "s-notes-4", "tc-in"),
-	form("body", w.Area{Text: noteBody, Variant: w.AreaBody, Label: "Text"}, "s-notes-4", "tc-in"),
+	form("body", w.Area{Text: NoteBody, Variant: w.AreaBody, Label: "Text"}, "s-notes-4", "tc-in"),
 	form("paste", w.Area{Text: pasteArgs, Variant: w.AreaPaste, Mono: true, Label: "Arguments"}, "s-backup-4", "tc-in"),
 	form("letter", w.Area{Text: "Анна, Артём — вот карточка подрядчика и смета, которую он прислал. Договор в папке, ссылка ниже.", Variant: w.AreaLetter, Label: "Note"}, "s-mail-1", "tc-in"),
 	form("tall", w.Area{Text: "Спросить у Виктора про миграцию — успеет ли до заморозки.", Variant: w.AreaTall, Focus: true, Label: "Text"}, "desktop-9", "tc-in"),
 )
 
-const noteBody = `Договорились заморозить ветку в среду.
+// NoteBody is the text of the note being edited in the notes frames.
+const NoteBody = `Договорились заморозить ветку в среду.
 
 Письмо пользователям пишет Анна, черновик к вечеру вторника. Виктор проверяет миграцию на копии базы — если не успевает, переносим на следующий спринт.
 

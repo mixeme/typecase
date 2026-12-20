@@ -30,9 +30,5 @@ func Build(root string) (map[string][]byte, error) {
 		}
 		return nil, fmt.Errorf("%d frames are not screens:%s", len(gaps), msg)
 	}
-	refs, err := os.ReadFile(filepath.Join(root, "internal", "refs", "inputs.go"))
-	if err != nil {
-		return nil, err
-	}
-	return Files(secs, string(refs))
+	return Files(secs)
 }

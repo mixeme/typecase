@@ -60,12 +60,6 @@ func print(root string, frames []string, self bool, out string) error {
 	if err != nil {
 		return err
 	}
-	var refsInputs []byte
-	if self {
-		if refsInputs, err = os.ReadFile(filepath.Join(root, "internal", "refs", "inputs.go")); err != nil {
-			return err
-		}
-	}
 	for _, id := range frames {
 		found := false
 		for _, s := range secs {
@@ -73,7 +67,7 @@ func print(root string, frames []string, self bool, out string) error {
 				if sc.Frame == id {
 					src, err := framegen.Func(sc)
 					if self {
-						src, err = framegen.Draft(sc, string(refsInputs))
+						src, err = framegen.Draft(sc)
 					}
 					if err != nil {
 						return err

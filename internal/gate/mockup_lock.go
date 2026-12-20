@@ -284,6 +284,13 @@ func checkMockupDeadRules(html string) error {
 		if scriptFolded(r.Selector) {
 			continue
 		}
+		// The phone's rows of a compact list inside a shell or an overlay:
+		// the mockup draws the compact list as a component of the library and
+		// the product's lists carry it in the shell — the combination is
+		// styled for the phone and stands on no frame.
+		if strings.Contains(r.Selector, ".tc-list.is-compact") {
+			continue
+		}
 		errs = append(errs, compactSel(r.Selector))
 	}
 	if len(errs) > 8 {
@@ -468,9 +475,10 @@ func walkMockupFrameNodes(outer string, fn func(*htmlNode)) {
 }
 
 type mockupFrameEl struct {
-	tag   string
-	class map[string]bool
-	attrs map[string]string
+	tag    string
+	class  map[string]bool
+	attrs  map[string]string
+	parent int // the element's parent in the frame's list, -1 at the top
 }
 
 type mockupFrameIndex struct {
@@ -480,15 +488,20 @@ type mockupFrameIndex struct {
 func indexMockupFrame(id, outer string) mockupFrameIndex {
 	_ = id
 	var idx mockupFrameIndex
+	at := map[*htmlNode]int{}
 	walkMockupFrameNodes(outer, func(n *htmlNode) {
-		el := mockupFrameEl{tag: n.tag, class: map[string]bool{}, attrs: n.attrs}
+		el := mockupFrameEl{tag: n.tag, class: map[string]bool{}, attrs: n.attrs, parent: -1}
 		if el.attrs == nil {
 			el.attrs = map[string]string{}
 		}
 		for _, c := range n.class {
 			el.class[c] = true
 		}
+		if p, ok := at[n.parent]; ok {
+			el.parent = p
+		}
 		idx.els = append(idx.els, el)
+		at[n] = len(idx.els) - 1
 	})
 	return idx
 }
@@ -526,32 +539,84 @@ func (el mockupFrameEl) matchCompound(c mockupSelCompound) bool {
 			return false
 		}
 	}
+	if len(c.alts) > 0 {
+		for _, a := range c.alts {
+			if el.matchCompound(a) {
+				return true
+			}
+		}
+		return false
+	}
 	return true
 }
 
 func mockupRuleLive(sel string, frames []mockupFrameIndex) bool {
 	for _, alt := range splitSelectors(sel) {
-		root, compounds := parseMockupSel(alt)
-		if root {
-			return true
-		}
-		if len(compounds) == 0 {
-			return true
+		_, chain := parseMockupSel(alt)
+		if len(chain) == 0 {
+			// a bare ":root" is the page itself; anything else that strips
+			// to nothing is not shown by any frame
+			return strings.Contains(alt, ":root")
 		}
 		for _, f := range frames {
-			ok := true
-			for _, c := range compounds {
-				if !f.matchCompound(c) {
-					ok = false
-					break
-				}
-			}
-			if ok {
+			if f.matchChain(chain) {
 				return true
 			}
 		}
 	}
 	return false
+}
+
+// mockupChain is one compound and the combinator that joins it to the left.
+type mockupChain struct {
+	comb byte // ' ' descendant, '>' child, '+' adjacent, '~' sibling
+	c    mockupSelCompound
+}
+
+// matchChain says whether the frame holds an element the chain describes,
+// combinator by combinator (the review of 20.12.2026: the combinators were
+// dropped and any selector of two compounds counted as live).
+func (f mockupFrameIndex) matchChain(chain []mockupChain) bool {
+	for i := range f.els {
+		if f.matchFrom(i, chain, len(chain)-1) {
+			return true
+		}
+	}
+	return false
+}
+
+func (f mockupFrameIndex) matchFrom(at int, chain []mockupChain, step int) bool {
+	if !f.els[at].matchCompound(chain[step].c) {
+		return false
+	}
+	if step == 0 {
+		return true
+	}
+	parent := f.els[at].parent
+	switch chain[step].comb {
+	case '>':
+		return parent >= 0 && f.matchFrom(parent, chain, step-1)
+	case '+', '~':
+		for s := at - 1; s >= 0; s-- {
+			if f.els[s].parent != parent {
+				continue
+			}
+			if f.matchFrom(s, chain, step-1) {
+				return true
+			}
+			if chain[step].comb == '+' {
+				return false // only the neighbour before
+			}
+		}
+		return false
+	default:
+		for p := parent; p >= 0; p = f.els[p].parent {
+			if f.matchFrom(p, chain, step-1) {
+				return true
+			}
+		}
+		return false
+	}
 }
 
 type mockupSelAttr struct {
@@ -566,23 +631,23 @@ type mockupSelCompound struct {
 	root    bool
 	classes []string
 	attrs   []mockupSelAttr
+	alts    []mockupSelCompound
 }
 
-func parseMockupSel(sel string) (root bool, compounds []mockupSelCompound) {
+func parseMockupSel(sel string) (root bool, chain []mockupChain) {
 	sel = compactSel(sel)
-	if sel == ":root" || strings.HasPrefix(sel, ":root ") || strings.HasPrefix(sel, ":root:") || strings.HasPrefix(sel, ":root.") {
+	if sel == ":root" {
 		return true, nil
+	}
+	if strings.HasPrefix(sel, ":root ") || strings.HasPrefix(sel, ":root:") || strings.HasPrefix(sel, ":root.") {
+		// the rest of the selector gets its due (the review of 20.12.2026:
+		// any :root prefix counted as live before)
+		root = true
+		sel = strings.TrimSpace(sel[len(":root"):])
 	}
 	sel = stripSelFunctions(sel)
 	sel = stripSelPseudos(sel)
-	for _, part := range splitSelCompounds(sel) {
-		part = strings.TrimSpace(part)
-		if part == "" {
-			continue
-		}
-		compounds = append(compounds, parseMockupCompound(part))
-	}
-	return false, compounds
+	return root, splitSelCompounds(sel)
 }
 
 func stripSelFunctions(s string) string {
@@ -590,12 +655,6 @@ func stripSelFunctions(s string) string {
 		i := strings.Index(s, ":has(")
 		if i < 0 {
 			i = strings.Index(s, ":not(")
-		}
-		if i < 0 {
-			i = strings.Index(s, ":is(")
-		}
-		if i < 0 {
-			i = strings.Index(s, ":where(")
 		}
 		if i < 0 {
 			i = strings.Index(s, ":nth-child(")
@@ -643,12 +702,30 @@ func stripSelPseudos(s string) string {
 	i := 0
 	for i < len(s) {
 		if s[i] == ':' {
+			save := i
 			i++
 			if i < len(s) && s[i] == ':' {
 				i++
 			}
+			name := i
 			for i < len(s) && (s[i] == '-' || s[i] == '_' || unicode.IsLetter(rune(s[i])) || unicode.IsDigit(rune(s[i]))) {
 				i++
+			}
+			if (s[name:i] == "is" || s[name:i] == "where") && i < len(s) && s[i] == '(' {
+				// the arguments are the selector; the compound reader takes them
+				depth := 0
+				for i < len(s) {
+					if s[i] == '(' {
+						depth++
+					} else if s[i] == ')' {
+						depth--
+					}
+					i++
+					if depth == 0 {
+						break
+					}
+				}
+				b.WriteString(s[save:i])
 			}
 			continue
 		}
@@ -658,29 +735,34 @@ func stripSelPseudos(s string) string {
 	return b.String()
 }
 
-func splitSelCompounds(sel string) []string {
-	var parts []string
+func splitSelCompounds(sel string) []mockupChain {
+	var parts []mockupChain
 	depth := 0
 	start := 0
+	comb := byte(' ')
 	for i := 0; i < len(sel); i++ {
 		switch sel[i] {
-		case '[':
+		case '[', '(':
 			depth++
-		case ']':
+		case ']', ')':
 			if depth > 0 {
 				depth--
 			}
 		case ' ', '>', '+', '~':
 			if depth == 0 {
 				if i > start {
-					parts = append(parts, sel[start:i])
+					parts = append(parts, mockupChain{comb: comb, c: parseMockupCompound(sel[start:i])})
+					comb = ' '
+				}
+				if sel[i] != ' ' {
+					comb = sel[i]
 				}
 				start = i + 1
 			}
 		}
 	}
 	if start < len(sel) {
-		parts = append(parts, sel[start:])
+		parts = append(parts, mockupChain{comb: comb, c: parseMockupCompound(sel[start:])})
 	}
 	return parts
 }
@@ -731,6 +813,64 @@ func parseMockupCompound(s string) mockupSelCompound {
 		case '*':
 			c.star = true
 			i++
+		case '#':
+			j := i + 1
+			for j < len(s) && isSelIdentChar(s[j]) {
+				j++
+			}
+			if j > i+1 {
+				c.attrs = append(c.attrs, mockupSelAttr{name: "id", hasVal: true, val: s[i+1 : j]})
+			}
+			i = j
+		case ':':
+			// :is(...) and :where(...) hold the selector in their arguments
+			rest := s[i:]
+			alt := ""
+			for _, fn := range []string{":where(", ":is("} {
+				if strings.HasPrefix(rest, fn) {
+					alt = fn
+				}
+			}
+			if alt == "" {
+				// :not, :nth-* and the rest: their arguments describe the
+				// subject's state, not its classes
+				i++
+				for i < len(s) && (s[i] == '-' || s[i] == '_' || unicode.IsLetter(rune(s[i])) || unicode.IsDigit(rune(s[i]))) {
+					i++
+				}
+				if i < len(s) && s[i] == '(' {
+					depth := 0
+					for i < len(s) {
+						if s[i] == '(' {
+							depth++
+						} else if s[i] == ')' {
+							depth--
+						}
+						i++
+						if depth == 0 {
+							break
+						}
+					}
+				}
+				continue
+			}
+			open := i + len(alt)
+			depth := 1
+			j := open
+			for j < len(s) && depth > 0 {
+				if s[j] == '(' {
+					depth++
+				} else if s[j] == ')' {
+					depth--
+				}
+				j++
+			}
+			for _, arg := range strings.Split(s[open:j-1], ",") {
+				if arg = strings.TrimSpace(arg); arg != "" {
+					c.alts = append(c.alts, parseMockupCompound(arg))
+				}
+			}
+			i = j
 		default:
 			i++
 		}

@@ -49,14 +49,20 @@ const spriteTail = "</defs></svg>\n"
 // Sprite returns the mockup's sprite: the content of its one <defs>,
 // unchanged, in the library's wrapper.
 func Sprite(html string) (string, error) {
-	i := strings.Index(html, "<defs>")
+	// the tag may carry attributes ("&lt;defs id=...&gt;") — the review of
+	// 20.12.2026: the literal "<defs>" missed those
+	i := strings.Index(html, "<defs")
 	if i < 0 {
 		return "", errors.New("cut: no <defs> sprite in the mockup")
 	}
-	if strings.Contains(html[i+len("<defs>"):], "<defs>") {
+	open := strings.Index(html[i:], ">")
+	if open < 0 {
+		return "", errors.New("cut: <defs> is not opened")
+	}
+	body := html[i+open+1:]
+	if strings.Contains(body, "<defs") {
 		return "", errors.New("cut: more than one <defs> in the mockup")
 	}
-	body := html[i+len("<defs>"):]
 	j := strings.Index(body, "</defs>")
 	if j < 0 {
 		return "", errors.New("cut: <defs> is not closed")

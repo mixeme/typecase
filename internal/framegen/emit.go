@@ -1,10 +1,12 @@
 package framegen
 
 import (
+	refs "carrel.dev/typecase/internal/refs"
 	"fmt"
 	"go/format"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -146,8 +148,6 @@ func fileOf(id string) string {
 	return strings.ReplaceAll(n, "-", "_") + ".go"
 }
 
-var noteBodyConst = regexp.MustCompile("(?s)const noteBody = `[^`]*`")
-
 // funcText is a screen's function, before gofmt.
 func funcText(sc Screen) string {
 	return fmt.Sprintf("// %s is frame «%s» (%s).\nfunc %s() Screen {\n\treturn %s\n}", sc.Name, sc.Caption, sc.Frame, sc.Name, breakLong([]rune(sc.Expr), 100))
@@ -167,8 +167,8 @@ func Func(sc Screen) (string, error) {
 // Draft is a screen as a Go file of its own that builds outside Typecase: the
 // package draft, the widget import, the frame's function returning what
 // renders, and the helpers it uses (a pointer maker, the notes' text). A
-// client's screen starts from it; refsInputs is internal/refs/inputs.go.
-func Draft(sc Screen, refsInputs string) (string, error) {
+// client's screen starts from it.
+func Draft(sc Screen) (string, error) {
 	fn := funcText(sc)
 	fn = strings.Replace(fn, "() Screen {", "() interface{ Render() string } {", 1)
 	fn = strings.ReplaceAll(fn, "faceOf(", "ptr(")
@@ -182,11 +182,7 @@ func Draft(sc Screen, refsInputs string) (string, error) {
 	}
 	src := strings.Join(buf, "\n")
 	if strings.Contains(src, "noteBody") {
-		c := noteBodyConst.FindString(refsInputs)
-		if c == "" {
-			return "", fmt.Errorf("no noteBody in internal/refs/inputs.go")
-		}
-		src += "\n// noteBody is the text of the note being edited in the notes frames.\n" + c + "\n"
+		src += "\n// noteBody is the text of the note being edited in the notes frames.\nconst noteBody = " + strconv.Quote(refs.NoteBody) + "\n"
 	}
 	b, err := format.Source([]byte(strings.ReplaceAll(src, nbsp, nbspEscape)))
 	if err != nil {
@@ -197,9 +193,9 @@ func Draft(sc Screen, refsInputs string) (string, error) {
 
 // Files is the source of internal/screens, gofmt'ed: a file per mockup
 // section, a function per frame, and routes_list.go with the routes in
-// mockup order. refsInputs is internal/refs/inputs.go, whose noteBody the
+// mockup order. The note body is refs.NoteBody -
 // notes frames share.
-func Files(secs []Section, refsInputs string) (map[string][]byte, error) {
+func Files(secs []Section) (map[string][]byte, error) {
 	type item struct {
 		title string
 		sc    Screen
@@ -235,11 +231,7 @@ func Files(secs []Section, refsInputs string) (map[string][]byte, error) {
 		}
 		src := strings.Join(buf, "\n")
 		if strings.Contains(src, "noteBody") {
-			c := noteBodyConst.FindString(refsInputs)
-			if c == "" {
-				return nil, fmt.Errorf("no noteBody in internal/refs/inputs.go")
-			}
-			src += "\n// noteBody is the text of the note being edited in the notes frames.\n" + c + "\n"
+			src += "\n// noteBody is the text of the note being edited in the notes frames.\nconst noteBody = " + strconv.Quote(refs.NoteBody) + "\n"
 		}
 		// A no-break space is invisible in source: write it as its escape.
 		b, err := format.Source([]byte(strings.ReplaceAll(src, nbsp, nbspEscape)))

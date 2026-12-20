@@ -472,7 +472,7 @@ func (g *gen) inl2(e *El) string {
 				// where a letter's link leads, beside it
 				l := parts[len(parts)-2].v
 				parts = parts[:len(parts)-2]
-				x = strings.TrimSuffix(l, "}") + ", Address: " + q(v.Text()) + "}"
+				x = cut1(l, "}", ", Address: "+q(v.Text())+"}")
 			default:
 				stop("inline? " + join(v.Cls(), " "))
 			}
@@ -528,7 +528,7 @@ func (g *gen) rawparts(e *El) string {
 			case v.Has("tc-mono--t11-dusty") && len(parts) > 1 && parts[len(parts)-1] == `w.Text(" ")` && strings.HasPrefix(parts[len(parts)-2], "w.Link{"):
 				// where a letter's link leads, beside it
 				l := parts[len(parts)-2]
-				parts = append(parts[:len(parts)-2], strings.TrimSuffix(l, "}")+", Address: "+q(v.Text())+"}")
+				parts = append(parts[:len(parts)-2], cut1(l, "}", ", Address: "+q(v.Text())+"}"))
 			default:
 				stop("prose? " + join(v.Cls(), " "))
 			}

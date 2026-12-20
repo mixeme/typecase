@@ -71,7 +71,6 @@ body[data-tc-root]>.tc-overlay>.tc-shell__body{flex:1 0 auto}
 /* «⋯» верхней полосы (владелец 11.11): стоит, только пока под ним действие второго ранга (is-2nd); меню держит его двойника. */
 .tc-top__more{display:none}
 .tc-usermenu{display:flex;align-items:center;gap:7px;padding:0 2px 0 10px;font-size:12.5px;color:var(--tc-muted)}
-.tc-usermenu .tc-avatar{width:22px;height:22px;font-size:9.5px}
 /* каркас */
 .tc-shell__body{display:grid;grid-template-columns:var(--tc-rail) minmax(0,1fr);min-height:480px;--tc-shell-mode:full}
 .tc-shell__body.tc-shell__body--side{grid-template-columns:var(--tc-rail) minmax(0,1fr) var(--tc-side)}
@@ -120,7 +119,6 @@ input.tc-tickrow__tick.tc-tickrow__tick:checked{background:var(--tc-ink);border:
 .tc-tickrow .tc-tickrow__meta{font-size:11px;color:var(--tc-dusty);font-family:var(--tc-font-mono)}
 .tc-tickrow.is-on{background:var(--tc-card);font-weight:600}
 .tc-tickrow.is-off .tc-tickrow__label{color:var(--tc-dusty)}
-.tc-tickrow.is-error .tc-tickrow__meta{color:var(--tc-danger)}
 /* Отказ источника (решение человека 02.10): в рейле — значок, причина — в его подсказке; полностью — в меню отказов полосы хода. Борьба с длиной строки обречена. */
 .tc-tickrow__err{margin-left:auto;display:inline-flex;align-items:center;color:var(--tc-danger);flex:none}
 .tc-tickrow__err svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
@@ -763,7 +761,6 @@ details.tc-drop,details.tc-drop__anchor{display:inline-block;position:relative}
 .tc-field:has(> .tc-menu.is-pop){position:relative}
 /* Раскрытая кнопка — точка отсчёта для своего меню. */
 .tc-btn:has(> .tc-menu.is-pop){position:relative}
-.tc-btn > .tc-menu.is-pop{margin-top:4px;font-weight:400;text-align:left}
 .tc-drop > .tc-menu.is-pop{margin-top:4px;font-weight:400;text-align:left}
 /* Меню, раскрытое на месте в ряду кнопок, стоит под своей кнопкой; кнопки ряда остаются на одной верхней линии. */
 span.tc-drop:has(> .tc-btn + .tc-menu:not(.is-pop):not([hidden])){flex-direction:column;align-items:flex-start;gap:4px}
@@ -1135,8 +1132,8 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-table .tc-acts{flex-wrap:wrap;white-space:normal}
   .tc-sheet__foot{flex-wrap:wrap}
   /* строка хода: кнопка со складной подписью остаётся значком, как в баре */
-  .tc-runbar .tc-btn > .tc-btn__label{display:none}
-  .tc-runbar .tc-btn > svg:has(+ .tc-btn__label){translate:none}
+  .tc-runbar:where(:not([data-tc-fold])) .tc-btn > .tc-btn__label{display:none}
+  .tc-runbar:where(:not([data-tc-fold])) .tc-btn > svg:has(+ .tc-btn__label){translate:none}
   /* Таблица с главной колонкой — карточки (Р-66): имя и «⋯» первой строкой, под ними
      главное с подписью колонки; остальные колонки уходят, кнопки строки — в «⋯».
      Имя — первая ячейка с файлом, а где файла нет — первая непустая, кроме галочки; справа — «⋯» и кнопка перед
@@ -2296,5 +2293,4 @@ label.tc-field__swatch{position:relative;cursor:pointer}
 .tc-face__thumb--fill{width:100%}
 .tc-face__thumb--fill .tc-thumb{height:160px}
 @container tcbox (max-width:460px){
-  .tc-row--avatarcols .tc-row__date,.tc-row--timecols .tc-row__date{display:none}
 }

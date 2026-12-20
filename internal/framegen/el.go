@@ -258,3 +258,22 @@ func join(xs []string, sep string) string { return strings.Join(xs, sep) }
 type fail struct{ why string }
 
 func stop(why string) { panic(fail{why}) }
+
+// cut1 is the generator's surgery on its own literals: the needle must be in
+// its place once, or the generation stops — a moved needle used to leave the
+// literal half-cut or untouched and nobody said (the review of 20.12.2026).
+func cut1(s, needle, with string) string {
+	if strings.Count(s, needle) != 1 {
+		stop("surgery: " + needle + " is not in its place once")
+	}
+	return strings.Replace(s, needle, with, 1)
+}
+
+// cutMaybe replaces a needle that is not always there, and still stops on
+// more than one.
+func cutMaybe(s, needle, with string) string {
+	if strings.Count(s, needle) > 1 {
+		stop("surgery: " + needle + " is in its place more than once")
+	}
+	return strings.Replace(s, needle, with, 1)
+}

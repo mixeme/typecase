@@ -80,23 +80,60 @@ func foreignUICSS(css string) []string {
 	css = cssCommentRe.ReplaceAllString(css, "")
 	var bad []string
 	for _, m := range cssRuleRe.FindAllStringSubmatch(css, -1) {
-		list := m[1]
-		for parenRe.MatchString(list) {
-			list = parenRe.ReplaceAllString(list, "")
-		}
-		for _, sel := range strings.Split(list, ",") {
-			sel = strings.TrimSpace(sel)
-			parts := strings.Fields(strings.NewReplacer(">", " ", "+", " ", "~", " ").Replace(sel))
-			if len(parts) == 0 {
+		for _, sel := range splitTopCommas(m[1]) {
+			chain := splitSelCompounds(strings.TrimSpace(sel))
+			if len(chain) == 0 {
 				continue
 			}
-			if tcSubjectRe.MatchString(parts[len(parts)-1]) {
+			if subjectHasWidget(chain[len(chain)-1].c) {
 				bad = append(bad, strings.TrimSpace(m[1]))
 				break
 			}
 		}
 	}
 	return bad
+}
+
+// splitTopCommas splits a selector list on its own commas: the commas inside
+// :is(...) and :where(...) arguments are not breaks (the review of
+// 20.12.2026).
+func splitTopCommas(s string) []string {
+	var out []string
+	depth := 0
+	start := 0
+	for i := 0; i < len(s); i++ {
+		switch s[i] {
+		case '(', '[':
+			depth++
+		case ')', ']':
+			if depth > 0 {
+				depth--
+			}
+		case ',':
+			if depth == 0 {
+				out = append(out, s[start:i])
+				start = i + 1
+			}
+		}
+	}
+	return append(out, s[start:])
+}
+
+// subjectHasWidget says whether the subject of a selector carries a class of
+// the library: its own classes and those of its :is/:where arguments — not
+// the words of an attribute's value.
+func subjectHasWidget(c mockupSelCompound) bool {
+	for _, cl := range c.classes {
+		if strings.HasPrefix(cl, "tc-") {
+			return true
+		}
+	}
+	for _, a := range c.alts {
+		if subjectHasWidget(a) {
+			return true
+		}
+	}
+	return false
 }
 
 // CheckNoForeignCSS fails when a stylesheet of the module outside css/ styles

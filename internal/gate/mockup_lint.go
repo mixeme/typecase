@@ -567,23 +567,20 @@ func mockupSelectorHasPage(sel string) bool {
 
 func mockupSelectorHasProduct(sel string) bool {
 	sel = compactSel(sel)
-	if strings.HasPrefix(sel, "body:has(") {
-		// Page ladder: radios set .tc-root width. Not product CSS.
+	if strings.HasPrefix(sel, "body:has(#") {
+		// Page ladder: radios set the frame's width. Not product CSS.
 		return false
+	}
+	for _, m := range mockupCSSClassRe.FindAllStringSubmatch(sel, -1) {
+		if mockupProductClass(m[1]) {
+			return true
+		}
 	}
 	if strings.Contains(sel, "data-tc-colour") || strings.Contains(sel, "data-tc-width") {
 		return false
 	}
 	if strings.Contains(sel, "data-tc") {
 		return true
-	}
-	if strings.HasPrefix(sel, "@container") || strings.HasPrefix(sel, "@media") {
-		return true
-	}
-	for _, m := range mockupCSSClassRe.FindAllStringSubmatch(sel, -1) {
-		if mockupProductClass(m[1]) {
-			return true
-		}
 	}
 	return false
 }

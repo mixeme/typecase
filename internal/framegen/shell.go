@@ -296,7 +296,25 @@ func (g *gen) main(e *El) string {
 		case k.Has("tc-main__person-acts"):
 		case k.Has("tc-main__hero"):
 			side := k.Kid("tc-main__hero-side")
-			s := `w.Hero{Symbol: "davloom-tile", Label: "davloom", Title: ` + q(side.Kid("tc-main__hero-title").Text()) + ", Sub: " + q(side.Kid("tc-head__sub").Text()) +
+			fig := (*El)(nil)
+			for _, y := range k.Els() {
+				if y.Tag == "svg" {
+					fig = y
+				}
+			}
+			sym, lbl := "", ""
+			if fig != nil {
+				lbl = fig.Attr("aria-label")
+				for _, y := range fig.Els() {
+					if y.Tag == "use" {
+						sym = strings.TrimPrefix(y.Attr("href"), "#")
+					}
+				}
+			}
+			if sym == "" || lbl == "" {
+				stop("hero: no picture symbol or label in its markup")
+			}
+			s := `w.Hero{Symbol: ` + q(sym) + `, Label: ` + q(lbl) + `, Title: ` + q(side.Kid("tc-main__hero-title").Text()) + ", Sub: " + q(side.Kid("tc-head__sub").Text()) +
 				", Text: " + g.prose(side.Kid("tc-prose"))
 			if fl := side.Kid("tc-fields"); fl != nil {
 				s += ", Fields: &" + g.fields(fl)
@@ -737,7 +755,7 @@ func (g *gen) tickrow(e *El) string {
 	}
 	last := els[len(els)-1]
 	if last.Has("tc-badge") {
-		f = append(f, "Trail: "+strings.Replace(g.badge(last), ", Place: w.Pushed", "", -1))
+		f = append(f, "Trail: "+cutMaybe(g.badge(last), ", Place: w.Pushed", ""))
 	}
 	if last.Has("tc-btn") {
 		f = append(f, "Trail: w.Button{Label: "+q(last.Text())+", Small: true}")
@@ -1107,7 +1125,7 @@ func (g *gen) row0(e *El) string {
 			f = append(f, "SubMono: true")
 		}
 		if last := els[len(els)-1]; last.Has("tc-btn") {
-			f = append(f, `More: &w.Button{Icon: "dots", IconBox: w.IconBox16, Variant: w.ButtonPadX4, Title: "More"}`)
+			f = append(f, "More: &"+g.button(els[len(els)-1]))
 		} else {
 			f = append(f, "Aside: "+q(last.Text()))
 		}
@@ -1209,7 +1227,14 @@ func (g *gen) sheet(e *El) string {
 			if x.Tag == "a" {
 				p += ", Href: " + q(x.Attr("href"))
 			}
-			hp = append(hp, `w.Close{Label: "Close"`+p+"}")
+			lbl := x.Attr("title")
+			if lbl == "" {
+				lbl = x.Attr("aria-label")
+			}
+			if lbl == "" {
+				stop("close: no name in its markup")
+			}
+			hp = append(hp, "w.Close{Label: "+q(lbl)+p+"}")
 		case x.Has("tc-badge"):
 			hp = append(hp, g.badge(x))
 		case x.Has("tc-tag"):
@@ -1398,8 +1423,8 @@ func (g *gen) overlay(e *El) string {
 		f = append(f, "Top: &"+g.topAny(t))
 	}
 	b := g.body(e.Kid("tc-shell__body"))
-	b = strings.Replace(b, "w.ShellBody{", "w.OverlayBody{", -1)
-	b = strings.Replace(b, "Rail: []w.RailPart{", "Rail: []w.OverlayRailPart{", -1)
+	b = cut1(b, "w.ShellBody{", "w.OverlayBody{")
+	b = cutMaybe(b, "Rail: []w.RailPart{", "Rail: []w.OverlayRailPart{")
 	f = append(f, "Body: "+b)
 	sc := e.Kid("tc-scrim")
 	f = append(f, tryWait(func() string { return "Scrim: " + g.scrim(sc) }, `Scrim: w.Scrim{Content: w.Sheet{Title: "Sheet"}}`))
@@ -1523,7 +1548,16 @@ func (g *gen) auth(e *El) string {
 }
 
 func emblem(e *El) string {
-	f := []string{`Symbol: "davloom"`}
+	sym := ""
+	for _, k := range e.Els() {
+		if k.Tag == "use" && strings.HasSuffix(k.Attr("href"), "-stroke") {
+			sym = strings.TrimSuffix(strings.TrimPrefix(k.Attr("href"), "#"), "-stroke")
+		}
+	}
+	if sym == "" {
+		stop("emblem: no picture symbol in its markup")
+	}
+	f := []string{"Symbol: " + q(sym)}
 	for _, k := range e.Els() {
 		if k.Tag == "title" {
 			f = append(f, "Title: "+q(k.Text()))
@@ -1728,7 +1762,7 @@ func (g *gen) railsec(e *El) string {
 			d := k.Kid("tc-dim--danger")
 			f = append(f, "Failed: "+q(d.Text()), "Why: "+q(d.Attr("title")))
 			if b := k.Kid("tc-btn"); b != nil {
-				f = append(f, "Retry: &"+strings.Replace(g.button(b), ", Small: true", "", 1))
+				f = append(f, "Retry: &"+cut1(g.button(b), ", Small: true", ""))
 			}
 		case k.Has("tc-railsec__note"):
 			f = append(f, "Note: "+q(k.Text()))

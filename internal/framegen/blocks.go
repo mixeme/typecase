@@ -857,7 +857,11 @@ func (g *gen) card(e *El) string {
 				case x.Has("tc-dim"):
 					return g.dimx(x)
 				case x.Tag == "textarea":
-					return `w.Area{Text: pasteArgs, Variant: w.AreaPaste, Mono: true, Label: "Arguments"}`
+					lbl := x.Attr("aria-label")
+					if lbl == "" {
+						stop("textarea: no name in its markup")
+					}
+					return "w.Area{Text: " + q(x.Text()) + ", Variant: w.AreaPaste, Mono: true, Label: " + q(lbl) + "}"
 				case x.Has("tc-in"):
 					return g.input(x)
 				}
@@ -1238,7 +1242,7 @@ func (g *gen) docmeta(e *El) string {
 		if v := k.Attr("id"); v != "" {
 			id = ", ID: " + q(v)
 		}
-		secs = append(secs, "{Title: "+g.rub(k.Els()[0])+", Items: []w.DocmetaPart{"+join(its, ", ")+"}"+id+"}")
+		secs = append(secs, "{Title: "+g.rubric(k.Els()[0], "")+", Items: []w.DocmetaPart{"+join(its, ", ")+"}"+id+"}")
 	}
 	s := "w.Docmeta{Sections: []w.DocmetaSec{\n\t\t" + join(secs, ",\n\t\t") + "}"
 	if danger != "" {
@@ -1272,58 +1276,6 @@ func (g *gen) prose(e *El) string {
 		}
 	}
 	return "w.Prose{Parts: " + g.rawparts(e) + v + "}"
-}
-
-func (g *gen) rub(k *El) string {
-	var items []string
-	fold := ""
-	head := (*El)(nil)
-	for _, x := range k.Els() {
-		if x.Has("tc-rubric__head") && head == nil {
-			// Шеврон свёртки с именем — одним узлом впереди рубрики.
-			head = x
-			continue
-		}
-		if x.Has("tc-btn") {
-			if fold == "" && x == k.Els()[0] && x.Kid("tc-btn__label") == nil && strings.TrimSpace(x.OwnText()) == "" {
-				// Шеврон свёртки ведёт строку рубрики — первый ребёнок без подписи.
-				fold = "Fold: &" + g.button(x)
-				continue
-			}
-			items = append(items, g.button(x))
-		} else if x.Has("tc-badge") {
-			items = append(items, g.badge(x))
-		} else if x.Has("tc-drop") {
-			items = append(items, g.drop(x))
-		} else if x.Has("tc-num") {
-			items = append(items, g.num(x))
-		}
-	}
-	if head != nil {
-		if b := head.Els(); len(b) > 0 && b[0].Has("tc-btn") {
-			fold = "Fold: &" + g.button(b[0])
-			var name []string
-			for _, y := range b[1:] {
-				name = append(name, g.rubricItem(y))
-			}
-			items = append(name, items...)
-		}
-	}
-	text := k.OwnText()
-	if head != nil && strings.TrimSpace(text) == "" {
-		text = head.OwnText()
-	}
-	s := "w.Rubric{Text: " + q(text)
-	if fold != "" {
-		s += ", " + fold
-	}
-	if len(items) > 0 {
-		s += ", Items: []w.RubricPart{" + join(items, ", ") + "}"
-	}
-	if v := firstOf(k, []kv{{"tc-rubric--below-normal", "RubricBelow"}}); v != "" {
-		s += ", Variant: w." + v
-	}
-	return s + "}"
 }
 
 func (g *gen) tasks(k *El, phone bool) string {
@@ -1410,10 +1362,10 @@ func (g *gen) docParts(e *El) ([]string, []*El) {
 				}
 				fs = append(fs, "{Name: "+q(it.Els()[0].Text())+", Size: "+dimText(it.Els()[1].Text())+h+"}")
 			}
-			items = append(items, "w.DocFiles{Title: "+g.rub(k.Kid("tc-rubric"))+", Items: []w.DocFile{"+join(fs, ", ")+"}}")
+			items = append(items, "w.DocFiles{Title: "+g.rubric(k.Kid("tc-rubric"), "")+", Items: []w.DocFile{"+join(fs, ", ")+"}}")
 		case k.Has("tc-doc__sec--rule16"):
 			l := k.Kid("tc-doc__link")
-			items = append(items, "w.DocRelated{Title: "+g.rub(k.Kid("tc-rubric"))+", Name: "+q(l.OwnText())+", What: "+dimText(l.Kid("tc-dim").Text())+"}")
+			items = append(items, "w.DocRelated{Title: "+g.rubric(k.Kid("tc-rubric"), "")+", Name: "+q(l.OwnText())+", What: "+dimText(l.Kid("tc-dim").Text())+"}")
 		case k.Tag == "textarea":
 			items = append(items, g.area(k))
 		case k.Has("tc-doc__fields"):

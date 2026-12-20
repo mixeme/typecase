@@ -678,9 +678,9 @@ func Account3() Screen {
 										Place: w.Grown,
 									},
 								},
+								Fields:  []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
 								ID:      "password",
 								Action:  "/app/settings/account/password",
-								Fields:  []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
 								Variant: w.FormFlush,
 							},
 							w.FormFoot{
@@ -749,9 +749,9 @@ func Account17() Screen {
 										Place: w.Grown,
 									},
 								},
+								Fields:  []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
 								ID:      "password",
 								Action:  "/app/settings/account/password",
-								Fields:  []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
 								Variant: w.FormFlush,
 							},
 							w.FormFoot{

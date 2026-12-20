@@ -57,7 +57,7 @@ var domainWords = []string{
 var (
 	tcRootClass = regexp.MustCompile(`\.tc-([a-z][a-z0-9-]*)\s*[{:,]`)
 	tcClass     = regexp.MustCompile(`\btc-([a-z][a-z0-9-]+)\b`)
-	inlineBad   = regexp.MustCompile(`(?i)(\bon[a-z]+\s*=|<script\b|<style\b|style\s*=)`)
+	inlineBad   = regexp.MustCompile(`(?i)((?:^|[\s"']+)on[a-z]+\s*=|<script\b|<style\b|(?:^|[\s"']+)style\s*=)`)
 	// srcdoc is a letter's own HTML in a sandboxed frame without scripts
 	// (Original): its styles are the sender's, not the page's.
 	srcdocAttr = regexp.MustCompile(`\ssrcdoc="[^"]*"`)
@@ -120,48 +120,41 @@ func FindModuleRoot() (string, error) {
 	}
 }
 
+// gateRunners is the one list of the gates Run executes: Run and
+// gateImplemented read the same table (the review of 20.12.2026 — the two
+// switches drifted silently).
+var gateRunners map[Name]func(ModulePaths, []CatalogEntry) error
+
+func init() {
+	gateRunners = map[Name]func(ModulePaths, []CatalogEntry) error{
+		Ownership:       func(p ModulePaths, _ []CatalogEntry) error { return CheckOwnership(p) },
+		NodeNames:       func(_ ModulePaths, c []CatalogEntry) error { return CheckNodeNames(c) },
+		TypedInput:      func(p ModulePaths, _ []CatalogEntry) error { return CheckTypedInput(p.WidgetDir) },
+		Enumerations:    func(p ModulePaths, _ []CatalogEntry) error { return CheckEnumerations(p.WidgetDir) },
+		DomainNaming:    func(p ModulePaths, c []CatalogEntry) error { return CheckDomainNaming(p.WidgetDir, c) },
+		DocFormat:       func(p ModulePaths, _ []CatalogEntry) error { return CheckDocFormat(p.WidgetDir) },
+		Catalog:         func(p ModulePaths, c []CatalogEntry) error { return CheckCatalog(p.WidgetDir, c) },
+		SpecL4:          func(p ModulePaths, _ []CatalogEntry) error { return CheckSpecL4(p, "") },
+		Verifiable:      func(p ModulePaths, c []CatalogEntry) error { return CheckVerifiable(p, c) },
+		NoInline:        func(_ ModulePaths, c []CatalogEntry) error { return CheckNoInline(c) },
+		A11y:            func(_ ModulePaths, c []CatalogEntry) error { return CheckA11y(c) },
+		ScreensCSS:      func(p ModulePaths, _ []CatalogEntry) error { return CheckScreensCSS(p) },
+		CSSFromMockup:   func(p ModulePaths, _ []CatalogEntry) error { return CheckCSSFromMockup(p) },
+		WidgetFragments: func(p ModulePaths, _ []CatalogEntry) error { return CheckWidgetFragments(p) },
+		ContainerPairs:  func(p ModulePaths, _ []CatalogEntry) error { return CheckContainerPairs(p) },
+		FrameCoverage:   func(p ModulePaths, _ []CatalogEntry) error { return CheckFrameCoverage(p) },
+		Gofmt:           func(p ModulePaths, _ []CatalogEntry) error { return CheckGofmt(p.Root) },
+		Vet:             func(p ModulePaths, _ []CatalogEntry) error { return CheckVet(p.Root) },
+	}
+}
+
 // Run executes one gate against the live module.
 func Run(name Name, p ModulePaths, catalog []CatalogEntry) error {
-	switch name {
-	case Ownership:
-		return CheckOwnership(p)
-	case NodeNames:
-		return CheckNodeNames(catalog)
-	case TypedInput:
-		return CheckTypedInput(p.WidgetDir)
-	case Enumerations:
-		return CheckEnumerations(p.WidgetDir)
-	case DomainNaming:
-		return CheckDomainNaming(p.WidgetDir, catalog)
-	case DocFormat:
-		return CheckDocFormat(p.WidgetDir)
-	case Catalog:
-		return CheckCatalog(p.WidgetDir, catalog)
-	case SpecL4:
-		return CheckSpecL4(p, "")
-	case Verifiable:
-		return CheckVerifiable(p, catalog)
-	case NoInline:
-		return CheckNoInline(catalog)
-	case A11y:
-		return CheckA11y(catalog)
-	case ScreensCSS:
-		return CheckScreensCSS(p)
-	case CSSFromMockup:
-		return CheckCSSFromMockup(p)
-	case WidgetFragments:
-		return CheckWidgetFragments(p)
-	case ContainerPairs:
-		return CheckContainerPairs(p)
-	case FrameCoverage:
-		return CheckFrameCoverage(p)
-	case Gofmt:
-		return CheckGofmt(p.Root)
-	case Vet:
-		return CheckVet(p.Root)
-	default:
+	fn, ok := gateRunners[name]
+	if !ok {
 		return fmt.Errorf("gate: unknown check %q", name)
 	}
+	return fn(p, catalog)
 }
 
 // CheckVerifiable ensures browser bite fixtures exist, every gate is wired in Run,
@@ -234,15 +227,8 @@ func CheckUniqueIDs(catalog []CatalogEntry) error {
 }
 
 func gateImplemented(name Name) bool {
-	switch name {
-	case Ownership, NodeNames, TypedInput, Enumerations,
-		DomainNaming, DocFormat, Catalog, SpecL4, Verifiable, NoInline, A11y,
-		ScreensCSS, Gofmt, Vet,
-		CSSFromMockup, WidgetFragments, ContainerPairs, FrameCoverage:
-		return true
-	default:
-		return false
-	}
+	_, ok := gateRunners[name]
+	return ok
 }
 
 func isVariantOnly(name string) bool {

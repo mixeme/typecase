@@ -8,9 +8,13 @@ import (
 var (
 	buttonBlockRe = regexp.MustCompile(`(?is)<button\b[^>]*>.*?</button>`)
 	btnLinkRe     = regexp.MustCompile(`(?is)<a\b[^>]*class="[^"]*\btc-btn\b[^"]*"[^>]*>.*?</a>`)
+	linkRe        = regexp.MustCompile(`(?is)<a\b[^>]*>.*?</a>`)
 	inputTagRe    = regexp.MustCompile(`<(?:input|textarea|select)\b[^>]*>`)
 	ariaLabelRe   = regexp.MustCompile(`aria-label="([^"]*)"`)
 	attrIDRe      = regexp.MustCompile(`\sid="([^"]+)"`)
+	altRe         = regexp.MustCompile(`\balt="([^"]*)"`)
+	valueRe       = regexp.MustCompile(`\bvalue="([^"]*)"`)
+	valueIsNameRe = regexp.MustCompile(`\btype="(?:submit|button|reset)"`)
 	labelTextRe   = regexp.MustCompile(`tc-(?:btn|menu|usermenu|tree|chip)__label">([^<]+)</`)
 	buttonBodyRe  = regexp.MustCompile(`(?is)<(?:button|a)\b[^>]*>(.*)</(?:button|a)>`)
 	tagStripRe    = regexp.MustCompile(`<[^>]*>`)
@@ -28,9 +32,6 @@ func buttonHasAccessibleName(buttonHTML string) bool {
 	if m := ariaLabelRe.FindStringSubmatch(buttonHTML); m != nil && strings.TrimSpace(m[1]) != "" {
 		return true
 	}
-	if strings.Contains(buttonHTML, `class="tc-close"`) && ariaLabelRe.MatchString(buttonHTML) {
-		return true
-	}
 	if m := labelTextRe.FindStringSubmatch(buttonHTML); m != nil && strings.TrimSpace(m[1]) != "" {
 		return true
 	}
@@ -43,20 +44,16 @@ func buttonHasAccessibleName(buttonHTML string) bool {
 	return false
 }
 
-func inputInsideLabel(html, tag string) bool {
-	idx := strings.Index(html, tag)
-	if idx < 0 {
-		return false
-	}
-	before := html[:idx]
+func inputInsideLabel(html string, at int) bool {
+	before := html[:at]
 	return strings.LastIndex(before, "<label") > strings.LastIndex(before, "</label>")
 }
 
-func inputHasAccessibleName(html, tag string) bool {
+func inputHasAccessibleName(html, tag string, at int) bool {
 	if m := ariaLabelRe.FindStringSubmatch(tag); m != nil && strings.TrimSpace(m[1]) != "" {
 		return true
 	}
-	if inputInsideLabel(html, tag) {
+	if inputInsideLabel(html, at) {
 		return true
 	}
 	if m := attrIDRe.FindStringSubmatch(tag); m != nil {
@@ -64,6 +61,12 @@ func inputHasAccessibleName(html, tag string) bool {
 		if strings.Contains(html, `for="`+id+`"`) {
 			return true
 		}
+	}
+	if m := altRe.FindStringSubmatch(tag); m != nil && strings.TrimSpace(m[1]) != "" {
+		return true
+	}
+	if m := valueRe.FindStringSubmatch(tag); m != nil && strings.TrimSpace(m[1]) != "" && valueIsNameRe.MatchString(tag) {
+		return true
 	}
 	return false
 }
@@ -82,11 +85,21 @@ func checkEntryA11y(html string) []string {
 		}
 		return true
 	})
-	for _, tag := range inputTagRe.FindAllString(html, -1) {
+	eachControl(html, linkRe, func(tag string) bool {
+		if btnLinkRe.MatchString(tag) {
+			return true
+		}
+		if !buttonHasAccessibleName(tag) {
+			bad = append(bad, "link")
+		}
+		return true
+	})
+	for _, loc := range inputTagRe.FindAllStringIndex(html, -1) {
+		tag := html[loc[0]:loc[1]]
 		if strings.Contains(tag, `type="hidden"`) {
 			continue
 		}
-		if !inputHasAccessibleName(html, tag) {
+		if !inputHasAccessibleName(html, tag, loc[0]) {
 			bad = append(bad, "field")
 		}
 	}

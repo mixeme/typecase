@@ -674,7 +674,7 @@ func (g *gen) seg(x *El) string {
 		if box != nil {
 			name = box.Attr("name")
 			f = append(f, "Value: "+q(box.Attr("value")))
-			if v := box.Attr("aria-label"); v != "" {
+			if v := box.Attr("aria-label"); v != "" && o.Attr("aria-label") == "" {
 				f = append(f, "Title: "+q(v))
 			}
 			if v := box.Attr("data-tc-disables"); v != "" {
@@ -1108,14 +1108,14 @@ func (g *gen) fset(e *El) string {
 	if v := g.en.of(e, "FieldSetVariant"); v != "" {
 		f = append(f, "Variant: "+v)
 	}
+	if len(hidden) > 0 {
+		f = append(f, "Fields: "+hiddens(hidden))
+	}
 	if a := e.Attr("action"); a != "" {
 		// a group that is a form of its own (Carrel's task 149)
 		f = append(f, "Action: "+q(a))
 		if m := e.Attr("method"); m != "" && m != "post" {
 			f = append(f, "Method: "+q(m))
-		}
-		if len(hidden) > 0 {
-			f = append(f, "Fields: "+hiddens(hidden))
 		}
 	}
 	return "w.FieldSet{" + join(f, ", ") + "}"
@@ -1164,6 +1164,9 @@ func (g *gen) form(e *El) string {
 		}
 	}
 	f := []string{"Items: []w.FormPart{" + g.each(items, g.formPart) + "}"}
+	if len(hidden) > 0 {
+		f = append(f, "Fields: "+hiddens(hidden))
+	}
 	if a := e.Attr("action"); a != "" {
 		if id := e.Attr("id"); id != "" {
 			f = append(f, "ID: "+q(id))
@@ -1171,9 +1174,6 @@ func (g *gen) form(e *El) string {
 		f = append(f, "Action: "+q(a))
 		if m := e.Attr("method"); m != "" && m != "post" {
 			f = append(f, "Method: "+q(m))
-		}
-		if len(hidden) > 0 {
-			f = append(f, "Fields: "+hiddens(hidden))
 		}
 		if v := e.Attr("data-tc-recount"); v != "" {
 			f = append(f, "Recount: "+q(v))

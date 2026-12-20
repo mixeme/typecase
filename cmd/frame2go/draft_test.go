@@ -26,10 +26,6 @@ func TestDraftBuildsAlone(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	refsInputs, err := os.ReadFile(filepath.Join(root, "internal", "refs", "inputs.go"))
-	if err != nil {
-		t.Fatal(err)
-	}
 	dir, err := os.MkdirTemp(filepath.Join(root, "internal"), "drafts-")
 	if err != nil {
 		t.Fatal(err)
@@ -38,7 +34,7 @@ func TestDraftBuildsAlone(t *testing.T) {
 	n := 0
 	for _, s := range secs {
 		for _, sc := range s.Screens {
-			src, err := framegen.Draft(sc, string(refsInputs))
+			src, err := framegen.Draft(sc)
 			if err != nil {
 				t.Fatalf("%s: %v", sc.Frame, err)
 			}
@@ -81,10 +77,6 @@ func TestDraftsOut(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	refsInputs, err := os.ReadFile(filepath.Join(root, "internal", "refs", "inputs.go"))
-	if err != nil {
-		t.Fatal(err)
-	}
 	for _, id := range frames {
 		got, err := os.ReadFile(filepath.Join(out, id, "draft.go"))
 		if err != nil {
@@ -95,7 +87,7 @@ func TestDraftsOut(t *testing.T) {
 				if sc.Frame != id {
 					continue
 				}
-				want, err := framegen.Draft(sc, string(refsInputs))
+				want, err := framegen.Draft(sc)
 				if err != nil {
 					t.Fatal(err)
 				}

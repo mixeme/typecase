@@ -79,6 +79,9 @@ func frames(mock string) ([]frame, error) {
 			return nil, fmt.Errorf("frame %s: %v", id, err)
 		}
 		i := strings.Index(in, lab[0])
+		if i < 0 {
+			return nil, fmt.Errorf("frame %s: its label %q is not in its block", id, lab[0])
+		}
 		out = append(out, frame{id, sec.id, sec.title, strings.TrimFunc(tags.ReplaceAllString(lab[1], ""), isSpace), in[i+len(lab[0]):]})
 	}
 	return out, nil

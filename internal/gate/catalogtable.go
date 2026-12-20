@@ -29,7 +29,14 @@ func CheckTableColumns(catalog []CatalogEntry) error {
 				continue
 			}
 			cols := len(thRe.FindAllString(head[1], -1))
-			body := t[1][strings.Index(t[1], "<tbody>"):]
+			at := strings.Index(t[1], "<tbody")
+			if at < 0 {
+				continue
+			}
+			if gt := strings.Index(t[1][at:], ">"); gt >= 0 {
+				at += gt + 1
+			}
+			body := t[1][at:]
 			for i, row := range tableRowRe.FindAllStringSubmatch(body, -1) {
 				cells := 0
 				for _, td := range tdRe.FindAllString(row[1], -1) {
