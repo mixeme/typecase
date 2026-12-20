@@ -22,7 +22,18 @@ func checkMockupNesting(html string) error {
 	}
 	var stack []open
 	var errs []string
-	line := func(i int) int { return strings.Count(html[:i], "\n") + 1 }
+	// the scan only walks forward: the line count walks with it, one pass
+	// over the file (the review of 20.12.2026 — the per-call recount took
+	// ~67 s on 4.6 MB)
+	lineAt, linePos := 1, 0
+	line := func(i int) int {
+		for ; linePos < i; linePos++ {
+			if html[linePos] == '\n' {
+				lineAt++
+			}
+		}
+		return lineAt
+	}
 
 	i := 0
 	for i < len(html) {

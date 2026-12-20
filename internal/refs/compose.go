@@ -158,7 +158,7 @@ func Compositions(skip func(Entry) bool) []Composition {
 	for _, k := range order {
 		p := best[k]
 		host := Entries[p.entry]
-		shown := host.Fixture.Render()
+		shown := strings.Join(strings.Fields(markup.ReplaceAllString(host.Fixture.Render(), " ")), " ")
 		fixture := rebuild(reflect.ValueOf(host.Fixture), p.path, func(owner reflect.Value) {
 			f := owner.Field(p.field)
 			// the first sample its place does not hold already and the host
@@ -224,10 +224,10 @@ func Compositions(skip func(Entry) bool) []Composition {
 }
 
 // repeats says the host already shows what the part would: its words, or —
-// a part without words — its icons.
+// a part without words — its icons. The host's markup arrives normalized.
 func repeats(shown string, v reflect.Value) bool {
 	if w := words(v); w != "" {
-		return strings.Contains(strings.Join(strings.Fields(markup.ReplaceAllString(shown, " ")), " "), w)
+		return strings.Contains(shown, w)
 	}
 	r, ok := v.Interface().(Renderer)
 	if !ok {

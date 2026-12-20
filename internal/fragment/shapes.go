@@ -18,8 +18,16 @@ type Shape struct {
 }
 
 // Shapes groups every occurrence of cls in every frame by tree without text,
-// most frequent first, then by first appearance.
+// most frequent first, then by first appearance. The census of one class is
+// kept: the coverage asked for every class in turn (the review of
+// 20.12.2026).
 func (m *Mockup) Shapes(cls string) []Shape {
+	if m.shapeCache == nil {
+		m.shapeCache = map[string][]Shape{}
+	}
+	if got, ok := m.shapeCache[cls]; ok {
+		return got
+	}
 	byKey := map[string]*Shape{}
 	var order []string
 	for _, f := range m.Frames {
@@ -41,6 +49,7 @@ func (m *Mockup) Shapes(cls string) []Shape {
 		out = append(out, *byKey[k])
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].Count > out[j].Count })
+	m.shapeCache[cls] = out
 	return out
 }
 

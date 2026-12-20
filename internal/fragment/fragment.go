@@ -48,9 +48,10 @@ func (r Ref) String() string {
 
 // Mockup is the parsed mockup: its frames by data-frame, in document order.
 type Mockup struct {
-	Frames []*Frame
-	byID   map[string]*Frame
-	pre    map[string]bool // classes whose text keeps its white space
+	Frames     []*Frame
+	byID       map[string]*Frame
+	pre        map[string]bool // classes whose text keeps its white space
+	shapeCache map[string][]Shape
 }
 
 // Frame is one .frame: its id and the root of the drawing (the frame without
@@ -238,6 +239,18 @@ func (m *Mockup) Block(r Ref) (*html.Node, error) {
 }
 
 // all returns the elements with class cls inside the drawing, in document order.
+// refOf names the node the way Block counts: the n-th element whose block
+// is the class (the review of 20.12.2026 — the pair's own count of the
+// node's every block class drifted from the numbering).
+func (f *Frame) refOf(cls string, n *html.Node) Ref {
+	for i, el := range f.all(cls) {
+		if el == n {
+			return Ref{Frame: f.ID, Class: cls, N: i + 1}
+		}
+	}
+	return Ref{Frame: f.ID, Class: cls}
+}
+
 func (f *Frame) all(cls string) []*html.Node {
 	var out []*html.Node
 	var walk func(n *html.Node)

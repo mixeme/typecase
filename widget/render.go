@@ -2,7 +2,6 @@ package widget
 
 import (
 	"html"
-	"strconv"
 	"strings"
 )
 
@@ -63,12 +62,6 @@ func is(state string, on bool) string {
 	return ""
 }
 
-// with appends mixins.
-func (m mix) with(more ...string) mix {
-	out := append(mix{}, m...)
-	return append(out, more...)
-}
-
 // Place is where a widget sits in its row. The screen's author chooses it,
 // as the frame's author did: which button goes to the end, which field
 // takes the rest of the line.
@@ -95,5 +88,3 @@ func rank(secondary bool) string {
 func rank3(tertiary bool) string {
 	return pick(tertiary, "is-3rd")
 }
-
-func itoa(n int) string { return strconv.Itoa(n) }

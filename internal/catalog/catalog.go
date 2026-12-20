@@ -3,6 +3,7 @@ package catalog
 import (
 	"fmt"
 	"html"
+	"strconv"
 	"strings"
 
 	"carrel.dev/typecase"
@@ -43,6 +44,7 @@ func PageHTML(title string, entries []Entry, withJS bool, frames ...Frame) strin
 		byBlock[f.Block] = append(byBlock[f.Block], f)
 	}
 	shown := map[string]bool{}
+	ids := map[string]int{}
 	var sections strings.Builder
 	family := ""
 	for i, e := range entries {
@@ -51,9 +53,20 @@ func PageHTML(title string, entries []Entry, withJS bool, frames ...Frame) strin
 				sections.WriteString("</section>")
 			}
 			family = e.Family
-			sections.WriteString(`<section class="catalog-family"><h2>` + family + `</h2>`)
+			sections.WriteString(`<section class="catalog-family"><h2>` + html.EscapeString(family) + `</h2>`)
 		}
-		sections.WriteString(`<article class="catalog-entry" id="` + slug(e.Widget) + `-` + slug(e.State) + `"><h3><code>` + e.Widget + `</code> — ` + e.State + `</h3><div class="catalog-demo tc-root">` + anchored(e.HTML) + `</div></article>`)
+		// the id names the entry once: an empty state has no dash after its
+		// widget, and a name that repeats keeps its order (the review of
+		// 20.12.2026: six "mail" states of one widget shared one id)
+		id := slug(e.Widget)
+		if e.State != "" {
+			id += "-" + slug(e.State)
+		}
+		if n := ids[id]; n > 0 {
+			id += "-" + strconv.Itoa(n+1)
+		}
+		ids[id]++
+		sections.WriteString(`<article class="catalog-entry" id="` + id + `"><h3><code>` + html.EscapeString(e.Widget) + `</code> — ` + html.EscapeString(e.State) + `</h3><div class="catalog-demo tc-root">` + anchored(e.HTML) + `</div></article>`)
 		last := i+1 == len(entries) || entries[i+1].Widget != e.Widget || entries[i+1].Family != e.Family
 		if last && !shown[e.Widget] {
 			shown[e.Widget] = true
@@ -96,7 +109,7 @@ func PageHTML(title string, entries []Entry, withJS bool, frames ...Frame) strin
 %s
 %s
 </body>
-</html>`, title, defs, title, ladderHTML(), sections.String(), roomJS, js)
+</html>`, html.EscapeString(title), defs, html.EscapeString(title), ladderHTML(), sections.String(), roomJS, js)
 }
 
 // anchored gives a menu shown without its trigger (an open menu's record)

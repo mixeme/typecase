@@ -134,22 +134,18 @@ func (m *Mockup) Pairs() []PairUse {
 	byPair := map[Pair]*PairUse{}
 	var order []Pair
 	for _, f := range m.Frames {
-		counts := map[string]int{}
 		var walk func(n *html.Node, parent string)
 		walk = func(n *html.Node, parent string) {
 			if n.Type == html.ElementNode {
 				if hasClass(n, "frame-label") || chrome(n) {
 					return
 				}
-				for _, b := range BlockClasses(n) {
-					counts[b]++
-				}
 				if child := f.blockOf(n); child != "" {
 					if parent != "" {
 						p := Pair{parent, child}
 						u, ok := byPair[p]
 						if !ok {
-							u = &PairUse{Pair: p, First: Ref{Frame: f.ID, Class: child, N: counts[child]}}
+							u = &PairUse{Pair: p, First: f.refOf(child, n)}
 							byPair[p] = u
 							order = append(order, p)
 						}

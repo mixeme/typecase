@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 
 	"carrel.dev/typecase/internal/fragment"
 	"golang.org/x/net/html"
@@ -13,17 +14,57 @@ import (
 // Record is the Go expression of the n-th element of block class in a frame
 // (counted from 1, the frame's label left out): the value a reference record
 // of internal/refs carries, drafted from the frame as a screen is.
-func Record(root, frameID, class string, n int) (string, error) {
-	mock, err := os.ReadFile(filepath.Join(root, "docs", "visual", "carrel-ui-mockups.html"))
+var recordCache struct {
+	sync.Mutex
+	mock map[string]string
+	en   map[string]enums
+}
+
+func mockupOf(root string) (string, error) {
+	recordCache.Lock()
+	defer recordCache.Unlock()
+	if recordCache.mock == nil {
+		recordCache.mock = map[string]string{}
+	}
+	if v, ok := recordCache.mock[root]; ok {
+		return v, nil
+	}
+	b, err := os.ReadFile(filepath.Join(root, "docs", "visual", "carrel-ui-mockups.html"))
 	if err != nil {
 		return "", err
 	}
-	en, err := loadEnums(filepath.Join(root, "widget"))
+	recordCache.mock[root] = string(b)
+	return string(b), nil
+}
+
+func enumsOf(dir string) (enums, error) {
+	recordCache.Lock()
+	defer recordCache.Unlock()
+	if recordCache.en == nil {
+		recordCache.en = map[string]enums{}
+	}
+	if v, ok := recordCache.en[dir]; ok {
+		return v, nil
+	}
+	en, err := loadEnums(dir)
+	if err != nil {
+		return enums{}, err
+	}
+	recordCache.en[dir] = en
+	return en, nil
+}
+
+func Record(root, frameID, class string, n int) (string, error) {
+	mock, err := mockupOf(root)
+	if err != nil {
+		return "", err
+	}
+	en, err := enumsOf(filepath.Join(root, "widget"))
 	if err != nil {
 		return "", err
 	}
 	g := &gen{en: en, faces: en.faces()}
-	root2, err := frameRoot(string(mock), frameID)
+	root2, err := frameRoot(mock, frameID)
 	if err != nil {
 		return "", err
 	}

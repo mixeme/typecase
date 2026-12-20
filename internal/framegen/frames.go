@@ -169,6 +169,10 @@ func (g *gen) screen(root *El) string {
 
 // translate is a frame's screen, or why it has none.
 func (g *gen) translate(markup string) (expr string, why string) {
+	return g.translateRoot(Parse(strings.TrimSpace(markup)))
+}
+
+func (g *gen) translateRoot(root *El) (expr string, why string) {
 	defer func() {
 		if r := recover(); r != nil {
 			switch v := r.(type) {
@@ -182,7 +186,6 @@ func (g *gen) translate(markup string) (expr string, why string) {
 			expr = ""
 		}
 	}()
-	root := Parse(strings.TrimSpace(markup))
 	unwrap(root)
 	return g.screen(root), ""
 }
@@ -208,12 +211,12 @@ func Generate(mock, widgetDir string) ([]Section, []Gap, error) {
 			return nil, nil, fmt.Errorf("two frames make %s", name)
 		}
 		names[name] = true
-		expr, why := g.translate(f.markup)
+		root := Parse(strings.TrimSpace(f.markup))
+		expr, why := g.translateRoot(root)
 		if why != "" {
 			gaps = append(gaps, Gap{f.id, f.caption, why})
 			continue
 		}
-		root := Parse(strings.TrimSpace(f.markup))
 		sc := Screen{Frame: f.id, Name: name, Caption: f.caption, Theme: root.Attr("data-tc-theme"), Expr: expr}
 		i := len(secs) - 1
 		for ; i >= 0; i-- {
