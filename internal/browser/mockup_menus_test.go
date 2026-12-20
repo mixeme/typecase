@@ -19,7 +19,7 @@ import (
 // press on its button, the library's script placing it — and says what is
 // wrong with each: not under its button, not whole within the frame, an item
 // on two lines or overflowing, or the place's letters (capitals, spacing).
-const menusProbeJS = `(async function(){
+const menusProbeJS = `(function(){
   var host = document.getElementById("host"), root = host.querySelector(".tc-root");
   if (!root) return [];
   var out = [], rr = root.getBoundingClientRect();
@@ -34,7 +34,6 @@ const menusProbeJS = `(async function(){
     }
     return null;
   }
-  function frame() { return new Promise(function (r) { setTimeout(r, 30); }); }
   function label(t) { return (t.textContent || t.getAttribute("title") || t.getAttribute("aria-label") || "").trim().slice(0, 24) || "⋯"; }
   for (var i = 0; i < triggers.length; i++) {
     var t = triggers[i], m = menuOf(t);
@@ -46,10 +45,8 @@ const menusProbeJS = `(async function(){
       if (holder.tagName === "DETAILS") holder.open = false;
       else if (m.parentElement.classList.contains("tc-drop__panel--right")) m.parentElement.hidden = true;
       else m.hidden = true;
-      await frame();
     }
     t.click();
-    await frame();
     // A drop that stands static (a strip's on a phone, Carrel's task 276)
     // hangs its menu from the block it stands in, not from its button.
     var hung = m.parentElement.classList.contains("tc-drop__panel--right") ? m.parentElement : m;
@@ -82,7 +79,6 @@ const menusProbeJS = `(async function(){
       if (holder.tagName === "DETAILS") holder.open = false;
       else t.click();
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-      await frame();
     }
   }
   return out;
@@ -132,10 +128,12 @@ func TestMockupMenus(t *testing.T) {
 			only[id] = true
 		}
 	}
+	matched := map[string]bool{}
 	for _, fr := range parts.Frames {
 		if len(only) > 0 && !only[fr.ID] {
 			continue
 		}
+		matched[fr.ID] = true
 		if !strings.Contains(fr.HTML, "tc-drop") {
 			continue
 		}
@@ -155,7 +153,7 @@ func TestMockupMenus(t *testing.T) {
   return true;
 })()`, raw, w, w)
 			var found []string
-			if err := run(chromedp.Evaluate(js, nil), chromedp.Sleep(20*time.Millisecond), chromedp.Evaluate(menusProbeJS, &found, func(p *runtime.EvaluateParams) *runtime.EvaluateParams { return p.WithAwaitPromise(true) })); err != nil {
+			if err := run(chromedp.Evaluate(js, nil), chromedp.Evaluate(fontsReadyJS, nil, func(p *runtime.EvaluateParams) *runtime.EvaluateParams { return p.WithAwaitPromise(true) }), chromedp.Evaluate(menusProbeJS, &found, func(p *runtime.EvaluateParams) *runtime.EvaluateParams { return p.WithAwaitPromise(true) })); err != nil {
 				t.Fatalf("%s @%d: %v", fr.ID, w, err)
 			}
 			if len(found) == 0 {

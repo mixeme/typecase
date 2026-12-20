@@ -139,7 +139,7 @@ func TestMockupLadder(t *testing.T) {
 				t.Fatalf("%s measure: %v", fr.ID, err)
 			}
 			if probes == nil {
-				return
+				t.Fatalf("%s: the measure returned nothing", fr.ID)
 			}
 			if len(probes) != len(widths) {
 				t.Fatalf("%s: %d probes, want %d", fr.ID, len(probes), len(widths))

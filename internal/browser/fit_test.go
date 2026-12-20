@@ -101,6 +101,7 @@ func TestFitOnFrames(t *testing.T) {
 				t.Fatalf("%s@%d: %v", f.ID, w, err)
 			}
 			if n == 0 {
+				t.Logf("%s @%d: nothing to fit", f.ID, w)
 				break
 			}
 			// what the folded bar shows that the frame does not: the script's

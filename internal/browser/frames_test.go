@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/chromedp/cdproto/emulation"
+	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 
 	"carrel.dev/typecase"
@@ -37,7 +38,7 @@ func framesPage(t *testing.T) (h *browser.Harness, run func(...chromedp.Action) 
 	h = browser.NewHarness(t)
 	run, done = h.Tab(90 * time.Minute)
 	url := h.RegisterPage("frames", browser.MockupShotShell(parts.Styles, parts.Sprite))
-	if err := run(chromedp.EmulateViewport(1351, 900), chromedp.Navigate(url), chromedp.WaitReady("body"), chromedp.Evaluate(fontsReadyJS, nil)); err != nil {
+	if err := run(chromedp.EmulateViewport(1351, 900), chromedp.Navigate(url), chromedp.WaitReady("body"), chromedp.Evaluate(fontsReadyJS, nil, func(p *runtime.EvaluateParams) *runtime.EvaluateParams { return p.WithAwaitPromise(true) })); err != nil {
 		done()
 		t.Fatal(err)
 	}
@@ -105,6 +106,7 @@ func TestFramesLadder(t *testing.T) {
 		if len(only) > 0 && !only[r.Frame] {
 			continue
 		}
+		seen[r.Frame] = true
 		fh, ok := frames[r.Frame]
 		if !ok {
 			t.Errorf("%s: no such frame", r.Frame)
@@ -126,6 +128,11 @@ func TestFramesLadder(t *testing.T) {
 				}
 				t.Errorf("%s @%d: %s", r.Frame, w, b)
 			}
+		}
+	}
+	for id := range only {
+		if !seen[id] {
+			t.Errorf("TC_FRAMES: no frame %q", id)
 		}
 	}
 	if len(only) == 0 {

@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/chromedp/cdproto/page"
+	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 
 	"carrel.dev/typecase/internal/browser"
@@ -158,7 +159,7 @@ func TestMockupFrameShots(t *testing.T) {
 		chromedp.EmulateViewport(int64(browser.MockupShotViewport), int64(browser.MockupShotMaxHeight)),
 		chromedp.Navigate(url),
 		chromedp.WaitReady("body"),
-		chromedp.Evaluate(fontsReadyJS, nil),
+		chromedp.Evaluate(fontsReadyJS, nil, func(p *runtime.EvaluateParams) *runtime.EvaluateParams { return p.WithAwaitPromise(true) }),
 	); err != nil {
 		t.Fatal(err)
 	}
@@ -291,6 +292,20 @@ func TestMockupFrameMoves(t *testing.T) {
 	for _, f := range before.Frames {
 		beforeByID[f.ID] = f.HTML
 	}
+	for id := range only {
+		var known bool
+		for _, f := range after.Frames {
+			if f.ID == id {
+				known = true
+			}
+		}
+		if _, ok := beforeByID[id]; ok {
+			known = true
+		}
+		if !known {
+			t.Errorf("TC_FRAME_MOVES_ONLY: no frame %q", id)
+		}
+	}
 
 	measure := func(parts gate.MockupParts, htmlOf func(id string) (string, bool)) map[string][]frameRect {
 		t.Helper()
@@ -305,12 +320,12 @@ func TestMockupFrameMoves(t *testing.T) {
 			chromedp.EmulateViewport(int64(browser.MockupShotViewport), int64(browser.MockupShotMaxHeight)),
 			chromedp.Navigate(url),
 			chromedp.WaitReady("body"),
-			chromedp.Evaluate(fontsReadyJS, nil),
+			chromedp.Evaluate(fontsReadyJS, nil, func(p *runtime.EvaluateParams) *runtime.EvaluateParams { return p.WithAwaitPromise(true) }),
 		); err != nil {
 			t.Fatal(err)
 		}
 		out := map[string][]frameRect{}
-		for _, fr := range after.Frames {
+		for _, fr := range parts.Frames {
 			if len(only) > 0 && !only[fr.ID] {
 				continue
 			}
@@ -359,9 +374,14 @@ func TestMockupFrameMoves(t *testing.T) {
 	}
 	res := map[string]*verdict{}
 	// widest first, so "first" names the move at the widest step it shows at
-	keys := make([]string, 0, len(now))
+	keys := make([]string, 0, len(now)+len(was))
 	for k := range now {
 		keys = append(keys, k)
+	}
+	for k := range was {
+		if _, ok := now[k]; !ok {
+			keys = append(keys, k) // the frames that left still speak
+		}
 	}
 	sort.Slice(keys, func(i, j int) bool {
 		ii, wi, _ := strings.Cut(keys[i], "@")

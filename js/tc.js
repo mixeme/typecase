@@ -538,6 +538,25 @@
 		}
 		if (dx) m.style.transform = "translateX(" + Math.round(dx) + "px)";
 	}
+	// fitAll is the fitting itself — the one list of what gets fitted (the
+	// review of 20.12.2026: FitJS had its own and the two had drifted). It
+	// returns the number of bars and tables it walked.
+	function fitAll() {
+		var bars = document.querySelectorAll(".tc-bar, .tc-docbar");
+		bars.forEach(function (b) {
+			fitBar(b);
+		});
+		document.querySelectorAll(".tc-top").forEach(function (t) {
+			fitBar(t, topSteps);
+		});
+		document.querySelectorAll(".tc-head > .tc-acts").forEach(function (a) {
+			fitBar(a, headSteps);
+		});
+		var tables = document.querySelectorAll("table.tc-table");
+		tables.forEach(fitTable);
+		document.querySelectorAll(".tc-menu.is-pop, .tc-drop__panel--right").forEach(fitMenu);
+		return bars.length + tables.length;
+	}
 	// tc-fit:end
 
 	// A bar that does not fit even folded whole the script marks and lets
@@ -556,20 +575,8 @@
 
 	function layoutUpdates() {
 		document.querySelectorAll(".tc-shell").forEach(syncShell);
+		fitAll();
 		var n = 0;
-		document.querySelectorAll(".tc-bar, .tc-docbar").forEach(function (b) {
-			fitBar(b);
-		});
-		document.querySelectorAll(".tc-top").forEach(function (t) {
-			fitBar(t, topSteps);
-		});
-		// a page head's buttons fold so too: to their icons where they would
-		// wrap (Carrel's task 297)
-		document.querySelectorAll(".tc-head > .tc-acts").forEach(function (a) {
-			fitBar(a, headSteps);
-		});
-		document.querySelectorAll("table.tc-table").forEach(fitTable);
-		document.querySelectorAll(".tc-menu.is-pop, .tc-drop__panel--right").forEach(fitMenu);
 		document.querySelectorAll(".tc-bar, .tc-docbar, .tc-head").forEach(function (b) {
 			if (checkBar(b)) n++;
 		});

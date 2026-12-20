@@ -59,13 +59,25 @@ func TestMockupGeometry(t *testing.T) {
 			frames = append(frames, fr)
 		}
 	}
+	for id := range only {
+		var found bool
+		for _, fr := range parts.Frames {
+			if fr.ID == id {
+				found = true
+			}
+		}
+		if !found {
+			t.Errorf("TC_FRAMES: no frame %q", id)
+		}
+	}
 	lines := measureGeometry(t, parts.Styles, parts.Sprite, frames, browser.MockupLadderWidths)
 	if report != "" {
 		if err := os.WriteFile(report, []byte(strings.Join(lines, "\n")+"\n"), 0o644); err != nil {
 			t.Fatal(err)
 		}
 		t.Logf("%d findings written to %s", len(lines), report)
-		return
+		// the report records what the probe saw; the checks still decide
+		// (the review of 20.12.2026: the run left before them)
 	}
 	for _, l := range lines {
 		id, _, _ := strings.Cut(l, "\t")
@@ -99,7 +111,7 @@ func measureGeometry(t *testing.T, styles, sprite string, frames []gate.MockupFr
 			t.Fatal(err)
 		}
 		for _, w := range widths {
-			js := fmt.Sprintf(`(async function(){
+			js := fmt.Sprintf(`(function(){
   var host = document.getElementById("host");
   host.innerHTML = %s;
   var f = host.querySelector(".frame");
@@ -113,10 +125,11 @@ func measureGeometry(t *testing.T, styles, sprite string, frames []gate.MockupFr
     root.style.maxWidth = %d + "px";
     root.style.flex = "none";
   }
+  void f.offsetHeight;
   return true;
 })()`, raw, w, w)
 			var probe geometryProbe
-			if err := run(chromedp.Evaluate(js, nil), chromedp.Sleep(20*time.Millisecond), chromedp.Evaluate(browser.MockupGeometryProbeJS, &probe)); err != nil {
+			if err := run(chromedp.Evaluate(js+";\n"+browser.MockupGeometryProbeJS, &probe)); err != nil {
 				t.Fatalf("%s @%d: %v", fr.ID, w, err)
 			}
 			for _, r := range probe.Rows {

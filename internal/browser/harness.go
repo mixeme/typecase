@@ -35,6 +35,7 @@ type Rect struct {
 type Harness struct {
 	t       *testing.T
 	server  *httptest.Server
+	mu      sync.Mutex // the handlers read pages and streams while a test writes
 	pages   map[string]string
 	streams map[string]http.HandlerFunc
 	browser *instance
@@ -90,7 +91,9 @@ func NewHarness(t *testing.T) *Harness {
 			http.NotFound(w, r)
 			return
 		}
+		h.mu.Lock()
 		html, ok := h.pages[id]
+		h.mu.Unlock()
 		if !ok {
 			http.NotFound(w, r)
 			return
@@ -99,7 +102,10 @@ func NewHarness(t *testing.T) *Harness {
 		_, _ = w.Write([]byte(html))
 	})
 	mux.HandleFunc("/stream/", func(w http.ResponseWriter, r *http.Request) {
-		if fn, ok := h.streams[r.URL.Path[len("/stream/"):]]; ok {
+		h.mu.Lock()
+		fn, ok := h.streams[r.URL.Path[len("/stream/"):]]
+		h.mu.Unlock()
+		if ok {
 			fn(w, r)
 			return
 		}
@@ -111,7 +117,9 @@ func NewHarness(t *testing.T) *Harness {
 			http.NotFound(w, r)
 			return
 		}
+		h.mu.Lock()
 		css, ok := h.pages[id]
+		h.mu.Unlock()
 		if !ok {
 			http.NotFound(w, r)
 			return
@@ -147,20 +155,26 @@ func (h *Harness) CloseBrowser() {
 
 // RegisterPage stores HTML and returns its URL.
 func (h *Harness) RegisterPage(id, html string) string {
+	h.mu.Lock()
 	h.pages[id] = html
+	h.mu.Unlock()
 	return h.server.URL + "/page/" + url.PathEscape(id)
 }
 
 // RegisterStream serves a handler of the test's own — a stream of events —
 // and returns its URL.
 func (h *Harness) RegisterStream(id string, fn http.HandlerFunc) string {
+	h.mu.Lock()
 	h.streams[id] = fn
+	h.mu.Unlock()
 	return h.server.URL + "/stream/" + url.PathEscape(id)
 }
 
 // RegisterCSS stores a stylesheet and returns its URL.
 func (h *Harness) RegisterCSS(id, css string) string {
+	h.mu.Lock()
 	h.pages[id] = css
+	h.mu.Unlock()
 	return h.server.URL + "/css/" + url.PathEscape(id)
 }
 

@@ -18,8 +18,14 @@ func ParseCSSColor(css string) ([3]float64, error) {
 		r, g, b, err := ParseHexColor(css)
 		return [3]float64{r, g, b}, err
 	case strings.HasPrefix(css, "rgb("):
+		if len(css) < 6 || !strings.HasSuffix(css, ")") {
+			return [3]float64{}, fmt.Errorf("contrast: not a colour: %q", css)
+		}
 		return parseRGBChannels(css[4:len(css)-1], 255)
 	case strings.HasPrefix(css, "rgba("):
+		if len(css) < 7 || !strings.HasSuffix(css, ")") {
+			return [3]float64{}, fmt.Errorf("contrast: not a colour: %q", css)
+		}
 		return parseRGBChannels(css[5:len(css)-1], 255)
 	case strings.HasPrefix(css, "color(srgb"):
 		inner := strings.TrimSpace(strings.TrimPrefix(css, "color(srgb"))

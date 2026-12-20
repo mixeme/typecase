@@ -193,7 +193,7 @@ func checkBarOneRow(h *Harness, url string, width, height int) error {
   return Array.from(document.querySelectorAll(".tc-bar > *")).filter((el) => {
     const r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0;
-  }).map((el) => el.getBoundingClientRect().top);
+  }).map((el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; });
 })()`, &tops),
 	)
 	if err != nil {
@@ -202,8 +202,10 @@ func checkBarOneRow(h *Harness, url string, width, height int) error {
 	if barH == 0 {
 		return fmt.Errorf("bar-one-row: missing bar")
 	}
-	for i, top := range tops {
-		if i > 0 && math.Abs(top-tops[0]) > 12 {
+	// one row is one centre: tops differ by half the heights of a tall and
+	// a small button standing side by side (the review of 20.12.2026)
+	for i, mid := range tops {
+		if i > 0 && math.Abs(mid-tops[0]) > 12 {
 			return fmt.Errorf("bar-one-row: buttons wrap to multiple rows")
 		}
 	}
@@ -260,7 +262,7 @@ func checkTapTarget(h *Harness, url string, width, height int) error {
 		return fmt.Errorf("tap-target: hit area under 44px: %s", strings.Join(missed, "; "))
 	}
 	var grown []string
-	if err := h.Run(url, 1280, 900, chromedp.Evaluate(tapDrawnJS, &grown)); err != nil {
+	if err := h.Run(url, width, height, chromedp.Evaluate(tapDrawnJS, &grown)); err != nil {
 		return err
 	}
 	if len(grown) > 0 {

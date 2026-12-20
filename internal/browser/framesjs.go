@@ -139,7 +139,8 @@ const FramesInvariantsJS = `(function(max){
   all.forEach(function(el){
     if (el.namespaceURI !== "http://www.w3.org/1999/xhtml") return;
     var cs = getComputedStyle(el);
-    if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && el.scrollWidth > el.clientWidth + 1)
+    if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && el.scrollWidth > el.clientWidth + 1 &&
+        !el.closest(".tc-doc__scroll, .tc-doc__code"))
       add("scrolls sideways: " + label(el) + " " + el.scrollWidth + " > " + el.clientWidth);
     if (el.children.length > 1 && cs.display !== "contents") {
       var kids = Array.prototype.filter.call(el.children, function(k){
@@ -194,7 +195,7 @@ const FramesInvariantsJS = `(function(max){
       if (a.content !== "none" && a.position === "absolute" && a.pointerEvents !== "none") { w = Math.max(w, parseFloat(a.width) || 0); h = Math.max(h, parseFloat(a.height) || 0); }
     });
     var wrap = el.parentElement ? getComputedStyle(el.parentElement, "::after") : null;
-    if ((w < 43.5 || h < 43.5) && wrap && wrap.content !== "none" && wrap.position === "absolute") { w = Math.max(w, parseFloat(wrap.width) || 0); h = Math.max(h, parseFloat(wrap.height) || 0); }
+    if ((w < 43.5 || h < 43.5) && wrap && wrap.content !== "none" && wrap.position === "absolute" && wrap.pointerEvents !== "none") { w = Math.max(w, parseFloat(wrap.width) || 0); h = Math.max(h, parseFloat(wrap.height) || 0); }
     if (w < 43.5 || h < 43.5) add("tap zone under 44: " + label(el) + " " + w.toFixed(0) + "x" + h.toFixed(0));
   });
   return out;

@@ -25,6 +25,31 @@ import (
 	w "carrel.dev/typecase/widget"
 )
 
+// untilJS polls the page until the expression turns true: what a fixed
+// sleep pretends to know (the review of 20.12.2026).
+func untilJS(expr string) chromedp.Action {
+	return chromedp.ActionFunc(func(ctx context.Context) error {
+		deadline := time.Now().Add(30 * time.Second)
+		for {
+			var ok bool
+			if err := chromedp.Evaluate(expr, &ok).Do(ctx); err != nil {
+				return err
+			}
+			if ok {
+				return nil
+			}
+			if time.Now().After(deadline) {
+				return fmt.Errorf("untilJS: %s never turned true", expr)
+			}
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			case <-time.After(50 * time.Millisecond):
+			}
+		}
+	})
+}
+
 func needChrome(t *testing.T) {
 	t.Helper()
 	if !browser.ChromeAvailable() {
@@ -574,16 +599,19 @@ func TestSignInOutsideItsForm(t *testing.T) {
 	err := h.Run(url, 900, 600,
 		chromedp.Evaluate(listen, &ok),
 		chromedp.Click(`button[form="signin"]`, chromedp.ByQuery),
-		chromedp.Evaluate(`(() => { const i = document.querySelector("input[name=login]"); i.focus();
-			i.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true})); document.querySelector("form#signin").requestSubmit(); return true; })()`, &ok),
+		chromedp.Click(`input[name=login]`, chromedp.ByQuery),
+		chromedp.KeyEvent(kb.Enter),
 		chromedp.Evaluate(`window.__sent`, &sent),
 		chromedp.Evaluate(`document.querySelector(".tc-auth__link").getAttribute("href")`, &href),
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(sent) < 1 || sent[0] != "Sign in:csrf=1&login=mix&password=x" {
+	if len(sent) < 2 || sent[0] != "Sign in:csrf=1&login=mix&password=x" {
 		t.Errorf("the button outside the form sent %v", sent)
+	}
+	if sent[len(sent)-1] != "Sign in:csrf=1&login=mix&password=x" {
+		t.Errorf("Enter in a field sent %v", sent)
 	}
 	if href != "/forgot" {
 		t.Errorf("the link under the button goes to %q", href)
@@ -654,7 +682,7 @@ func TestBarFormSubmits(t *testing.T) {
 	if err := h.Run(bareURL, 900, 600,
 		chromedp.Evaluate(`document.querySelector(".tc-barform__show button").checkVisibility()`, &showShown),
 		chromedp.Click(`.tc-barform__show button`, chromedp.ByQuery),
-		chromedp.Sleep(300*time.Millisecond),
+		untilJS(`location.search !== ""`),
 		chromedp.Evaluate(`location.search`, &search),
 	); err != nil {
 		t.Fatal(err)
@@ -670,7 +698,7 @@ func TestBarFormSubmits(t *testing.T) {
 		chromedp.Evaluate(`!document.querySelector(".tc-barform__show button").checkVisibility()`, &hidden),
 		chromedp.Click(`.tc-barform details.tc-drop > summary`, chromedp.ByQuery),
 		chromedp.Click(`input[value="login.fail"]`, chromedp.ByQuery),
-		chromedp.Sleep(300*time.Millisecond),
+		untilJS(`location.search !== ""`),
 		chromedp.Evaluate(`location.search`, &search),
 	); err != nil {
 		t.Fatal(err)
@@ -698,7 +726,7 @@ func TestCheckFormSubmits(t *testing.T) {
 		chromedp.Evaluate(`document.querySelector(".tc-checkform button").checkVisibility()`, &applyShown),
 		chromedp.Click(`.tc-checkform .tc-check`, chromedp.ByQuery),
 		chromedp.Click(`.tc-checkform button`, chromedp.ByQuery),
-		chromedp.Sleep(300*time.Millisecond),
+		untilJS(`location.search !== ""`),
 		chromedp.Evaluate(`location.search`, &search),
 	); err != nil {
 		t.Fatal(err)
@@ -713,7 +741,7 @@ func TestCheckFormSubmits(t *testing.T) {
 	if err := h.Run(pageURL, 900, 600,
 		chromedp.Evaluate(`!document.querySelector(".tc-checkform button").checkVisibility()`, &hidden),
 		chromedp.Click(`.tc-checkform .tc-check`, chromedp.ByQuery),
-		chromedp.Sleep(300*time.Millisecond),
+		untilJS(`location.search !== ""`),
 		chromedp.Evaluate(`location.search`, &search),
 	); err != nil {
 		t.Fatal(err)
@@ -757,7 +785,7 @@ func TestZonePick(t *testing.T) {
 		chromedp.Click(`label:has(> input[value="UTC"])`, chromedp.ByQuery),
 		chromedp.Evaluate(`document.querySelector(".tc-drop").open = false`, nil),
 		chromedp.Click(`.send`, chromedp.ByQuery),
-		chromedp.Sleep(300*time.Millisecond),
+		untilJS(`location.search !== ""`),
 		chromedp.Evaluate(`location.search`, &search),
 	); err != nil {
 		t.Fatal(err)
@@ -819,7 +847,7 @@ func TestAttendeesSuggest(t *testing.T) {
 		chromedp.Click(`label.tc-tag--pill svg`, chromedp.ByQuery),
 		chromedp.SendKeys(`.tc-in__add`, "ivan@mail.example", chromedp.ByQuery),
 		chromedp.Click(`.send`, chromedp.ByQuery),
-		chromedp.Sleep(300*time.Millisecond),
+		untilJS(`location.search !== ""`),
 		chromedp.Evaluate(`decodeURIComponent(location.search)`, &search),
 	); err != nil {
 		t.Fatal(err)
@@ -843,7 +871,7 @@ func TestAttendeesSuggest(t *testing.T) {
 		chromedp.Evaluate(`[...document.querySelectorAll(".tc-in--tags .tc-tag")].map(e => e.textContent.trim()).join("|")`, &after),
 		chromedp.Focus(`.tc-in__add`, chromedp.ByQuery),
 		chromedp.KeyEvent("\r"),
-		chromedp.Sleep(200*time.Millisecond),
+		untilJS(`!!document.querySelector(".tc-drop .tc-menu") && document.querySelector(".tc-drop .tc-menu").checkVisibility()`),
 		chromedp.Evaluate(`location.pathname`, &where),
 		chromedp.Evaluate(`!!document.querySelector(".tc-drop .tc-menu") && document.querySelector(".tc-drop .tc-menu").checkVisibility()`, &open),
 	); err != nil {
@@ -880,7 +908,7 @@ func TestCheckFormInMenu(t *testing.T) {
 		chromedp.Click(`details.tc-drop > summary`, chromedp.ByQuery),
 		chromedp.Click(`.tc-menu label.tc-menu__item`, chromedp.ByQuery),
 		chromedp.Click(`.tc-checkform__apply button`, chromedp.ByQuery),
-		chromedp.Sleep(300*time.Millisecond),
+		untilJS(`location.search !== ""`),
 		chromedp.Evaluate(`location.search`, &search),
 	); err != nil {
 		t.Fatal(err)
@@ -896,7 +924,7 @@ func TestCheckFormInMenu(t *testing.T) {
 		chromedp.Click(`details.tc-drop > summary`, chromedp.ByQuery),
 		chromedp.Evaluate(`document.querySelector(".tc-checkform__apply button").checkVisibility()`, &applyShown),
 		chromedp.Click(`.tc-menu label.tc-menu__item`, chromedp.ByQuery),
-		chromedp.Sleep(300*time.Millisecond),
+		untilJS(`location.search !== ""`),
 		chromedp.Evaluate(`location.search`, &search),
 	); err != nil {
 		t.Fatal(err)
@@ -2376,6 +2404,7 @@ func TestQueueFolds(t *testing.T) {
 		{"shown again", press + ";" + press, "open | list | {sent} of {total} | Hide | queue", false},
 		{"hidden while uploading", fill + ";" + press, "folded | no list | 62% | Show | queue", false},
 		{"shown while uploading", fill + ";" + press + ";" + press, "open | list | 3 MB of 5 MB | Hide | queue", false},
+		{"no script folds nothing", press, "open | list | {sent} of {total} | Hide | queue", true},
 	} {
 		page := browser.PageHTML(body, "")
 		if c.bare {

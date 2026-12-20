@@ -10,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 
 	"carrel.dev/typecase/internal/browser"
@@ -242,7 +243,7 @@ func shootCompositions(t *testing.T, h *browser.Harness, url string, frames map[
 					chromedp.EmulateViewport(int64(browser.MockupShotViewport), int64(browser.MockupShotMaxHeight)),
 					chromedp.Navigate(url),
 					chromedp.WaitReady("body"),
-					chromedp.Evaluate(fontsReadyJS, nil),
+					chromedp.Evaluate(fontsReadyJS, nil, func(p *runtime.EvaluateParams) *runtime.EvaluateParams { return p.WithAwaitPromise(true) }),
 				)
 				var buf []byte
 				if err == nil {
@@ -345,7 +346,7 @@ func measureComposed(t *testing.T, run func(...chromedp.Action) error, frame, fi
 // paintFrameJS puts a frame (its markup as a JSON string) into the shell's
 // host and sets its drawing to width w, as the ladder does.
 func paintFrameJS(raw string, w int) string {
-	return fmt.Sprintf(`(async function(){
+	return fmt.Sprintf(`(function(){
   var host = document.getElementById("host");
   host.innerHTML = %s;
   var f = host.querySelector(".frame");

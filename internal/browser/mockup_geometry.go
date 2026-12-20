@@ -90,7 +90,9 @@ const MockupGeometryProbeJS = `(() => {
     let scrolls = false;
     for (let a = el.parentElement; a && a !== p; a = a.parentElement) {
       const ox = getComputedStyle(a).overflowX;
-      if (ox !== "visible") { scrolls = true; break; }
+      // what scrolls sideways shows the rest by scrolling: hidden and clip
+      // cut it off and are no escape (the review of 20.12.2026)
+      if (ox === "auto" || ox === "scroll") { scrolls = true; break; }
     }
     if (scrolls) continue;
     const a = el.getBoundingClientRect(), b = p.getBoundingClientRect();

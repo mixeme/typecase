@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 
 	"carrel.dev/typecase/internal/browser"
@@ -141,7 +142,7 @@ func measureStrays(t *testing.T, before, after gate.MockupParts, ids []string) m
 				chromedp.WaitReady("body"),
 				// without this the boxes are measured against the fallback font on
 				// one side and the real one on the other, and every text node moves
-				chromedp.Evaluate(fontsReadyJS, nil),
+				chromedp.Evaluate(fontsReadyJS, nil, func(p *runtime.EvaluateParams) *runtime.EvaluateParams { return p.WithAwaitPromise(true) }),
 			)
 			if err == nil {
 				for _, fr := range chunk {
@@ -371,8 +372,9 @@ const computedStylesJS = `(function(){
   host.innerHTML = %s;
   var f = host.querySelector(".frame");
   if (!f) return [];
-  f.style.width = %d + "px";
-  f.style.maxWidth = %d + "px";
+  var root = f.querySelector(".tc-root") || f;
+  root.style.width = %d + "px";
+  root.style.maxWidth = %d + "px";
   f.style.margin = "0";
   void f.offsetHeight;
   var out = [];

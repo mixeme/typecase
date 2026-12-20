@@ -17,10 +17,10 @@ import (
 // links. Both this helper and cmd/catalog build the same mux, so a route the
 // catalog forgets is missing here too (В-12).
 func catalogServer(t *testing.T, withJS bool) *httptest.Server {
-	return catalogServerCSS(t, withJS, "")
+	return catalogServerCSS(t, "")
 }
 
-func catalogServerCSS(t *testing.T, withJS bool, cssOverride string) *httptest.Server {
+func catalogServerCSS(t *testing.T, cssOverride string) *httptest.Server {
 	t.Helper()
 	mux, err := catalog.Mux(cssOverride)
 	if err != nil {
