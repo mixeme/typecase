@@ -174,8 +174,8 @@ func TestMockupGeometryBite(t *testing.T) {
 		name, frame, css, want string
 		width                  int
 	}{
-		{"clean rows", "s-contacts-6", "", "", 1351},
-		{"a second gutter", "s-contacts-6", ".tc-sec > .tc-list > .tc-row{padding-left:20px}", "\trow\t20 ", 1351},
+		{"clean rows", "s-contacts-33", "", "", 1351},
+		{"a second gutter", "s-contacts-33", ".tc-sec > .tc-list > .tc-row{padding-left:20px}", "\trow\t20 ", 1351},
 		{"a clean card", "s-profile-1", "", "", 641},
 		{"a header that does not wrap", "s-profile-1", ".tc-card > .tc-table th{white-space:nowrap}", "\tout\t", 641},
 		{"a clean bar", "s-notes-20", "", "", 641},

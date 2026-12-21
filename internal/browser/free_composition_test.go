@@ -22,28 +22,11 @@ import (
 // compositionPending are the compositions whose findings wait for work named
 // here, the list to go to nothing as ladderPending: what they show is logged,
 // not failed. The key is the composition as Composition.String prints it,
-// without the host: «Owner.Slot+Part».
-var compositionPending = map[string]string{
-	// a part appended to a row's title moves the row's first ink 14 px off
-	// its heading's: the row's grid holds the lead column loosely (the eight
-	// copies of grid-template-columns -- the mockup CSS, the review of
-	// 20.12.2026, step 8). Measured once the probe stopped skipping clipped
-	// boxes (mockup_geometry.go).
-	"FindRow.Inline+Dot":    "the row's ink shifts with its title's parts",
-	"FindRow.Inline+Hint":   "the row's ink shifts with its title's parts",
-	"FindRow.Inline+Link":   "the row's ink shifts with its title's parts",
-	"FindRow.Inline+Mono":   "the row's ink shifts with its title's parts",
-	"FindRow.Inline+Span":   "the row's ink shifts with its title's parts",
-	"FindRow.Inline+Strong": "the row's ink shifts with its title's parts",
-	"FindRow.Inline+Text":   "the row's ink shifts with its title's parts",
-	"Sheet.SheetPart+List":  "the rows' ink shifts against their heading (the row's grid)",
-	// a name in parts does not fold inside a column form at 460 and below
-	"Form.FormPart+FormCols": "a name in parts overflows a column form on a squeezed desktop",
-	// a labelled danger button in the foot does not fold in the icons rail
-	"RailFoot.RailFootPart+Button": "a labelled button does not fold in the 56 px rail",
-	// the split's drop menu hangs outside the host's main box on purpose
-	"Split.SplitMore+SplitDrop": "the drop menu opens outside its host",
-}
+// without the host: «Owner.Slot+Part». Nothing waits now: the doubled gutter
+// of rows in a sheet body (21.12.2026), the name row that would not fold in a
+// squeezed column form, and the probe's eye on a floating drop menu — the
+// foot's labelled button was already clean and left the list on measurement.
+var compositionPending = map[string]string{}
 
 // TestFreeComposition puts every part a slot takes into a place of that slot
 // — the owner's thought of 14.10 on the constructor: the library should fold

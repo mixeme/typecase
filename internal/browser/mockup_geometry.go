@@ -9,7 +9,9 @@ package browser
 //     nearest heading before them in the same block. A row that starts
 //     elsewhere is reported with the difference in pixels.
 //   - out: an in-flow box that sticks out of its parent's border box
-//     sideways — a bleed wider than the room it bleeds into.
+//     sideways — a bleed wider than the room it bleeds into. What floats on
+//     an absolute or fixed ancestor is not in flow of the box: a drop's menu
+//     hangs outside its host by design (the ink's floats rule, this family).
 //   - squeezed: a part of a bar (a tool bar, a document bar, a row of
 //     actions, a sheet's foot) narrower than it is when it may not shrink —
 //     a pick squeezed to its mark stays inside the bar, and the eye still
@@ -86,15 +88,18 @@ const MockupGeometryProbeJS = `(() => {
     const cs = getComputedStyle(el);
     if (cs.position === "absolute" || cs.position === "fixed" || cs.display === "inline" || cs.display === "contents") continue;
     if (!seen(el)) continue;
-    // what scrolls sideways shows the rest by scrolling
-    let scrolls = false;
+    // what scrolls sideways shows the rest by scrolling; what hangs on an
+    // absolute or fixed ancestor floats outside its box by design
+    let scrolls = false, floats = false;
     for (let a = el.parentElement; a && a !== p; a = a.parentElement) {
-      const ox = getComputedStyle(a).overflowX;
+      const acs = getComputedStyle(a);
+      if (acs.position === "absolute" || acs.position === "fixed") { floats = true; break; }
+      const ox = acs.overflowX;
       // what scrolls sideways shows the rest by scrolling: hidden and clip
       // cut it off and are no escape (the review of 20.12.2026)
       if (ox === "auto" || ox === "scroll") { scrolls = true; break; }
     }
-    if (scrolls) continue;
+    if (scrolls || floats) continue;
     const a = el.getBoundingClientRect(), b = p.getBoundingClientRect();
     if (a.width < 1 || a.height < 1) continue;
     const d = Math.max(a.right - b.right, b.left - a.left);

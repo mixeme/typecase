@@ -61,6 +61,12 @@ func main() {
 			name: "ladder", dir: root, bin: "go",
 			args: []string{"test", "./internal/browser", "-run", "^TestMockupLadder$", "-timeout", "40m", "-v"},
 		})
+		// геометрия — свой шаг: в поведении её имя («Mockup») съедал -skip, и
+		// двойной отступ строк в теле листа жил вне проверок (21.12.2026)
+		steps = append(steps, step{
+			name: "geometry", dir: root, bin: "go",
+			args: []string{"test", "./internal/browser", "-run", "^TestMockupGeometry", "-timeout", "40m"},
+		})
 		if *strays != "" {
 			steps = append(steps, step{
 				name: "strays of " + *strays, dir: root,

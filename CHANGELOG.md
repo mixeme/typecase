@@ -252,6 +252,23 @@ do, not what the authors did.
 
 ### Fixed
 
+- **A list in a sheet body stands under its heading** (the free composition
+  of 21.12.2026): the list takes the card's inset (`margin:0 -14px`, the
+  narrow gutter) so the row's gutter no longer adds to the body's — the
+  rows of `s-album-19` sat 14 px right of «In this order». The flush body
+  (`tc-sheet__body--pad0`) keeps its lists edge to edge.
+- **A name in parts folds in a squeezed column form**: `tc-form__cols` caps
+  at `max-width:100%` and its fields wrap — «Поля переносятся, а не
+  сжимаются»; at 460 and below the row of a display name stood out of its
+  form (38 px at 460, 108 px at 390 in the free composition).
+- **The geometry probe counts what floats out of flow**, and `cmd/check`
+  runs it: a drop menu hangs outside its box by design (its panel is
+  absolute) and is no longer an «out» finding; the check's behaviour step
+  swallowed `TestMockupGeometry` by its name, so the doubled gutter above
+  lived outside every check. The probe's bite had lost its frame to a
+  redraw (`s-contacts-6` kept no lists) and bites on the card's timeline
+  (`s-contacts-33`) now.
+
 - **The script keeps what the markup draws** (the review of 20.12.2026): the
   rows of an arrange sheet reorder by their handle and by Alt+↑ / Alt+↓ like
   the Columns menu (`FindRow.Drag` was drawn and the order stood still —
