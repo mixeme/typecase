@@ -126,7 +126,8 @@
 | Что сдвинулось против коммита | `TC_FRAME_MOVES=HEAD~1 go test ./internal/browser -run TestMockupFrameMoves -v -timeout 30m` |
 | Проверка спеки | `python docs/spec/check.py` |
 
-Конфигурации запуска (`.claude/launch.json`): `screens`, `catalog`, `mockup`.
+Конфигурации запуска (`scripts/launch.json`, рядом с `catalog.bat` и
+`screens.bat`): `screens`, `catalog`, `mockup`.
 
 ## Проверки
 
