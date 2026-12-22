@@ -17,7 +17,22 @@ import raster as R
 import typecase_logotype as T
 import typecase_icon as I
 
-DRAFTS = os.path.normpath(os.path.join(I.HERE, "..", "typecase-logo-bg.svg"))
+# Черновик знака (сентябрь 2026) — в разметке, а не файлом: эскизы удалены с
+# диска 22.12.2026, а замер полутонов черновика остаётся живой частью истории.
+DRAFT = (
+    '<rect x="0" y="0" width="64" height="64" rx="10" fill="#E8DFC8"/>'
+    '<rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
+    '<rect x="24" y="4" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
+    '<rect x="44" y="4" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
+    '<rect x="4" y="24" width="16" height="16" rx="2" fill="#3B6D11" stroke="#2C2C2A" stroke-width="1.5"/>'
+    '<text x="12" y="33" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" '
+    'font-size="14" fill="#EDE4CB">T</text>'
+    '<rect x="24" y="24" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
+    '<rect x="44" y="24" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
+    '<rect x="4" y="44" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
+    '<rect x="24" y="44" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
+    '<rect x="44" y="44" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
+)
 
 
 def shapes(kind="master", theme="light", letter=True, radius=None):
@@ -107,14 +122,15 @@ def contrast(a, b):
 
 def contrasts():
     L, D = I.PAL["light"], I.PAL["dark"]
-    word = T.PAL["light"]
     return {
         "гнездо на ящике, светлая": contrast(L["card"], L["box"]),
         "гнездо на ящике, тёмная": contrast(D["card"], D["box"]),
         "акцент к соседнему гнезду": contrast(L["accent"], L["card"]),
         "акцент к ящику": contrast(L["accent"], L["box"]),
-        "гнездо на бумаге, как в надписи": contrast(word["card"], "#F5F1E8"),
-        "гнездо на фоне, тёмная надпись": contrast(T.PAL["dark"]["card"], "#141A16"),
+        # историческое: так гнёзда надписи лежали на бумаге до ящика (правка
+        # 22.12.2026); пары заморожены — текущие роли у надписи уже другие
+        "гнездо на бумаге, как было в надписи": contrast("#E8DFCB", "#F5F1E8"),
+        "гнездо на фоне, тёмная, как было в надписи": contrast("#242E27", "#141A16"),
     }
 
 
@@ -123,11 +139,8 @@ def maskable():
 
 
 def draft_halftones(size):
-    """Черновик 3×3 на том же тесте — если он ещё лежит рядом."""
-    if not os.path.exists(DRAFTS):
-        return None
-    src = open(DRAFTS, encoding="utf-8").read()
-    src = re.sub(r"<metadata>.*?</metadata>", "", src, flags=re.S)
+    """Черновик 3×3 на том же тесте — из разметки, сохранённой выше."""
+    src = DRAFT
     body = []
     for m in re.finditer(r'<rect[^>]*/>', src):
         tag = m.group(0)
@@ -198,8 +211,9 @@ def verdicts():
     c = contrasts()
     v["contrast"] = (f"{c['гнездо на ящике, светлая']:.2f}:1 в светлой теме и "
                      f"{c['гнездо на ящике, тёмная']:.2f}:1 в тёмной. Для сравнения: гнездо "
-                     f"картона на бумаге даёт {c['гнездо на бумаге, как в надписи']:.2f}:1 — "
-                     f"границы не видно.")
+                     f"картона на бумаге давало "
+                     f"{c['гнездо на бумаге, как было в надписи']:.2f}:1 — "
+                     f"границы не было видно.")
     v["accent_contrast"] = (f"{c['акцент к соседнему гнезду']:.2f}:1 к соседнему гнезду. "
                             f"К ящику всего {c['акцент к ящику']:.2f}:1, поэтому акцентное "
                             f"гнездо всегда стоит в окружении занятых, а не в углу.")

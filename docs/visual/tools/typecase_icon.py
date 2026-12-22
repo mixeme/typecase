@@ -44,11 +44,12 @@ RADIUS16 = 1
 CAP16 = 10.0                    # рост прописных на 16 px
 
 PAL = {
-    "light": dict(box=T.PAL["light"]["ink"], card=T.PAL["light"]["card"],
+    # Роли те же, что у надписи, и берутся из её эталона: ящик — самый тёмный
+    # токен темы, гнёзда — самый светлый, литеры цвет ящика, акцент своё.
+    "light": dict(box=T.PAL["light"]["box"], card=T.PAL["light"]["card"],
                   ink=T.PAL["light"]["ink"], accent=T.PAL["light"]["accent"]),
-    # в тёмной теме самый тёмный токен — bg, самый светлый — ink
-    "dark": dict(box="#141A16", card=T.PAL["dark"]["ink"],
-                 ink="#141A16", accent=T.PAL["dark"]["accent"]),
+    "dark": dict(box=T.PAL["dark"]["box"], card=T.PAL["dark"]["card"],
+                 ink=T.PAL["dark"]["ink"], accent=T.PAL["dark"]["accent"]),
 }
 
 # --- фигуры ------------------------------------------------------------------

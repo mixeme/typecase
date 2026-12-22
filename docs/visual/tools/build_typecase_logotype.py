@@ -134,6 +134,7 @@ def fig_metrics():
     который читается, они наезжают друг на друга.
     """
     w, h, inner = T.wordmark_inner()
+    f = M["field"]
     left = [
         (0.0, "верх гнезда"),
         (M["baseline"] - M["xh"], f'очко строчных {n(M["xh"])}'),
@@ -147,11 +148,12 @@ def fig_metrics():
     pad_l, pad_r, size = 122.0, 122.0, 9.0
     check_labels(left, pad_l - 4, size)
     check_labels(right, pad_r - 4, size)
-    body = [f'<rect x="0" y="0" width="{w:.2f}" height="{h:.2f}" fill="{PAPER}"/>', inner]
+    body = [f'<rect x="{-f:.2f}" y="{-f:.2f}" width="{w + 2 * f:.2f}" height="{h + 2 * f:.2f}" '
+            f'fill="{PAPER}"/>', inner]
     for side, items in (("l", left), ("r", right)):
         for y, name in items:
-            x1 = -pad_l + 4 if side == "l" else 0.0
-            x2 = w if side == "l" else w + pad_r - 4
+            x1 = -pad_l + 4 if side == "l" else -f
+            x2 = w + f if side == "l" else w + pad_r - 4
             body.append(f'<path d="M{x1:.2f} {y:.2f}H{x2:.2f}" stroke="{RULE}" stroke-width="0.5"/>')
             body.append(label(x1 if side == "l" else x2, y - 2.6, name,
                               "start" if side == "l" else "end", size))
@@ -161,15 +163,25 @@ def fig_metrics():
 
 
 def fig_cell():
-    """Одно гнездо крупно: воздух с четырёх сторон, перегородка, скругление."""
+    """Два гнезда крупно: воздух с четырёх сторон, перегородка, скругление.
+
+    Ящик нарисован настоящим: перегородка — его стенка. Выноски перегородки и
+    скругления стоят на бумаге за ящиком, чтобы красная линия не легла на
+    чернила.
+    """
     i = 2                                     # «p» — выносная вниз наглядна
     x, cw, pen = T.CELLS[i]
     x2, cw2, pen2 = T.CELLS[i + 1]
-    left, right = x - 6, x2 + cw2 + 6
+    f = M["field"]
+    left, right = x - f - 6, x2 + cw2 + f + 6
+    top, bottom = -f - 12, M["cell_h"] + f + 14
     b = T.bounds(T.GLYPHS[i])
     ink_l, ink_r = pen + b[0] * T.SCALE, pen + b[2] * T.SCALE
     p = T.PAL["light"]
-    body = [f'<rect x="{left:.2f}" y="-14" width="{right - left:.2f}" height="{M["cell_h"] + 28:.2f}" fill="{PAPER}"/>']
+    body = [f'<rect x="{left:.2f}" y="{top:.2f}" width="{right - left:.2f}" '
+            f'height="{bottom - top:.2f}" fill="{PAPER}"/>',
+            f'<rect x="{x - f:.2f}" y="{-f:.2f}" width="{x2 + cw2 + f - (x - f):.2f}" '
+            f'height="{M["cell_h"] + 2 * f:.2f}" fill="{p["box"]}"/>']
     for j in (i, i + 1):
         xx, ww, pp = T.CELLS[j]
         body.append(f'<rect x="{xx:.2f}" y="0" width="{ww:.2f}" height="{M["cell_h"]:.2f}" '
@@ -186,13 +198,16 @@ def fig_cell():
                          (M["baseline"] + M["desc"], M["cell_h"], f'{M["air"]:.2f}')):
         body.append(f'<path d="M{x + cw / 2:.2f} {y1:.2f}V{y2:.2f}" stroke="{DIM}" stroke-width="0.5"/>')
         body.append(label(x + cw / 2 + 2, (y1 + y2) / 2 + 1.5, text, "start", 4.4))
-    # перегородка
-    body.append(f'<path d="M{x + cw:.2f} {M["cell_h"] + 7:.2f}H{x2:.2f}" stroke="{DIM}" stroke-width="0.5"/>')
-    body.append(label((x + cw + x2) / 2, M["cell_h"] + 12.5, f'перегородка {M["gap"]:.2f}', "middle", 4.4))
-    # скругление
-    body.append(f'<path d="M{x2:.2f} {-4:.2f}h{M["radius"]:.2f}" stroke="{DIM}" stroke-width="0.5"/>')
-    body.append(label(x2 + M["radius"] + 2, -2.5, f'радиус {M["radius"]:.2f}', "start", 4.4))
-    return svg(f"{left:.2f} -14 {right - left:.2f} {M['cell_h'] + 28:.2f}", "".join(body), width=560)
+    # перегородка — выноска под ящиком
+    yp = M["cell_h"] + f + 4
+    body.append(f'<path d="M{x + cw:.2f} {yp:.2f}H{x2:.2f}" stroke="{DIM}" stroke-width="0.5"/>')
+    body.append(label((x + cw + x2) / 2, yp + 5.5, f'перегородка {M["gap"]:.2f}', "middle", 4.4))
+    # скругление — выноска над ящиком
+    yr = -f - 4
+    body.append(f'<path d="M{x2:.2f} {yr:.2f}h{M["radius"]:.2f}" stroke="{DIM}" stroke-width="0.5"/>')
+    body.append(label(x2 + M["radius"] + 2, yr - 1.5, f'радиус {M["radius"]:.2f}', "start", 4.4))
+    return svg(f"{left:.2f} {top:.2f} {right - left:.2f} {bottom - top:.2f}",
+               "".join(body), width=560)
 
 
 def fig_sizes():
@@ -210,23 +225,67 @@ def fig_sizes():
 
 
 def fig_clear():
-    """Охранное поле — рост строчных со всех сторон."""
+    """Охранное поле — рост строчных со всех сторон, считая от края ящика."""
     w, h, inner = T.wordmark_inner()
-    q = M["xh_os2"]
-    body = [f'<rect x="{-q:.2f}" y="{-q:.2f}" width="{w + 2 * q:.2f}" height="{h + 2 * q:.2f}" fill="{PAPER}"/>',
-            f'<rect x="{-q:.2f}" y="{-q:.2f}" width="{w + 2 * q:.2f}" height="{h + 2 * q:.2f}" '
+    q, f = M["xh_os2"], M["field"]
+    o = q + f
+    body = [f'<rect x="{-o:.2f}" y="{-o:.2f}" width="{w + 2 * o:.2f}" height="{h + 2 * o:.2f}" fill="{PAPER}"/>',
+            f'<rect x="{-o:.2f}" y="{-o:.2f}" width="{w + 2 * o:.2f}" height="{h + 2 * o:.2f}" '
             f'fill="none" stroke="{RULE}" stroke-width="0.5" stroke-dasharray="3 3"/>',
             inner,
-            f'<path d="M{w / 2:.2f} {-q:.2f}V0" stroke="{DIM}" stroke-width="0.5"/>',
-            label(w / 2 + 4, -q / 2 + 3.2, f'{n(q)}', "start", 9.0)]
-    return svg(f"{-q - 4:.2f} {-q - 4:.2f} {w + 2 * q + 8:.2f} {h + 2 * q + 8:.2f}",
+            f'<path d="M{w / 2:.2f} {-o:.2f}V{-f:.2f}" stroke="{DIM}" stroke-width="0.5"/>',
+            label(w / 2 + 4, -o / 2 + 3.2, f'{n(q)}', "start", 9.0)]
+    return svg(f"{-o - 4:.2f} {-o - 4:.2f} {w + 2 * o + 8:.2f} {h + 2 * o + 8:.2f}",
                "".join(body), width=780)
 
 
-LIMIT1 = M["width"] / M["thin"]              # тонкий штрих держит 1 px
-LIMIT15 = 1.5 * M["width"] / M["thin"]       # тонкий штрих держит 1.5 px
-CAP_AT_LIMIT = T.CAP * LIMIT15 / M["width"]
-RADIUS_AT_LIMIT = M["radius"] * LIMIT15 / M["width"]
+def fig_lockup():
+    """Знак и надпись одной строкой: ящики вровень, просвет в перегородку."""
+    import typecase_icon as I
+    s = M["mark_h"] / I.FIELD                 # знак подгоняется под ящик надписи
+    gap = M["gap"]
+    icon_w = I.FIELD * s                      # он же высота: знак квадратный
+    w, h = M["mark_w"], M["mark_h"]
+    total_w = icon_w + gap + w
+    body = [
+        f'<rect x="0" y="0" width="{total_w:.2f}" height="{h:.2f}" fill="{PAPER}"/>',
+        f'<g transform="scale({s:.5f})">{I.inner("light")}</g>',
+        f'<g transform="translate({icon_w + gap + T.FIELD:.2f}, {T.FIELD:.2f})">'
+        f'{T.wordmark_inner()[2]}</g>',
+        f'<path d="M{icon_w:.2f} -6V-1M{icon_w + gap:.2f} -6V-1" stroke="{DIM}" stroke-width="0.5"/>',
+        f'<path d="M{icon_w:.2f} -3.5H{icon_w + gap:.2f}" stroke="{DIM}" stroke-width="0.5"/>',
+        label(icon_w + gap / 2, -8.5, f'просвет {n(gap)}', "middle", 4.4),
+    ]
+    return svg(f"-4 -14 {total_w + 8:.2f} {h + 18:.2f}", "".join(body), width=780)
+
+
+def draft_wordmark():
+    """Черновик надписи (сентябрь 2026): квадраты 34×34, обводка 1.4, Georgia.
+
+    Файл эскиза удалён с диска 22.12.2026 — он перестал что-либо описывать.
+    Для кадра «что чинится против черновика» он пересобран из тех же чисел,
+    что записаны в таблице ниже; числа эти — часть истории эталона.
+    """
+    out = ['<g font-family="Georgia, serif" font-size="20">']
+    for i, ch in enumerate(T.WORD):
+        x = 4 + 38 * i
+        green = i >= 4                        # «case» залито половиной слова
+        fill = "#3B6D11" if green else "#F5EFDD"
+        ink = "#EDE4CB" if green else "#2C2C2A"
+        out.append(f'<rect x="{x}" y="4" width="34" height="34" rx="3" fill="{fill}" '
+                   f'stroke="#2C2C2A" stroke-width="1.4"/>')
+        out.append(f'<text x="{x + 17}" y="22" text-anchor="middle" '
+                   f'dominant-baseline="central" fill="{ink}">{ch}</text>')
+    out.append("</g>")
+    return ('<svg viewBox="0 0 400 60" width="400" height="60">' + "".join(out) + "</svg>")
+
+
+LIMIT1 = M["mark_w"] / M["thin"]              # тонкий штрих держит 1 px
+LIMIT15 = 1.5 * M["mark_w"] / M["thin"]       # тонкий штрих держит 1.5 px
+CAP_AT_LIMIT = T.CAP * LIMIT15 / M["mark_w"]
+RADIUS_AT_LIMIT = M["radius"] * LIMIT15 / M["mark_w"]
+LOCK_W = M["mark_h"] + M["gap"] + M["mark_w"]  # знак квадратный по ящику надписи
+LOCK_LIMIT15 = 1.5 * LOCK_W / M["thin"]        # тот же штрих внутри стыковки
 
 # --- мастер ------------------------------------------------------------------
 
@@ -238,6 +297,7 @@ with open(os.path.join(OUT, "typecase-logotype.svg"), "w", encoding="utf-8") as 
 import checks  # noqa: E402
 
 V = checks.run()
+C = checks.contrasts()
 
 # --- документ ----------------------------------------------------------------
 
@@ -283,7 +343,7 @@ CSS = """
   .cap{font-size:11px;color:var(--dusty);}
   .plate{background:var(--card);border:0.5px solid var(--card-border);
          display:flex;align-items:center;justify-content:center;border-radius:4px;}
-  .plate.dark{background:var(--ink);border-color:var(--ink);}
+  .plate.dark{background:#141A16;border-color:#2B352E;}
   .plate.paper{background:var(--paper);border-color:var(--hair);}
   .plate.bg{background:var(--bg);border-color:var(--card-border);}
   .plate svg{display:block;}
@@ -362,10 +422,8 @@ geom_figs = "".join([
     plate(wm(cells="square", width=330)[2], cap=f"квадраты · {n(M['width_square'], 1)}"),
 ])
 
-# черновик: тот же файл без метаданных C2PA
-draft = open(os.path.join(OUT, "typecase-wordmark-tiles.svg"), encoding="utf-8").read()
-draft = draft[:draft.index("<metadata>")] + draft[draft.index("</metadata>") + 11:]
-draft = draft.replace('width="800" height="120"', 'width="400" height="60"')
+# черновик пересобран из чисел таблицы — сам файл эскиза удалён с диска
+draft = draft_wordmark()
 
 fat_small = FAT["svg"].replace("<svg ", f'<svg width="{LIMIT15:.0f}" ', 1)
 thin_small = wm(width=LIMIT15)[2]
@@ -636,40 +694,65 @@ Typecase — библиотека виджетов, отдельный моду�
   <tr><td>Зазор между литерами</td><td class="ok">{V['gaps']}</td></tr>
   <tr><td>Сумма гнёзд против кегельных площадок</td><td class="ok">{V['sum']}</td></tr>
   <tr><td>Тонкий штрих и предел размера</td><td class="ok">{V['thin']}</td></tr>
+  <tr><td>Контраст заливок</td><td class="ok">{V['contrast']}</td></tr>
   <tr><td>Что лежит в мастере</td><td class="ok">{V['master']}</td></tr>
   <tr><td>Порядок фигур</td><td class="ok">Обязателен: сперва все гнёзда, потом все литеры. Литера лежит на своём гнезде и не может уйти под соседнее</td></tr>
 </table>
 
 <h2>9. Цвет</h2>
 
-<p>Заливок три, и все три — токены библиотеки. Акцент один: свободное гнездо.</p>
+<p>Заливок четыре в трёх цветах: ящик и литеры делят чернила, гнёзда — картон,
+свободное гнездо — акцент. Все — токены библиотеки.</p>
 
 <div class="swatches">
+  <div class="sw"><div class="chip" style="background:#17211C"></div><div class="n">Ящик и литеры, светлая</div><div class="h">--tc-ink · #17211C</div></div>
   <div class="sw"><div class="chip" style="background:#E8DFCB"></div><div class="n">Гнёзда, светлая</div><div class="h">--tc-card · #E8DFCB</div></div>
-  <div class="sw"><div class="chip" style="background:#17211C"></div><div class="n">Литеры, светлая</div><div class="h">--tc-ink · #17211C</div></div>
   <div class="sw"><div class="chip" style="background:#4A6B52"></div><div class="n">Свободное гнездо</div><div class="h">--tc-accent · #4A6B52</div></div>
-  <div class="sw"><div class="chip" style="background:#242E27"></div><div class="n">Гнёзда, тёмная</div><div class="h">--tc-card · #242E27</div></div>
-  <div class="sw"><div class="chip" style="background:#E8DFCB"></div><div class="n">Литеры, тёмная</div><div class="h">--tc-ink · #E8DFCB</div></div>
+  <div class="sw"><div class="chip" style="background:#141A16"></div><div class="n">Ящик и литеры, тёмная</div><div class="h">--tc-bg · #141A16</div></div>
+  <div class="sw"><div class="chip" style="background:#E8DFCB"></div><div class="n">Гнёзда, тёмная</div><div class="h">--tc-ink · #E8DFCB</div></div>
   <div class="sw"><div class="chip" style="background:#7FA085"></div><div class="n">Свободное гнездо, тёмная</div><div class="h">--tc-accent · #7FA085</div></div>
 </div>
 
 <figure>
 <div class="row">
   {plate(wm(width=300)[2], cls="plate bg", cap="светлая, на --tc-bg")}
-  {plate(wm(theme="dark", width=300)[2], cls="plate dark", cap="тёмная")}
+  {plate(wm(theme="dark", width=300)[2], cls="plate dark", cap="тёмная, на --tc-bg")}
   {plate(wm(theme="mono", width=300)[2], cls="plate paper", cap="монохром")}
 </div>
-<figcaption>В монохроме гнёзда не рисуются вовсе: одной заливкой их не отличить
-от литер. Остаётся слово и одно закрашенное гнездо — акцент выживает силуэтом,
-касса исчезает. Это цена одноцветной печати, и подменять её обводкой нельзя.</figcaption>
+<figcaption>В монохроме одна заливка: ящик и литеры закрашены, гнёзда — дырки
+бумаги. Свободное гнездо не красится: его краска в одну краску слилась бы с
+ящиком, а пустым оно узнаётся по отсутствию литеры — в этом его смысл. Касса
+печатается в одну краску без обводки: обводка не подменяет ни контраст, ни
+монохром.</figcaption>
 </figure>
+
+<h3>Гнёзда не ложатся на бумагу</h3>
+
+<p>Гнездо видно заливкой, а не рамкой. Картон на бумаге давал
+{C['гнездо на бумаге без ящика, светлая']:.2f}:1 в светлой теме и
+{C['гнездо на бумаге без ящика, тёмная']:.2f}:1 в тёмной — границы не было
+вовсе, прямоугольники пропадали и оставалось слово. Ящик, то же самое
+поле-стенка, что в <a href="typecase-icon.html">знаке</a>, поднимает гнёзда до
+{C['гнездо на ящике, светлая']:.2f}:1 и {C['гнездо на ящике, тёмная']:.2f}:1,
+и перегородка начинает читаться стенкой. Роли у надписи и знака теперь одни —
+ящик, гнёзда, литеры цвета ящика, акцент.</p>
+
+<table>
+  <tr><th style="width:44%">Пара</th><th class="num" style="width:16%">Контраст</th><th>Что это значит</th></tr>
+  <tr><td>гнездо на ящике, светлая</td><td class="num">{C['гнездо на ящике, светлая']:.2f}:1</td><td>перегородка читается как стенка</td></tr>
+  <tr><td>гнездо на ящике, тёмная</td><td class="num">{C['гнездо на ящике, тёмная']:.2f}:1</td><td>то же в тёмной теме</td></tr>
+  <tr><td>литеры на гнезде, светлая</td><td class="num">{C['литеры на гнезде, светлая']:.2f}:1</td><td>слово читается; литеры — цвет ящика, как в знаке</td></tr>
+  <tr><td>акцент к соседнему гнезду</td><td class="num">{C['акцент к соседнему гнезду']:.2f}:1</td><td>свободное гнездо видно среди занятых</td></tr>
+  <tr><td>акцент к ящику</td><td class="num">{C['акцент к ящику']:.2f}:1</td><td>мало — но у акцента соседнее гнездо и своя краска, кромкой к ящику он не спорит</td></tr>
+  <tr><td class="bad">гнездо на бумаге без ящика</td><td class="num bad">{C['гнездо на бумаге без ящика, светлая']:.2f}:1 · {C['гнездо на бумаге без ящика, тёмная']:.2f}:1</td><td>так было до ящика: гнёзда пропадали, оставалось слово</td></tr>
+</table>
 
 <h2>10. Размеры и охранное поле</h2>
 
-<p>Габарит — {n(M['width'])} × {n(M['cell_h'])}, отношение
-{M['width'] / M['cell_h']:.2f} : 1. Предел задаёт тонкий штрих, а не литера:
-при {LIMIT15:.0f}&nbsp;px по ширине он держит 1.5&nbsp;px, при
-{LIMIT1:.0f}&nbsp;px — ровно пиксель. Ниже кольцо «e» разрывается, и слово
+<p>Габарит — {n(M['mark_w'])} × {n(M['mark_h'])} с ящиком и полем, отношение
+{M['mark_w'] / M['mark_h']:.2f} : 1. Предел задаёт тонкий штрих, а не литера:
+при {LIMIT15:.0f} px по ширине он держит 1.5 px, при
+{LIMIT1:.0f} px — ровно пиксель. Ниже кольцо «e» разрывается, и слово
 перестаёт быть словом раньше, чем это заметно на превью.</p>
 
 <figure>
@@ -682,7 +765,7 @@ Typecase — библиотека виджетов, отдельный моду�
   <tr><th style="width:30%">Ширина вывода</th><th>Что ставить</th></tr>
   <tr><td class="num">от {LIMIT15:.0f} px</td><td>надпись целиком</td></tr>
   <tr><td class="num">{LIMIT1:.0f}–{LIMIT15:.0f} px</td><td>допустимо там, где знак не несёт нагрузки: подвал каталога, служебная страница</td></tr>
-  <tr><td class="num">меньше {LIMIT1:.0f} px</td><td>ничего. Иконки у Typecase пока нет — она делается отдельно</td></tr>
+  <tr><td class="num">меньше {LIMIT1:.0f} px</td><td>ничего. В квадратных форматах работает <a href="typecase-icon.html">знак</a>: 16–96 px по своему эталону</td></tr>
 </table>
 
 <div class="note">Предел выглядит крупным против 88&nbsp;px у надписи Carrel, но
@@ -692,22 +775,24 @@ Carrel на его пределе — 19.9&nbsp;px. Разница только 
 
 <figure>
 <div class="board">{fig_clear()}</div>
-<figcaption>Охранное поле — {n(M['xh_os2'])} со всех сторон, рост строчных по
-<code>sxHeight</code>. Половина высоты гнезда: касса не притирается к краю
-панели и не читается как ещё один элемент управления.</figcaption>
+<figcaption>Охранное поле — {n(M['xh_os2'])} со всех сторон от края ящика, рост
+строчных по <code>sxHeight</code>. Половина высоты гнезда: касса не притирается
+к краю панели и не читается как ещё один элемент управления.</figcaption>
 </figure>
 
 <h2>11. Исходники</h2>
 
-<p><code>viewBox</code> — габарит гнёзд: <code>0 0 {n(w_master)} {n(h_master)}</code>.
+<p><code>viewBox</code> — габарит знака с ящиком:
+<code>{n(-M['field'])} {n(-M['field'])} {n(w_master)} {n(h_master)}</code>.
 Базовая линия лежит на <code>y = {n(M['baseline'])}</code>, начало координат — верх
-первого гнезда.</p>
+первого гнезда; ящик отстоит от него на поле.</p>
 
 <div class="file">typecase-logotype.svg — мастер</div>
-<pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n(w_master)} {n(h_master)}" role="img" aria-label="Typecase"&gt;
-  &lt;rect x="0" y="0" width="{n(T.CELLS[0][1])}" height="{n(h_master)}" rx="{n(M['radius'])}" fill="#E8DFCB"/&gt;
+<pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="{n(-M['field'])} {n(-M['field'])} {n(w_master)} {n(h_master)}" role="img" aria-label="Typecase"&gt;
+  &lt;rect x="{n(-M['field'])}" y="{n(-M['field'])}" width="{n(w_master)}" height="{n(h_master)}" fill="#17211C"/&gt;
+  &lt;rect x="0" y="0" width="{n(T.CELLS[0][1])}" height="{n(M['cell_h'])}" rx="{n(M['radius'])}" fill="#E8DFCB"/&gt;
   … ещё семь гнёзд …
-  &lt;rect x="{n(M['empty_x'])}" y="0" width="{n(M['empty_w'])}" height="{n(h_master)}" rx="{n(M['radius'])}" fill="#4A6B52"/&gt;
+  &lt;rect x="{n(M['empty_x'])}" y="0" width="{n(M['empty_w'])}" height="{n(M['cell_h'])}" rx="{n(M['radius'])}" fill="#4A6B52"/&gt;
   &lt;path d="…«T», контуры из шрифта…" fill="#17211C"/&gt;
   … ещё семь литер …
 &lt;/svg&gt;</code></pre>
@@ -720,25 +805,56 @@ Carrel на его пределе — 19.9&nbsp;px. Разница только 
 нет. Править мастер вручную не нужно и не следует: он пересобирается из шрифта.</p>
 
 <div class="file">тёмная тема и монохром</div>
-<pre><code>тёмная:   гнёзда #242E27, литеры #E8DFCB, свободное гнездо #7FA085
-монохром: гнёзда не рисуются, литеры и свободное гнездо — currentColor</code></pre>
+<pre><code>тёмная:   ящик #141A16, гнёзда #E8DFCB, литеры #141A16, свободное гнездо #7FA085
+монохром: ящик и литеры — currentColor, гнёзда — дырки бумаги, свободное гнездо не красится</code></pre>
 
-<h2>12. Что эталон фиксирует</h2>
+<h2>12. Стыковка с иконкой</h2>
+
+<p>Знак и надпись ставятся рядом одной строкой: знак слева, надпись справа.
+Ящики встают вровень по верху и низу — знак подгоняется под габарит надписи по
+ящику, — а просвет между ними равен перегородке, {n(M['gap'])}. Это та же
+касса: знак занимает место соседнего гнезда, между ними стенка в модуль.</p>
+
+<figure>
+<div class="board">{fig_lockup()}</div>
+<figcaption>Слева — <a href="typecase-icon.html">знак</a>, увеличенный до ящика
+надписи, справа — надпись. Высота ящиков общей, просвет — модуль. В роли
+соседнего гнезда знак растёт, и литера в нём выходит из своей четверти кегля:
+в стыковке знак — элемент строки, а не самостоятельный размер.</figcaption>
+</figure>
+
+<div class="note">Что где ставить: надпись — титул, шапка каталога, подвал;
+знак — квадратные форматы и строка рядом с надписью; стыковка — там, где
+хватает строки и нужно назвать библиотеку целиком. Стыковка шире надписи на
+знак и просвет, и предел у неё выше: от {LOCK_LIMIT15:.0f} px по ширине — это
+предел, посчитанный для слова внутри неё.</div>
+
+<h2>13. Что эталон фиксирует</h2>
 <ul>
-  <li>Гарнитура, версия и инстанс из раздела&nbsp;3. Другой <code>opsz</code> — другой тонкий штрих, а значит другой предел размера: пересобирать надо весь файл.</li>
+  <li>Гарнитура, версия и инстанс из раздела 3. Другой <code>opsz</code> — другой тонкий штрих, а значит другой предел размера: пересобирать надо весь файл.</li>
   <li>Литеры — глифы шрифта в кривых. Ни одна не рисуется и не правится.</li>
   <li>Гнездо равно литере плюс воздух в средний полуапрош. Сумма гнёзд сходится с суммой кегельных площадок — это проверка, а не совпадение.</li>
-  <li>Перегородка и радиус равны модулю, модуль — штамб «p».</li>
+  <li>Перегородка, радиус и внешнее поле ящика равны модулю, модуль — штамб «p».</li>
+  <li>Ящик обязателен: гнёзда не ложатся на бумагу или на фон приложения. Контраст гнезда к подложке не ниже 12:1.</li>
   <li>Акцент — одно пустое гнездо после слова, шириной в среднее гнездо. Литеры и занятые гнёзда акцентом не красятся.</li>
-  <li>Три заливки, ноль обводок, порядок «гнёзда, затем литеры».</li>
+  <li>Четыре заливки в трёх цветах (ящик и литеры делят чернила), ноль обводок, порядок «ящик, гнёзда, литеры».</li>
   <li>Кернинг отброшен. Зазор между литерами одинаков по всему слову.</li>
-  <li>Предел {LIMIT15:.0f}&nbsp;px и охранное поле {n(M['xh_os2'])}.</li>
+  <li>Предел {LIMIT15:.0f} px и охранное поле {n(M['xh_os2'])} от края ящика.</li>
+  <li>Стыковка со знаком из раздела 12: ящики вровень, просвет в перегородку.</li>
 </ul>
 
-<h2>13. Чего эталон не закрывает</h2>
+<h2>14. Чего эталон не закрывает</h2>
 <ul>
-  <li><strong>Иконки Typecase здесь нет.</strong> Черновики <code>typecase-logo-v2.svg</code> и <code>typecase-logo-bg.svg</code> — одна и та же касса 3×3 с одним занятым гнездом, во втором добавлена подложка. Это отдельная задача и отдельный эталон; до него в квадратных форматах Typecase не появляется вовсе.</li>
-  <li><strong>Только слово «Typecase» на латинице.</strong> Кириллического начертания нет, и набор Literata рядом остаётся набором.</li>
+  <li><strong>Знак — отдельный эталон.</strong> Его строение, размеры и маски
+  описывает <a href="typecase-icon.html">typecase-icon.html</a>; здесь только
+  стыковка (раздел 12). Черновики <code>typecase-logo-v2.svg</code>,
+  <code>typecase-logo-bg.svg</code> и <code>typecase-wordmark-tiles.svg</code>
+  удалены 22.12.2026 — они перестали что-либо описывать; их числа записаны в
+  разделе 2 и в эталоне знака.</li>
+  <li><strong>Только слово «Typecase» на латинице.</strong> Имя библиотеки
+  пишется латиницей и в русском тексте; набор Literata рядом со знаком
+  остаётся набором, а не знаком. Кириллического начертания нет и по этому
+  правилу не делается.</li>
   <li><strong>Файл привязан к версии шрифта.</strong> {M['version']}. Обновление гарнитуры сдвинет полуапроши и тонкий штрих, то есть и сетку, и предел; пересборка обязательна.</li>
   <li><strong>Применение внутри Carrel не описано.</strong> Typecase — зависимость, а не часть продукта; где именно её знак уместен в интерфейсе Carrel, решает бренд-гайд, а не этот файл.</li>
 </ul>

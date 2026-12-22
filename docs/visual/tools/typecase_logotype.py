@@ -187,6 +187,7 @@ CELL_H = CAPH + DESC + 2 * AIR                 # гнездо: литера пл
 BASELINE = AIR + CAPH                          # от верха гнезда до базовой
 GAP = MODULE                                   # перегородка между гнёздами
 RADIUS = MODULE                                # скругление гнезда
+FIELD = MODULE                                 # внешнее поле ящика = перегородка
 
 
 def layout(mode="ink"):
@@ -239,10 +240,15 @@ def glyph_path(gname, pen_x, baseline=None):
 # --- цвет и акцент -----------------------------------------------------------
 
 PAL = {
-    # card=None — гнёзда не рисуются вовсе
-    "light": dict(ink="#17211C", card="#E8DFCB", accent="#4A6B52"),
-    "dark": dict(ink="#E8DFCB", card="#242E27", accent="#7FA085"),
-    "mono": dict(ink="#17211C", card=None, accent="#17211C"),
+    # Роли как у знака (typecase-icon.html, раздел 6): ящик берёт самый тёмный
+    # токен темы, гнёзда — самый светлый, литеры цвет ящика, акцент своё.
+    # Свободного гнезда это не касается: оно одно и красится акцентом.
+    "light": dict(box="#17211C", card="#E8DFCB", ink="#17211C", accent="#4A6B52"),
+    "dark": dict(box="#141A16", card="#E8DFCB", ink="#141A16", accent="#7FA085"),
+    # монохром: одна заливка. Ящик и литеры закрашены, гнёзда — дырки бумаги.
+    # Свободное гнездо не красится: его краска в одну краску сливается с ящиком,
+    # а пустым оно узнаётся по отсутствию литеры — в этом его смысл.
+    "mono": dict(box="#17211C", card="#FFFDF7", ink="#17211C", accent="#FFFDF7"),
 }
 
 # (гнёзда под акцентом, литеры под акцентом, свободное гнездо в конце)
@@ -256,31 +262,43 @@ ACCENTS = {
 }
 
 
-def wordmark_inner(accent="empty", cells="ink", theme="light", empty_mode="mean"):
-    """Содержимое надписи без обёртки <svg> — чтобы строить из неё фигуры."""
+def wordmark_inner(accent="empty", cells="ink", theme="light", empty_mode="mean", box=True):
+    """Содержимое надписи без обёртки <svg> — чтобы строить из неё фигуры.
+
+    box=False оставляет гнёзда без ящика — так устроены чертежи метрик, где
+    ящик мешал бы линиям набора. Выводится всегда с ящиком: без него гнёзда
+    ложатся на бумагу и пропадают (1,18:1, эталон знака, раздел 6).
+    """
     p = PAL[theme]
     cl = layout(cells)
     accent_idx, accent_glyphs, empty_nest = ACCENTS[accent]
     total_w = cl[-1][0] + cl[-1][1]
-    parts = []
-    if p["card"] is not None:
-        for i, (x, w, _) in enumerate(cl):
-            fill = p["accent"] if i in accent_idx else p["card"]
-            parts.append(
-                f'<rect x="{x:.2f}" y="0" width="{w:.2f}" height="{CELL_H:.2f}" '
-                f'rx="{RADIUS:.2f}" fill="{fill}"/>'
-            )
+    empty_x = empty_w = 0.0
     if empty_nest:
         empty_x = total_w + GAP
         empty_w = empty_widths()[empty_mode]
         total_w = empty_x + empty_w
+    parts = []
+    if box:
+        parts.append(
+            f'<rect x="{-FIELD:.2f}" y="{-FIELD:.2f}" '
+            f'width="{total_w + 2 * FIELD:.2f}" height="{CELL_H + 2 * FIELD:.2f}" '
+            f'fill="{p["box"]}"/>'
+        )
+    for i, (x, w, _) in enumerate(cl):
+        fill = p["accent"] if i in accent_idx else p["card"]
+        parts.append(
+            f'<rect x="{x:.2f}" y="0" width="{w:.2f}" height="{CELL_H:.2f}" '
+            f'rx="{RADIUS:.2f}" fill="{fill}"/>'
+        )
+    if empty_nest:
         parts.append(
             f'<rect x="{empty_x:.2f}" y="0" width="{empty_w:.2f}" height="{CELL_H:.2f}" '
             f'rx="{RADIUS:.2f}" fill="{p["accent"]}"/>'
         )
     for i, (_, _, pen_x) in enumerate(cl):
         if i in accent_idx:
-            color = p["card"] or p["ink"]
+            color = p["card"]
         elif i in accent_glyphs:
             color = p["accent"]
         else:
@@ -289,10 +307,14 @@ def wordmark_inner(accent="empty", cells="ink", theme="light", empty_mode="mean"
     return total_w, CELL_H, "".join(parts)
 
 
-def wordmark(accent="empty", cells="ink", theme="light", empty_mode="mean", pad=0.0):
-    total_w, cell_h, parts = wordmark_inner(accent, cells, theme, empty_mode)
-    vb = f"{-pad:.2f} {-pad:.2f} {total_w+2*pad:.2f} {cell_h+2*pad:.2f}"
-    return total_w, cell_h, (
+def wordmark(accent="empty", cells="ink", theme="light", empty_mode="mean", pad=0.0, box=True):
+    """Надпись целиком: viewBox по ящику, если он есть, иначе по гнёздам."""
+    total_w, cell_h, parts = wordmark_inner(accent, cells, theme, empty_mode, box=box)
+    x0, y0 = (-FIELD if box else 0.0) - pad, (-FIELD if box else 0.0) - pad
+    w = total_w + (2 * FIELD if box else 0.0) + 2 * pad
+    h = cell_h + (2 * FIELD if box else 0.0) + 2 * pad
+    vb = f"{x0:.2f} {y0:.2f} {w:.2f} {h:.2f}"
+    return w, h, (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" '
         f'role="img" aria-label="Typecase">' + parts + "</svg>"
     )
@@ -307,7 +329,8 @@ def metrics():
         "stem_font": stem_font, "stem": STEM,
         "thin_font": thin_font, "thin": THIN, "contrast": STEM / THIN,
         "module": MODULE, "air": AIR, "cell_h": CELL_H, "baseline": BASELINE,
-        "gap": GAP, "radius": RADIUS,
+        "gap": GAP, "radius": RADIUS, "field": FIELD,
+        "mark_w": WIDTH + 2 * FIELD, "mark_h": CELL_H + 2 * FIELD,
         "cells": [(round(x, 2), round(w, 2), round(pen, 3)) for x, w, pen in CELLS],
         "ring_apex": ring_apex(cmap[ord("e")]),
         "ink_widths": [round((bounds(g)[2] - bounds(g)[0]) * SCALE, 2) for g in GLYPHS],

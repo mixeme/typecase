@@ -8,6 +8,9 @@
 """
 
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import icon_checks as C
 import typecase_icon as I
@@ -76,18 +79,7 @@ CSS = """
   a:hover{border-bottom-color:var(--accent);}
 """
 
-DRAFT = ('<rect x="0" y="0" width="64" height="64" rx="10" fill="#E8DFC8"/>'
- '<rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
- '<rect x="24" y="4" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
- '<rect x="44" y="4" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
- '<rect x="4" y="24" width="16" height="16" rx="2" fill="#3B6D11" stroke="#2C2C2A" stroke-width="1.5"/>'
- '<text x="12" y="33" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" '
- 'font-size="14" fill="#EDE4CB">T</text>'
- '<rect x="24" y="24" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
- '<rect x="44" y="24" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
- '<rect x="4" y="44" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
- '<rect x="24" y="44" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>'
- '<rect x="44" y="44" width="16" height="16" rx="2" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>')
+DRAFT = C.DRAFT                     # черновик знака — в icon_checks, для замера полутонов
 
 
 # --- помощники разметки ------------------------------------------------------
@@ -176,12 +168,12 @@ def section_1(v):
 'краям: набор начат слева, место для следующего виджета осталось справа. Это тот же сюжет, что и '
 'в надписи, где за словом идёт одно пустое гнездо.</p>' + NL + NL +
 
-'<p><strong>Ящик — не подложка, а предмет.</strong> В надписи гнёзда лежат прямо на бумаге, и '
-'этого хватает, потому что литеры крупные и чернильные. В квадрате того же приёма не хватило: '
-'картон на бумаге даёт контраст ' + num(c["гнездо на бумаге, как в надписи"]) + ':1, то есть '
+'<p><strong>Ящик — не подложка, а предмет.</strong> Гнёзда не ложатся на бумагу: картон на '
+'бумаге даёт контраст ' + num(c["гнездо на бумаге, как было в надписи"]) + ':1, то есть '
 'границы гнезда не видно вовсе. Чернильный ящик поднимает контраст до '
 + num(c["гнездо на ящике, светлая"]) + ':1 — перегородки становятся стенками, а гнёзда '
-'ячейками. Остальные измерения в разделе 6.</p>' + NL + NL +
+'ячейками. Так устроен знак, и надпись после правки 22.12.2026 живёт тем же правилом. '
+'Остальные измерения в разделе 6.</p>' + NL + NL +
 
 '<p><strong>Литера — глиф Literata в кривых</strong>, из того же инстанса, что и надпись, '
 'уменьшенный вчетверо. Он не перерисован и не подправлен ни на одном размере: эталон надписи '
@@ -491,12 +483,13 @@ def section_6(v):
     figs = ('<figure>' + NL + '<div class="row">' + NL +
       cell(plate(96, I.inner("light"), 96), 'светлая') + NL +
       cell(plate(96, I.inner("dark"), 96, cls="dark"), 'тёмная') + NL +
-      cell(plate(96, mono, 96, cls="paper"),
-           'монохром: свободное гнездо отличается только тем, что в нём нет литеры') + NL +
+      cell(plate(96, mono, 96, cls="paper"), 'монохром') + NL +
       '</div>' + NL +
-      '<figcaption>В монохроме акцент передать нечем, и подменять его обводкой нельзя — это та '
-      'же цена, что названа в эталоне надписи. Остаётся касса, в которой одно гнездо занято, а '
-      'остальные пусты.</figcaption>' + NL + '</figure>')
+      '<figcaption>В монохроме акцент не красится: его краска в одну краску сливается с '
+      'ящиком, и подменять обводкой нельзя. В знаке пустых гнёзд восемь, и свободное среди них '
+      'не узнаётся — цена одноцветной печати; в надписи оно узнаётся, потому что без литеры '
+      'там только оно. Остаётся касса, в которой одно гнездо занято, а остальные пусты.</figcaption>'
+      + NL + '</figure>')
 
     return (
 '<h2>6. Цвет</h2>' + NL + NL +
@@ -508,10 +501,10 @@ def section_6(v):
 'тёмной — <code>--tc-ink</code>. Гнёзда поэтому в обеих темах одного цвета, а меняется тон '
 'ящика.</p>' + NL + NL + sw + NL + NL +
 
-'<p>Это единственное место, где знак расходится с <a href="typecase-logotype.html">эталоном '
-'надписи</a>, и расхождение вынужденное. В надписи гнёзда — <code>--tc-card</code> на бумаге, а '
-'литеры — <code>--tc-ink</code>. В знаке появился ящик, которого в надписи нет, и роли пришлось '
-'пересобрать вокруг него.</p>' + NL + NL +
+'<p>Роли — те же, что в <a href="typecase-logotype.html">эталоне надписи</a>: с 22.12.2026 '
+'надпись тоже стоит на ящике, и гнёзда обоих знаков лежат на подложке, а не на бумаге. '
+'Расходится только сетка: здесь поле и перегородка 6, радиус 3, там — модуль штамба «p».</p>'
++ NL + NL +
 
 '<table>' + NL +
 '  <tr><th style="width:44%">Пара</th><th class="num" style="width:16%">Контраст</th>'
@@ -524,12 +517,12 @@ def section_6(v):
 + ':1</td><td>свободное гнездо видно среди занятых</td></tr>' + NL +
 '  <tr><td>акцент к ящику</td><td class="num">' + num(c["акцент к ящику"])
 + ':1</td><td>мало — поэтому акцент не ставится с краю в одиночестве</td></tr>' + NL +
-'  <tr><td class="bad">гнездо card на бумаге bg</td><td class="num bad">'
-+ num(c["гнездо на бумаге, как в надписи"]) + ':1</td>'
-'<td>граница не видна вовсе; так знак делать нельзя</td></tr>' + NL +
-'  <tr><td class="bad">гнездо card на фоне bg, тёмная</td><td class="num bad">'
-+ num(c["гнездо на фоне, тёмная надпись"]) + ':1</td>'
-'<td>то же в тёмной теме, если оставить роли как в надписи</td></tr>' + NL +
+'  <tr><td class="bad">гнездо на бумаге, как было в надписи</td><td class="num bad">'
++ num(c["гнездо на бумаге, как было в надписи"]) + ':1</td>'
+'<td>границы не было видно вовсе; так знак делать нельзя</td></tr>' + NL +
+'  <tr><td class="bad">гнездо на фоне, тёмная, как было в надписи</td><td class="num bad">'
++ num(c["гнездо на фоне, тёмная, как было в надписи"]) + ':1</td>'
+'<td>то же в тёмной теме — снято ящиком надписи 22.12.2026</td></tr>' + NL +
 '</table>' + NL + NL + figs + NL + NL)
 
 
@@ -679,27 +672,18 @@ def section_10():
 
 
 def section_11(v):
-    c = v["c"]
     return ('<h2>11. Чего эталон не закрывает</h2>' + NL +
 '<ul>' + NL +
-'  <li><strong>Контраст гнёзд в самой надписи.</strong> Там гнёзда <code>--tc-card</code> лежат '
-'на <code>--tc-bg</code>, и это ' + num(c["гнездо на бумаге, как в надписи"]) + ':1 в светлой '
-'теме и ' + num(c["гнездо на фоне, тёмная надпись"]) + ':1 в тёмной: прямоугольники пропадают, '
-'остаётся слово. Знак обошёл это ящиком, но надпись живёт по своему эталону, и правку надо '
-'вносить туда — либо ящиком, либо новой ролью цвета. Здесь она не сделана намеренно: чужой '
-'утверждённый файл не переписывается мимоходом.</li>' + NL +
-'  <li><strong>Растровых кадров нет.</strong> Хинтованные 16 и 32 существуют как построения; '
-'<code>.ico</code> и PNG для каталога из них ещё не собраны.</li>' + NL +
-'  <li><strong>Связка знака с надписью не описана.</strong> Оба эталона существуют, но правила '
-'отступа и выравнивания знака рядом со словом нет ни здесь, ни в файле надписи.</li>' + NL +
-'  <li><strong>Черновики остаются на диске.</strong> <code>typecase-logo-bg.svg</code>, '
-'<code>typecase-logo-v2.svg</code> и <code>typecase-wordmark-tiles.svg</code> не удалены и не '
-'переписаны — с ними надо решить отдельно, чтобы случайная копия не ушла в работу вместо '
-'эталонной.</li>' + NL +
 '  <li><strong>Место знака в интерфейсе каталога не описано.</strong> Эталон говорит, как знак '
 'построен и в каких размерах он читается, но не где он стоит на страницах живого '
 'каталога.</li>' + NL +
-'</ul>' + NL + NL)
+'</ul>' + NL +
+'<p>Закрыто 22.12.2026. Контраст гнёзд в надписи: там появился свой ящик и роли сошлись с '
+'этим эталоном. <code>.ico</code> и PNG собраны, стыковка со словом описана в '
+'<a href="typecase-logotype.html">эталоне надписи</a>, раздел 12. Черновики '
+'<code>typecase-logo-bg.svg</code>, <code>typecase-logo-v2.svg</code> и '
+'<code>typecase-wordmark-tiles.svg</code> удалены с диска: разметка черновика для замера '
+'полутонов сохранена в <code>icon_checks.py</code>.</p>' + NL + NL)
 
 
 def document():
@@ -710,10 +694,85 @@ def document():
             + '</div>' + NL + '</body>' + NL + '</html>' + NL)
 
 
+def release_variants():
+    """Варианты знака файлами: тёмная тема, maskable, хинтованные 32 и 16."""
+    out = os.path.dirname(I.MASTER)
+
+    def wrap(size, inner):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" '
+                f'width="{size}" height="{size}" role="img" aria-label="Typecase">'
+                f'{inner}</svg>\n')
+
+    files = {
+        "typecase-icon-dark.svg": I.svg("dark"),
+        "typecase-icon-maskable.svg": I.svg("light", view=I.MASK_VIEW),
+        "typecase-icon-32.svg": wrap(32, I.inner32()),
+        "typecase-icon-16.svg": wrap(16, I.inner16()),
+    }
+    for name, body in files.items():
+        p = os.path.join(out, name)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(body)
+        print("вариант ", name, f"{os.path.getsize(p) / 1024:.1f} КБ")
+
+
+def save_ico(path, entries):
+    """ICO из готовых растров: записи BMP 32 bpp, маска прозрачности нулевая.
+
+    PIL умеет писать .ico, но подгоняет размеры из одного образца, а здесь
+    16 и 32 — свои конструкции, а не ужатый мастер.
+    """
+    import struct
+    out = struct.pack("<HHH", 0, 1, len(entries))
+    offset = 6 + 16 * len(entries)
+    blobs = []
+    for size, pixels in entries:
+        header = struct.pack("<IiiHHIIiiII", 40, size, size * 2, 1, 32, 0, 0, 0, 0, 0, 0)
+        rows = []
+        for y in range(size - 1, -1, -1):
+            row = bytearray(size * 4)
+            for x in range(size):
+                r, g, b = pixels[y * size + x]
+                row[x * 4:x * 4 + 4] = bytes((b, g, r, 255))   # BGRA, непрозрачно
+            rows.append(bytes(row))
+        mask = (b"\x00" * (((size + 31) // 32) * 4)) * size
+        blob = header + b"".join(rows) + mask
+        out += struct.pack("<BBBBHHII", 0 if size >= 256 else size,
+                           0 if size >= 256 else size, 0, 0, 1, 32, len(blob), offset)
+        blobs.append(blob)
+        offset += len(blob)
+    with open(path, "wb") as f:
+        f.write(out + b"".join(blobs))
+
+
+def release_rasters():
+    """Растры знака: PNG 16 и 32 из конструкций, .ico — весь размерный ряд."""
+    from PIL import Image
+    import raster as R
+
+    out = os.path.dirname(I.MASTER)
+    plans = [(16, "16"), (32, "32"), (48, "master"), (256, "master")]
+    rasters = {}
+    for size, kind in plans:
+        sh, field = C.shapes(kind)
+        rasters[size] = R.render(sh, field, size)
+        if size in (16, 32):
+            p = os.path.join(out, f"typecase-icon-{size}.png")
+            rgba = b"".join(bytes(px + (255,)) for px in rasters[size])
+            Image.frombytes("RGBA", (size, size), rgba).save(p)
+            print("png     ", f"typecase-icon-{size}.png", f"{os.path.getsize(p)} Б")
+    p = os.path.join(out, "typecase-icon.ico")
+    save_ico(p, [(s, rasters[s]) for s, _ in plans])
+    print("ico     ", "typecase-icon.ico",
+          f"{os.path.getsize(p) / 1024:.1f} КБ — 16, 32, 48, 256")
+
+
 if __name__ == "__main__":
     open(I.MASTER, "w", encoding="utf-8").write(I.svg("light"))
     print("мастер   ", os.path.relpath(I.MASTER, I.HERE),
           f"{os.path.getsize(I.MASTER) / 1024:.1f} КБ")
+    release_variants()
+    release_rasters()
     doc = document()
     open(I.REFERENCE, "w", encoding="utf-8").write(doc)
     print("эталон   ", os.path.relpath(I.REFERENCE, I.HERE),
