@@ -79,6 +79,14 @@ do, not what the authors did.
 
 ### Added
 
+- **The rail's group rubric: `Rubric.Tick`, `.Send`, `.Mark`, `.Meta`**
+  (the groups batch, accepted 22.12.2026) — a rubric can stand for a group
+  of collections in the rail beside its fold toggle: `Tick` with `Send` is
+  the group's tick — «все или ни одного», the rail form takes `all` or
+  `none` — `Mark` the strip of its collections' colours glued to the name,
+  `Meta` the count at the line's edge. `Seg` (the view switcher By server
+  / By group) is a part of `RailSec`.
+
 - **Releases carry semver tags** (the owner, 22.12.2026: «Сейчас уже можно
   ставить и пушить теги» — the «no tags» decision of 27.09 is lifted):
   `v0.0.1`…`v0.12.0` are tagged on the release boundaries the CHANGELOG
@@ -525,6 +533,38 @@ do, not what the authors did.
   no page and do not change. Nothing to do.
 
 ### Mockup
+
+- **Groups of collections: the By group view (`s-groups-1`…`-3`, accepted
+  22.12.2026)** — the rail's sources switch views with a `tc-seg` under the
+  navigation: By server keeps the account grouping and its Combined row,
+  By group lays the same collections out as the owner's groups («И то, и
+  другое, и третье»), rows naming their account («nextcloud · 2»). In the
+  By group view there is no Combined row — the group takes its place («При
+  by group не нужен combined») — and the open group is the page: the head
+  names it with its mark («У тебя включен by group, а открыт combined»).
+  The group's tick is the aggregate of its rows' ticks — all ticked is
+  full, part is dashed («выбрано всё, а чекбокс частичный»); its mark is
+  the strip of its collections' colours, no own colour («У нас будет метка
+  группы?»). Groups scope the cross screens: the search shows the group's
+  findings only. The frames stay candidates — the group's server part is
+  Carrel's.
+
+- **«Папки ящика»: меню и листы (`s-mailbox-40`…`-43`, accepted
+  22.12.2026; Carrel's task 328)** — the folder's «⋯» menu in the head of
+  its list carries the Files folder's capability set («Тут нужна аналогия с
+  возможностями папки в Files»): New folder inside it, Download as .zip
+  («скачать с письмами» — the letters go as an archive), Rename folder,
+  Move, Copy, Add to album, Delete folder last; the width stays the
+  family's `w212` («Почему оно такое широкое?» — it read wide with two
+  items; every item menu of the product is 212). The Rename and Delete
+  sheets stand over the folder's list, as the collection's do: one field
+  with the name and «Letters stay in it: only the name changes.»; Delete
+  names the folder's letters — the server's `STATUS` count — and warns
+  «2 letters go with it», the empty folder without the letters line, and
+  asks no typed name (the storage folder's model `s-files-27`). System
+  folders (Inbox, Sent, Trash, Drafts, Junk) keep their names: Rename,
+  Move and Delete are off with the reason in the hint (`states-34`'s
+  pattern), creating inside, downloading and copying stay.
 
 - **The wordmark stands on a box (`typecase-logotype.svg`, accepted
   22.12.2026)** — the nests no longer lie on paper (1.18:1 light, 1.26:1
