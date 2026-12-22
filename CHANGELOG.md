@@ -505,6 +505,27 @@ do, not what the authors did.
 
 ### Mockup
 
+- **The wordmark stands on a box (`typecase-logotype.svg`, accepted
+  22.12.2026)** — the nests no longer lie on paper (1.18:1 light, 1.26:1
+  dark: the rectangles disappeared and only the word remained). The ink
+  box takes the darkest token of the theme, the nests the lightest, the
+  letters the box's colour — the icon's roles, and both marks share them
+  now: nest to box is 12.47:1 light, 13.33:1 dark, the partition reads as
+  a wall. Four fills in three colours, order «box, nests, letters», no
+  strokes. The mark measures 560.66 × 111.69 with the box's field and its
+  size limit moves 164 → 169 px. In monochrome the case survives one
+  colour — the box prints, the nests knock out — and the free nest stays
+  unpainted: its fill would merge with the box, and empty is its meaning.
+  The lock-up with the icon is described (`typecase-logotype.html` §12:
+  boxes flush by the top and bottom, the gap is the module) with its own
+  limit; the Cyrillic question is closed by rule — the name is Latin and
+  Literata beside the mark stays a set of type. The icon's rasters are
+  built (`typecase-icon-16.png`, `typecase-icon-32.png` from the
+  constructions, `typecase-icon.ico` 16/32/48/256) and its variant files
+  are released with the master (`-dark`, `-maskable`, `-32`, `-16`). The
+  three superseded sketches are deleted; the draft's markup lives in
+  `icon_checks.py`, so its halftone measurement stays live.
+
 - **«Альбомы»: перенос, порядок, пустой альбом (`s-album-18`…`-20`,
   accepted 19.12.2026)** — the Move sheet stands in the record family (the
   targets are the album's collections in rail order, the current one is
