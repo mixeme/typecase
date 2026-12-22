@@ -47,9 +47,47 @@ func CheckGofmt(root string) error {
 	return nil
 }
 
-// CheckVet runs go vet ./... from the module root.
+// CheckVet runs go vet over the module's packages — the same set the file
+// walk sees. `go vet ./...` alone races TestDraftBuildsAlone: its drafts-*
+// directories are made and removed while the other packages' tests run, and
+// vet then cannot chdir into a draft that is already gone (check 22.12.2026).
 func CheckVet(root string) error {
-	cmd := exec.Command("go", "vet", "./...")
+	seen := map[string]bool{}
+	var pkgs []string
+	err := filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() {
+			if path == root {
+				return nil
+			}
+			name := d.Name()
+			if name == ".git" || name == "node_modules" || name == "dev" || name == "testdata" ||
+				strings.HasPrefix(name, "drafts-") || strings.HasPrefix(name, "_") || strings.HasPrefix(name, ".") {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if !strings.HasSuffix(d.Name(), ".go") {
+			return nil
+		}
+		rel, err := filepath.Rel(root, path)
+		if err != nil {
+			return err
+		}
+		dir := "./" + filepath.ToSlash(filepath.Dir(rel))
+		if !seen[dir] {
+			seen[dir] = true
+			pkgs = append(pkgs, dir)
+		}
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	args := append([]string{"vet"}, pkgs...)
+	cmd := exec.Command("go", args...)
 	cmd.Dir = root
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
