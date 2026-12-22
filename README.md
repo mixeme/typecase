@@ -1,6 +1,16 @@
-# Typecase
+<p align="center"><img src="docs/visual/typecase-lockup.svg" width="560" alt="Typecase"></p>
 
-Server-rendered widget library with typed inputs, bundled styles, and behavior scripts.
+<p align="center">Server-rendered widget library with typed inputs, bundled styles, and behavior scripts.</p>
+
+Typecase builds interface frames from widgets. The look comes from one
+mockup with nothing between the two: `css/typecase.css` is a verbatim cut of
+the mockup's style block, every widget prints the fragment of its own frame
+and is checked against it, containers take only the children the mockup
+draws, and a screen is a frame assembled from widgets. One stylesheet and
+one tree give one picture — a widget is held by static comparison, and the
+browser is needed only where the view depends on behavior (`tc.js`,
+measurements, focus) and on the width. The library depends on no application
+and is not part of one.
 
 ## Install
 
@@ -44,16 +54,22 @@ How to build a screen — [docs/guide/screen.md](docs/guide/screen.md).
 
 ## Specification
 
-See [docs/spec/typecase.md](docs/spec/typecase.md).
+What the library promises — [docs/spec/typecase.md](docs/spec/typecase.md)
+([L-8](docs/spec/typecase.md#l-8-ворота) — the gates the library keeps). The
+mockup's rules and checks — [docs/visual/mockup.md](docs/visual/mockup.md),
+including how the library reads a frame.
 
-The look comes from the mockup,
-[docs/visual/carrel-ui-mockups.html](docs/visual/carrel-ui-mockups.html):
-its style block is cut into `css/typecase.css` (`go generate ./css`), each
-widget prints the fragment of its frame, and a screen is a frame built of
-widgets. Something the mockup does not draw is drawn there first. The
-mockup's rules and checks are in [docs/visual/mockup.md](docs/visual/mockup.md);
-how to build a screen — [docs/guide/screen.md](docs/guide/screen.md); the
-gates the library keeps — [L-8 of the spec](docs/spec/typecase.md#l-8-ворота).
+## The mark
+
+<p><img src="docs/visual/typecase-mark.svg" width="96" alt="Знак Typecase"></p>
+
+The wordmark and the icon are the library's own marks: they mark the
+library, never an application built on it. How they are built and where
+they stand — the construction references
+[typecase-logotype.html](docs/visual/typecase-logotype.html) and
+[typecase-icon.html](docs/visual/typecase-icon.html); the lock-up at the top
+of this page is [typecase-lockup.svg](docs/visual/typecase-lockup.svg),
+composed by the rule of its §12.
 
 ## Development
 

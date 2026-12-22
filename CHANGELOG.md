@@ -518,7 +518,8 @@ do, not what the authors did.
   unpainted: its fill would merge with the box, and empty is its meaning.
   The lock-up with the icon is described (`typecase-logotype.html` §12:
   boxes flush by the top and bottom, the gap is the module) with its own
-  limit; the Cyrillic question is closed by rule — the name is Latin and
+  limit and released as `typecase-lockup.svg` — the README is built on it;
+  the Cyrillic question is closed by rule — the name is Latin and
   Literata beside the mark stays a set of type. The icon's rasters are
   built (`typecase-icon-16.png`, `typecase-icon-32.png` from the
   constructions, `typecase-icon.ico` 16/32/48/256) and its variant files

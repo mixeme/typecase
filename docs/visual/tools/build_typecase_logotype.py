@@ -293,6 +293,22 @@ w_master, h_master, master = wm()
 with open(os.path.join(OUT, "typecase-logotype.svg"), "w", encoding="utf-8") as f:
     f.write(master.replace("><", ">\n  <").replace("\n  </svg>", "\n</svg>") + "\n")
 
+# стыковка — тем же составом, что фигура раздела 12: знак слева, надпись
+# справа, ящики вровень, просвет в перегородку
+import typecase_icon as _I  # noqa: E402
+_s = M["mark_h"] / _I.FIELD
+_icon_w = _I.FIELD * _s
+_lock_w = _icon_w + M["gap"] + M["mark_w"]
+_lock = (
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_lock_w:.2f} {M["mark_h"]:.2f}" '
+    f'role="img" aria-label="Typecase">'
+    f'<g transform="scale({_s:.5f})">{_I.inner("light")}</g>'
+    f'<g transform="translate({_icon_w + M["gap"] + T.FIELD:.2f}, {T.FIELD:.2f})">'
+    f'{T.wordmark_inner()[2]}</g></svg>'
+)
+with open(os.path.join(OUT, "typecase-lockup.svg"), "w", encoding="utf-8") as f:
+    f.write(_lock.replace("><", ">\n  <").replace("\n  </svg>", "\n</svg>") + "\n")
+
 # Проверки читают выпущенный файл, поэтому считаются после него.
 import checks  # noqa: E402
 
@@ -813,7 +829,9 @@ Carrel на его пределе — 19.9&nbsp;px. Разница только 
 <p>Знак и надпись ставятся рядом одной строкой: знак слева, надпись справа.
 Ящики встают вровень по верху и низу — знак подгоняется под габарит надписи по
 ящику, — а просвет между ними равен перегородке, {n(M['gap'])}. Это та же
-касса: знак занимает место соседнего гнезда, между ними стенка в модуль.</p>
+касса: знак занимает место соседнего гнезда, между ними стенка в модуль.
+Для выпуска стыковка собирается файлом <code>typecase-lockup.svg</code> —
+те же ящики вровень и тот же просвет.</p>
 
 <figure>
 <div class="board">{fig_lockup()}</div>
