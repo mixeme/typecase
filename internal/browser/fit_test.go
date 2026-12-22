@@ -10,8 +10,8 @@ import (
 
 	"github.com/chromedp/chromedp"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
-	"gitea.mixdep.ru/mix/typecase/internal/gate"
+	"github.com/mixeme/typecase/internal/browser"
+	"github.com/mixeme/typecase/internal/gate"
 )
 
 // barStateJS lists every element of every bar and top bar in the painted frame with

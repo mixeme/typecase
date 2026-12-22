@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	typecase "gitea.mixdep.ru/mix/typecase"
+	typecase "github.com/mixeme/typecase"
 )
 
 // FitJS is the part of tc.js that fits by measure (between its tc-fit:start

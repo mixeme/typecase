@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"gitea.mixdep.ru/mix/typecase/internal/framegen"
+	"github.com/mixeme/typecase/internal/framegen"
 )
 
 // TestGenerated wants internal/screens to be what cmd/frame2go makes of the

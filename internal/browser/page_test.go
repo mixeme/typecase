@@ -18,9 +18,9 @@ import (
 	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
-	"gitea.mixdep.ru/mix/typecase/page"
-	w "gitea.mixdep.ru/mix/typecase/widget"
+	"github.com/mixeme/typecase/internal/browser"
+	"github.com/mixeme/typecase/page"
+	w "github.com/mixeme/typecase/widget"
 )
 
 // TestPageUnderStrictPolicy (task 38): a page of package page, its files

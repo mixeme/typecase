@@ -15,7 +15,7 @@ and is not part of one.
 ## Install
 
 ```bash
-go get gitea.mixdep.ru/mix/typecase
+go get github.com/mixeme/typecase
 ```
 
 ## Public API

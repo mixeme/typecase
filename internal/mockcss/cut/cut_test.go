@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"gitea.mixdep.ru/mix/typecase/internal/mockcss/cut"
+	"github.com/mixeme/typecase/internal/mockcss/cut"
 )
 
 func TestCut(t *testing.T) {

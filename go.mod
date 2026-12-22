@@ -1,4 +1,4 @@
-module gitea.mixdep.ru/mix/typecase
+module github.com/mixeme/typecase
 
 go 1.27
 

@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // States1 is frame «Ничего не подключено» (states-1).
 func States1() Screen {

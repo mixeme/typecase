@@ -68,7 +68,7 @@ import (
 	"fmt"
 	"strings"
 
-	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	"github.com/mixeme/typecase/internal/fragment"
 )
 
 // Mockup is the mockup read for checking screens.

@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Conflict1 is frame «Конфликт версий · контакт» (s-conflict-1).
 func Conflict1() Screen {

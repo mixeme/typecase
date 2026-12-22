@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"gitea.mixdep.ru/mix/typecase/internal/catalog"
+	"github.com/mixeme/typecase/internal/catalog"
 )
 
 func TestCheckMockupLint_live(t *testing.T) {

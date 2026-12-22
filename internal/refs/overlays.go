@@ -1,6 +1,6 @@
 package refs
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 func overlay(state string, fixture Renderer, frame, class string) Entry {
 	return e("overlays", state, fixture, ref(frame, class))

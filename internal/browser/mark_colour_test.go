@@ -6,7 +6,7 @@ import (
 
 	"github.com/chromedp/chromedp"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	"github.com/mixeme/typecase/internal/browser"
 )
 
 // TestMarkColourWithoutScript (Carrel's task 302): a mark's colour and a

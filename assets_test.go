@@ -3,7 +3,7 @@ package typecase_test
 import (
 	"testing"
 
-	"gitea.mixdep.ru/mix/typecase"
+	"github.com/mixeme/typecase"
 )
 
 func TestAssets(t *testing.T) {

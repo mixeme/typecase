@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"gitea.mixdep.ru/mix/typecase"
-	"gitea.mixdep.ru/mix/typecase/internal/screens"
+	"github.com/mixeme/typecase"
+	"github.com/mixeme/typecase/internal/screens"
 )
 
 func main() {

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"gitea.mixdep.ru/mix/typecase/internal/gate"
+	"github.com/mixeme/typecase/internal/gate"
 )
 
 func readBroken(t *testing.T, name string) string {

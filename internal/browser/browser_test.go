@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	"github.com/mixeme/typecase/internal/browser"
 )
 
 func TestL9_2_browserChecks(t *testing.T) {

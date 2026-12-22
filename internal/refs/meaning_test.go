@@ -10,7 +10,7 @@ import (
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
 
-	"gitea.mixdep.ru/mix/typecase/internal/refs"
+	"github.com/mixeme/typecase/internal/refs"
 )
 
 // meaningFields are the fields that give an element its meaning in HTML

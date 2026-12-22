@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
-	"gitea.mixdep.ru/mix/typecase/internal/screens"
 	"github.com/chromedp/chromedp"
+	"github.com/mixeme/typecase/internal/browser"
+	"github.com/mixeme/typecase/internal/screens"
 )
 
 // editPage is the note's edit (s-notes-20) as Carrel prints it, with the

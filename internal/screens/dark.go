@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Dark1 is frame «Календарь · тёмная тема» (dark-1).
 func Dark1() Screen {

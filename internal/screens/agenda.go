@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Agenda1 is frame «Календарь · агенда со списком и карточкой» (s-agenda-1).
 func Agenda1() Screen {

@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Dup1 is frame «Дубликаты · группы и решения» (s-dup-1).
 func Dup1() Screen {

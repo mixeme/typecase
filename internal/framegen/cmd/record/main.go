@@ -46,9 +46,9 @@ import (
 	"strconv"
 	"strings"
 
-	"gitea.mixdep.ru/mix/typecase/internal/fragment"
-	"gitea.mixdep.ru/mix/typecase/internal/framegen"
-	"gitea.mixdep.ru/mix/typecase/internal/refs"
+	"github.com/mixeme/typecase/internal/fragment"
+	"github.com/mixeme/typecase/internal/framegen"
+	"github.com/mixeme/typecase/internal/refs"
 )
 
 func main() {

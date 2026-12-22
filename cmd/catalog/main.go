@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"gitea.mixdep.ru/mix/typecase/internal/catalog"
+	"github.com/mixeme/typecase/internal/catalog"
 )
 
 func main() {

@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Contacts1 is frame «Контакты · список и карточка» (s-contacts-1).
 func Contacts1() Screen {

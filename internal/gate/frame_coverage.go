@@ -8,8 +8,8 @@ import (
 	"sort"
 	"strings"
 
-	"gitea.mixdep.ru/mix/typecase/internal/fragment"
-	"gitea.mixdep.ru/mix/typecase/internal/screens"
+	"github.com/mixeme/typecase/internal/fragment"
+	"github.com/mixeme/typecase/internal/screens"
 )
 
 var gapRow = regexp.MustCompile(`(?m)^\| ([a-z0-9-]+) \|`)

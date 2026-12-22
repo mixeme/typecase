@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"gitea.mixdep.ru/mix/typecase/page"
-	w "gitea.mixdep.ru/mix/typecase/widget"
+	"github.com/mixeme/typecase/page"
+	w "github.com/mixeme/typecase/widget"
 )
 
 // TestDocument: the page holds its head, the sprite, the root and the forms,

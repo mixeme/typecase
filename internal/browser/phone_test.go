@@ -11,7 +11,7 @@ import (
 	"github.com/chromedp/chromedp"
 	"github.com/chromedp/chromedp/kb"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	"github.com/mixeme/typecase/internal/browser"
 )
 
 // touch makes the tab a phone's: a finger, no hover (pointer:coarse,

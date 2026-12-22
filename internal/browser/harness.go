@@ -15,8 +15,8 @@ import (
 
 	"github.com/chromedp/chromedp"
 
-	"gitea.mixdep.ru/mix/typecase"
-	"gitea.mixdep.ru/mix/typecase/internal/gate"
+	"github.com/mixeme/typecase"
+	"github.com/mixeme/typecase/internal/gate"
 )
 
 // Rect is a DOM bounding box in CSS pixels.

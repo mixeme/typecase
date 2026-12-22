@@ -14,8 +14,8 @@ import (
 	"net/http"
 	"strings"
 
-	"gitea.mixdep.ru/mix/typecase"
-	"gitea.mixdep.ru/mix/typecase/widget"
+	"github.com/mixeme/typecase"
+	"github.com/mixeme/typecase/widget"
 )
 
 // Assets are the addresses the application serves the library's files at.

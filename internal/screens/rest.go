@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Rest1 is frame «Ссылка больше не работает» (rest-1).
 func Rest1() Screen {

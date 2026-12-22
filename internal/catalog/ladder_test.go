@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	"github.com/mixeme/typecase/internal/browser"
 )
 
 // The catalog's width switch has the steps of the ladder the checks use.

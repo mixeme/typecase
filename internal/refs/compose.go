@@ -2,13 +2,13 @@ package refs
 
 import (
 	"fmt"
-	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	"github.com/mixeme/typecase/internal/fragment"
 	"reflect"
 	"regexp"
 	"sort"
 	"strings"
 
-	w "gitea.mixdep.ru/mix/typecase/widget"
+	w "github.com/mixeme/typecase/widget"
 )
 
 var inlineType = reflect.TypeOf((*w.Inline)(nil)).Elem()

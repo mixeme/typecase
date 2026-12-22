@@ -9,8 +9,8 @@ import (
 	"sort"
 	"strings"
 
-	"gitea.mixdep.ru/mix/typecase/internal/fragment"
-	"gitea.mixdep.ru/mix/typecase/internal/refs"
+	"github.com/mixeme/typecase/internal/fragment"
+	"github.com/mixeme/typecase/internal/refs"
 )
 
 // CheckWidgetFragments fails when a reference record does not print the

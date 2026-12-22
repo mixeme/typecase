@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Attachments1 is frame «Настройки · вложения» (attachments-1).
 func Attachments1() Screen {

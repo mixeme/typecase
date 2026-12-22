@@ -27,7 +27,7 @@ go run ./cmd/frame2go s-find-2
 Typecase:
 
 ```bash
-go run gitea.mixdep.ru/mix/typecase/cmd/frame2go -self -root "$(go list -m -f '{{.Dir}}' gitea.mixdep.ru/mix/typecase)" s-find-2
+go run github.com/mixeme/typecase/cmd/frame2go -self -root "$(go list -m -f '{{.Dir}}' github.com/mixeme/typecase)" s-find-2
 ```
 
 (копия макета в приложении совпадает с копией в Typecase побайтно, так что
@@ -41,7 +41,7 @@ go run gitea.mixdep.ru/mix/typecase/cmd/frame2go -self -root "$(go list -m -f '{
 пакет на кадр, как их держит приложение:
 
 ```bash
-go run gitea.mixdep.ru/mix/typecase/cmd/frame2go -self -out drafts -root "$(go list -m -f '{{.Dir}}' gitea.mixdep.ru/mix/typecase)" s-find-2 s-find-4
+go run github.com/mixeme/typecase/cmd/frame2go -self -out drafts -root "$(go list -m -f '{{.Dir}}' github.com/mixeme/typecase)" s-find-2 s-find-4
 ```
 
 Если кадр не переводится, `frame2go` называет элемент, которого не знает. Это

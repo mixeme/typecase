@@ -17,8 +17,8 @@ import (
 	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
-	"gitea.mixdep.ru/mix/typecase/internal/gate"
+	"github.com/mixeme/typecase/internal/browser"
+	"github.com/mixeme/typecase/internal/gate"
 )
 
 // Two tools for looking at the mockup, run on demand. Neither is a gate: the

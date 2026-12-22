@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
-	"gitea.mixdep.ru/mix/typecase/internal/gate"
 	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
+	"github.com/mixeme/typecase/internal/browser"
+	"github.com/mixeme/typecase/internal/gate"
 )
 
 // menusProbeJS opens every menu of the frame in #host as a person would — a

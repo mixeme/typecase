@@ -7,8 +7,8 @@ import (
 
 	"github.com/chromedp/chromedp"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
-	w "gitea.mixdep.ru/mix/typecase/widget"
+	"github.com/mixeme/typecase/internal/browser"
+	w "github.com/mixeme/typecase/widget"
 )
 
 // TestPickSends (Carrel's task 317): a pick that carries its sign

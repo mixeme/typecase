@@ -1,6 +1,6 @@
 package refs
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 func document(state string, fixture Renderer, frame, class string) Entry {
 	return e("document", state, fixture, ref(frame, class))

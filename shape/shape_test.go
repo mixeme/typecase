@@ -8,9 +8,9 @@ import (
 	"sync"
 	"testing"
 
-	"gitea.mixdep.ru/mix/typecase/internal/screens"
-	"gitea.mixdep.ru/mix/typecase/shape"
-	w "gitea.mixdep.ru/mix/typecase/widget"
+	"github.com/mixeme/typecase/internal/screens"
+	"github.com/mixeme/typecase/shape"
+	w "github.com/mixeme/typecase/widget"
 )
 
 var (

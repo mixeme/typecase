@@ -1,6 +1,6 @@
 package refs
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 func seg(on int, labels ...string) []w.SegOption {
 	var out []w.SegOption

@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Notes1 is frame «Заметки · список и заметка в панели» (s-notes-1).
 func Notes1() Screen {

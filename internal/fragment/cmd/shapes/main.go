@@ -10,7 +10,7 @@ import (
 
 	"golang.org/x/net/html"
 
-	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	"github.com/mixeme/typecase/internal/fragment"
 )
 
 func main() {

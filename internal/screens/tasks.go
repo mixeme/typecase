@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Tasks1 is frame «Задачи · фильтры, просрочка» (s-tasks-1).
 func Tasks1() Screen {

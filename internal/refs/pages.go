@@ -1,6 +1,6 @@
 package refs
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Pages without a shell: sign-in, «about», a desktop
 // window's inside, a page on paper. A record per page frame: the root's own

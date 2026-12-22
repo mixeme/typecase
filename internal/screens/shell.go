@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Shell1 is frame «Каркас: четыре зоны» (shell-1).
 func Shell1() Screen {

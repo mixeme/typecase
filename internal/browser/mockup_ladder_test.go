@@ -11,8 +11,8 @@ import (
 
 	"github.com/chromedp/chromedp"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
-	"gitea.mixdep.ru/mix/typecase/internal/gate"
+	"github.com/mixeme/typecase/internal/browser"
+	"github.com/mixeme/typecase/internal/gate"
 )
 
 func TestMockupLadderWidths(t *testing.T) {

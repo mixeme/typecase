@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Backup1 is frame «Резервная копия · задания» (s-backup-1).
 func Backup1() Screen {

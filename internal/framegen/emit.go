@@ -2,7 +2,7 @@ package framegen
 
 import (
 	"fmt"
-	refs "gitea.mixdep.ru/mix/typecase/internal/refs"
+	refs "github.com/mixeme/typecase/internal/refs"
 	"go/format"
 	"regexp"
 	"sort"
@@ -176,7 +176,7 @@ func Draft(sc Screen) (string, error) {
 		"// Drafted by frame2go from frame «" + sc.Caption + "» (" + sc.Frame + ") of the Typecase mockup: the",
 		"// frame's widgets and its data, top to bottom. The data is the frame's; it",
 		"// is to become the application's (docs/guide/screen.md).",
-		"package draft", "", `import w "gitea.mixdep.ru/mix/typecase/widget"`, "", fn, ""}
+		"package draft", "", `import w "github.com/mixeme/typecase/widget"`, "", fn, ""}
 	if strings.Contains(fn, "ptr(") {
 		buf = append(buf, "// ptr is a pointer to a copy of v.", "func ptr[T any](v T) *T { return &v }", "")
 	}
@@ -225,7 +225,7 @@ func Files(secs []Section) (map[string][]byte, error) {
 			}
 		}
 		sort.Strings(titles)
-		buf := []string{"// Раздел макета: " + strings.Join(titles, "; ") + ".\n", "package screens", "", `import w "gitea.mixdep.ru/mix/typecase/widget"`, ""}
+		buf := []string{"// Раздел макета: " + strings.Join(titles, "; ") + ".\n", "package screens", "", `import w "github.com/mixeme/typecase/widget"`, ""}
 		for _, it := range items {
 			buf = append(buf, funcText(it.sc), "")
 		}

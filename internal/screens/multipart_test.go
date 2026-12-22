@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	w "gitea.mixdep.ru/mix/typecase/widget"
+	w "github.com/mixeme/typecase/widget"
 )
 
 // TestRestoreSendsTheFile (Carrel's task 218): the restore from this

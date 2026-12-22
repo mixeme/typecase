@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	w "gitea.mixdep.ru/mix/typecase/widget"
+	w "github.com/mixeme/typecase/widget"
 )
 
 // TestColumnRowLink: a row with a tick is not a link, its name is (Carrel's

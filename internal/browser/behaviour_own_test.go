@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
-	w "gitea.mixdep.ru/mix/typecase/widget"
 	"github.com/chromedp/cdproto/input"
 	"github.com/chromedp/chromedp"
+	"github.com/mixeme/typecase/internal/browser"
+	w "github.com/mixeme/typecase/widget"
 )
 
 // The three widgets whose behaviour had been held only by a rule checked on

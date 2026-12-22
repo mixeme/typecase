@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"gitea.mixdep.ru/mix/typecase/internal/framegen"
+	"github.com/mixeme/typecase/internal/framegen"
 )
 
 // TestDraftBuildsAlone: the -self draft of every route frame is a Go file

@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	"github.com/mixeme/typecase/internal/fragment"
 )
 
 func main() {

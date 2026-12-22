@@ -11,7 +11,7 @@ import (
 	"io/fs"
 	"strings"
 
-	"gitea.mixdep.ru/mix/typecase/token"
+	"github.com/mixeme/typecase/token"
 )
 
 //go:embed *.css

@@ -3,7 +3,7 @@ package screens
 import (
 	"testing"
 
-	"gitea.mixdep.ru/mix/typecase/page"
+	"github.com/mixeme/typecase/page"
 )
 
 // TestScreensPassCheck: a demo screen is a page, not a picture — every name

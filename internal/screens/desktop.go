@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Desktop1 is frame «Окно приложения» (desktop-1).
 func Desktop1() Screen {

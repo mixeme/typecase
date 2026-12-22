@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Plan1 is frame «Новое устройство · профиль Apple» (s-plan-1).
 func Plan1() Screen {

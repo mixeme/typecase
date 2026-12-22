@@ -4,8 +4,8 @@ import (
 	"runtime"
 	"strings"
 
-	"gitea.mixdep.ru/mix/typecase/internal/fragment"
-	w "gitea.mixdep.ru/mix/typecase/widget"
+	"github.com/mixeme/typecase/internal/fragment"
+	w "github.com/mixeme/typecase/widget"
 )
 
 // ref is a record's key: its frame and its block. Which occurrence it is

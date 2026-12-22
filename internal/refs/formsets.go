@@ -1,6 +1,6 @@
 package refs
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Forms whose children come from later families (message, card, table,
 // fields, tick row, diagnostics) get their records with those families.

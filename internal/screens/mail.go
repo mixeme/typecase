@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Mail1 is frame «Письмо поверх текущего экрана» (s-mail-1).
 func Mail1() Screen {

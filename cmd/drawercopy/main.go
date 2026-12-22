@@ -13,7 +13,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"gitea.mixdep.ru/mix/typecase/internal/gate"
+	"github.com/mixeme/typecase/internal/gate"
 )
 
 func main() {

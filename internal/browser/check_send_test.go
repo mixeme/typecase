@@ -7,8 +7,8 @@ import (
 
 	"github.com/chromedp/chromedp"
 
-	"gitea.mixdep.ru/mix/typecase/internal/browser"
-	w "gitea.mixdep.ru/mix/typecase/widget"
+	"github.com/mixeme/typecase/internal/browser"
+	w "github.com/mixeme/typecase/widget"
 )
 
 // TestCheckSends (Carrel's task 300): a check with Send is the button of a

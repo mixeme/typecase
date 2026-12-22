@@ -2,7 +2,7 @@
 
 package screens
 
-import w "gitea.mixdep.ru/mix/typecase/widget"
+import w "github.com/mixeme/typecase/widget"
 
 // Album14 is frame «Альбом на бумаге» (s-album-14).
 func Album14() Screen {
