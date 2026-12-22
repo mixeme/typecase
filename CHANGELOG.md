@@ -79,6 +79,14 @@ do, not what the authors did.
 
 ### Added
 
+- **Releases carry semver tags** (the owner, 22.12.2026: «Сейчас уже можно
+  ставить и пушить теги» — the «no tags» decision of 27.09 is lifted):
+  `v0.0.1`…`v0.12.0` are tagged on the release boundaries the CHANGELOG
+  names, so a consumer can pin a version instead of a pseudo-version.
+  The pre-rename releases declare the old import path in their `go.mod`,
+  so the first pinnable version of `github.com/mixeme/typecase` is the
+  next release cut.
+
 - **`FindRow.Drag`, `Send.Hidden`** — the row of an arrange sheet (the
   owner, 19.12.2026: «Не понял зачем в Arrange галочки»): a drag handle
   before the row (`tc-row__drag`, the Columns menu's handle — pull the row
