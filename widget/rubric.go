@@ -92,17 +92,21 @@ func (c RubricCol) html(mix) string { return `<span class="tc-rubric__col">` + e
 // Rubric — tc-rubric
 //
 // Роль. Рубрика: имя группы капителью — над полями, в рейле, над группой списка, в строке меню.
-// Вход. Rubric{Text, Lead, Fold, Items, Form, Variant}.
+// Вход. Rubric{Text, Lead, Fold, Tick, Send, Mark, Meta, Items, Form, Variant}.
 // Состояния. block | inline | item | aside | variant | row.
 // Инварианты. Рубрика — не заголовок документа: она называет группу, а не страницу; кнопка в рубрике — обычным регистром (Р-12); рубрика печатает фрагмент своего кадра.
 // Поведение. нет.
 // Эталон. кадр `shell-1`, фрагмент `.tc-rubric`.
-// Содержимое. Шеврон свёртки группы с именем одним узлом впереди (Fold), слова, моноширинное перед словами (Lead) или после, число, бейдж, приглушённая сторона, строка кнопок, кнопка с меню (Drop), прижатая группа.
+// Содержимое. Шеврон свёртки группы с именем одним узлом впереди (Fold), галка группы со её полоской перед именем (Tick, Mark), слова, моноширинное перед словами (Lead) или после, число, бейдж, приглушённая сторона, строка кнопок, кнопка с меню (Drop), прижатая группа.
 // Чего нет. Уровней: рубрика одна, без h1–h6.
 type Rubric struct {
 	Text    string
 	Lead    *Mono   // a monospaced piece before the words: a property of a conflict
 	Fold    *Button // the rail group's fold toggle, leading the words
+	Tick    *Ticked // the group's tick: all its rows or none of them
+	Send    Send    // where the tick's press goes: the rail form takes «all» or «none»
+	Mark    *Mark   // the group's colour strip, glued to the name
+	Meta    string  // the group's count at the line's edge: «3»
 	Items   []RubricPart
 	Form    RubricForm
 	Variant RubricVariant
@@ -122,6 +126,12 @@ func (r Rubric) html(m mix) string {
 	i := 0
 	if r.Fold != nil {
 		s.WriteString(`<span class="tc-rubric__head">` + r.Fold.html(nil) + " ")
+		if r.Tick != nil {
+			s.WriteString(r.Tick.box(r.Text, r.Send))
+		}
+		if r.Mark != nil {
+			s.WriteString(r.Mark.html(nil))
+		}
 		if r.Lead != nil {
 			s.WriteString(r.Lead.html(nil) + " ")
 		}
@@ -134,10 +144,19 @@ func (r Rubric) html(m mix) string {
 		}
 		s.WriteString(`</span>`)
 	} else {
+		if r.Tick != nil {
+			s.WriteString(r.Tick.box(r.Text, r.Send))
+		}
+		if r.Mark != nil {
+			s.WriteString(r.Mark.html(nil))
+		}
 		if r.Lead != nil {
 			s.WriteString(r.Lead.html(nil) + " ")
 		}
 		s.WriteString(esc(r.Text))
+	}
+	if r.Meta != "" {
+		s.WriteString(` <span class="tc-tickrow__meta">` + esc(r.Meta) + `</span>`)
 	}
 	for _, it := range r.Items[i:] {
 		s.WriteString(" " + it.html(nil))

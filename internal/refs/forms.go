@@ -152,6 +152,8 @@ var _ = add(
 	form("default", w.Push{Items: []w.PushPart{w.Text("Default")}}, "s-dup-3", "tc-push"),
 
 	// tc-rubric
+	form("partial", w.Rubric{Text: "Личные", Fold: &w.Button{Icon: "chev", Variant: w.ButtonBare, Title: "Hide the collections"}, Tick: w.TickOf(w.TickedPart), Mark: &w.Mark{Kind: w.MarkMulti}, Meta: "2"}, "s-groups-1", "tc-rubric"),
+	form("ticked", w.Rubric{Text: "Рабочие", Fold: &w.Button{Icon: "chev", Variant: w.ButtonBare, Title: "Hide the collections"}, Tick: w.TickOf(w.TickedOn), Mark: &w.Mark{Kind: w.MarkMulti}, Meta: "3"}, "s-groups-1", "tc-rubric"),
 	form("folded", w.Rubric{Text: "", Fold: &w.Button{Icon: "chev", Variant: w.ButtonBare, Folded: true, Title: "Show the folders"}, Items: []w.RubricPart{w.Line{Items: []w.LinePart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11}, w.Text("home")}, Gap: w.LineGapNormal}}}, "s-fold-3", "tc-rubric"),
 	form("folded", w.Rubric{Text: "Subscriptions", Fold: &w.Button{Icon: "chev", Variant: w.ButtonBare, Folded: true, Title: "Show the feeds"}, Items: []w.RubricPart{w.Badge{Label: "external"}}}, "s-fold-1", "tc-rubric"),
 	form("fold", w.Rubric{Text: "nextcloud", Fold: &w.Button{Icon: "chev", Variant: w.ButtonBare, Title: "Hide the collections"}}, "s-fold-1", "tc-rubric"),

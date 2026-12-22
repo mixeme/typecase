@@ -1403,11 +1403,15 @@ func (g *gen) rubric(e *El, form string) string {
 		}
 	}
 	var items []string
-	fold := ""
+	fold, tick, mark, meta := "", "", "", ""
 	head := (*El)(nil)
 	for _, x := range e.Els() {
 		if x.Has("tc-rubric__head") && head == nil {
 			head = x
+			continue
+		}
+		if x.Has("tc-tickrow__meta") {
+			meta = "Meta: " + q(x.Text())
 			continue
 		}
 		if x != lead {
@@ -1417,10 +1421,18 @@ func (g *gen) rubric(e *El, form string) string {
 	if head != nil {
 		if b := head.Els(); len(b) > 0 && b[0].Has("tc-btn") {
 			fold = "Fold: &" + g.button(b[0])
-			// Имя из узла — своим порядком, как узел его держит.
+			// Имя из узла — своим порядком, как узел его держит: галка группы
+			// и её полоска впереди, слово за ними.
 			var name []string
 			for _, y := range b[1:] {
-				name = append(name, g.rubricItem(y))
+				switch {
+				case y.Has("tc-tickrow__tick"):
+					tick = "Tick: w.TickOf(" + tickedOf(y) + ")"
+				case y.Has("tc-mark"):
+					mark = "Mark: &" + g.mark(y)
+				default:
+					name = append(name, g.rubricItem(y))
+				}
 			}
 			items = append(name, items...)
 		}
@@ -1435,6 +1447,15 @@ func (g *gen) rubric(e *El, form string) string {
 	}
 	if fold != "" {
 		f = append(f, fold)
+	}
+	if tick != "" {
+		f = append(f, tick)
+	}
+	if mark != "" {
+		f = append(f, mark)
+	}
+	if meta != "" {
+		f = append(f, meta)
 	}
 	if len(items) > 0 {
 		f = append(f, "Items: []w.RubricPart{"+join(items, ", ")+"}")

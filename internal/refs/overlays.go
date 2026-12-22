@@ -7,6 +7,24 @@ func overlay(state string, fixture Renderer, frame, class string) Entry {
 }
 
 var _ = add(
+	overlay("disabled", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Icon: "plus", Label: "New folder"},
+		w.MenuItem{Icon: "download", Label: "Download as .zip"},
+		w.MenuItem{Icon: "pencil", Label: "Rename folder", Reason: "Inbox is a system folder."},
+		w.MenuItem{Icon: "move", Label: "Move", Reason: "Inbox is a system folder."},
+		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
+		w.MenuSep{},
+		w.MenuItem{Icon: "trash", Label: "Delete folder", Tone: w.MenuToneDanger, Reason: "Inbox is a system folder."}}, Width: w.MenuWidth212, Pop: w.MenuUnderEnd}, "s-mailbox-43", "tc-menu"),
+	overlay("ops", w.Menu{Items: []w.MenuPart{
+		w.MenuItem{Icon: "plus", Label: "New folder"},
+		w.MenuItem{Icon: "download", Label: "Download as .zip"},
+		w.MenuItem{Icon: "pencil", Label: "Rename folder"},
+		w.MenuItem{Icon: "move", Label: "Move"},
+		w.MenuItem{Icon: "dup", Label: "Copy"},
+		w.MenuItem{Icon: "grid", Label: "Add to album"},
+		w.MenuSep{},
+		w.MenuItem{Icon: "trash", Label: "Delete folder", Tone: w.MenuToneDanger}}, Width: w.MenuWidth212, Pop: w.MenuUnderEnd}, "s-mailbox-40", "tc-menu"),
 	overlay("", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Icon: "pencil", Label: "Edit"},
 		w.MenuItem{Icon: "drag", Label: "Arrange"},

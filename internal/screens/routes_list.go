@@ -252,6 +252,8 @@ var Routes = []Route{
 	{Frame: "s-mailbox-26", Caption: "Настройки · подключения с ящиками", Screen: Mailbox26},
 	{Frame: "s-mailbox-27", Caption: "Ящик · правка", Screen: Mailbox27},
 	{Frame: "s-mailbox-29", Caption: "Администрирование · настройки, свои ящики людей", Screen: Mailbox29},
+	{Frame: "s-mailbox-41", Caption: "Почта · переименование папки", Screen: Mailbox41},
+	{Frame: "s-mailbox-42", Caption: "Почта · удаление папки", Screen: Mailbox42},
 	{Frame: "states-1", Caption: "Ничего не подключено", Screen: States1},
 	{Frame: "states-37", Caption: "Файлы · ничего не подключено", Screen: States37},
 	{Frame: "states-2", Caption: "Файлы есть в навигации always", Screen: States2},

@@ -60,6 +60,15 @@ var _ = add(
 	rows("error", w.TickRow{Mark: w.Mark{Colour: "#9A9280"}, Label: "Общий", Href: "/app/calendar/baikal/obshchii", Error: true}, "phone-2", "tc-tickrow"),
 
 	// tc-tree
+	rows("mail", w.Tree{Rows: []w.TreeRow{
+		{Icon: "inbox", Label: "Inbox", Count: &w.Num{Value: 12}},
+		{Icon: "pencil", Label: "Drafts", Count: &w.Num{Value: 1}},
+		{Icon: "send", Label: "Sent"},
+		{Icon: "archive", Label: "Archive"},
+		{Icon: "spam", Label: "Spam", Count: &w.Num{Value: 3}},
+		{Icon: "trash", Label: "Trash"},
+		{Icon: "file", Label: "Рассылки"},
+		{Icon: "file", Label: "Стройка", Count: &w.Num{Value: 2}}}, On: 8, Variant: w.TreePadded}, "s-mailbox-40", "tc-tree"),
 	rows("sources", w.Tree{Rows: []w.TreeRow{
 		{Mark: &w.Mark{Kind: w.MarkMulti}, Label: "All", Href: "#"},
 		{Icon: "server", Label: "nextcloud"},
