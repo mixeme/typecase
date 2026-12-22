@@ -6,6 +6,8 @@ do, not what the authors did.
 
 ## Unreleased
 
+## typecase/v0.13.0 — 2026-12-22
+
 ### Breaking
 
 - **The import path is `github.com/mixeme/typecase` now** (the owner,
