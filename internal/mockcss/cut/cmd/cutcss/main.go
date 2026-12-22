@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"carrel.dev/typecase/internal/mockcss/cut"
+	"gitea.mixdep.ru/mix/typecase/internal/mockcss/cut"
 )
 
 func main() {

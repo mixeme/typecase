@@ -46,9 +46,9 @@ import (
 	"strconv"
 	"strings"
 
-	"carrel.dev/typecase/internal/fragment"
-	"carrel.dev/typecase/internal/framegen"
-	"carrel.dev/typecase/internal/refs"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/framegen"
+	"gitea.mixdep.ru/mix/typecase/internal/refs"
 )
 
 func main() {

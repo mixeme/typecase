@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"carrel.dev/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
 )
 
 // TestFramesStatic: every route prints the tree of its

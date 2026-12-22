@@ -5,8 +5,8 @@ import (
 
 	"github.com/chromedp/chromedp"
 
-	"carrel.dev/typecase/internal/browser"
-	w "carrel.dev/typecase/widget"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	w "gitea.mixdep.ru/mix/typecase/widget"
 )
 
 // railShell is a list's page with sources in the rail and a sheet its foot

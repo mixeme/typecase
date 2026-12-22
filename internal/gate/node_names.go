@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"carrel.dev/typecase/internal/refs"
+	"gitea.mixdep.ru/mix/typecase/internal/refs"
 )
 
 // CheckNodeNames requires that every element a widget prints has a class of

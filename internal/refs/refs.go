@@ -4,7 +4,7 @@
 // record; the families fill the table on step 4.
 package refs
 
-import "carrel.dev/typecase/internal/fragment"
+import "gitea.mixdep.ru/mix/typecase/internal/fragment"
 
 // Renderer is what every widget is: something that prints markup.
 type Renderer interface {

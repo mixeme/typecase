@@ -1,6 +1,6 @@
 package refs
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 var _ = add(
 	shell("snug", w.Head{Title: &w.HeadTitle{Text: "Subscribe to a feed", Size: w.HeadTitle17}, Subs: []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("Somebody else’s calendar or address book, read-only")}}}, Acts: &w.Acts{Items: []w.ActsPart{w.Close{Label: "Close the panel"}}}, Pad: w.HeadSnug}, "s-profile-10", "tc-head"),

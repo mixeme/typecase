@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"carrel.dev/typecase/internal/fragment"
-	"carrel.dev/typecase/internal/refs"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/refs"
 )
 
 // TestRemoveTakesOnlyTheRecord: -remove takes a record out with its lines,

@@ -12,7 +12,7 @@ package screens
 import (
 	_ "embed"
 
-	w "carrel.dev/typecase/widget"
+	w "gitea.mixdep.ru/mix/typecase/widget"
 )
 
 // PageCSS is the demo page's own look: the bar above a screen and the list.

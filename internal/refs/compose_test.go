@@ -7,8 +7,8 @@ import (
 
 	"golang.org/x/net/html"
 
-	"carrel.dev/typecase/internal/fragment"
-	"carrel.dev/typecase/internal/refs"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/refs"
 )
 
 // TestCompositions: every composition prints without a panic, prints more

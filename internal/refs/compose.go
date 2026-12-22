@@ -1,14 +1,14 @@
 package refs
 
 import (
-	"carrel.dev/typecase/internal/fragment"
 	"fmt"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
 	"reflect"
 	"regexp"
 	"sort"
 	"strings"
 
-	w "carrel.dev/typecase/widget"
+	w "gitea.mixdep.ru/mix/typecase/widget"
 )
 
 var inlineType = reflect.TypeOf((*w.Inline)(nil)).Elem()

@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Publish1 is frame «Публикация · выданные ссылки» (s-publish-1).
 func Publish1() Screen {

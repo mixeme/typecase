@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Mailbox1 is frame «Почта · входящие» (s-mailbox-1).
 func Mailbox1() Screen {

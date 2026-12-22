@@ -14,7 +14,7 @@
 // so it builds in the client's module; then the frame's data becomes the
 // application's. Outside Typecase -root is the module's directory:
 //
-//	go run carrel.dev/typecase/cmd/frame2go -self -root "$(go list -m -f '{{.Dir}}' carrel.dev/typecase)" s-find-2
+//	go run gitea.mixdep.ru/mix/typecase/cmd/frame2go -self -root "$(go list -m -f '{{.Dir}}' gitea.mixdep.ru/mix/typecase)" s-find-2
 //
 // The mockup and the library are read once per call, so many frames are one
 // call: all route frames take seconds, one call per frame takes seconds each
@@ -30,7 +30,7 @@ import (
 	"path/filepath"
 	"sort"
 
-	"carrel.dev/typecase/internal/framegen"
+	"gitea.mixdep.ru/mix/typecase/internal/framegen"
 )
 
 func main() {

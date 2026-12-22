@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Auth1 is frame «Вход» (s-auth-1).
 func Auth1() Screen {

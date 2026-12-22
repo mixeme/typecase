@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Files1 is frame «Файлы · обзор папки, свойства выбранного» (s-files-1).
 func Files1() Screen {

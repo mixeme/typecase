@@ -10,7 +10,7 @@ import (
 
 	"github.com/chromedp/chromedp"
 
-	"carrel.dev/typecase/internal/browser"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
 )
 
 type numberedEffect struct {

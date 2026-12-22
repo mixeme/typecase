@@ -11,7 +11,7 @@ import (
 	"io/fs"
 	"strings"
 
-	"carrel.dev/typecase/token"
+	"gitea.mixdep.ru/mix/typecase/token"
 )
 
 //go:embed *.css

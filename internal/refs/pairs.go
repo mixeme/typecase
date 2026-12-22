@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"carrel.dev/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
 )
 
 // A container declares what it takes by the types of its fields (L-7):

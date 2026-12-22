@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	w "carrel.dev/typecase/widget"
+	w "gitea.mixdep.ru/mix/typecase/widget"
 )
 
 // TestRestoreSendsTheFile (Carrel's task 218): the restore from this

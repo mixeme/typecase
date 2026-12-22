@@ -10,8 +10,8 @@ import (
 
 	"github.com/chromedp/chromedp"
 
-	"carrel.dev/typecase/internal/browser"
-	"carrel.dev/typecase/internal/gate"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	"gitea.mixdep.ru/mix/typecase/internal/gate"
 )
 
 // geometryPending are the frames whose geometry waits for work named here,

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"carrel.dev/typecase/internal/browser"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
 )
 
 func TestL9_2_browserChecks(t *testing.T) {

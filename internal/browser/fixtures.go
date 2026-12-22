@@ -3,7 +3,7 @@ package browser
 import (
 	"strings"
 
-	w "carrel.dev/typecase/widget"
+	w "gitea.mixdep.ru/mix/typecase/widget"
 )
 
 // root wraps a fixture in the box every frame of the mockup has: the widgets'

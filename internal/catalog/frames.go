@@ -7,7 +7,7 @@ import (
 
 	"golang.org/x/net/html"
 
-	"carrel.dev/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
 )
 
 // Ladder is the ladder of widths the catalog lays its cells out on: the same

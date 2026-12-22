@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Davloom1 is frame «davloom · точка подключения и устройства» (s-davloom-1).
 func Davloom1() Screen {

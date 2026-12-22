@@ -68,7 +68,7 @@ import (
 	"fmt"
 	"strings"
 
-	"carrel.dev/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
 )
 
 // Mockup is the mockup read for checking screens.

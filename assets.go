@@ -4,7 +4,7 @@ import (
 	"embed"
 	"io/fs"
 
-	"carrel.dev/typecase/css"
+	"gitea.mixdep.ru/mix/typecase/css"
 )
 
 //go:embed js/*

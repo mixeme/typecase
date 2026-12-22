@@ -19,10 +19,10 @@ import (
 	"github.com/chromedp/chromedp"
 	"github.com/chromedp/chromedp/kb"
 
-	"carrel.dev/typecase/internal/browser"
-	"carrel.dev/typecase/internal/refs"
-	"carrel.dev/typecase/page"
-	w "carrel.dev/typecase/widget"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	"gitea.mixdep.ru/mix/typecase/internal/refs"
+	"gitea.mixdep.ru/mix/typecase/page"
+	w "gitea.mixdep.ru/mix/typecase/widget"
 )
 
 // untilJS polls the page until the expression turns true: what a fixed

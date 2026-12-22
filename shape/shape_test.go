@@ -8,9 +8,9 @@ import (
 	"sync"
 	"testing"
 
-	"carrel.dev/typecase/internal/screens"
-	"carrel.dev/typecase/shape"
-	w "carrel.dev/typecase/widget"
+	"gitea.mixdep.ru/mix/typecase/internal/screens"
+	"gitea.mixdep.ru/mix/typecase/shape"
+	w "gitea.mixdep.ru/mix/typecase/widget"
 )
 
 var (

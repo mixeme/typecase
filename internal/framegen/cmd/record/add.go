@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"carrel.dev/typecase/internal/framegen"
+	"gitea.mixdep.ru/mix/typecase/internal/framegen"
 )
 
 // addRecords drafts and inserts records, as add.py did before it lived here:

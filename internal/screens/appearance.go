@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Appearance1 is frame «Настройки · вид» (appearance-1).
 func Appearance1() Screen {

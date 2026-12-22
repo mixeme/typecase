@@ -13,10 +13,10 @@ import (
 	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 
-	"carrel.dev/typecase/internal/browser"
-	"carrel.dev/typecase/internal/fragment"
-	"carrel.dev/typecase/internal/gate"
-	"carrel.dev/typecase/internal/refs"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/gate"
+	"gitea.mixdep.ru/mix/typecase/internal/refs"
 )
 
 // compositionPending are the compositions whose findings wait for work named

@@ -8,7 +8,7 @@ import (
 
 	"github.com/chromedp/chromedp"
 
-	"carrel.dev/typecase/internal/browser"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
 )
 
 // TestMockupLadderSwitch checks that the width switch above the contents

@@ -12,10 +12,10 @@ import (
 	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 
-	"carrel.dev/typecase"
-	"carrel.dev/typecase/internal/browser"
-	"carrel.dev/typecase/internal/gate"
-	"carrel.dev/typecase/internal/screens"
+	"gitea.mixdep.ru/mix/typecase"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	"gitea.mixdep.ru/mix/typecase/internal/gate"
+	"gitea.mixdep.ru/mix/typecase/internal/screens"
 )
 
 // framesPage is the page both trees are laid out on: the mockup's CSS and

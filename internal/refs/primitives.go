@@ -4,8 +4,8 @@ import (
 	"runtime"
 	"strings"
 
-	"carrel.dev/typecase/internal/fragment"
-	w "carrel.dev/typecase/widget"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	w "gitea.mixdep.ru/mix/typecase/widget"
 )
 
 // ref is a record's key: its frame and its block. Which occurrence it is

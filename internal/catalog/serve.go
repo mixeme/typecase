@@ -3,7 +3,7 @@ package catalog
 import (
 	"net/http"
 
-	"carrel.dev/typecase"
+	"gitea.mixdep.ru/mix/typecase"
 )
 
 // sampleSVG is the placeholder image the catalog hands to widgets that take a

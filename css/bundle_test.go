@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"carrel.dev/typecase/css"
-	"carrel.dev/typecase/token"
+	"gitea.mixdep.ru/mix/typecase/css"
+	"gitea.mixdep.ru/mix/typecase/token"
 )
 
 func TestBundle(t *testing.T) {

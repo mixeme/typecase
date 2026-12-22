@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"carrel.dev/typecase/internal/browser"
-	"carrel.dev/typecase/internal/screens"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	"gitea.mixdep.ru/mix/typecase/internal/screens"
 	"github.com/chromedp/chromedp"
 )
 

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"carrel.dev/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
 )
 
 // TestRecordCountsAsFragment: the n-th element of a block the record tool

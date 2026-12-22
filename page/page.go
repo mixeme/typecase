@@ -14,8 +14,8 @@ import (
 	"net/http"
 	"strings"
 
-	"carrel.dev/typecase"
-	"carrel.dev/typecase/widget"
+	"gitea.mixdep.ru/mix/typecase"
+	"gitea.mixdep.ru/mix/typecase/widget"
 )
 
 // Assets are the addresses the application serves the library's files at.

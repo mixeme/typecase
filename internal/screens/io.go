@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Io1 is frame «Файл над списком · накладка перетаскивания» (s-io-1).
 func Io1() Screen {

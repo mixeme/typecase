@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"carrel.dev/typecase/internal/fragment"
-	"carrel.dev/typecase/internal/refs"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/refs"
 )
 
 func mockup(t *testing.T) *fragment.Mockup {

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"carrel.dev/typecase/internal/browser"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
 )
 
 func TestMockupShotShellFlattensStyles(t *testing.T) {

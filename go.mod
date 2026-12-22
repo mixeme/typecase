@@ -1,4 +1,4 @@
-module carrel.dev/typecase
+module gitea.mixdep.ru/mix/typecase
 
 go 1.27
 

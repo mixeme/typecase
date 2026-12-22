@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"carrel.dev/typecase/internal/catalog"
-	"carrel.dev/typecase/internal/gate"
+	"gitea.mixdep.ru/mix/typecase/internal/catalog"
+	"gitea.mixdep.ru/mix/typecase/internal/gate"
 )
 
 func catalogEntries() []gate.CatalogEntry {

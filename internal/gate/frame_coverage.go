@@ -8,8 +8,8 @@ import (
 	"sort"
 	"strings"
 
-	"carrel.dev/typecase/internal/fragment"
-	"carrel.dev/typecase/internal/screens"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/screens"
 )
 
 var gapRow = regexp.MustCompile(`(?m)^\| ([a-z0-9-]+) \|`)

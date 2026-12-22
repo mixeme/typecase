@@ -3,8 +3,8 @@ package browser_test
 import (
 	"testing"
 
-	"carrel.dev/typecase/internal/browser"
-	w "carrel.dev/typecase/widget"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	w "gitea.mixdep.ru/mix/typecase/widget"
 
 	"github.com/chromedp/chromedp"
 )

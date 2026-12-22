@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"carrel.dev/typecase/internal/fragment"
-	"carrel.dev/typecase/internal/refs"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/refs"
 )
 
 // TestContainerPairs: every pair the mockup draws is allowed by the types,

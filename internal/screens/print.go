@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Print1 is frame «Агенда на бумаге» (print-1).
 func Print1() Screen {

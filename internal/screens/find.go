@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Find1 is frame «Поиск по всем источникам» (s-find-1).
 func Find1() Screen {

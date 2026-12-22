@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"carrel.dev/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
 )
 
 // Pending is a form of a block whose widget exists but whose record waits:

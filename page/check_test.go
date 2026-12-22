@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"carrel.dev/typecase/page"
-	w "carrel.dev/typecase/widget"
+	"gitea.mixdep.ru/mix/typecase/page"
+	w "gitea.mixdep.ru/mix/typecase/widget"
 )
 
 // TestCheck: a page whose parts each render right but name each other

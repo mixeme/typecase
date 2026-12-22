@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"carrel.dev/typecase/internal/mockcss/cut"
+	"gitea.mixdep.ru/mix/typecase/internal/mockcss/cut"
 )
 
 func TestCut(t *testing.T) {

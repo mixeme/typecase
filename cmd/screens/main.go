@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"carrel.dev/typecase"
-	"carrel.dev/typecase/internal/screens"
+	"gitea.mixdep.ru/mix/typecase"
+	"gitea.mixdep.ru/mix/typecase/internal/screens"
 )
 
 func main() {

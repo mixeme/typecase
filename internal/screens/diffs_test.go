@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"testing"
 
-	"carrel.dev/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
 )
 
 // TestFramesDiffs prints every difference of every route, for fixing screens

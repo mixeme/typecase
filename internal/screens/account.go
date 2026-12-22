@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Account1 is frame «Настройки · учётная запись» (account-1).
 func Account1() Screen {

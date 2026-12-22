@@ -1,6 +1,6 @@
 package refs
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 func field(label string, width w.FieldWidth, parts ...w.FieldPart) w.Field {
 	return w.Field{Label: label, Width: width, Parts: parts}

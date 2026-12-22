@@ -1,6 +1,6 @@
 package refs
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 func shell(state string, fixture Renderer, frame, class string) Entry {
 	return e("shell", state, fixture, ref(frame, class))

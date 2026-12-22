@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"carrel.dev/typecase"
-	"carrel.dev/typecase/internal/refs"
+	"gitea.mixdep.ru/mix/typecase"
+	"gitea.mixdep.ru/mix/typecase/internal/refs"
 )
 
 // Entry is one widget demonstration in the catalog (L-9.1).

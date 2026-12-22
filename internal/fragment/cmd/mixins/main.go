@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"carrel.dev/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
 )
 
 func main() {

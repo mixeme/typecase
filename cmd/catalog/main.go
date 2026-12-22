@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"carrel.dev/typecase/internal/catalog"
+	"gitea.mixdep.ru/mix/typecase/internal/catalog"
 )
 
 func main() {

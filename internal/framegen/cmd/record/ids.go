@@ -6,8 +6,8 @@ import (
 	"go/token"
 	"strconv"
 
-	"carrel.dev/typecase/internal/gate"
-	"carrel.dev/typecase/internal/refs"
+	"gitea.mixdep.ru/mix/typecase/internal/gate"
+	"gitea.mixdep.ru/mix/typecase/internal/refs"
 )
 
 // The unique-ids gate counts every id of the catalog page at once: a draft

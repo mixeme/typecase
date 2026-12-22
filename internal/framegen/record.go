@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"carrel.dev/typecase/internal/fragment"
+	"gitea.mixdep.ru/mix/typecase/internal/fragment"
 	"golang.org/x/net/html"
 )
 

@@ -8,6 +8,17 @@ do, not what the authors did.
 
 ### Breaking
 
+- **The import path is `gitea.mixdep.ru/mix/typecase` now** (the owner,
+  22.12.2026: «go get carrel.dev/typecase — Адрес команды неправильный»):
+  `carrel.dev/typecase` never resolved — the domain serves no `go-import`
+  meta and `go get` failed on any machine (measured: 404). The module path
+  follows the origin repository, like `gitea.mixdep.ru/mix/wynd` and
+  `gitea.mixdep.ru/mix/gosentry`. `replace`-based consumers (Carrel) keep
+  building on their old require line — a directory replacement does not
+  check the declared path (measured) — and take the new path whenever they
+  touch their imports and `go.mod`. The README's install command reads
+  `go get gitea.mixdep.ru/mix/typecase`.
+
 - **The date fields of a `tc-range` are typed dates, not the native picker**
   (Carrel's task 322; the owner on the phone, 09.12.2026: «Поля с датами
   выглядят корявыми. Текст в поле фильтра ему не соразмерен»): a monospaced

@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Admin1 is frame «Администрирование · как заводят пользователей» (s-admin-1).
 func Admin1() Screen {

@@ -15,7 +15,7 @@ and is not part of one.
 ## Install
 
 ```bash
-go get carrel.dev/typecase
+go get gitea.mixdep.ru/mix/typecase
 ```
 
 ## Public API

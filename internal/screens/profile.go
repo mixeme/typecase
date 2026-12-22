@@ -2,7 +2,7 @@
 
 package screens
 
-import w "carrel.dev/typecase/widget"
+import w "gitea.mixdep.ru/mix/typecase/widget"
 
 // Profile1 is frame «Настройки · подключения и подписки» (s-profile-1).
 func Profile1() Screen {

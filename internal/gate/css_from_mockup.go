@@ -8,7 +8,7 @@ import (
 	"regexp"
 	"strings"
 
-	"carrel.dev/typecase/internal/mockcss/cut"
+	"gitea.mixdep.ru/mix/typecase/internal/mockcss/cut"
 )
 
 // CheckCSSFromMockup fails when css/typecase.css is not the mockup's

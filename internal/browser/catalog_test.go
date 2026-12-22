@@ -9,8 +9,8 @@ import (
 	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 
-	"carrel.dev/typecase/internal/browser"
-	"carrel.dev/typecase/internal/catalog"
+	"gitea.mixdep.ru/mix/typecase/internal/browser"
+	"gitea.mixdep.ru/mix/typecase/internal/catalog"
 )
 
 // catalogServer serves the whole catalog site: the page plus every asset it
