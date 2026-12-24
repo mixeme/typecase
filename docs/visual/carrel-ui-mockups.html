@@ -884,6 +884,23 @@ label.tc-tree__row{cursor:pointer}
 /* Открытое меню стоит там, где есть место (свободная сборка 10.11): то, что ушло бы за край страницы,
    tc.js поворачивает к другому краю кнопки — data-tc-side. */
 .tc-menu.is-pop[data-tc-side="end"]{left:auto;right:0}
+/* Движение (§1 «Движение», владелец 23.12.2026): лист и панель ящика въезжают, меню проявляется;
+   данные не движутся; prefers-reduced-motion снимает всё. Выход слоя короче входа и играет до его
+   ухода — это работа живого слоя. */
+@media (prefers-reduced-motion: no-preference){
+  .tc-scrim{animation:tc-fade-in 140ms ease-out}
+  .tc-sheet{animation:tc-drop-in 180ms ease-out}
+  .tc-menu.is-pop{animation:tc-fade-in 140ms ease-out}
+  .tc-shell__body[data-tc-rail-open] > .tc-shell__rail{animation:tc-slide-in 200ms ease-out}
+  .tc-btn,.tc-row,.tc-tickrow,.tc-tree__row{transition:background-color 90ms ease,border-color 90ms ease,color 90ms ease}
+}
+@keyframes tc-fade-in{from{opacity:0}}
+@keyframes tc-drop-in{from{opacity:0;transform:translateY(-8px)}}
+@keyframes tc-slide-in{from{opacity:0;transform:translateX(-16px)}}
+@media (prefers-reduced-motion: reduce){
+  .tc-scrim,.tc-sheet,.tc-menu.is-pop,.tc-shell__body[data-tc-rail-open] > .tc-shell__rail{animation:none}
+  .tc-btn,.tc-row,.tc-tickrow,.tc-tree__row{transition:none}
+}
 .tc-menu.is-pop[data-tc-side="start"]{left:0;right:auto}
 /* Кнопка и меню — .tc-drop, везде один: меню встаёт краем к краю кнопки, на 4 px ниже. */
 .tc-drop{position:relative;display:inline-flex}
@@ -2693,6 +2710,9 @@ label.tc-field__swatch{position:relative;cursor:pointer}
   <tr><td><b>Albums</b></td><td><b>Личная тема</b>, где собраны материалы разных родов из разных коллекций; единица — <b>альбом</b>. Виды альбома: Board, Mosaic, By date</td><td>Пункт навигатора, раздел «Альбомы» (<a href="#s-album">7.25</a>)</td></tr>
 </table>
 <div class="note"><b>Everything именем не работает.</b> Как обычное слово в фразе оно живёт свободно — «Everything else is filled in on the card», — но <b>называть им ничего нельзя</b>: слово уже стоит в подписи поля поиска («Search everything…»), и раньше им же звали смешанную хронологию календаря. Третье название рядом с этими двумя не различалось бы.</div>
+
+<h4>Движение</h4>
+<p><b>Слои говорят движением, какого рода они.</b> Лист и панель ящика — въезжают на своё место (лист сверху, панель слева); меню и смена экрана — проявляются (владелец 23.12.2026, «Согласен»). Въезд слоя 180–200 мс, проявление 140 мс, микро-состояния (нажатие кнопки, наведение строки) 90 мс; вход — <code>ease-out</code>, выход вдвое короче входа и играет до ухода слоя: живой слой убирает лист и меню после него. <b>Данные не движутся</b> — тексты, ввод, числа счётчиков и строки списков встают на место сразу: движение говорит про слои и состояния, а не про содержимое. <code>prefers-reduced-motion</code> снимает всё: состояние меняется мгновенно. Переходы живут в CSS виджетов (макет → отрез библиотеки), клиент их наследует; смена экрана — работа клиента по контракту: новое содержимое зоны проявляется тем же <code>tc-fade-in</code>.</p>
 
 <h2 id="principles">2. Принципы редизайна</h2>
 <div class="cols">

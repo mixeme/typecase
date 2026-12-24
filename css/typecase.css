@@ -702,6 +702,23 @@ label.tc-tree__row{cursor:pointer}
 /* Открытое меню стоит там, где есть место (свободная сборка 10.11): то, что ушло бы за край страницы,
    tc.js поворачивает к другому краю кнопки — data-tc-side. */
 .tc-menu.is-pop[data-tc-side="end"]{left:auto;right:0}
+/* Движение (§1 «Движение», владелец 23.12.2026): лист и панель ящика въезжают, меню проявляется;
+   данные не движутся; prefers-reduced-motion снимает всё. Выход слоя короче входа и играет до его
+   ухода — это работа живого слоя. */
+@media (prefers-reduced-motion: no-preference){
+  .tc-scrim{animation:tc-fade-in 140ms ease-out}
+  .tc-sheet{animation:tc-drop-in 180ms ease-out}
+  .tc-menu.is-pop{animation:tc-fade-in 140ms ease-out}
+  .tc-shell__body[data-tc-rail-open] > .tc-shell__rail{animation:tc-slide-in 200ms ease-out}
+  .tc-btn,.tc-row,.tc-tickrow,.tc-tree__row{transition:background-color 90ms ease,border-color 90ms ease,color 90ms ease}
+}
+@keyframes tc-fade-in{from{opacity:0}}
+@keyframes tc-drop-in{from{opacity:0;transform:translateY(-8px)}}
+@keyframes tc-slide-in{from{opacity:0;transform:translateX(-16px)}}
+@media (prefers-reduced-motion: reduce){
+  .tc-scrim,.tc-sheet,.tc-menu.is-pop,.tc-shell__body[data-tc-rail-open] > .tc-shell__rail{animation:none}
+  .tc-btn,.tc-row,.tc-tickrow,.tc-tree__row{transition:none}
+}
 .tc-menu.is-pop[data-tc-side="start"]{left:0;right:auto}
 /* Кнопка и меню — .tc-drop, везде один: меню встаёт краем к краю кнопки, на 4 px ниже. */
 .tc-drop{position:relative;display:inline-flex}

@@ -6,6 +6,28 @@ do, not what the authors did.
 
 ## Unreleased
 
+### Added
+
+- **Motion in the interface** (§1 «Движение», the owner, 23.12.2026:
+  «Согласен») — a layer speaks by the movement of its kind: a sheet and
+  the mailbox panel arrive (180–200 ms, `ease-out`, from the top and from
+  the left), a menu and a screen change fade (140 ms), micro states (a
+  button's press, a row's hover) take 90 ms. **Data never moves** —
+  texts, inputs, counters and list rows stand still; the movement names
+  the layers and the states, not the content. `prefers-reduced-motion`
+  turns all of it off: the state changes at once. The transitions live in
+  the widget CSS (mockup → the library cut) and the client inherits them;
+  a screen change is the client's work under the contract — the zone's
+  new content fades with `tc-fade-in`. A layer's exit is twice shorter
+  than its entrance and is played before the layer leaves — that is the
+  live layer's job.
+
+### Mockup
+
+- **«Движение» in §1** — the rule of motion stands beside the redesign
+  principles: what moves, for how long, and what never does. The CSS of
+  the cut carries it (`tc-fade-in`, `tc-drop-in`, `tc-slide-in`).
+
 ## typecase/v0.13.0 — 2026-12-22
 
 ### Breaking
