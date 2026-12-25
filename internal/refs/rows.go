@@ -60,6 +60,17 @@ var _ = add(
 	rows("error", w.TickRow{Mark: w.Mark{Colour: "#9A9280"}, Label: "Общий", Href: "/app/calendar/baikal/obshchii", Error: true}, "phone-2", "tc-tickrow"),
 
 	// tc-tree
+	rows("", w.Tree{Rows: []w.TreeRow{
+		{Icon: "mail", Label: "home", Send: w.Send{Name: "to", Value: "home", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home", Swap: "mail-move-sheet", Trail: w.TreeNote{Text: "top level"}},
+		{Icon: "inbox", Label: "Inbox", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/inbox", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/inbox", Swap: "mail-move-sheet"},
+		{Icon: "pencil", Label: "Drafts", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/drafts", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/drafts", Swap: "mail-move-sheet"},
+		{Icon: "send", Label: "Sent", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/sent", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/sent", Swap: "mail-move-sheet"},
+		{Icon: "archive", Label: "Archive", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/archive", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/archive", Swap: "mail-move-sheet"},
+		{Icon: "spam", Label: "Spam", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/spam", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/spam", Swap: "mail-move-sheet"},
+		{Icon: "trash", Label: "Trash", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/trash", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/trash", Swap: "mail-move-sheet"},
+		{Icon: "file", Label: "Рассылки", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/rassylki", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/rassylki", Swap: "mail-move-sheet"},
+		{Icon: "file", Label: "Стройка", Indent: w.TreeLevel22, Unavailable: true, Send: w.Send{Name: "to", Value: "home/stroyka", One: true}, Trail: w.Badge{Label: "this folder"}},
+		{Icon: "mail", Label: "office", Unavailable: true, Send: w.Send{Name: "to", Value: "office", One: true}, Trail: w.Badge{Label: "no reply · 8 s"}}}, On: 8}, "s-mailbox-44", "tc-tree"),
 	rows("mail", w.Tree{Rows: []w.TreeRow{
 		{Icon: "inbox", Label: "Inbox", Count: &w.Num{Value: 12}},
 		{Icon: "pencil", Label: "Drafts", Count: &w.Num{Value: 1}},

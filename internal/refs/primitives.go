@@ -41,6 +41,7 @@ func primitive(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-btn — every form of the button.
+	primitive("plain", w.Button{Icon: "dots", Variant: w.ButtonPadX3, Title: "More"}, "s-mailbox-1", "tc-btn"),
 	primitive("link-icon", w.Button{Label: "Edit", Icon: "pencil", Small: true, Href: "/app/contacts/linked/4f2b-9c31-a0e7/copies"}, "s-contacts-1", "tc-btn"),
 	primitive("download", w.Button{Label: "Download", Icon: "download", Kind: w.ButtonPrimary, Submit: true, Aside: &w.Mono{Text: ".ics", Variant: w.Mono11}}, "s-agenda-33", "tc-btn"),
 	primitive("folded", w.Button{Icon: "chev", Variant: w.ButtonBare, Folded: true, Title: "Show the collections"}, "s-fold-1", "tc-btn"),

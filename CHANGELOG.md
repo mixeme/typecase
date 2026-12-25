@@ -28,6 +28,21 @@ do, not what the authors did.
   principles: what moves, for how long, and what never does. The CSS of
   the cut carries it (`tc-fade-in`, `tc-drop-in`, `tc-slide-in`).
 
+- **A mailbox folder's «⋯» on every page of the folder, and its Move and
+  Copy sheets** (Carrel's task 332; the owner, 25.12.2026: «Принимаем»).
+  `s-mailbox-1` and `s-mailbox-3` carry the closed «⋯» of the folder in the
+  head — the menu the system folder shows on `s-mailbox-43`: New folder,
+  Download as .zip, Copy, Add to album; Rename folder, Move and Delete
+  folder are off with «Inbox is a system folder.». The rule: the folder's
+  «⋯» is always there. Two candidate frames draw the sheets its Move and
+  Copy open — `s-mailbox-44` (Move folder, over the folder list) and
+  `s-mailbox-45` (the same sheet with Copy). Where to: the mailbox's top
+  level or any of its folders; the folder itself is off («this folder»), a
+  mailbox that did not answer is off («no reply · 8 s»). Letters and
+  folders inside go with it; into another mailbox they arrive there before
+  they leave this one. The sheets are candidates: no `data-screen` until
+  the server has their routes. 634 frames.
+
 ## typecase/v0.13.0 — 2026-12-22
 
 ### Breaking
