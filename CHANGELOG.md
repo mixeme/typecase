@@ -43,6 +43,23 @@ do, not what the authors did.
   they leave this one. The sheets are candidates: no `data-screen` until
   the server has their routes. 634 frames.
 
+- **The way into Albums, and a WebDAV folder as a place for albums** (Carrel's
+  task 331; the owner, 27.12.2026: «Принимаем»). «New album» asks first where
+  to keep the album: «In a CalDAV collection» or «In a folder on WebDAV» — a
+  CalDAV collection is not a task list, it may hold events, tasks and notes at
+  once. The connection in the head and the tree follow the choice: collections
+  with their marks (`s-album-4`) or folders with «New folder» beside the rubric
+  (`s-album-24`). A folder is made in the same sheet, a taken name is refused
+  under the row (`s-album-25`); a taken album file name is refused under the
+  name (`s-album-27`); the section shows albums kept in a folder — the rail
+  holds the folder as a source with an icon and a count, the list names it
+  «connection · folder name» (`s-album-26`). With nothing to keep albums in,
+  the sheet has one action, «Connect account», as on the New note and New
+  calendar sheets (`s-album-22`). An album list is an ordinary collection: the
+  sheet «New album list» (`s-album-21`) is gone. The icon of a rail row is no
+  longer the root's alone: `.tc-tickrow:has(> svg)` gives any row with an icon
+  the root's column and style, and `TickRow.Icon` says so. 639 frames.
+
 ## typecase/v0.13.0 — 2026-12-22
 
 ### Breaking

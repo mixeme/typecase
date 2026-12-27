@@ -8,6 +8,7 @@ func rows(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-tickrow
+	rows("folder", w.TickRow{Icon: "file", Label: "albums", Href: "/app/albums/sftpgo/documents/albums", Meta: "1"}, "s-album-26", "tc-tickrow"),
 	rows("ro", w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Альбомы", Href: "/app/albums/radicale/albumy", Meta: "4"}, "s-album-15", "tc-tickrow"),
 	rows("unticked", w.TickRow{Ticked: w.TickedOff, Send: w.Send{Name: "albums", Value: "dom"}, Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Дом", Meta: "5"}, "s-album-11", "tc-tickrow"),
 	rows("ticked", w.TickRow{Send: w.Send{Name: "albums", Value: "druzha"}, Mark: w.Mark{Colour: "#4A6B52"}, Label: "Друзья", Meta: "15"}, "s-album-11", "tc-tickrow"),
@@ -60,6 +61,22 @@ var _ = add(
 	rows("error", w.TickRow{Mark: w.Mark{Colour: "#9A9280"}, Label: "Общий", Href: "/app/calendar/baikal/obshchii", Error: true}, "phone-2", "tc-tickrow"),
 
 	// tc-tree
+	rows("folders", w.Tree{Rows: []w.TreeRow{
+		{Icon: "file", Label: "Documents", Send: w.Send{Name: "into", Value: "sftpgo/documents", One: true}, Href: "/app/albums/new?on=sftpgo&into=sftpgo/documents", Swap: "new-album-sheet"},
+		{Icon: "file", Label: "albums", Indent: w.TreeLevel22, Send: w.Send{Name: "into", Value: "sftpgo/documents/albums", One: true}, Href: "/app/albums/new?on=sftpgo&into=sftpgo/documents/albums", Swap: "new-album-sheet"},
+		{Icon: "file", Label: "carrel", Indent: w.TreeLevel22, Send: w.Send{Name: "into", Value: "sftpgo/documents/carrel", One: true}, Href: "/app/albums/new?on=sftpgo&into=sftpgo/documents/carrel", Swap: "new-album-sheet"},
+		{Icon: "file", Label: "attachments", Indent: w.TreeLevel22, Send: w.Send{Name: "into", Value: "sftpgo/documents/attachments", One: true}, Href: "/app/albums/new?on=sftpgo&into=sftpgo/documents/attachments", Swap: "new-album-sheet"},
+		{Icon: "file", Label: "Public", Unavailable: true, Send: w.Send{Name: "into", Value: "sftpgo/public", One: true}, Trail: w.Badge{Label: "read-only"}}}, On: 1}, "s-album-25", "tc-tree"),
+	rows("folders", w.Tree{Rows: []w.TreeRow{
+		{Icon: "file", Label: "Documents", Send: w.Send{Name: "into", Value: "sftpgo/documents", One: true}, Href: "/app/albums/new?on=sftpgo&into=sftpgo/documents", Swap: "new-album-sheet"},
+		{Icon: "file", Label: "albums", Indent: w.TreeLevel22, Send: w.Send{Name: "into", Value: "sftpgo/documents/albums", One: true}, Href: "/app/albums/new?on=sftpgo&into=sftpgo/documents/albums", Swap: "new-album-sheet"},
+		{Icon: "file", Label: "carrel", Indent: w.TreeLevel22, Send: w.Send{Name: "into", Value: "sftpgo/documents/carrel", One: true}, Href: "/app/albums/new?on=sftpgo&into=sftpgo/documents/carrel", Swap: "new-album-sheet"},
+		{Icon: "file", Label: "attachments", Indent: w.TreeLevel22, Send: w.Send{Name: "into", Value: "sftpgo/documents/attachments", One: true}, Href: "/app/albums/new?on=sftpgo&into=sftpgo/documents/attachments", Swap: "new-album-sheet"},
+		{Icon: "file", Label: "Public", Unavailable: true, Send: w.Send{Name: "into", Value: "sftpgo/public", One: true}, Trail: w.Badge{Label: "read-only"}}}, On: 2}, "s-album-24", "tc-tree"),
+	rows("marks", w.Tree{Rows: []w.TreeRow{
+		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Дела", Send: w.Send{Name: "into", Value: "nextcloud/dela", One: true}, Href: "/app/albums/new?in=list&on=nextcloud&into=nextcloud/dela", Swap: "new-album-sheet"},
+		{Mark: &w.Mark{Colour: "#3F6E8C"}, Label: "Работа", Send: w.Send{Name: "into", Value: "nextcloud/rabota", One: true}, Href: "/app/albums/new?in=list&on=nextcloud&into=nextcloud/rabota", Swap: "new-album-sheet"},
+		{Mark: &w.Mark{Colour: "#4A6B52"}, Label: "Альбомы", Send: w.Send{Name: "into", Value: "nextcloud/albumy", One: true}, Href: "/app/albums/new?in=list&on=nextcloud&into=nextcloud/albumy", Swap: "new-album-sheet"}}, On: 3}, "s-album-4", "tc-tree"),
 	rows("", w.Tree{Rows: []w.TreeRow{
 		{Icon: "mail", Label: "home", Send: w.Send{Name: "to", Value: "home", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home", Swap: "mail-move-sheet", Trail: w.TreeNote{Text: "top level"}},
 		{Icon: "inbox", Label: "Inbox", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/inbox", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/inbox", Swap: "mail-move-sheet"},

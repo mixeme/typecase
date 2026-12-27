@@ -134,7 +134,9 @@ input.tc-tickrow__tick.tc-tickrow__tick:checked{background:var(--tc-ink);border:
 /* Корень файлов — навигация, не единый вид: значок раздела вместо сборной
    полоски. Флажок трёхпозиционный: отмеченные хранилища и есть корень. */
 .tc-tickrow.is-root{grid-template-columns:12px 13px minmax(3.5em,1fr);margin-bottom:2px}
-.tc-tickrow.is-root > svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.3;
+/* Значок вместо полоски — у корня и у папки, у которой нет цвета (задача Carrel 331). */
+.tc-tickrow:has(> svg){grid-template-columns:12px 13px minmax(3.5em,1fr)}
+.tc-tickrow > svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.3;
   fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 /* Чужая лента: цвет из адреса, полоска штрихованная. Штриховку знает
    сама полоска — она же стоит в таблице подключений. */
