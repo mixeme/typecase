@@ -60,6 +60,25 @@ do, not what the authors did.
   longer the root's alone: `.tc-tickrow:has(> svg)` gives any row with an icon
   the root's column and style, and `TickRow.Icon` says so. 639 frames.
 
+- **The desktop app's settings windows, and the states of an update check**
+  (Carrel's tasks 335 and 334; the owner, 28.12.2026: «Принимаем»). `desktop-4`
+  is the same window as `desktop-13`: the same head, the same groups, the same
+  status line; what is portable stands on the screen — the group Portable with
+  the folder, «Start at sign-in — not available in a portable copy», the hint
+  that an update replaces the files in this folder. `desktop-13` gets the
+  status line every app window has; its «Installed» field is gone — the
+  versions stand in the status line — and the hint under the ticks says what
+  is true: «With these clear, the app does not look for a new release.» (the
+  first release downloads nothing, so there is no signature phrase). «In local
+  mode this updates the server too; when the server runs elsewhere, the app
+  only.» no longer calls the server the person's own. Four new fragment frames
+  draw the states of the check the product shows: `desktop-23` (not checked
+  yet), `desktop-24` (a newer version: accent text and the button «Open the
+  release»), `desktop-25` (no release of the app), `desktop-26` (the check did
+  not answer, in the danger tone); the result stands in the row of «Check now».
+  The size of the installer in `desktop-3` stays a sample — it is not chased
+  with every release. 643 frames.
+
 ## typecase/v0.13.0 — 2026-12-22
 
 ### Breaking

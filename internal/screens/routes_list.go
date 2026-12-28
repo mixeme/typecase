@@ -314,7 +314,7 @@ var Routes = []Route{
 	{Frame: "print-7", Caption: "Агенда одного календаря на бумаге", Screen: Print7},
 	{Frame: "desktop-1", Caption: "Окно приложения", Screen: Desktop1},
 	{Frame: "desktop-3", Caption: "Установка · кому эта копия", Screen: Desktop3},
-	{Frame: "desktop-4", Caption: "Portable · чем эта копия отличается", Screen: Desktop4},
+	{Frame: "desktop-4", Caption: "Portable · настройки приложения", Screen: Desktop4},
 	{Frame: "desktop-5", Caption: "Первый запуск · как работать", Screen: Desktop5},
 	{Frame: "desktop-6", Caption: "Локальный запуск", Screen: Desktop6},
 	{Frame: "desktop-7", Caption: "Первый запуск · к какому экземпляру", Screen: Desktop7},

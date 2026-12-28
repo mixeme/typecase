@@ -374,72 +374,167 @@ func Desktop3() Screen {
 	}
 }
 
-// Desktop4 is frame «Portable · чем эта копия отличается» (desktop-4).
+// Desktop4 is frame «Portable · настройки приложения» (desktop-4).
 func Desktop4() Screen {
-	return w.Page{
-		Items: []w.PagePart{
-			w.Window{
-				Items: []w.WindowPart{
+	return w.Shell{
+		Body: w.ShellBody{
+			Main: w.Main{
+				Items: []w.MainPart{
+					w.Head{
+						Title: &w.HeadTitle{Text: "Application", Size: w.HeadTitle19},
+						Subs:  []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("Account and collection settings are inside, in Settings")}}},
+						Pad:   w.HeadSnug,
+					},
 					w.Form{
 						Items: []w.FormPart{
-							w.Field{
-								Label: "Everything lives here",
-								Parts: []w.FieldPart{
-									w.Input{
-										Value:   "E:\\Carrel\\ — app, carrel.exe, data\\state.enc",
-										Label:   "Everything lives here",
-										Mono:    true,
-										Variant: w.Input11_5,
-									},
-									w.FieldHint{
-										Parts: []w.Inline{
-											w.Text("The same folder on any computer: plug the stick in, run, sign in. In this mode the data folder always sits next to the app."),
-										},
-									},
-								},
-								Place: w.Grown,
-							},
-							w.Field{
-								Parts: []w.FieldPart{
-									w.Check{
-										Parts: []w.CheckPart{w.Dim{Parts: []w.Inline{w.Text("Start at sign-in — not available in a portable copy")}}},
-									},
-									w.Check{On: true, Parts: []w.CheckPart{w.Text("Closing the window hides to the tray")}},
-								},
-								Gapped: true,
-								Place:  w.Grown,
-							},
-							w.Field{
-								Label: "Updates",
-								Parts: []w.FieldPart{
-									w.Line{
-										Items: []w.LinePart{
+							w.FieldSet{
+								Rubric: w.Rubric{Text: "Portable"},
+								Items: []w.FieldSetPart{
+									w.Field{
+										Label: "Everything lives here",
+										Parts: []w.FieldPart{
 											w.Input{
-												Placeholder: "Replaces the files in this folder",
-												Label:       "Replaces the files in this folder",
-												Variant:     w.InputFill,
+												Value:   "E:\\Carrel\\ — app, carrel.exe, data\\state.enc",
+												Label:   "Everything lives here",
+												Mono:    true,
+												Variant: w.Input11_5,
 											},
-											w.Button{Label: "Check now"},
+											w.FieldHint{
+												Parts: []w.Inline{
+													w.Text("The same folder on any computer: plug the stick in, run, sign in. In this mode the data folder always sits next to the app."),
+												},
+											},
 										},
-										Gap: w.LineGapNormal,
-									},
-									w.FieldHint{
-										Parts: []w.Inline{
-											w.Text("Works while the folder is writable. On a read-only medium the app says so and offers the download instead of installing it."),
-										},
+										Place: w.Grown,
 									},
 								},
-								Place: w.Grown,
+								Variant: w.FieldSetLead,
+							},
+							w.FieldSet{
+								Rubric: w.Rubric{Text: "Connection"},
+								Items: []w.FieldSetPart{
+									w.Field{
+										Label: "Signed in as",
+										Parts: []w.FieldPart{
+											w.Line{
+												Items: []w.LinePart{
+													w.Input{Value: "mix · https://carrel.example", Label: "Signed in as", Mono: true, Variant: w.InputFill},
+													w.Button{Label: "Sign out…"},
+												},
+												Gap: w.LineGapNormal,
+											},
+											w.FieldHint{Parts: []w.Inline{w.Text("Nothing is deleted: the app returns to the first screen.")}},
+										},
+										Place: w.Grown,
+									},
+								},
+							},
+							w.FieldSet{
+								Rubric: w.Rubric{Text: "Behaviour"},
+								Items: []w.FieldSetPart{
+									w.Field{
+										Parts: []w.FieldPart{
+											w.Check{
+												Parts: []w.CheckPart{w.Dim{Parts: []w.Inline{w.Text("Start at sign-in — not available in a portable copy")}}},
+											},
+											w.Check{On: true, Parts: []w.CheckPart{w.Text("Closing the window hides to the tray")}},
+										},
+										Gapped: true,
+										Place:  w.Grown,
+									},
+									w.Field{
+										Label: "Global note shortcut",
+										Parts: []w.FieldPart{
+											w.Input{Value: "Ctrl+Shift+N", Label: "Global note shortcut", Mono: true},
+											w.FieldHint{
+												Parts: []w.Inline{
+													w.Text("The note opens on the screen the pointer is on; the main window comes back where it was left."),
+												},
+											},
+										},
+										Width: w.FieldMD,
+									},
+									w.Field{
+										Label: "Downloads folder",
+										Parts: []w.FieldPart{w.Input{Value: "E:\\Carrel\\Downloads", Label: "Downloads folder", Mono: true}},
+										Width: w.FieldMD,
+									},
+									w.Field{
+										Label: "Open files with",
+										Parts: []w.FieldPart{w.Pick{Value: "default application"}},
+										Width: w.FieldMD,
+									},
+								},
+							},
+							w.FieldSet{
+								Rubric: w.Rubric{Text: "Network"},
+								Items: []w.FieldSetPart{
+									w.Field{Label: "Proxy", Parts: []w.FieldPart{w.Pick{Value: "system"}}, Width: w.FieldMD},
+									w.Field{
+										Parts: []w.FieldPart{w.Check{Parts: []w.CheckPart{w.Text("Trust this instance’s self-signed certificate")}}},
+									},
+									w.Field{
+										Parts: []w.FieldPart{
+											w.FieldHint{
+												Parts: []w.Inline{
+													w.Text("Appears only after a certificate was rejected; it trusts that one fingerprint, checking stays on."),
+												},
+											},
+										},
+										Place: w.Grown,
+									},
+								},
+							},
+							w.FieldSet{
+								Rubric: w.Rubric{Text: "Updates"},
+								Items: []w.FieldSetPart{
+									w.Field{
+										Parts: []w.FieldPart{
+											w.Line{
+												Items: []w.LinePart{
+													w.Button{Label: "Check now"},
+													w.Text(" "),
+													w.Dim{Parts: []w.Inline{w.Text("Not checked yet.")}, Size: w.Dim11_5},
+													w.Text(" "),
+												},
+												Gap: w.LineGapNormal,
+											},
+										},
+										Width: w.FieldFill300,
+									},
+									w.Field{
+										Parts: []w.FieldPart{
+											w.Check{Parts: []w.CheckPart{w.Text("Check for updates automatically")}},
+											w.Check{Parts: []w.CheckPart{w.Text("Install when I close the app")}},
+											w.Check{Parts: []w.CheckPart{w.Text("Include pre-releases")}},
+											w.FieldHint{Parts: []w.Inline{w.Text("With these clear, the app does not look for a new release.")}},
+										},
+										Gapped: true,
+										Place:  w.Grown,
+									},
+									w.Field{
+										Parts: []w.FieldPart{
+											w.FieldHint{
+												Parts: []w.Inline{w.Text("In local mode this updates the server too; when the server runs elsewhere, the app only.")},
+											},
+										},
+										Place: w.Grown,
+									},
+									w.Field{
+										Parts: []w.FieldPart{
+											w.FieldHint{
+												Parts: []w.Inline{
+													w.Text("In a portable copy an update replaces the files in this folder; the folder has to be writable."),
+												},
+											},
+										},
+										Place: w.Grown,
+									},
+								},
 							},
 						},
-						Variant: w.FormGapFields,
-					},
-					w.Msg{
-						Parts: []w.MsgPart{w.Text("A portable copy is a full Carrel, local or remote as usual.")},
-						Space: w.MsgFlush,
 					},
 				},
-				Gap: w.WindowGapWide,
 			},
 		},
 	}
@@ -925,17 +1020,18 @@ func Desktop13() Screen {
 								Rubric: w.Rubric{Text: "Updates"},
 								Items: []w.FieldSetPart{
 									w.Field{
-										Label: "Installed",
 										Parts: []w.FieldPart{
 											w.Line{
 												Items: []w.LinePart{
-													w.Input{Value: "app 0.8.0 · server 0.8.0", Label: "Installed", Mono: true, Variant: w.Input11_5Fill},
 													w.Button{Label: "Check now"},
+													w.Text(" "),
+													w.Dim{
+														Parts: []w.Inline{w.Text("Last checked 2 hours ago: "), w.Mono{Text: "0.8.0"}, w.Text(" was the latest.")},
+														Size:  w.Dim11_5,
+													},
+													w.Text(" "),
 												},
 												Gap: w.LineGapNormal,
-											},
-											w.FieldHint{
-												Parts: []w.Inline{w.Text("Last checked 2 hours ago: "), w.Mono{Text: "0.8.0"}, w.Text(" was the latest.")},
 											},
 										},
 										Width: w.FieldFill300,
@@ -945,11 +1041,7 @@ func Desktop13() Screen {
 											w.Check{Parts: []w.CheckPart{w.Text("Check for updates automatically")}},
 											w.Check{Parts: []w.CheckPart{w.Text("Install when I close the app")}},
 											w.Check{Parts: []w.CheckPart{w.Text("Include pre-releases")}},
-											w.FieldHint{
-												Parts: []w.Inline{
-													w.Text("With these clear, the app does not go online. An update is verified by its signature; without the second tick it waits until you install it."),
-												},
-											},
+											w.FieldHint{Parts: []w.Inline{w.Text("With these clear, the app does not look for a new release.")}},
 										},
 										Gapped: true,
 										Place:  w.Grown,
@@ -957,7 +1049,7 @@ func Desktop13() Screen {
 									w.Field{
 										Parts: []w.FieldPart{
 											w.FieldHint{
-												Parts: []w.Inline{w.Text("In local mode this updates the server too; with your own server, the app only.")},
+												Parts: []w.Inline{w.Text("In local mode this updates the server too; when the server runs elsewhere, the app only.")},
 											},
 										},
 										Place: w.Grown,
