@@ -41,6 +41,18 @@ do, not what the authors did.
   width — eight places up to 430 px, seven up to 383 px, and no «⋯» where
   everything fits.
 
+- **A link or a button names its own zone** (Carrel's task 341) — the live
+  layer asks for what the button itself names, then for what its form names,
+  and only when neither names a zone for what the ancestors name (the
+  button's first, then the form's). An element that says there is none
+  (`data-tc-target=""`) goes the plain way. `Tag` and `MenuItem` got `Target`
+  (the zone this link or button asks for, whatever its container says) and
+  `Plain` (none: left to the browser, `data-tc-target=""`); `Button` got
+  `Plain`, and a button that sends and names no zone of its own no longer
+  carries an empty `data-tc-target` — it asks what its form asks. A tick in a
+  row of a list that opens the panel now asks the zone its form names, not the
+  list's.
+
 ### Mockup
 
 - **«Движение» in §1** — the rule of motion stands beside the redesign

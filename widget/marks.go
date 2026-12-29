@@ -61,10 +61,10 @@ func (k Mark) html(m mix) string {
 // Tag — tc-tag
 //
 // Роль. Метка категории: тег записи, фильтр по тегу, приложенная вещь, связанная запись.
-// Вход. Tag{Label, On, Icon, Mark, Removable, Fixed, Place, Href, Address, Aside, Title, Name, Value}.
+// Вход. Tag{Label, On, Icon, Mark, Removable, Fixed, Place, Href, Address, Aside, Title, Name, Value, Target, Plain}.
 // Состояния. plain | on | icon | mark | removable | person.
 // Инварианты. Тег не правится на месте: он или выбран, или снимается крестиком; тег печатает фрагмент своего кадра.
-// Поведение. Выбранный фильтр (On) снимается нажатием; тег с крестиком убирается крестиком.
+// Поведение. Выбранный фильтр (On) снимается нажатием; тег с крестиком убирается крестиком. Ссылка тега спрашивает зону, которую назвала сама (Target), а не ту, что назвал её контейнер; Plain оставляет ссылку браузеру (задача Carrel 341).
 // Эталон. кадр `s-contacts-1`, фрагмент `.tc-tag`.
 // Содержимое. Значок или метка перед подписью, приглушённое после неё, крестик в конце.
 // Чего нет. Своего цвета: цвет несёт метка внутри.
@@ -85,6 +85,12 @@ type Tag struct {
 	// unticks; without, a hidden field.
 	Name  string
 	Value string
+	// Target is the zone the live layer asks for in this tag's place: what
+	// the tag itself names wins over what the list or the menu around it
+	// names (Carrel's task 341). Plain leaves the link to the browser: it
+	// loads the page, whatever its container names.
+	Target string
+	Plain  bool
 }
 
 // Render prints the tag.
@@ -112,7 +118,11 @@ func (t Tag) in(m mix, name string) string {
 			field = `<input type="hidden"` + attr("name", name) + attr("value", t.Value) + `>`
 		}
 	}
-	s := `<` + tag + class(m, "tc-tag", is("on", t.On), pick(t.Removable || t.Fixed, "tc-tag--pill"), t.Place.class()) + attr("href", t.Href) + attr("title", t.Title) + `>` + field
+	zone := ""
+	if tag == "a" {
+		zone = zoneAttr(t.Target, t.Plain)
+	}
+	s := `<` + tag + class(m, "tc-tag", is("on", t.On), pick(t.Removable || t.Fixed, "tc-tag--pill"), t.Place.class()) + attr("href", t.Href) + attr("title", t.Title) + zone + `>` + field
 	if t.Icon != "" {
 		s += `<svg width="10" height="10" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none">` + t.Icon.use() + `</svg> `
 	}

@@ -26,6 +26,21 @@ func attr(name, value string) string {
 	return " " + name + `="` + esc(value) + `"`
 }
 
+// zoneAttr prints what a link or a button says of the zone the live layer
+// asks for in its place: Target names the zone; Plain says there is none,
+// whatever the form and the container around it name; with neither the
+// element says nothing, and the layer goes on to the form and the ancestors
+// (Carrel's task 341).
+func zoneAttr(target string, plain bool) string {
+	if plain {
+		return ` data-tc-target=""`
+	}
+	if target == "" {
+		return ""
+	}
+	return attr("data-tc-target", target)
+}
+
 // flag writes a boolean attribute when on.
 func flag(name string, on bool) string {
 	if on {

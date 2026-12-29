@@ -2201,6 +2201,65 @@ func TestZones(t *testing.T) {
 	}
 }
 
+// TestOwnTargetBeatsAncestor (Carrel's task 341): what the button itself names
+// wins over what its form names, and what the form names wins over what the
+// button's ancestors name; a button that says there is none
+// (data-tc-target="") sends the plain way, and a button that says nothing —
+// the library's Button without a Target — asks what its form asks. A link
+// asks for the zone it names itself, and a link that says there is none is
+// left to the browser. The bite: the tick of a row in a list that opens the
+// panel asked the list's zone, though its form named main.
+func TestOwnTargetBeatsAncestor(t *testing.T) {
+	needChrome(t)
+	h := browser.NewHarness(t)
+	main := h.RegisterPage("own-main", page.Fragment{Body: []page.Part{zonePart(`<p>new main</p>`)}}.Render())
+	details := h.RegisterPage("own-details", page.Fragment{Body: []page.Part{zonePart(`<p>new details</p>`)}}.Render())
+	plain := h.RegisterPage("own-plain", browser.PageHTML(`<div class="tc-root"><p>the plain page</p></div>`, ""))
+	body := `<div class="tc-root">` +
+		`<div class="tc-list" data-tc-target="details"><div class="tc-row">` +
+		`<button id="tick-form" class="tc-tickrow__tick" type="submit" form="post-tick" aria-label="Done"></button>` +
+		`<button id="tick-button" class="tc-tickrow__tick" type="submit" form="post-tick" data-tc-target="notices" aria-label="Done"></button>` +
+		`<button id="tick-inherit" class="tc-tickrow__tick" type="submit" form="post-inherit" aria-label="Done"></button>` +
+		`<button id="tick-plain" class="tc-tickrow__tick" type="submit" form="post-plain" data-tc-target="" aria-label="Plain"></button>` +
+		`<span id="btn-form">` + w.Button{Label: "Form's", Form: "post-tick"}.Render() + `</span>` +
+		`<a id="tag-own" class="tc-tag" href="` + main + `" data-tc-target="main">tag</a>` +
+		`<a id="tag-plain" class="tc-tag" href="` + plain + `" data-tc-target="">plain</a>` +
+		`</div></div>` +
+		`<form id="post-tick" action="` + main + `" method="post" data-tc-target="main"><input type="hidden" name="csrf" value="tok"></form>` +
+		`<form id="post-inherit" action="` + details + `" method="post"><input type="hidden" name="csrf" value="tok"></form>` +
+		`<form id="post-plain" action="` + plain + `" method="post"><input type="hidden" name="csrf" value="tok"></form>` +
+		`<div data-tc-zone="main"><p>old main</p></div><div data-tc-zone="details"><p>old details</p></div><div data-tc-zone="notices"><p>old notices</p></div></div>`
+	doc := strings.Replace(browser.PageHTML(body, ""), `data-tc-noscript>`,
+		`data-tc-noscript data-tc-view-header="X-View" data-tc-view-value="part" data-tc-target-header="X-Target" data-tc-token-field="csrf" data-tc-token-header="X-Token" data-tc-address-zone="main">`, 1)
+	with := h.RegisterPage("own-target", doc)
+	const spy = `(() => { window.__kept = true; window.__asked = []; const f = window.fetch;
+		window.fetch = (u, o) => { const h = (o && o.headers) || {}; window.__asked.push((o && o.method) + " " + ["X-View", "X-Target", "X-Token"].map(k => h[k] || "-").join(" ")); return f(u, o); }; return true })()`
+	const state = `(() => { const z = n => { const e = document.querySelector('[data-tc-zone="' + n + '"]'); return e ? (e.getClientRects().length ? e.textContent.trim() : "hidden") + (e.className ? "." + e.className : "") : "no zone"; };
+		return z("main") + " | " + z("details") + " | " + z("notices") + " | " + (window.__kept === true ? "kept" : "loaded") + " | " + location.pathname.split("/").pop() + " | " + (window.__asked || []).join(",") })()`
+	for _, c := range []struct{ name, click, want string }{
+		{"the form's own target beats the list's", `#tick-form`, "new main | old details | old notices | kept | own-target | POST part main tok"},
+		{"the button's own target beats the form's", `#tick-button`, "old main | old details | new main | kept | own-target | POST part notices tok"},
+		{"neither names: the list's", `#tick-inherit`, "old main | new details | old notices | kept | own-target | POST part details tok"},
+		{"a link's own target", `#tag-own`, "new main | old details | old notices | kept | own-main | GET part main -"},
+		{"a link left to the browser", `#tag-plain`, "no zone | no zone | no zone | loaded | own-plain | "},
+		{"a button that names nothing asks its form", `#btn-form .tc-btn`, "new main | old details | old notices | kept | own-target | POST part main tok"},
+		{"a button that says there is none", `#tick-plain`, "no zone | no zone | no zone | loaded | own-plain | "},
+	} {
+		var got string
+		if err := h.Run(with, 900, 600,
+			chromedp.Evaluate(spy, nil),
+			chromedp.Click(c.click, chromedp.ByQuery),
+			untilState(state, c.want),
+			chromedp.Evaluate(state, &got),
+		); err != nil {
+			t.Fatal(err)
+		}
+		if got != c.want {
+			t.Errorf("%s: %s; want %s", c.name, got, c.want)
+		}
+	}
+}
+
 // TestZoneTitle (Carrel's task 294): an answer for the zone that owns the
 // address names the document's title (Fragment.Title), and the tab takes it
 // with the address; Back loads the page before, with its own title. An

@@ -68,6 +68,13 @@ type MenuItem struct {
 	// the elements it names are put in place from the answer — the
 	// connection of a sheet's tree chosen in its head (Carrel's task 205).
 	Swap string
+	// Target is the zone the live layer asks for in this item's place: what
+	// the item itself names wins over what the menu or the list around it
+	// names (Carrel's task 341). Plain says there is none: a link is left to
+	// the browser, a send goes the plain way, whatever the form and the
+	// container around it name.
+	Target string
+	Plain  bool
 	// Name makes the item a checkbox of the menu's form (Menu.Action): ticked
 	// (Tick), it sends Value; the items' order is the order they are sent in.
 	// Fixed keeps it ticked and off: a column that is always shown. Without a
@@ -186,12 +193,12 @@ func (it MenuItem) html(mix) string {
 		if it.Reason != "" {
 			s.WriteString(`<a` + cls + ` role="menuitem"` + checked + attr("title", it.Reason) + ` aria-disabled="true">`)
 		} else {
-			s.WriteString(`<a` + cls + attr("href", it.Href) + attr("data-tc-swap", it.Swap) + ` role="menuitem"` + checked + key + `>`)
+			s.WriteString(`<a` + cls + attr("href", it.Href) + attr("data-tc-swap", it.Swap) + zoneAttr(it.Target, it.Plain) + ` role="menuitem"` + checked + key + `>`)
 		}
 	} else if it.To != "" {
-		s.WriteString(`<button` + cls + ` type="submit"` + attr("form", it.Form) + attr("formaction", it.To) + attr("name", it.Name) + attr("value", it.Value) + ` role="menuitem"` + key + attr("title", it.Reason) + flag("disabled", it.Reason != "") + `>`)
+		s.WriteString(`<button` + cls + ` type="submit"` + attr("form", it.Form) + attr("formaction", it.To) + attr("name", it.Name) + attr("value", it.Value) + zoneAttr(it.Target, it.Plain) + ` role="menuitem"` + key + attr("title", it.Reason) + flag("disabled", it.Reason != "") + `>`)
 	} else if it.Form != "" {
-		s.WriteString(`<button` + cls + ` type="submit"` + attr("form", it.Form) + attr("name", it.Name) + attr("value", it.Value) + ` role="menuitem"` + key + attr("title", it.Reason) + flag("disabled", it.Reason != "") + `>`)
+		s.WriteString(`<button` + cls + ` type="submit"` + attr("form", it.Form) + attr("name", it.Name) + attr("value", it.Value) + zoneAttr(it.Target, it.Plain) + ` role="menuitem"` + key + attr("title", it.Reason) + flag("disabled", it.Reason != "") + `>`)
 	} else {
 		s.WriteString(`<button` + cls + ` type="button" role="menuitem"` + checked + key + attr("title", it.Reason) + flag("disabled", it.Reason != "") + `>`)
 	}

@@ -174,7 +174,7 @@
 		data.set(name + ".size", String(file.size));
 		var action = new URL((by && by.getAttribute("formaction")) || form.getAttribute("action") || location.href, location.href).href;
 		var method = ((by && by.getAttribute("formmethod")) || form.getAttribute("method") || "post").toUpperCase();
-		var target = targetOf(by) || targetOf(form);
+		var target = sendTarget(by, form);
 		if (target && !zoneOf(target)) target = "";
 		var plain = function () {
 			sentPlain = true;
@@ -310,7 +310,7 @@
 		if (e.defaultPrevented || sentPlain || !window.FormData || !window.XMLHttpRequest) return;
 		var line = form.id ? document.querySelector('[data-tc-progress="' + form.id + '"]') : null;
 		var action = (by && by.getAttribute("formaction")) || form.action;
-		var target = targetOf(by) || targetOf(form), zone = target ? zoneOf(target) : null;
+		var target = sendTarget(by, form), zone = target ? zoneOf(target) : null;
 		if (zone && (!shows(zone) || !sameSite(action))) zone = null;
 		if (!line && !zone) return;
 		var asker = Array.prototype.filter.call(form.elements, function (x) {
@@ -852,6 +852,24 @@
 		return t ? t.getAttribute("data-tc-target") : "";
 	}
 
+	// The zone a send asks for (Carrel's task 341): what the button itself
+	// names, then what the form itself names; only when neither names a zone
+	// do the ancestors speak — the button's first, then the form's. A button
+	// or a form that says there is none (data-tc-target="") sends the plain
+	// way. A link asks for what it names itself, else for what its nearest
+	// ancestor names (targetOf), and a link that says there is none is left
+	// to the browser.
+	function ownTarget(el) {
+		return el && el.hasAttribute && el.hasAttribute("data-tc-target") ? el.getAttribute("data-tc-target") : null;
+	}
+
+	function sendTarget(by, form) {
+		var own = ownTarget(by);
+		if (own === null) own = ownTarget(form);
+		if (own === null) own = targetOf(by) || targetOf(form);
+		return own || "";
+	}
+
 	function sameSite(url) {
 		try {
 			return new URL(url, location.href).origin === location.origin;
@@ -877,7 +895,7 @@
 	document.addEventListener("submit", function (e) {
 		var form = e.target, by = e.submitter || null;
 		if (e.defaultPrevented || sentPlain || !window.FormData) return;
-		var target = targetOf(by) || targetOf(form);
+		var target = sendTarget(by, form);
 		if (!target || !zoneOf(target) || !shows(zoneOf(target))) return;
 		var action = (by && by.getAttribute("formaction")) || form.getAttribute("action") || location.href;
 		if (!sameSite(action)) return;
