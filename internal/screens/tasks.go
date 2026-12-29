@@ -28,9 +28,11 @@ func Tasks1() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 3,
+					On:   3,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -315,9 +317,11 @@ func Tasks20() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 3,
+					On:   3,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -594,9 +598,11 @@ func Tasks15() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 3,
+					On:   3,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -756,9 +762,11 @@ func Tasks2() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 3,
+					On:   3,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -1720,9 +1728,11 @@ func Tasks19() Screen {
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 						},
-						On: 3,
+						On:   3,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{

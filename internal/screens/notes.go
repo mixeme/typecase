@@ -28,9 +28,11 @@ func Notes1() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 4,
+					On:   4,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -317,9 +319,11 @@ func Notes33() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 4,
+					On:   4,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -548,9 +552,11 @@ func Notes31() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 4,
+					On:   4,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -693,9 +699,11 @@ func Notes2() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 4,
+					On:   4,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -984,9 +992,11 @@ func Notes27() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 4,
+					On:   4,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -1255,9 +1265,11 @@ func Notes3() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 4,
+					On:   4,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -1546,9 +1558,11 @@ func Notes20() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 4,
+					On:   4,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -1837,9 +1851,11 @@ func Notes36() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 4,
+					On:   4,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -2531,8 +2547,10 @@ func Notes5() Screen {
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						},
-						On: 2,
+						On:   2,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{
@@ -2827,9 +2845,11 @@ func Notes6() Screen {
 							{Icon: "task", Label: "Tasks", Href: "#"},
 							{Icon: "note", Label: "Notes", Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
+							{Icon: "grid", Label: "Albums", Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Href: "#"},
 						},
-						On: 2,
+						On:   2,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{
@@ -2926,9 +2946,11 @@ func Notes7() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 2,
+					On:   2,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -3164,9 +3186,11 @@ func Notes8() Screen {
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 						},
-						On: 2,
+						On:   2,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{
@@ -3480,9 +3504,11 @@ func Notes9() Screen {
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 						},
-						On: 1,
+						On:   1,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{
@@ -3818,9 +3844,11 @@ func Notes10() Screen {
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 						},
-						On: 4,
+						On:   4,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{
@@ -4068,9 +4096,11 @@ func Notes35() Screen {
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 						},
-						On: 4,
+						On:   4,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{
@@ -4313,9 +4343,11 @@ func Notes11() Screen {
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 						},
-						On: 2,
+						On:   2,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{

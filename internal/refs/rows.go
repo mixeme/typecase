@@ -8,6 +8,8 @@ func rows(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-tickrow
+	rows("all-current", w.TickRow{Kind: w.TickRowAll, Mark: w.Mark{Kind: w.MarkMulti}, Label: "Combined album", Href: "/app/albums", Meta: "12", Current: true}, "s-album-15", "tc-tickrow"),
+	rows("all", w.TickRow{Kind: w.TickRowAll, Mark: w.Mark{Kind: w.MarkMulti}, Label: "Combined album", Href: "/app/albums", Meta: "12"}, "s-album-1", "tc-tickrow"),
 	rows("folder", w.TickRow{Icon: "file", Label: "albums", Href: "/app/albums/sftpgo/documents/albums", Meta: "1"}, "s-album-26", "tc-tickrow"),
 	rows("ro", w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Альбомы", Href: "/app/albums/radicale/albumy", Meta: "4"}, "s-album-15", "tc-tickrow"),
 	rows("unticked", w.TickRow{Ticked: w.TickedOff, Send: w.Send{Name: "albums", Value: "dom"}, Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Дом", Meta: "5"}, "s-album-11", "tc-tickrow"),

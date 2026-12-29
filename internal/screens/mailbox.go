@@ -29,9 +29,11 @@ func Mailbox1() Screen {
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
 						{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 6,
+					On:   6,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -276,9 +278,11 @@ func Mailbox33() Screen {
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
 						{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 14}, Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 6,
+					On:   6,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -469,9 +473,11 @@ func Mailbox2() Screen {
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
 						{Icon: "mail", Label: "Mail", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 6,
+					On:   6,
+					Fold: true,
 				},
 				w.RailSec{Items: []w.RailSecPart{
 					w.Rubric{Text: "Mailboxes"}}, Note: "No mailbox connected yet"},
@@ -528,9 +534,11 @@ func Mailbox3() Screen {
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
 						{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 6,
+					On:   6,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -775,9 +783,11 @@ func Mailbox6() Screen {
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
 						{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 6,
+					On:   6,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -1041,9 +1051,11 @@ func Mailbox9() Screen {
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
 							{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 						},
-						On: 6,
+						On:   6,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{
@@ -1379,9 +1391,11 @@ func Mailbox12() Screen {
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
 						{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 6,
+					On:   6,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -1565,8 +1579,10 @@ func Mailbox14() Screen {
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
 						{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -1837,9 +1853,11 @@ func Mailbox15() Screen {
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
 							{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 						},
-						On: 6,
+						On:   6,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{
@@ -2283,9 +2301,11 @@ func Mailbox21() Screen {
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
 						{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 1,
+					On:   1,
+					Fold: true,
 				},
 				w.Nav{Items: []w.NavItem{
 					{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}, Apart: true},
@@ -4494,9 +4514,11 @@ func Mailbox41() Screen {
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
 							{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 						},
-						On: 6,
+						On:   6,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{
@@ -4691,9 +4713,11 @@ func Mailbox42() Screen {
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
 							{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 						},
-						On: 6,
+						On:   6,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{

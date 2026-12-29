@@ -2320,3 +2320,41 @@ label.tc-field__swatch{position:relative;cursor:pointer}
 .tc-face__thumb--fill .tc-thumb{height:160px}
 @container tcbox (max-width:460px){
 }
+/* Нижняя панель разделов на телефоне (владелец, 29.12.2026: «на таком количестве пункты надо начинать прятать»):
+   панель держит столько пунктов, сколько в ней помещается — 48 px на самую длинную подпись; что не помещается,
+   уходит с конца под «⋯» (More), текущий раздел всегда остаётся на виду, а в меню «⋯» стоят те же разделы, что спрятаны.
+   Ступени: до 430 px — восемь мест, до 383 px — семь; где всё входит, «⋯» нет. */
+.tc-nav__more{display:none}
+.tc-nav__more > .tc-nav__item{flex:1}
+.tc-nav__menu > .tc-nav__item{display:none}
+.tc-nav__more > .tc-nav__menu{display:flex;flex-direction:column;position:absolute;z-index:2;right:0;bottom:calc(100% + 8px);min-width:212px;padding:6px;border:.5px solid var(--tc-edge);border-radius:5px;background:var(--tc-surface);box-shadow:0 6px 18px rgba(31,36,32,.14)}
+.tc-nav__more > .tc-nav__menu > .tc-nav__item{flex:none;flex-direction:row;justify-content:flex-start;gap:9px;height:44px;padding:0 10px;font-size:13.5px;color:var(--tc-ink);border-radius:3px}
+.tc-nav__more > .tc-nav__menu > .tc-nav__item .tc-num{display:inline;margin-left:auto}
+@container tcbox (max-width:430px){
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more):has(> .tc-nav__item:nth-child(n+7)) > .tc-nav__more{display:flex;flex:1;position:relative}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more) > .tc-nav__item:nth-child(n+7):not(.is-on){display:none}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more):has(> .is-on:nth-child(n+7)) > .tc-nav__item:nth-child(n+6):not(.is-on){display:none}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more) .tc-nav__menu > .tc-nav__item:nth-child(n+7){display:flex}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more):has(> .is-on:nth-child(n+7)) .tc-nav__menu > .tc-nav__item:nth-child(n+6){display:flex}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more) .tc-nav__menu > .tc-nav__item[aria-current]{display:none}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more):has(> .tc-nav__item:nth-child(n+8)) > .tc-nav__more{display:flex;flex:1;position:relative}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more) > .tc-nav__item:nth-child(n+8):not(.is-on){display:none}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more):has(> .is-on:nth-child(n+8)) > .tc-nav__item:nth-child(n+7):not(.is-on){display:none}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more) .tc-nav__menu > .tc-nav__item:nth-child(n+8){display:flex}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more):has(> .is-on:nth-child(n+8)) .tc-nav__menu > .tc-nav__item:nth-child(n+7){display:flex}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more) .tc-nav__menu > .tc-nav__item[aria-current]{display:none}
+}
+@container tcbox (max-width:383px){
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more):has(> .tc-nav__item:nth-child(n+6)) > .tc-nav__more{display:flex;flex:1;position:relative}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more) > .tc-nav__item:nth-child(n+6):not(.is-on){display:none}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more):has(> .is-on:nth-child(n+6)) > .tc-nav__item:nth-child(n+5):not(.is-on){display:none}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more) .tc-nav__menu > .tc-nav__item:nth-child(n+6){display:flex}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more):has(> .is-on:nth-child(n+6)) .tc-nav__menu > .tc-nav__item:nth-child(n+5){display:flex}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:has(> .tc-nav + .tc-nav) > .tc-nav:has(> .tc-nav__more) .tc-nav__menu > .tc-nav__item[aria-current]{display:none}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more):has(> .tc-nav__item:nth-child(n+7)) > .tc-nav__more{display:flex;flex:1;position:relative}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more) > .tc-nav__item:nth-child(n+7):not(.is-on){display:none}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more):has(> .is-on:nth-child(n+7)) > .tc-nav__item:nth-child(n+6):not(.is-on){display:none}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more) .tc-nav__menu > .tc-nav__item:nth-child(n+7){display:flex}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more):has(> .is-on:nth-child(n+7)) .tc-nav__menu > .tc-nav__item:nth-child(n+6){display:flex}
+  .tc-shell__body:not([data-tc-rail-open]) > .tc-shell__rail:not(:has(> .tc-nav + .tc-nav)) > .tc-nav:has(> .tc-nav__more) .tc-nav__menu > .tc-nav__item[aria-current]{display:none}
+}

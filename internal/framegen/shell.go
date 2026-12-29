@@ -1617,6 +1617,9 @@ func (g *gen) nav(e *El) string {
 			sections = true // «Sections», a phone's item (Carrel's task 274)
 			continue
 		}
+		if a.Has("tc-nav__more") {
+			continue // the phone bar's «⋯» with its menu of the same items: Nav.Fold
+		}
 		if a.Has("is-on") {
 			on = i + 1
 		}
@@ -1628,6 +1631,9 @@ func (g *gen) nav(e *El) string {
 	}
 	if e.Has("tc-nav--top2") {
 		f = append(f, "Apart: true")
+	}
+	if e.Kid("tc-nav__more") != nil {
+		f = append(f, "Fold: true")
 	}
 	if sections {
 		f = append(f, "Sections: true")

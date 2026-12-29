@@ -923,7 +923,8 @@ var _ = add(
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
-		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 2}, w.RailSec{Items: []w.RailSecPart{
+		{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
+		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 2, Fold: true}, w.RailSec{Items: []w.RailSecPart{
 		w.TickRow{Ticked: w.TickedPart, Kind: w.TickRowAll, Mark: w.Mark{Kind: w.MarkMulti}, Label: "Combined calendar", Href: "/app/calendar", Meta: "10"}}}, w.RailSec{Items: []w.RailSecPart{
 		w.Rubric{Text: "nextcloud"},
 		w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Личный", Href: "/app/calendar/nextcloud/lichnyi", Meta: "5", Current: true},
@@ -982,7 +983,8 @@ var _ = add(
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
-		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 1}, w.RailSec{Items: []w.RailSecPart{
+		{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
+		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 1, Fold: true}, w.RailSec{Items: []w.RailSecPart{
 		w.TickRow{Ticked: w.TickedPart, Kind: w.TickRowAll, Mark: w.Mark{Kind: w.MarkMulti}, Label: "Combined address book", Href: "/app/contacts", Meta: "10", Current: true}}}, w.RailSec{Items: []w.RailSecPart{
 		w.Rubric{Text: "nextcloud"},
 		w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Контакты", Href: "/app/contacts/nextcloud/kontakty", Meta: "6"},
@@ -1026,7 +1028,8 @@ var _ = add(
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
-		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 1}, w.RailSec{Items: []w.RailSecPart{
+		{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
+		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 1, Fold: true}, w.RailSec{Items: []w.RailSecPart{
 		w.TickRow{Ticked: w.TickedPart, Kind: w.TickRowAll, Mark: w.Mark{Kind: w.MarkMulti}, Label: "Combined address book", Href: "/app/contacts", Meta: "10", Current: true}}}, w.RailSec{Items: []w.RailSecPart{
 		w.Rubric{Text: "nextcloud"},
 		w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Контакты", Href: "/app/contacts/nextcloud/kontakty", Meta: "6"},
@@ -1100,7 +1103,8 @@ var _ = add(
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 		{Icon: "file", Label: "Files", Href: "#"},
-		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 2}, w.RailSec{Items: []w.RailSecPart{
+		{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
+		{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"}}, On: 2, Fold: true}, w.RailSec{Items: []w.RailSecPart{
 		w.TickRow{Ticked: w.TickedPart, Kind: w.TickRowAll, Mark: w.Mark{Kind: w.MarkMulti}, Label: "Combined calendar", Href: "/app/calendar", Meta: "10", Current: true}}}, w.RailSec{Items: []w.RailSecPart{
 		w.Rubric{Text: "nextcloud"},
 		w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Личный", Href: "/app/calendar/nextcloud/lichnyi", Meta: "5"},
@@ -1157,7 +1161,8 @@ var _ = add(
 		{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
 		{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 		{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
-		{Icon: "file", Label: "Files", Href: "#"}}, On: 2}, w.RailSec{Items: []w.RailSecPart{
+		{Icon: "file", Label: "Files", Href: "#"},
+		{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"}}, On: 2, Fold: true}, w.RailSec{Items: []w.RailSecPart{
 		w.TickRow{Ticked: w.TickedPart, Kind: w.TickRowAll, Mark: w.Mark{Kind: w.MarkMulti}, Label: "Combined calendar", Href: "/app/calendar", Meta: "10", Current: true}}}, w.RailSec{Items: []w.RailSecPart{
 		w.Rubric{Text: "nextcloud"},
 		w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Личный", Href: "/app/calendar/nextcloud/lichnyi", Meta: "5"},

@@ -14,9 +14,16 @@ type NavItem struct {
 	Title  string // the name of an item drawn without a label
 }
 
-func (it NavItem) html(on bool) string {
+func (it NavItem) html(on bool) string { return it.link(on, true) }
+
+// twin is the item as it stands in the menu of the phone bar's «⋯»: the same
+// link, without the mark of the current section — the current one never
+// hides, so its twin is never shown (its aria-current hides it).
+func (it NavItem) twin(on bool) string { return it.link(on, false) }
+
+func (it NavItem) link(on, mark bool) string {
 	var s strings.Builder
-	s.WriteString(`<a` + class(nil, is("on", on), "tc-nav__item") + attr("href", it.Href) + attr("title", it.Title) +
+	s.WriteString(`<a` + class(nil, is("on", on && mark), "tc-nav__item") + attr("href", it.Href) + attr("title", it.Title) +
 		attr("aria-label", pick(it.Label == "", it.Title)) + attr("aria-current", pick(on, "page")) + `>`)
 	if it.Emblem != nil {
 		s.WriteString(it.Emblem.html(nil))
@@ -38,12 +45,12 @@ func (it NavItem) html(on bool) string {
 // Nav — tc-nav
 //
 // Роль. Навигация по разделам: в рейле приложения, в рейле настроек, строка «назад».
-// Вход. Nav{Items, On, Apart, Sections, Target}.
-// Состояния. plain | back | apart | icons | sections.
+// Вход. Nav{Items, On, Apart, Sections, Target, Fold}.
+// Состояния. plain | back | apart | icons | sections | fold.
 // Инварианты. Текущий раздел — один, его номер, а не флаг у каждого пункта; пункт — ссылка; навигация печатает фрагмент своего кадра.
-// Поведение. Нажатие открывает раздел; текущий помечен для чтения (aria-current). На узкой ширине (рейл из значков 641–1007, телефон до 640) повторное нажатие на текущий раздел открывает рейл панелью — с источниками списка, а у настроек — со всеми разделами; ещё одно нажатие, Esc или нажатие мимо панели её закрывают (задача Carrel 275); лист, открытый из неё, её закрывает (задача Carrel 307); значки панели стоят на оси рейла из значков (задача Carrel 308). На телефоне разделы настроек внизу — «← App», текущий раздел и «Sections» (Sections), который открывает ту же панель со всеми разделами (владелец, 24.11; задача Carrel 274).
+// Поведение. Нажатие открывает раздел; текущий помечен для чтения (aria-current). На узкой ширине (рейл из значков 641–1007, телефон до 640) повторное нажатие на текущий раздел открывает рейл панелью — с источниками списка, а у настроек — со всеми разделами; ещё одно нажатие, Esc или нажатие мимо панели её закрывают (задача Carrel 275); лист, открытый из неё, её закрывает (задача Carrel 307); значки панели стоят на оси рейла из значков (задача Carrel 308). На телефоне разделы настроек внизу — «← App», текущий раздел и «Sections» (Sections), который открывает ту же панель со всеми разделами (владелец, 24.11; задача Carrel 274). У навигации приложения с Fold на телефоне панель держит столько пунктов, сколько в ней помещается (48 px на самую длинную подпись): что не помещается, уходит с конца под «⋯» — текущий раздел всегда остаётся на виду, а в меню «⋯» стоят те же разделы, что спрятаны (владелец, 29.12.2026: «на таком количестве пункты надо начинать прятать»); ступени — восемь мест до 430 px и семь до 383 px, а где всё входит, «⋯» нет. Меню открывает и закрывает нажатие (details, без сценария).
 // Эталон. кадр `s-contacts-1`, фрагмент `.tc-nav`.
-// Содержимое. Пункты: значок или знак службы, название, число.
+// Содержимое. Пункты: значок или знак службы, название, число; «⋯» панели телефона (Fold) с теми же пунктами.
 // Чего нет. Вложенных пунктов: подразделы — секции рейла под навигацией.
 type Nav struct {
 	Items []NavItem
@@ -59,6 +66,9 @@ type Nav struct {
 	// address for with the live layer, instead of loading the page (Carrel's
 	// task 84); without the layer they are plain links and forms.
 	Target string
+	// Fold adds the phone bar's «⋯»: on a phone the bar holds as many
+	// sections as fit and the rest go under it (the owner, 29.12.2026).
+	Fold bool
 }
 
 // Render prints the navigation.
@@ -72,6 +82,13 @@ func (n Nav) html(m mix) string {
 	}
 	if n.Sections {
 		s.WriteString(`<button class="tc-nav__item tc-nav__all tc-js" type="button" data-tc-toggle="rail" aria-expanded="false"><svg>` + Icon("menu").use() + `</svg>Sections</button>`)
+	}
+	if n.Fold {
+		s.WriteString(`<details class="tc-nav__more"><summary class="tc-nav__item"><svg>` + Icon("dots").use() + `</svg>More</summary><div class="tc-nav__menu">`)
+		for i, it := range n.Items {
+			s.WriteString(it.twin(i+1 == n.On))
+		}
+		s.WriteString(`</div></details>`)
 	}
 	s.WriteString(`</div>`)
 	return s.String()

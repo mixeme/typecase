@@ -594,6 +594,7 @@ func (g *gen) anyblock(k *El) string {
 		{"tc-stats", g.stats}, {"tc-steps", g.steps}, {"tc-diff", g.diff}, {"tc-empty", g.empty}, {"tc-grid", g.grid}, {"tc-thumb", g.thumb},
 		{"tc-fields", g.fields}, {"tc-sec", g.sec}, {"tc-card", g.card}, {"tc-table", g.table},
 		{"tc-prose", g.prose}, {"tc-list", g.list}, {"tc-tree", g.tree}, {"tc-head", g.head}, {"tc-bar", g.bar}, {"tc-rubric", func(x *El) string { return g.rubric(x, "") }},
+		{"tc-board", g.board}, {"tc-face", g.faceBlock}, {"tc-mosaic", g.mosaic},
 		{"tc-tickrow", g.tickrow}, {"tc-railsec", g.railsec}, {"tc-docmeta", g.docmeta}, {"tc-pad", g.pad}}
 	for _, t := range table {
 		if k.Has(t.c) {

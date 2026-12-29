@@ -28,9 +28,11 @@ func Files1() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 5,
+					On:   5,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -461,9 +463,11 @@ func Files2() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 5,
+					On:   5,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -876,9 +880,11 @@ func Files4() Screen {
 							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 							{Icon: "file", Label: "Files", Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 						},
-						On: 5,
+						On:   5,
+						Fold: true,
 					},
 					w.RailSec{
 						Items: []w.RailSecPart{
@@ -1344,9 +1350,11 @@ func Files5() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 5,
+					On:   5,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{
@@ -1622,9 +1630,11 @@ func Files6() Screen {
 						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
 						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
 						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
 						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
 					},
-					On: 5,
+					On:   5,
+					Fold: true,
 				},
 				w.RailSec{
 					Items: []w.RailSecPart{

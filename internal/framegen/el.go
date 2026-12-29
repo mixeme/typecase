@@ -6,7 +6,8 @@
 //
 // A translator per widget family: text.go (running text, marks, badges),
 // controls.go (buttons, fields, forms, lines, rubrics), blocks.go (cards,
-// tables, messages, documents), shell.go (the shell, top bar, rail, menus,
+// tables, messages, documents), faces.go (the board, the faces of a kind, the
+// mosaic), shell.go (the shell, top bar, rail, menus,
 // sheets, dialogs, rows, pages). A variant is found by the element's classes
 // in the widget package's own class() tables (enums.go), not by a list of
 // the generator's. An element it does not know stops the frame with its

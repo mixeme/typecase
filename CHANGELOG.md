@@ -22,6 +22,25 @@ do, not what the authors did.
   than its entrance and is played before the layer leaves — that is the
   live layer's job.
 
+- **The board, the faces of a kind and the mosaic** (Carrel's task 338) —
+  three widgets for the Albums section. `Board` holds a card per kind over the
+  face of that kind, with «Show all» when the face shows only the latest;
+  `Faces` holds the materials of one kind, each in the face of its kind
+  (`FaceChip`, `FaceEvent`, `FaceCheck`, `FaceText`, `FaceThumbs` with
+  `FaceThumb`, `FaceLetter` — parts named by their form, as the library's
+  identifiers carry no domain words); `Mosaic` holds a tile per material, the
+  kind's icon in the corner, a tile without a large preview at half width.
+  `frame2go` knows the three blocks; the references are drafted from
+  `s-album-1` and `s-album-2`.
+
+- **The phone bar's «⋯»** (the owner, 29.12.2026: «на таком количестве пункты надо
+  начинать прятать») — `Nav.Fold` adds the bar's «⋯» with the same sections in
+  its menu: on a phone the bar holds as many sections as fit and the rest go
+  under it, the current section always stays in sight. The menu opens and
+  closes by a tap (`details`, no script); what hides is decided by the bar's
+  width — eight places up to 430 px, seven up to 383 px, and no «⋯» where
+  everything fits.
+
 ### Mockup
 
 - **«Движение» in §1** — the rule of motion stands beside the redesign
@@ -78,6 +97,29 @@ do, not what the authors did.
   not answer, in the danger tone); the result stands in the row of «Check now».
   The size of the installer in `desktop-3` stays a sample — it is not chased
   with every release. 643 frames.
+
+- **Albums: what the section needs to be assembled** (Carrel's task 338). The
+  Albums row stands in the navigator of every frame of the app's sections: 125
+  frames gained it (the section's own seven already had it), in five empty
+  states without a count, as their neighbours stand. In the section's list the
+  rail's ticks choose the collections whose albums the list shows, as in every
+  other section: both collections are ticked, and «Combined album» carries a
+  full tick — it was drawn partly ticked. The section's head keeps only «New
+  album» and «Print»: an album's operations (Move, Copy, Export .ics, Publish a
+  link) live in the «⋯» of its row and on its page (`s-album-15`,
+  `s-album-26`). The first run shows 0 wherever a count stood (`s-album-16`).
+  The caption of `s-album-4` says an album is known by its own Carrel field
+  `X-CARREL-ALBUM-COLOR`, not by its links. 643 frames.
+
+- **The phone bar folds what does not fit** (the owner, 29.12.2026: variant «А»
+  of the two drawn). Every app navigation carries the «⋯» with a menu of the
+  same sections; on the phone the bar hides from the end what does not fit
+  (Duplicates first, then Albums), keeps the current section in sight — when
+  the current one is among the hidden, the next one from the end goes under
+  «⋯» instead — and shows no «⋯» where everything fits (460 and wider). The
+  icon rail (641–1007) hides nothing: there is room. Two candidates draw the
+  states: `phone-11` (the open menu) and `phone-12` (the current section among
+  the hidden ones). 645 frames.
 
 ## typecase/v0.13.0 — 2026-12-22
 

@@ -122,6 +122,13 @@ var checkFormInMenu = wait("printed by Menu: a bar's check form as its twin unde
 	fragment.Ref{Frame: "s-contacts-1", Class: "tc-checkform", N: 1},
 	fragment.Ref{Frame: "s-agenda-1", Class: "tc-checkform", N: 1})
 
+// The phone bar's fold (the owner, 29.12.2026: «на таком количестве пункты надо
+// начинать прятать»): the two states drawn as candidates — the open menu and
+// the current section among the hidden ones.
+var phoneBarFold = wait("the phone bar's fold: forms of the candidate frames, a record comes with the frames' routes",
+	fragment.Ref{Frame: "phone-11", Class: "tc-nav", N: 1},
+	fragment.Ref{Frame: "phone-12", Class: "tc-nav", N: 1})
+
 // The Albums concept (a candidate section): the forms of its variant frames
 // wait for the owner's pick of a variant — a record comes with the chosen
 // one, the rest leave with their frames.
