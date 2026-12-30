@@ -685,8 +685,9 @@
 	// answer has come, whatever it is, the form is not sent again the plain
 	// way — that would write twice. An address it was sent on to is gone to,
 	// any other answer is shown whole, as the plain way shows it. Only a
-	// request that had no answer at all goes the plain way.
-	function ask(url, method, body, target, plain, then) {
+	// request that had no answer at all goes the plain way. A request that
+	// was given up (its signal) does nothing at all.
+	function ask(url, method, body, target, plain, then, signal) {
 		var once = method !== "GET", answered = false;
 		var whole = function (r, text) {
 			if (r.redirected) location.assign(r.url);
@@ -696,7 +697,7 @@
 				document.close();
 			}
 		};
-		fetch(url, { method: method, body: body || undefined, headers: headers(target, body), credentials: "same-origin" })
+		fetch(url, { method: method, body: body || undefined, headers: headers(target, body), credentials: "same-origin", signal: signal })
 			.then(function (r) {
 				answered = true;
 				var type = r.headers.get("Content-Type") || "";
@@ -725,7 +726,8 @@
 				}
 				if (then) then();
 			})
-			.catch(function () {
+			.catch(function (err) {
+				if (err && err.name === "AbortError") return; // given up for a newer ask
 				if (!(once && answered)) plain();
 			});
 	}
@@ -889,6 +891,87 @@
 		ask(href, "GET", null, target, function () {
 			location.assign(href);
 		});
+	});
+
+	// The selection (Carrel's task 339). A form that names the address of
+	// its selection (data-tc-select) holds the ticked rows as its checkboxes:
+	// a change of them asks that address with the ticked name=value pairs
+	// (GET) for the zone the form asks its own answers for, and the answer
+	// is what the server draws for the selection — its count, its size, the
+	// states of its buttons. A button that picks (data-tc-pick="all"|"none")
+	// ticks every box of the form it names (form) or none, and the tick in
+	// the head of a table does the same with the boxes of its rows. A zone
+	// that is not drawn, or an answer that is not a part, loads the address
+	// the plain way. Of a form's asks the last one counts: the one before
+	// it is given up.
+	function selectionForm(el) {
+		var f = el && el.form;
+		return f && f.hasAttribute("data-tc-select") ? f : null;
+	}
+
+	function boxesOf(form) {
+		return Array.prototype.filter.call(form.elements, function (x) {
+			return x.type === "checkbox" && x.name;
+		});
+	}
+
+	function askSelection(form) {
+		var url = new URL(form.getAttribute("data-tc-select"), location.href);
+		boxesOf(form).forEach(function (x) {
+			if (x.checked) url.searchParams.append(x.name, x.value);
+		});
+		var target = sendTarget(null, form), zone = target ? zoneOf(target) : null;
+		if (!zone || !shows(zone) || !sameSite(url.href)) {
+			location.assign(url.href);
+			return;
+		}
+		if (form.tcSelection) form.tcSelection.abort();
+		var ctl = window.AbortController ? new AbortController() : null;
+		form.tcSelection = ctl;
+		ask(url.href, "GET", null, target, function () {
+			location.assign(url.href);
+		}, null, ctl && ctl.signal);
+	}
+
+	function pick(form, on) {
+		boxesOf(form).forEach(function (x) {
+			x.checked = on;
+		});
+		askSelection(form);
+	}
+
+	document.addEventListener("change", function (e) {
+		var box = e.target;
+		var form = box && box.type === "checkbox" ? selectionForm(box) : null;
+		if (form) askSelection(form);
+	});
+
+	document.addEventListener("click", function (e) {
+		var el = e.target;
+		if (!el || !el.closest) return;
+		var btn = el.closest("[data-tc-pick]");
+		if (btn) {
+			var form = selectionForm(btn);
+			if (!form) return;
+			e.preventDefault();
+			pick(form, btn.getAttribute("data-tc-pick") !== "none");
+			return;
+		}
+		var head = el.closest("th > button.tc-tickrow__tick");
+		if (!head) return;
+		var rows = Array.prototype.filter.call(head.closest("table").querySelectorAll("tbody input[type=checkbox]"), function (x) {
+			return selectionForm(x);
+		});
+		if (!rows.length) return;
+		var on = !rows.every(function (x) {
+			return x.checked;
+		});
+		var forms = [];
+		rows.forEach(function (x) {
+			x.checked = on;
+			if (forms.indexOf(x.form) < 0) forms.push(x.form);
+		});
+		forms.forEach(askSelection);
 	});
 
 	var sentPlain = false;

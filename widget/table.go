@@ -55,7 +55,7 @@ type TableCol struct {
 	Width     ColWidth
 	Rank      ColRank
 	Secondary bool    // the first to go when the table narrows
-	Tick      *Ticked // a tick box in the head: all rows at once
+	Tick      *Ticked // a tick box in the head: all rows at once, or none, with the live layer (Carrel's task 339)
 	Send      Send    // what the head's tick sends
 	// Main is the column that matters (the owner's decision of 15.10,
 	// Р-66): on a phone a row is a card of its name, this column under it,
@@ -213,7 +213,7 @@ func (v TableVariant) class() string {
 // Вход. Table{Cols, Rows, Variant, Place, Target}.
 // Состояния. plain | head | picked | folder | off | acts | wide | fit.
 // Инварианты. Ширина и ранг колонки — перечисления, и ячейки колонки берут их из её заголовка; третья и четвёртая колонки уходят первыми на узком экране; таблица печатает фрагмент своего кадра.
-// Поведение. Галка выбирает строку для действий бара; кнопки строки с `is-2nd` на узкой ширине уходят под «⋯» строки (`TableCell.More`), и «⋯» открывает её меню; имя со ссылкой (`TableFile.Href`) открывает строку; таблица с главной колонкой (`TableCol.Main`), которой тесно в своей коробке, — карточки: имя и «⋯», под ними главное с подписью колонки (Р-66: на телефоне — CSS, на любой ширине — замер сценария).
+// Поведение. Галка выбирает строку для действий бара; галка в шапке отмечает все строки или снимает отметки, и живой слой спрашивает адрес выделения заново (задача Carrel 339); кнопки строки с `is-2nd` на узкой ширине уходят под «⋯» строки (`TableCell.More`), и «⋯» открывает её меню; имя со ссылкой (`TableFile.Href`) открывает строку; таблица с главной колонкой (`TableCol.Main`), которой тесно в своей коробке, — карточки: имя и «⋯», под ними главное с подписью колонки (Р-66: на телефоне — CSS, на любой ширине — замер сценария).
 // Эталон. кадр `s-files-1`, фрагмент `.tc-table`.
 // Содержимое. Заголовки колонок, строки: имя со значком или меткой, значения, моноширинное, две строки, метки, теги, бейджи, галка, кнопки, выпадашка.
 // Чего нет. Сортировки по заголовку: сортирует переключатель бара.

@@ -671,10 +671,10 @@ func multipart(form string) string {
 // PostForm — tc-post
 //
 // Роль. Форма POST без полей на виду: её отправляет кнопка, стоящая где угодно на странице, по её имени (Button.Form).
-// Вход. PostForm{ID, Action, Fields, File, Accept, Many, Target, Multipart, Method}.
+// Вход. PostForm{ID, Action, Fields, File, Accept, Many, Target, Select, Multipart, Method}.
 // Состояния. default.
 // Инварианты. Форму не видно: в ней только скрытые поля; форма печатает фрагмент своего кадра.
-// Поведение. Отправку делает браузер — сценарий не нужен.
+// Поведение. Отправку делает браузер — сценарий не нужен. С Select смена отметки формы спрашивает адрес выделения с отмеченными полями (GET), и живой слой ставит ответ в зону формы; без слоя отметка остаётся полем формы (задача Carrel 339).
 // Эталон. кадр `components-37`, фрагмент `.tc-post`.
 // Содержимое. Скрытые поля.
 // Чего нет. Видимых полей и кнопок: кнопка стоит там, где её место, — в полосе, в строке, в меню.
@@ -693,6 +693,12 @@ type PostForm struct {
 	// live layer, instead of loading the page (Carrel's task 84): a dropped
 	// or pasted file goes in place, its answer into the zones (task 88).
 	Target string
+	// Select is the address of the form's selection: a change of its tick
+	// boxes asks that address with the ticked boxes' name=value pairs (GET),
+	// for the zone the form asks its own answers for (Carrel's task 339).
+	// The server draws what the selection can do — its count, its size, the
+	// states of its buttons; the bar of an empty selection is Bar.NoScript.
+	Select string
 	// Multipart makes the form send multipart without a file field of its
 	// own: the answer to a taken name goes with the file the upload's field
 	// holds (Carrel's task 218).
@@ -708,7 +714,7 @@ func (f PostForm) Render() string { return f.html(nil) }
 
 func (f PostForm) html(m mix) string {
 	var s strings.Builder
-	s.WriteString(`<form` + class(m, "tc-post") + attr("id", f.ID) + attr("action", f.Action) + ` method="` + method(f.Method) + `"` + attr("enctype", pick(f.File != "" || f.Multipart, "multipart/form-data")) + attr("data-tc-target", f.Target) + `>`)
+	s.WriteString(`<form` + class(m, "tc-post") + attr("id", f.ID) + attr("action", f.Action) + ` method="` + method(f.Method) + `"` + attr("enctype", pick(f.File != "" || f.Multipart, "multipart/form-data")) + attr("data-tc-target", f.Target) + attr("data-tc-select", f.Select) + `>`)
 	for _, h := range f.Fields {
 		s.WriteString(h.html(nil))
 	}

@@ -76,7 +76,9 @@ type Bar struct {
 	// NoScript is a bar only a page without a script shows: the selection
 	// bar while nothing is ticked — with a script it comes with the first
 	// tick, without one it stands always (the owner's decision of 09.10,
-	// Carrel's task 148).
+	// Carrel's task 148). With a script a tick asks the address of the
+	// selection (PostForm.Select, Carrel's task 339), and the answer carries
+	// the bar of what is ticked.
 	NoScript bool
 	// Target is the name of the zone the links and forms inside ask their
 	// address for with the live layer, instead of loading the page (Carrel's

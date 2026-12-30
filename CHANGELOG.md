@@ -52,6 +52,15 @@ do, not what the authors did.
   carries an empty `data-tc-target` — it asks what its form asks. A tick in a
   row of a list that opens the panel now asks the zone its form names, not the
   list's.
+- **The selection is asked of the server** (Carrel's task 339) — a form that
+  names the address of its selection (`PostForm.Select` → `data-tc-select`)
+  holds the ticked rows as its checkboxes: a tick asks that address with the
+  ticked `name=value` pairs (GET), and the answer — the bar with the count,
+  the size and the states of the buttons — comes in place, into the zone the
+  form asks its own answers for. `Button.Pick` ("all" / "none") ticks every
+  box of the form it names (`Form`) or none and asks again; the tick in the
+  head of a table does the same with its rows. Without a script the bar
+  stands and the ticks are fields of the form, as before.
 
 ### Mockup
 

@@ -85,10 +85,10 @@ func (b IconBox) class() string {
 // Button — tc-btn
 //
 // Роль. Действие одним нажатием: подпись, значок или оба, со стрелкой, если нажатие раскрывает список.
-// Вход. Button{Label, Icon, IconBox, Bold, Folds, Folded, Aside, After, Tick, Menu, Kind, Small, Variant, State, Reason, Focus, Title, Submit, Href, Form, To, Name, Value, Adds, Opens, SaveAs, SaveFrom, Copy, CopyFrom, Copied, Count, CountOne, Swap, File, NoScript, Removes, Place, Secondary, Tertiary, Side, Closes, Target, Plain, Key, ScriptOnly, Busy, Marks, Focuses}.
+// Вход. Button{Label, Icon, IconBox, Bold, Folds, Folded, Aside, After, Tick, Menu, Kind, Small, Variant, State, Reason, Focus, Title, Submit, Href, Form, To, Name, Value, Adds, Opens, SaveAs, SaveFrom, Copy, CopyFrom, Copied, Count, CountOne, Swap, File, NoScript, Removes, Place, Secondary, Tertiary, Side, Closes, Target, Plain, Pick, Key, ScriptOnly, Busy, Marks, Focuses}.
 // Состояния. normal | icon | primary | danger | danger-solid | small | menu | folds | folded | variant | off | disabled | wait | focus | with-content | tertiary | link | link-off | post.
 // Инварианты. Род, состояние и вариант — перечисления: главную тревожную кнопку, недоступную и выключенную сразу, не собрать; у кнопки без подписи есть доступное имя; кнопка печатает фрагмент своего кадра.
-// Поведение. Нажатие — действие потребителя; кнопка со стрелкой (Menu) открывает свой список через узел меню, а не сама; клавиша (Key) нажимает кнопку, тревожная клавиши не несёт. Кнопка отправки спрашивает зону, которую назвала сама (Target), затем ту, что назвала её форма; Plain — обычная отправка, что бы ни называли форма и контейнер вокруг (задача Carrel 341).
+// Поведение. Нажатие — действие потребителя; кнопка со стрелкой (Menu) открывает свой список через узел меню, а не сама; клавиша (Key) нажимает кнопку, тревожная клавиши не несёт. Кнопка отправки спрашивает зону, которую назвала сама (Target), затем ту, что назвала её форма; Plain — обычная отправка, что бы ни называли форма и контейнер вокруг (задача Carrel 341). С Pick кнопка отмечает все флажки формы, которую называет (Form), или снимает отметки и спрашивает адрес выделения заново; форму она не отправляет (задача Carrel 339).
 // Эталон. кадр `components-9`, фрагмент `.tc-btn`; формы — в таблице эталонов.
 // Содержимое. Значок, подпись (жирная или уходящая при сужении), моноширинный хвост с текстом после, отметка перед подписью, стрелка.
 // Чего нет. Своего цвета и своих отступов: кнопка-ссылка и кнопка отправки выглядят как любая другая; причину недоступности кнопка показывает подсказкой, а строкой под рядом — её контейнер.
@@ -199,6 +199,10 @@ type Button struct {
 	// is a link says so already when it names no Target; a button that
 	// sends says nothing, and asks what its form asks.
 	Plain bool
+	// Pick makes the button tick the boxes of the form it names (Form) and
+	// ask for the selection again: "all" ticks every one, "none" unticks
+	// them (Carrel's task 339). With Pick the button does not send the form.
+	Pick string
 	// Key is the key that presses the button, with the library's script
 	// (Carrel's task 87): «n», «?», «Ctrl+S», «Ctrl+Enter». A letter or a sign
 	// does nothing while the cursor is in a field; a chord with Ctrl works
@@ -278,10 +282,10 @@ func (b Button) html(m mix) string {
 			s.WriteString(`<a` + cls + attr("href", b.Href) + attr("data-tc-swap", b.Swap) + zone + flag("data-tc-close", b.Closes) + copies + common + `>`)
 		}
 	} else {
-		if b.Form != "" {
+		if b.Form != "" && b.Pick == "" {
 			typ = "submit"
 		}
-		s.WriteString(`<button` + cls + ` type="` + typ + `"` + zoneAttr(b.Target, b.Plain) + flag("data-tc-close", b.Closes) + attr("form", b.Form) + attr("formaction", b.To) + attr("name", b.Name) + attr("value", b.Value) + attr("data-tc-add", b.Adds) + flag("data-tc-remove", b.Removes) +
+		s.WriteString(`<button` + cls + ` type="` + typ + `"` + zoneAttr(b.Target, b.Plain) + attr("data-tc-pick", b.Pick) + flag("data-tc-close", b.Closes) + attr("form", b.Form) + attr("formaction", b.To) + attr("name", b.Name) + attr("value", b.Value) + attr("data-tc-add", b.Adds) + flag("data-tc-remove", b.Removes) +
 			attr("data-tc-save", b.SaveAs) + attr("data-tc-save-from", b.SaveFrom) + attr("data-tc-marks", string(b.Marks)) + flag("data-tc-focus-mode", b.Focuses) + copies + common + flag("disabled", b.State == ButtonDisabled) + `>`)
 	}
 	if b.Tick != nil {

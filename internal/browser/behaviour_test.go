@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -3334,9 +3335,12 @@ func TestSearchSuggestAsks(t *testing.T) {
 	needChrome(t)
 	h := browser.NewHarness(t)
 	var asked []string
+	var mu sync.Mutex
 	url := h.RegisterStream("suggest", func(rw http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query().Get("q")
+		mu.Lock()
 		asked = append(asked, q)
+		mu.Unlock()
 		items := []w.MenuPart{
 			w.MenuHeading{Rubric: w.Rubric{Text: "Recent searches", Form: w.RubricItem}},
 			w.MenuItem{Icon: "clock", Label: "смета", Href: "#h"},
@@ -3384,10 +3388,26 @@ func TestSearchSuggestAsks(t *testing.T) {
 	if down != "смета" || esc != "hidden line" || away != "hidden" {
 		t.Errorf("↓: %q; Esc: %q; leaving: %q; want смета, hidden with the focus in the line, hidden", down, esc, away)
 	}
-	if len(asked) == 0 || asked[0] != "" || asked[len(asked)-1] != "ковал" {
-		t.Errorf("asked %q; want the focus to ask with nothing typed and the pause after typing to ask «ковал»", asked)
+	mu.Lock()
+	first := append([]string(nil), asked...)
+	mu.Unlock()
+	if len(first) == 0 || first[0] != "" || first[len(first)-1] != "ковал" {
+		t.Errorf("asked %q; want the focus to ask with nothing typed and the pause after typing to ask «ковал»", first)
 	}
-	n := len(asked)
+	// Esc gives the line its focus back and the line asks once more: the
+	// count of the page's own asks is taken when they have all come.
+	n, same := -1, 0
+	for same < 4 {
+		time.Sleep(100 * time.Millisecond)
+		mu.Lock()
+		now := len(asked)
+		mu.Unlock()
+		if now == n {
+			same++
+		} else {
+			n, same = now, 0
+		}
+	}
 	var none string
 	if err := h.Run(h.RegisterPage("search-suggest-none", browser.PageHTML(body, "")), 900, 600,
 		chromedp.Click(`.tc-top .tc-q`, chromedp.ByQuery),
@@ -3397,8 +3417,11 @@ func TestSearchSuggestAsks(t *testing.T) {
 	); err != nil {
 		t.Fatal(err)
 	}
-	if none != "hidden" || len(asked) != n {
-		t.Errorf("a page without the address: %q, asked %d more; want no menu and nothing asked", none, len(asked)-n)
+	mu.Lock()
+	more := len(asked) - n
+	mu.Unlock()
+	if none != "hidden" || more != 0 {
+		t.Errorf("a page without the address: %q, asked %d more; want no menu and nothing asked", none, more)
 	}
 }
 
@@ -3726,4 +3749,122 @@ func TestFileTaken(t *testing.T) {
 			t.Errorf("%s: the upload got %q; want %q", c.answer, got, c.want)
 		}
 	}
+}
+
+// TestSelectionComesWithTheFirstTick (Carrel's task 339): the ticks of a
+// list belong to a form that names the address of its selection
+// (PostForm.Select); a tick asks that address with the ticked names, and the
+// answer — what the server draws for the selection: its count, its size —
+// comes in place: the bar is there with the first tick and gone with the
+// last one. Select all, Clear selection and the tick in the head of the
+// table tick every box or none and ask again. Without a script the bar
+// stands and the ticks are fields of the form; with tc.js alone a tick
+// changes itself only. The bite: the old layer changed the box and left the
+// bar hidden.
+func TestSelectionComesWithTheFirstTick(t *testing.T) {
+	needChrome(t)
+	h := browser.NewHarness(t)
+	names := []string{"a.txt", "b.png", "c.pdf"}
+	size := map[string]string{"a.txt": "3 KB", "b.png": "412 KB", "c.pdf": "1.2 MB"}
+	op := h.RegisterPage("files-op", "")
+	main := func(picked []string, selectAt, target string) w.Main {
+		on := map[string]bool{}
+		for _, n := range picked {
+			on[n] = true
+		}
+		head := w.TickedOff
+		switch len(picked) {
+		case 0:
+		case len(names):
+			head = w.TickedOn
+		default:
+			head = w.TickedPart
+		}
+		var rows []w.TableRow
+		var total []string
+		for _, n := range names {
+			pick, state := w.TickedOff, w.RowPlain
+			if on[n] {
+				pick, state = w.TickedOn, w.RowPicked
+				total = append(total, size[n])
+			}
+			rows = append(rows, w.TableRow{Cells: []w.TableCell{
+				{Pick: &pick, Send: w.Send{Of: "files-sel", Name: "item", Value: n}},
+				{Parts: []w.CellPart{w.Text(n)}},
+				{Parts: []w.CellPart{w.Text(size[n])}, Mono: true},
+			}, State: state})
+		}
+		bar := w.Bar{
+			Variant:  w.BarSelection,
+			NoScript: len(picked) == 0,
+			Count:    &w.BarCount{Text: fmt.Sprintf("%d selected", len(picked))},
+			Items:    []w.BarPart{w.Mono{Text: strings.Join(total, " + "), Variant: w.MonoMuted}},
+			Right: &w.BarRight{Items: []w.BarPart{
+				w.Button{Label: "Select all", Icon: "selectall", Small: true, Title: "Select all", ScriptOnly: true, Form: "files-sel", Pick: "all"},
+				w.Button{Label: "Clear selection", Icon: "close", Small: true, Title: "Clear selection", Form: "files-sel", Pick: "none"},
+			}},
+		}
+		return w.Main{Zone: "main", Items: []w.MainPart{bar, w.Table{
+			Cols: []w.TableCol{{Width: w.ColTick, Tick: &head}, {Label: "Name"}, {Label: "Size"}},
+			Rows: rows,
+		}, w.PostForm{ID: "files-sel", Action: op, Select: selectAt, Target: target, Fields: []w.Hidden{{Name: "csrf", Value: "k"}}}}}
+	}
+	render := func(rw http.ResponseWriter, r *http.Request, selectAt, target string) {
+		picked := r.URL.Query()["item"]
+		rw.Header().Set("Content-Type", "text/html; charset=utf-8")
+		if r.Header.Get("X-View") == "part" {
+			fmt.Fprint(rw, page.Fragment{Body: []page.Part{main(picked, selectAt, target)}}.Render())
+			return
+		}
+		doc := browser.PageHTML(`<div class="tc-root">`+main(picked, selectAt, target).Render()+`</div>`, "")
+		doc = strings.Replace(doc, `data-tc-noscript>`, `data-tc-noscript data-tc-view-header="X-View" data-tc-view-value="part" data-tc-target-header="X-Target" data-tc-address-zone="main">`, 1)
+		fmt.Fprint(rw, doc)
+	}
+	var at, plain string
+	at = h.RegisterStream("files", func(rw http.ResponseWriter, r *http.Request) { render(rw, r, at, "main") })
+	plain = h.RegisterStream("files-plain", func(rw http.ResponseWriter, r *http.Request) { render(rw, r, plain, "") })
+	const spy = `(() => { window.__kept = true; return true; })()`
+	const state = `(() => { const b = document.querySelector(".tc-bar--sel");
+		const bar = b && b.getClientRects().length ? b.querySelector(".tc-bar__count").textContent + " · " + b.querySelector(".tc-mono").textContent : "hidden";
+		const ticked = [...document.querySelectorAll('input[name="item"]')].filter(x => x.checked).map(x => x.value).join(",");
+		return bar + " | " + ticked + " | " + location.search + " | " + (window.__kept === true ? "kept" : "loaded"); })()`
+	type step struct{ click, want string }
+	// one tab, one page: the steps come one after another, as a hand ticks
+	run := func(url string, steps []step) {
+		actions := []chromedp.Action{chromedp.Evaluate(spy, nil)}
+		for _, c := range steps {
+			actions = append(actions, chromedp.Click(c.click, chromedp.ByQuery), untilState(state, c.want))
+		}
+		var got string
+		actions = append(actions, chromedp.Evaluate(state, &got))
+		if err := h.Run(url, 900, 600, actions...); err != nil {
+			t.Fatal(err)
+		}
+		if last := steps[len(steps)-1]; got != last.want {
+			t.Errorf("%s: %s; want %s", last.click, got, last.want)
+		}
+	}
+	all := "3 selected · 3 KB + 412 KB + 1.2 MB | a.txt,b.png,c.pdf | ?item=a.txt&item=b.png&item=c.pdf | kept"
+	none := "hidden |  |  | kept"
+	run(at, []step{
+		{`input[value="a.txt"]`, "1 selected · 3 KB | a.txt | ?item=a.txt | kept"},
+		{`input[value="b.png"]`, "2 selected · 3 KB + 412 KB | a.txt,b.png | ?item=a.txt&item=b.png | kept"},
+		{`input[value="a.txt"]`, "1 selected · 412 KB | b.png | ?item=b.png | kept"},
+		{`input[value="b.png"]`, none},
+	})
+	// the bar's buttons stand in the bar, which comes with the first tick
+	run(at, []step{
+		{`input[value="a.txt"]`, "1 selected · 3 KB | a.txt | ?item=a.txt | kept"},
+		{`[data-tc-pick="all"]`, all},
+		{`th .tc-tickrow__tick`, none},
+		{`th .tc-tickrow__tick`, all},
+		{`[data-tc-pick="none"]`, none},
+	})
+	// a form that names no zone: the page goes to the address the plain way
+	run(plain, []step{{`input[value="a.txt"]`, "1 selected · 3 KB | a.txt | ?item=a.txt | loaded"}})
+	doc := browser.PageHTML(`<div class="tc-root">`+main(nil, at, "main").Render()+`</div>`, "")
+	bare := h.RegisterPage("files-bare", strings.Replace(strings.Replace(doc, `<script src="/tc.js"></script>`, "", 1), `<script src="/tc-live.js"></script>`, "", 1))
+	core := h.RegisterPage("files-core", strings.Replace(doc, `<script src="/tc-live.js"></script>`, "", 1))
+	run(bare, []step{{`input[value="a.txt"]`, "0 selected ·  | a.txt |  | kept"}})
+	run(core, []step{{`input[value="a.txt"]`, "hidden | a.txt |  | kept"}})
 }
