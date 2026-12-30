@@ -1952,8 +1952,9 @@
 	// A list is one stop of Tab (the owner, 07.11): of its rows only one takes
 	// the focus by Tab — the one that had it last, or the open one, or the
 	// first — and the next Tab goes past the list; the rows' ticks are not
-	// stops of their own: Space on a row presses its tick. Without the script
-	// every row and tick is a stop, the browser's order.
+	// stops of their own: Space on a row presses its tick — the row's own
+	// control first (a task's done mark), else the selection tick. Without
+	// the script every row and tick is a stop, the browser's order.
 	var tickSel = ".tc-tick, .tc-tickrow__tick";
 
 	function rove(list, current) {
@@ -1996,7 +1997,7 @@
 		if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return false;
 		if (e.key === " ") {
 			var at = closest(e.target, ".tc-list > .tc-row");
-			var tick = at && e.target === rowLink(at) && at.querySelector(tickSel);
+			var tick = at && e.target === rowLink(at) && (at.querySelector(".tc-tick") || at.querySelector(tickSel));
 			if (!tick) return false;
 			e.preventDefault();
 			tick.click();

@@ -5,6 +5,7 @@ package screens
 var Routes = []Route{
 	{Frame: "shell-1", Caption: "Каркас: четыре зоны", Screen: Shell1},
 	{Frame: "s-contacts-1", Caption: "Контакты · список и карточка", Screen: Contacts1},
+	{Frame: "s-contacts-39", Caption: "Контакты · выделено несколько", Screen: Contacts39},
 	{Frame: "s-contacts-2", Caption: "Контакт · переместить в другую книгу", Screen: Contacts2},
 	{Frame: "s-contacts-3", Caption: "Контакт · правка, фотография", Screen: Contacts3},
 	{Frame: "s-contacts-4", Caption: "Контакт · правка, нет фотографии", Screen: Contacts4},

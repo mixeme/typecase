@@ -24,7 +24,7 @@
 | `Auth` | `tc-auth` | нет. | — |
 | `Avatar` | `tc-avatar` | нет. | — |
 | `Badge` | `tc-badge` | нет. | тест: `TestNotebookPick` |
-| `Bar` | `tc-bar` | «⋯» открывает меню с тем, что не поместилось. Полоса пустого выделения (NoScript) стоит только без сценария: со сценарием она приходит с первой отметкой — её рисует сервер в ответе на адрес выделения. | тест: `TestSelectionForm`, `TestSelectionComesWithTheFirstTick` |
+| `Bar` | `tc-bar` | «⋯» открывает меню с тем, что не поместилось. Полоса пустого выделения (NoScript) стоит только без сценария: со сценарием она приходит с первой отметкой — её рисует сервер в ответе на адрес выделения. Счёт выделения — той же высоты, что подписи кнопок полосы. | тест: `TestSelectionForm`, `TestSelectionComesWithTheFirstTick` |
 | `BarForm` | `tc-barform` | Смена поля или выбор пункта меню отправляет форму (сценарий); без сценария — Show в конце. | тест: `TestBarFormSubmits` |
 | `Brand` | `tc-brand` | нет. | — |
 | `BriefRow` | `tc-row` | Нажатие выбирает строку. | без сценария (ссылка, форма, `details`) |
@@ -33,7 +33,7 @@
 | `Check` | `tc-check` | Нажатие переключает; пробел — тоже. Флажок формы с Reason выключен, причина — его подсказка. Флажок с Send — кнопка чужой формы: нажатие отправляет её с тем, во что он переключается, без сценария тоже. | тест: `TestCheckSends`, `TestCheckFormInMenu`, `TestCheckFormSubmits`, `TestConflictForm`, `TestEndFollowsStart`, `TestFieldChanged`, `TestFormsWithoutScripts`, `TestNoScriptSheetAndChecks`, `TestSwap`, `TestTallyCount` |
 | `CheckForm` | `tc-checkform` | Смена отметки отправляет форму (сценарий); без сценария — Apply рядом. | тест: `TestCheckFormInMenu`, `TestCheckFormSubmits` |
 | `Close` | `tc-close` | Закрывает свой слой; Esc делает то же, фокус возвращается на вызвавший контрол. | тест: `TestShortcuts`, `TestZonePanel` |
-| `ColumnRow` | `tc-row` | Нажатие выбирает строку; строка со ссылкой ведёт на запись; галка дела отмечает его сделанным; с Page, где ширина не рисует панель, нажатие ведёт на страницу записи (задача Carrel 305). | тест: `TestColumnRowPage`, `TestRowOpensItsPage` |
+| `ColumnRow` | `tc-row` | Нажатие выбирает строку; строка со ссылкой ведёт на запись; галка дела отмечает его сделанным; с Page, где ширина не рисует панель, нажатие ведёт на страницу записи (задача Carrel 305). С Pick строка отмечается для операций над выбранным; галка дела в такой строке стоит у названия и несёт галочку внутри. | тест: `TestColumnRowPage`, `TestRowOpensItsPage` |
 | `Crumbs` | `tc-crumbs` | Нажатие на шаг открывает ту папку. | без сценария (ссылка, форма, `details`) |
 | `Danger` | `tc-danger` | Нажатие спрашивает подтверждения листом. | тест: `TestDangerAsks` |
 | `Diag` | `tc-diag` | нет. | тест: `TestCopy`, `TestSaveAs`, `TestZonePanel` |
@@ -44,11 +44,11 @@
 | `Docbar` | `tc-docbar` | Ctrl+S сохраняет; «⋯» открывает то, что не поместилось; кнопки разметки ставят Markdown, набранное держится черновиком в окне, Auto-save отправляет правку после паузы, Focus убирает рейл и колонку, Esc возвращает (задача Carrel 286). | тест: `TestSwap`, `TestEditBarMarks`, `TestEditBarDraftAndAutoSave`, `TestEditBarFocus` |
 | `Docmeta` | `tc-docmeta` | нет: поведение у ссылок и кнопок. | — |
 | `Drop` | `tc-drop` | Нажатие открывает меню под кнопкой; Esc закрывает и возвращает фокус; у выбора с меню из радио (пояс) выбранный пункт становится значением выбора. | тест: `TestAttendeesSuggest`, `TestCheckFormInMenu`, `TestClosedMenuWithoutScripts`, `TestEditFile`, `TestNotebookPick`, `TestShortcuts`, `TestZonePick` |
-| `DueRow` | `tc-row` | Галка отмечает дело сделанным; нажатие на строку открывает его; в списке только для чтения галка — знак (Tick.Sign): дело не отметить. | без сценария (ссылка, форма, `details`) |
+| `DueRow` | `tc-row` | Галка отмечает дело сделанным; нажатие на строку открывает его; в списке только для чтения галка — знак (Tick.Sign): дело не отметить. С Pick отметка выбора стоит с краю строки, галка дела — у названия, с галочкой внутри; пробел на строке нажимает галку дела. | тест: `TestRowPick`; без сценария (ссылка, форма, `details`) |
 | `Emblem` | `tc-emblem` | нет. | — |
 | `Empty` | `tc-empty` | Бросок файла на зону загружает его. | тест: `TestFileSizes` |
-| `ExcerptRow` | `tc-row` | Нажатие открывает текст; стрелки ходят по строкам списка. | тест: `TestNoScriptSheetAndChecks`, `TestShortcuts` |
-| `FaceRow` | `tc-row` | Нажатие открывает карточку; стрелки ходят по строкам списка. | тест: `TestZonePanel` |
+| `ExcerptRow` | `tc-row` | Нажатие открывает текст; стрелки ходят по строкам списка. С Pick строка отмечается для операций над выбранным. | тест: `TestRowPick`, `TestNoScriptSheetAndChecks`, `TestShortcuts` |
+| `FaceRow` | `tc-row` | Нажатие открывает карточку; стрелки ходят по строкам списка. С Pick строка отмечается для операций над выбранным. | тест: `TestRowPick`, `TestZonePanel` |
 | `Field` | `tc-field` | Поле с Changed появляется, пока названные поля формы отличаются от пришедших со страницей, и прячется, когда правку вернули; остальное — у контролов. | тест: `TestAddRowAndDrop`, `TestEditFile`, `TestEndFollowsStart`, `TestFormsWithoutScripts`, `TestNoScriptSheetAndChecks`, `TestPickShows`, `TestRemoveRow`, `TestShortcuts`, `TestSignInOutsideItsForm`, `TestTemplateShows`, `TestZoneFormOnce`, `TestZoneSheet`, `TestZones`, `TestFieldChanged` |
 | `FieldSet` | `tc-fset` | Группа с адресом (Action) — своя форма: её кнопка шлёт её поля, а не поля соседних групп. | тест: `TestAddRowAndDrop`, `TestEndFollowsStart`, `TestPickShows`, `TestRemoveRow`, `TestTemplateShows` |
 | `Fields` | `tc-fields` | нет. | — |
@@ -113,10 +113,10 @@
 | `Tag` | `tc-tag` | Выбранный фильтр (On) снимается нажатием; тег с крестиком убирается крестиком. Ссылка тега спрашивает зону, которую назвала сама (Target), а не ту, что назвал её контейнер; Plain оставляет ссылку браузеру. | тест: `TestAttendeesSuggest`, `TestOwnTargetBeatsAncestor` |
 | `TagInput` | `tc-in` | С Name каждый тег отправляет своё значение, снятый крестиком — нет, и без сценария тоже. С живым слоем (tc-live.js) набор открывает подсказки под полем (Add.Suggest: сервер отвечает пунктами меню); выбор добавляет тег; крестик и Backspace в пустой строке снимают тег; Enter не отправляет форму; Esc закрывает подсказки. | тест: `TestAttendeesSuggest`, `TestTagList` |
 | `Thumb` | `tc-thumb` | Картинку, которая не пришла, сценарий убирает: остаётся значок. | тест: `TestSelectionForm`, `TestThumbPictureGone`, `TestTilePick` |
-| `Tick` | `tc-tick` | Нажатие переключает отметку; знак (Glyph) не нажимается: нажимается кнопка, в которой он стоит; галка дела в тексте (Sign) — тоже: заметка правится в правке (задача Carrel 99). | без сценария (ссылка, форма, `details`) |
+| `Tick` | `tc-tick` | Нажатие переключает отметку; знак (Glyph) не нажимается: нажимается кнопка, в которой он стоит; галка дела в тексте (Sign) — тоже: заметка правится в правке (задача Carrel 99). В строке с отметкой выбора (Pick) галка встаёт у названия и несёт галочку внутри: квадратная отметка выбора рядом с ней иначе неотличима (задача Carrel 342). | без сценария (ссылка, форма, `details`) |
 | `TickRow` | `tc-tickrow` | Галка — кнопка формы рейла: отправляет выбор; галка группы отправляет «все» или «ни одного», галки под ней ставит ответ. С живым слоем и зоной ответ ставит на место рейл и список без загрузки страницы. | тест: `TestRailTickZones` |
 | `Tile` | `tc-tile` | Нажатие выбирает плитку: с `Send` она — флажок формы во всю плитку, без своего вида, выбранную рисует рамка; нажатие на имя со ссылкой открывает файл. | тест: `TestSelectionForm`, `TestTilePick` |
-| `TimeRow` | `tc-row` | Нажатие открывает запись; стрелки ходят по строкам списка. | без сценария (ссылка, форма, `details`) |
+| `TimeRow` | `tc-row` | Нажатие открывает запись; стрелки ходят по строкам списка. С Pick строка отмечается для операций над выбранным. | без сценария (ссылка, форма, `details`) |
 | `Top` | `tc-top` | Со сценарием полоса складывается по месту, как бары (Р-4): кнопки действий — значками, затем поиск — значком, пока в нём нет запроса, затем второй ранг — под «⋯» (без сценария — на телефоне); что не встало и после этого — переносится. Остальное поведение — у поиска, кнопок и меню учётной записи. | тест: `TestSearchSuggest` |
 | `Tree` | `tc-tree` | Нажатие на строку выбирает её; недоступную строку выбрать нельзя; строка с `Send` — радиокнопка формы, в которой стоит дерево, и выбирает без сценария; дерево со `Scrolls` прокручивается само, а сценарий ставит выбранную строку в его середину. | тест: `TestNeighboursReachTheFooter`, `TestNeighboursShowTheOpenNote`, `TestTreeNodeSwap`, `TestTreeSend` |
 | `UserMenu` | `tc-usermenu` | Нажатие открывает меню учётной записи; Esc закрывает его и возвращает фокус кнопке. | тест: `TestUserMenuOpens` |

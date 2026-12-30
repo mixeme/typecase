@@ -149,7 +149,7 @@ func (g *gen) button1(e *El) string {
 	if e.Has("tc-btn--side") {
 		extra = append(extra, "Side: true")
 	}
-	for _, a := range []kv{{"href", "Href"}, {"form", "Form"}, {"formaction", "To"}, {"name", "Name"}, {"value", "Value"}, {"data-tc-add", "Adds"}, {"data-tc-save", "SaveAs"}, {"data-tc-save-from", "SaveFrom"}, {"data-tc-copy", "Copy"}, {"data-tc-copy-from", "CopyFrom"}, {"data-tc-copied", "Copied"}, {"data-tc-count", "Count"}, {"data-tc-count-1", "CountOne"}, {"data-tc-swap", "Swap"}, {"data-tc-busy", "Busy"}, {"data-tc-target", "Target"}} {
+	for _, a := range []kv{{"href", "Href"}, {"form", "Form"}, {"formaction", "To"}, {"name", "Name"}, {"value", "Value"}, {"data-tc-add", "Adds"}, {"data-tc-save", "SaveAs"}, {"data-tc-save-from", "SaveFrom"}, {"data-tc-copy", "Copy"}, {"data-tc-copy-from", "CopyFrom"}, {"data-tc-copied", "Copied"}, {"data-tc-count", "Count"}, {"data-tc-count-1", "CountOne"}, {"data-tc-swap", "Swap"}, {"data-tc-busy", "Busy"}, {"data-tc-target", "Target"}, {"data-tc-pick", "Pick"}} {
 		if v := e.Attr(a.k); v != "" {
 			extra = append(extra, a.v+": "+q(v))
 		}
@@ -1508,6 +1508,19 @@ func sendOf(t *El) string {
 	return "w.Send{" + join(f, ", ") + "}"
 }
 
+// rowPick is the selection tick in front of a row (Carrel's task 342): what
+// it sends, and how many of the row's own children it stands before.
+func rowPick(els []*El) (string, int) {
+	if len(els) == 0 || !els[0].Has("tc-tickrow__tick") {
+		return "", 0
+	}
+	s := "Pick: &w.TickBox{Ticked: " + tickedOf(els[0])
+	if send := sendOf(els[0]); send != "" {
+		s += ", Send: " + send
+	}
+	return s + "}", 1
+}
+
 // tickedOf is a tick box's state: a checkbox by its checked, a button by its
 // classes.
 func tickedOf(t *El) string {
@@ -1554,6 +1567,9 @@ func (g *gen) postForm(e *El) string {
 		}
 	} else if e.Attr("enctype") == "multipart/form-data" {
 		f = append(f, "Multipart: true")
+	}
+	if v := e.Attr("data-tc-select"); v != "" {
+		f = append(f, "Select: "+q(v))
 	}
 	if m := e.Attr("method"); m != "" && m != "post" {
 		f = append(f, "Method: "+q(m))

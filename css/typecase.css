@@ -213,6 +213,8 @@ a.tc-railfoot__about{flex:1 1 100%;font-size:11px;line-height:1.5;color:var(--tc
 .tc-bar > .tc-seg,.tc-bar > .tc-btn,.tc-bar > .tc-check,.tc-bar > .tc-range,
 .tc-bar > .tc-bar__right,.tc-bar > .tc-bar__sep{flex:none}
 .tc-bar__sep{width:1px;height:20px;background:var(--tc-edge);flex:none}
+/* Счёт выделения — той же высоты и на той же строке, что подписи кнопок полосы: сам он центрируется по своей коробке, а кнопка держит содержимое на пиксель ниже. */
+.tc-bar--sel > .tc-bar__count{font-size:12.5px;translate:0 1px}
 .tc-range{display:flex;align-items:center;gap:8px;flex:none;max-width:100%;flex-wrap:wrap}
 .tc-range__dash{font-style:normal;color:var(--tc-dusty)}
 /* native controls: zero specificity */
@@ -445,6 +447,7 @@ label.tc-check{position:relative;cursor:pointer}
 .tc-row{display:grid;align-items:center;gap:12px;padding-left:var(--tc-page-gutter);padding-right:var(--tc-page-gutter);
   min-height:38px;border-bottom:.5px solid var(--tc-hair)}
 .tc-row.is-on{background:var(--tc-card)}
+.tc-row.is-sel{background:var(--tc-card)}
 /* Плотные строки (Compact rows, решение 28.09.2026): 30 px вместо 38; на телефоне плотность молчит. */
 .tc-list.is-compact .tc-row{min-height:30px}
 /* Аватар плотной строки — 22 px, как у меню учётной записи: в строке 30 px он не прилипает к разделителю (задача Carrel 301). */
@@ -466,6 +469,7 @@ a.tc-row__title:hover{text-decoration:underline}
 .tc-row.is-done .tc-row__title{color:var(--tc-dusty);justify-self:start;max-width:100%;background:linear-gradient(currentColor,currentColor) no-repeat 0 50%/100% 1px}
 .tc-row.is-overdue .tc-mono{color:var(--tc-danger)}
 .tc-row--avatarcols{grid-template-columns:3px 28px minmax(130px,1.4fr) 142px minmax(150px,1.1fr) minmax(110px,.9fr) 140px}
+.tc-row--avatarcols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 28px minmax(130px,1.4fr) 142px minmax(150px,1.1fr) minmax(110px,.9fr) 140px}
 /* Строка своих столбцов (Columns): набор и порядок — человека, ширина — рода столбца; столбцы ровны, потому что
    у всех строк списка один набор в одном порядке. */
 .tc-row.tc-row--cols{display:flex}
@@ -499,13 +503,20 @@ a.tc-row__title:hover{text-decoration:underline}
 /* Упоминание карточки, которой в отмеченных книгах нет: имя, не ссылка. */
 .tc-mention.is-lost{color:var(--tc-dusty);text-decoration:underline dotted;text-underline-offset:2px}
 .tc-row--timecols{grid-template-columns:3px 62px minmax(168px,2fr) minmax(110px,1fr) 168px 140px}
+.tc-row--timecols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 62px minmax(168px,2fr) minmax(110px,1fr) 168px 140px}
 .tc-row--tickmarkcols{grid-template-columns:14px 3px minmax(178px,2fr) 84px 44px 140px}
+.tc-row--tickmarkcols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 14px minmax(178px,2fr) 84px 44px 140px}
 .tc-row--excerpt{grid-template-columns:3px minmax(118px,1.2fr) minmax(170px,2fr) 80px 140px}
+.tc-row--excerpt:has(> .tc-tickrow__tick){grid-template-columns:16px 3px minmax(118px,1.2fr) minmax(170px,2fr) 80px 140px}
 /* Список одной коллекции: источника у строки нет — нет и его столбца. */
 .tc-row--avatarcols.tc-row--single{grid-template-columns:3px 28px minmax(130px,1.4fr) 142px minmax(150px,1.1fr) minmax(110px,.9fr)}
+.tc-row--avatarcols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 28px minmax(130px,1.4fr) 142px minmax(150px,1.1fr) minmax(110px,.9fr)}
 .tc-row--timecols.tc-row--single{grid-template-columns:3px 62px minmax(168px,2fr) minmax(110px,1fr) 168px}
+.tc-row--timecols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 62px minmax(168px,2fr) minmax(110px,1fr) 168px}
 .tc-row--tickmarkcols.tc-row--single{grid-template-columns:14px 3px minmax(178px,2fr) 84px 44px}
+.tc-row--tickmarkcols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 14px minmax(178px,2fr) 84px 44px}
 .tc-row--excerpt.tc-row--single{grid-template-columns:3px minmax(118px,1.2fr) minmax(170px,2fr) 80px}
+.tc-row--excerpt.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px minmax(118px,1.2fr) minmax(170px,2fr) 80px}
 .tc-row--find{grid-template-columns:3px 76px minmax(208px,2.4fr) minmax(120px,1fr) 74px 140px}
 .tc-row--find:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 76px minmax(208px,2.4fr) minmax(120px,1fr) 74px 140px}
 .tc-row--find:has(> .tc-row__drag){grid-template-columns:14px 3px 76px minmax(208px,2.4fr) minmax(120px,1fr) 74px 140px}
@@ -516,6 +527,15 @@ a.tc-row__title:hover{text-decoration:underline}
 .tc-list__group .tc-num{margin-left:0}
 .tc-tick{width:13px;height:13px;border:1px solid var(--tc-edge);border-radius:2px}
 .tc-tick.is-done{background:var(--tc-accent);border-color:var(--tc-accent)}
+/* Галка «сделано» рядом с отметкой выбора (задача Carrel 342): с галочкой внутри и у названия задачи, отметка выбора
+   одна с краю — как в файлах. Так их не спутать; цвет галочки берётся из токенов темы. */
+.tc-row:has(> .tc-tickrow__tick) > .tc-tick{display:inline-flex;align-items:center;justify-content:center}
+.tc-row:has(> .tc-tickrow__tick) > .tc-tick::before{content:"";width:3.5px;height:6.5px;margin:-2px 0 0 -1px;border:solid color-mix(in srgb,var(--tc-dusty) 60%,transparent);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.tc-row:has(> .tc-tickrow__tick) > .tc-tick.is-done::before{border-color:var(--tc-surface)}
+.tc-row--tickmarkcols:has(> .tc-tickrow__tick) > *,.tc-row--cols:has(> .tc-tickrow__tick) > *{order:3}
+.tc-row--tickmarkcols:has(> .tc-tickrow__tick) > .tc-tickrow__tick,.tc-row--cols:has(> .tc-tickrow__tick) > .tc-tickrow__tick{order:0}
+.tc-row--tickmarkcols:has(> .tc-tickrow__tick) > .tc-mark,.tc-row--cols:has(> .tc-tickrow__tick) > .tc-mark{order:1}
+.tc-row--tickmarkcols:has(> .tc-tickrow__tick) > .tc-tick,.tc-row--cols:has(> .tc-tickrow__tick) > .tc-tick{order:2}
 .tc-avatar{width:28px;height:28px;border-radius:3px;background:#D9D2BE;color:#4E4738;font-size:10.5px;
   display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
 .tc-avatar.is-photo{background:#8C7B6A}
@@ -1035,8 +1055,10 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-table--wide th.is-2nd,.tc-table--wide td.is-2nd{display:none}
   .tc-row--cols > :is(.tc-col--org,.tc-col--birthday,.tc-col--tags,.tc-col--changed,.tc-col--complete,.tc-col--priority){display:none}
   .tc-row--avatarcols{grid-template-columns:3px 28px minmax(100px,1.4fr) 130px minmax(120px,1fr) 140px}
+  .tc-row--avatarcols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 28px minmax(100px,1.4fr) 130px minmax(120px,1fr) 140px}
   .tc-row--avatarcols .tc-row__caption{display:none}
   .tc-row--timecols{grid-template-columns:3px 60px minmax(116px,2fr) 168px 140px}
+  .tc-row--timecols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 60px minmax(116px,2fr) 168px 140px}
   .tc-row--timecols .tc-row__detail{display:none}
   .tc-row--find{grid-template-columns:3px 70px minmax(136px,2.4fr) 66px 140px}
   .tc-row--find:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 70px minmax(136px,2.4fr) 66px 140px}
@@ -1044,6 +1066,7 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-row--find:has(> .tc-row__drag):has(> .tc-tickrow__tick){grid-template-columns:14px 16px 3px 70px minmax(136px,2.4fr) 66px 140px}
   .tc-row--find .tc-row__detail{display:none}
   .tc-row--tickmarkcols{grid-template-columns:14px 3px minmax(112px,2fr) 74px 140px}
+  .tc-row--tickmarkcols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 14px minmax(112px,2fr) 74px 140px}
   .tc-row--tickmarkcols .tc-row__progress{display:none}
 }
 @container tcbox (max-width:700px){
@@ -1060,11 +1083,17 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-table--fit td.tc-mono,.tc-table--fit td .tc-mono{overflow-wrap:break-word}
   .tc-table--fit .tc-acts{justify-content:flex-start}
   .tc-row--excerpt{grid-template-columns:3px minmax(116px,1.4fr) 80px 140px}
+  .tc-row--excerpt:has(> .tc-tickrow__tick){grid-template-columns:16px 3px minmax(116px,1.4fr) 80px 140px}
   .tc-row--excerpt > :nth-child(3){display:none}
+  .tc-row--excerpt:has(> .tc-tickrow__tick) > :nth-child(4){display:none}
   .tc-row--avatarcols.tc-row--single{grid-template-columns:3px 28px minmax(100px,1.4fr) 130px minmax(120px,1fr)}
+  .tc-row--avatarcols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 28px minmax(100px,1.4fr) 130px minmax(120px,1fr)}
   .tc-row--timecols.tc-row--single{grid-template-columns:3px 60px minmax(116px,2fr) 168px}
+  .tc-row--timecols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 60px minmax(116px,2fr) 168px}
   .tc-row--tickmarkcols.tc-row--single{grid-template-columns:14px 3px minmax(112px,2fr) 74px}
+  .tc-row--tickmarkcols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 14px minmax(112px,2fr) 74px}
   .tc-row--excerpt.tc-row--single{grid-template-columns:3px minmax(116px,1.4fr) 80px}
+  .tc-row--excerpt.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px minmax(116px,1.4fr) 80px}
 }
 @container tcbox (max-width:620px){
   /* Заголовок колонки в карточке переносится, когда тесно: «Changed on the server» в одну строку выталкивал таблицу за край карточки на 641; шире — в одну строку, как было (проверка геометрии, 08.11). */
@@ -1075,36 +1104,52 @@ label.tc-menu__item{position:relative;cursor:pointer}
   .tc-row--cols > :is(.tc-col--email,.tc-col--status,.tc-col--badges,.tc-col--excerpt){display:none}
   .tc-row--cols > .tc-col--phone{width:118px}
   .tc-row--avatarcols{grid-template-columns:3px 28px minmax(100px,1.6fr) 118px 130px}
+  .tc-row--avatarcols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 28px minmax(100px,1.6fr) 118px 130px}
   .tc-row--avatarcols .tc-row__detail{display:none}
   .tc-row--timecols{grid-template-columns:3px 54px minmax(110px,1fr) 130px}
+  .tc-row--timecols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 54px minmax(110px,1fr) 130px}
   .tc-row--timecols .tc-row__caption{display:none}
   .tc-row--find{grid-template-columns:3px 62px minmax(110px,2fr) 130px}
   .tc-row--find:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 62px minmax(110px,2fr) 130px}
   .tc-row--find .tc-row__caption{display:none}
   .tc-row--tickmarkcols{grid-template-columns:14px 3px minmax(100px,2fr) 70px 130px}
+  .tc-row--tickmarkcols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 14px minmax(100px,2fr) 70px 130px}
   .tc-row--excerpt{grid-template-columns:3px minmax(100px,1.4fr) 74px 130px}
+  .tc-row--excerpt:has(> .tc-tickrow__tick){grid-template-columns:16px 3px minmax(100px,1.4fr) 74px 130px}
   .tc-row--avatarcols.tc-row--single{grid-template-columns:3px 28px minmax(100px,1.6fr) 118px}
+  .tc-row--avatarcols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 28px minmax(100px,1.6fr) 118px}
   .tc-row--timecols.tc-row--single{grid-template-columns:3px 54px minmax(110px,1fr)}
+  .tc-row--timecols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 54px minmax(110px,1fr)}
   .tc-row--tickmarkcols.tc-row--single{grid-template-columns:14px 3px minmax(100px,2fr) 70px}
+  .tc-row--tickmarkcols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 14px minmax(100px,2fr) 70px}
   .tc-row--excerpt.tc-row--single{grid-template-columns:3px minmax(100px,1.4fr) 74px}
+  .tc-row--excerpt.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px minmax(100px,1.4fr) 74px}
 }
 @container tcbox (max-width:460px){
   .tc-row--cols > :is(.tc-col--source,.tc-col--kind){display:none}
   .tc-row--avatarcols{grid-template-columns:3px 28px minmax(0,1fr) 118px}
+  .tc-row--avatarcols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 28px minmax(0,1fr) 118px}
   .tc-row--avatarcols .tc-row__source{display:none}
   .tc-row--timecols{grid-template-columns:3px 50px minmax(0,1fr)}
+  .tc-row--timecols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 50px minmax(0,1fr)}
   .tc-row--timecols .tc-row__source{display:none}
   .tc-row--find{grid-template-columns:3px 58px minmax(0,1fr)}
   .tc-row--find:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 58px minmax(0,1fr)}
   .tc-row--find .tc-row__source{display:none}
   .tc-row--excerpt{grid-template-columns:3px minmax(0,1fr) 70px}
+  .tc-row--excerpt:has(> .tc-tickrow__tick){grid-template-columns:16px 3px minmax(0,1fr) 70px}
   .tc-row--excerpt .tc-row__source{display:none}
   .tc-row--tickmarkcols{grid-template-columns:14px 3px minmax(0,1fr) 66px}
+  .tc-row--tickmarkcols:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 14px minmax(0,1fr) 66px}
   .tc-row--tickmarkcols .tc-row__source{display:none}
   .tc-row--avatarcols.tc-row--single{grid-template-columns:3px 28px minmax(0,1fr) 118px}
+  .tc-row--avatarcols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 28px minmax(0,1fr) 118px}
   .tc-row--timecols.tc-row--single{grid-template-columns:3px 50px minmax(0,1fr)}
+  .tc-row--timecols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 50px minmax(0,1fr)}
   .tc-row--excerpt.tc-row--single{grid-template-columns:3px minmax(0,1fr) 70px}
+  .tc-row--excerpt.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px minmax(0,1fr) 70px}
   .tc-row--tickmarkcols.tc-row--single{grid-template-columns:14px 3px minmax(0,1fr) 66px}
+  .tc-row--tickmarkcols.tc-row--single:has(> .tc-tickrow__tick){grid-template-columns:16px 3px 14px minmax(0,1fr) 66px}
   .tc-table .tc-table__n3,.tc-table .tc-table__n3,
   .tc-table .tc-table__n4,.tc-table .tc-table__n4{display:none}
 }

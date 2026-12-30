@@ -120,6 +120,7 @@ func Tasks1() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t1"}},
 								Tick:     w.Tick{Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Отправить документы в МФЦ")},
@@ -130,6 +131,7 @@ func Tasks1() Screen {
 								Href:     "#",
 							},
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t2"}},
 								Tick:     w.Tick{Label: "Done"},
 								Mark:     w.Mark{Colour: "#3F6E8C"},
 								Title:    []w.Inline{w.Text("Ответить подрядчику по смете")},
@@ -145,6 +147,7 @@ func Tasks1() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t3"}},
 								Tick:       w.Tick{Label: "Done"},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Title:      []w.Inline{w.Text("Собрать чемодан")},
@@ -158,6 +161,7 @@ func Tasks1() Screen {
 								Href:       "#",
 							},
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t4"}},
 								Tick:     w.Tick{Label: "Done"},
 								Mark:     w.Mark{Colour: "#3F6E8C"},
 								Title:    []w.Inline{w.Text("Дописать раздел про кэш")},
@@ -172,6 +176,7 @@ func Tasks1() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t5"}},
 								Tick:     w.Tick{Done: true, Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Продлить страховку")},
@@ -181,6 +186,12 @@ func Tasks1() Screen {
 								Href:     "#",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "tasks-sel",
+						Action: "/app/tasks/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/tasks",
 					},
 				},
 			},

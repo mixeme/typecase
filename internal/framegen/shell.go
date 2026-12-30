@@ -899,6 +899,16 @@ func (g *gen) row0(e *El) string {
 	var f []string
 	on := e.Has("is-on")
 	els := e.Els()
+	// the selection tick stands before the row's own columns (Carrel's task
+	// 342); the find and phone rows have a tick of their own, the row of
+	// chosen columns takes it in its own function
+	if e.Has("tc-row--timecols") || e.Has("tc-row--avatarcols") || e.Has("tc-row--tickmarkcols") ||
+		(e.Has("tc-row--excerpt") && !e.Has("tc-row--excerpt--cols3-62-148")) {
+		if pick, at := rowPick(els); pick != "" {
+			f = append(f, pick)
+			els = els[at:]
+		}
+	}
 	text := func(c string) string { return q(e.Kid(c).Text()) }
 	switch {
 	case e.Has("tc-row--cols"):
@@ -2008,6 +2018,10 @@ var columnOf = []kv{{"tc-col--name", "ColumnName"}, {"tc-col--phone", "ColumnPho
 func (g *gen) columnRow(e *El) string {
 	var f, cells []string
 	els := e.Els()
+	if pick, at := rowPick(els); pick != "" {
+		f = append(f, pick)
+		els = els[at:]
+	}
 	if els[0].Has("tc-tick") {
 		d := ""
 		if els[0].Has("is-done") {

@@ -3868,3 +3868,99 @@ func TestSelectionComesWithTheFirstTick(t *testing.T) {
 	run(bare, []step{{`input[value="a.txt"]`, "0 selected ·  | a.txt |  | kept"}})
 	run(core, []step{{`input[value="a.txt"]`, "hidden | a.txt |  | kept"}})
 }
+
+// TestRowPick (Carrel's task 342): a row of a list with a selection tick
+// (Pick) is not a link itself — its title is; the tick is a checkbox of the
+// form that names the address of the selection, and a press asks that
+// address. Space on a row presses the row's own tick first (a task's done
+// mark), the selection tick only where the row has no other. The bite: the
+// row's Space used to press the first tick it found — the selection one.
+func TestRowPick(t *testing.T) {
+	needChrome(t)
+	h := browser.NewHarness(t)
+	var addr string
+	rows := func(picked []string) []w.ListRow {
+		ticked := func(v string) w.Ticked {
+			for _, p := range picked {
+				if p == v {
+					return w.TickedOn
+				}
+			}
+			return w.TickedOff
+		}
+		return []w.ListRow{
+			w.DueRow{Tick: w.Tick{Label: "Done"}, Pick: &w.TickBox{Ticked: ticked("t1"), Send: w.Send{Of: "rows-sel", Name: "item", Value: "t1"}},
+				Mark: w.Mark{Colour: "#4A6B52"}, Title: []w.Inline{w.Text("Отправить документы")}, Due: "7 Aug", Progress: "—", Source: "nextcloud · Дела", Href: "#"},
+			w.FaceRow{Pick: &w.TickBox{Ticked: ticked("t2"), Send: w.Send{Of: "rows-sel", Name: "item", Value: "t2"}},
+				Mark: w.Mark{Colour: "#4A6B52"}, Avatar: w.Avatar{Initials: "АК"}, Title: []w.Inline{w.Text("Анна Ковалёва")}, Subtitle: "—", Detail: "—", Caption: "—", Source: "nextcloud · Контакты", Href: "#"},
+		}
+	}
+	serve := func(rw http.ResponseWriter, r *http.Request) {
+		picked := r.URL.Query()["item"]
+		rw.Header().Set("Content-Type", "text/html; charset=utf-8")
+		main := w.Main{Zone: "main", Items: []w.MainPart{
+			w.Bar{Variant: w.BarSelection, NoScript: len(picked) == 0, Count: &w.BarCount{Text: fmt.Sprintf("%d selected", len(picked))}},
+			w.List{Rows: rows(picked)},
+			w.PostForm{ID: "rows-sel", Action: "/op", Select: addr, Target: "main"},
+		}}
+		if r.Header.Get("X-View") == "part" {
+			fmt.Fprint(rw, page.Fragment{Body: []page.Part{main}}.Render())
+			return
+		}
+		doc := browser.PageHTML(`<div class="tc-root">`+main.Render()+`</div>`, "")
+		doc = strings.Replace(doc, `data-tc-noscript>`, `data-tc-noscript data-tc-view-header="X-View" data-tc-view-value="part" data-tc-target-header="X-Target" data-tc-address-zone="main">`, 1)
+		fmt.Fprint(rw, doc)
+	}
+	addr = h.RegisterStream("rows", serve)
+	const spy = `(() => { window.__kept = true; return true; })()`
+	const state = `(() => { const b = document.querySelector(".tc-bar--sel");
+		const bar = b && b.getClientRects().length ? b.querySelector(".tc-bar__count").textContent : "hidden";
+		const picked = [...document.querySelectorAll('input[name="item"]')].filter(x => x.checked).map(x => x.value).join(",");
+		const links = [...document.querySelectorAll(".tc-row > a.tc-row__title")].length + "/" + [...document.querySelectorAll("a.tc-row")].length;
+		return bar + " | " + picked + " | " + location.search + " | " + links + " | " + (window.__kept === true ? "kept" : "loaded"); })()`
+	const start = "hidden |  |  | 2/0 | kept"
+	var got string
+	if err := h.Run(addr, 900, 600, chromedp.Evaluate(spy, nil), chromedp.Evaluate(state, &got)); err != nil {
+		t.Fatal(err)
+	}
+	if got != start {
+		t.Errorf("at start: %s; want no bar, nothing picked, two title links and no row link", got)
+	}
+	// Space on the task's row presses its own tick, not the selection one
+	if err := h.Run(addr, 900, 600,
+		chromedp.Evaluate(spy, nil),
+		chromedp.Focus(`.tc-row--tickmarkcols > a.tc-row__title`, chromedp.ByQuery),
+		chromedp.KeyEvent(" "),
+		chromedp.Sleep(400*time.Millisecond),
+		chromedp.Evaluate(state, &got),
+	); err != nil {
+		t.Fatal(err)
+	}
+	if got != start {
+		t.Errorf("Space on a task's row: %s; want the selection untouched", got)
+	}
+	// Space on a row whose only tick is the selection one presses it
+	if err := h.Run(addr, 900, 600,
+		chromedp.Evaluate(spy, nil),
+		chromedp.Focus(`.tc-row--avatarcols > a.tc-row__title`, chromedp.ByQuery),
+		chromedp.KeyEvent(" "),
+		untilState(state, "1 selected | t2 | ?item=t2 | 2/0 | kept"),
+		chromedp.Evaluate(state, &got),
+	); err != nil {
+		t.Fatal(err)
+	}
+	if got != "1 selected | t2 | ?item=t2 | 2/0 | kept" {
+		t.Errorf("Space on a person's row: %s; want the selection asked", got)
+	}
+	if err := h.Run(addr, 900, 600,
+		chromedp.Evaluate(spy, nil),
+		chromedp.Click(`input[value="t1"]`, chromedp.ByQuery),
+		untilState(state, "1 selected | t1 | ?item=t1 | 2/0 | kept"),
+		chromedp.Evaluate(state, &got),
+	); err != nil {
+		t.Fatal(err)
+	}
+	if got != "1 selected | t1 | ?item=t1 | 2/0 | kept" {
+		t.Errorf("a press on the tick: %s; want the selection asked", got)
+	}
+}

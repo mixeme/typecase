@@ -61,6 +61,19 @@ do, not what the authors did.
   box of the form it names (`Form`) or none and asks again; the tick in the
   head of a table does the same with its rows. Without a script the bar
   stands and the ticks are fields of the form, as before.
+- **A row of a list can carry a selection tick** (Carrel's task 342) — `Pick`
+  (`*TickBox`) on `TimeRow`, `FaceRow`, `ExcerptRow`, `DueRow` and
+  `ColumnRow`: a checkbox of the form that names the address of the selection
+  (`PostForm.Select`), a picked row lit like a picked table row (`is-sel`). A
+  row with a pick is not a link itself — its title is; Space on a row presses
+  the row's own tick first (a task's done mark) and the selection tick only
+  where the row has no other. Frames: `s-contacts-1`, `s-tasks-1` and
+  `s-notes-1` carry the tick; the new `s-contacts-39` shows three picked rows
+  and the bar of what can be done with them (Move, Copy, Export, Publish a
+  link, Delete). The count of a selection bar is the height of its buttons'
+  labels (20 frames: files, mail, backups, phone, dark, states); in a task row
+  with a pick the done tick stands by the title with a check mark inside, the
+  pick alone at the row's edge (the owner, 30.12.2026).
 
 ### Mockup
 

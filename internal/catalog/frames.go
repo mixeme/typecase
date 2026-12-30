@@ -21,7 +21,7 @@ var Ladder = []int{1351, 1191, 1190, 1008, 1007, 820, 641, 640, 460, 390}
 // mockup) and TestFramesBesideWidgets (the component and fragment frames
 // below).
 const (
-	WantFrames          = 645
+	WantFrames          = 646
 	WantComponentFrames = 278
 )
 

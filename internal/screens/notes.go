@@ -114,6 +114,7 @@ func Notes1() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n1"}},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Title:      []w.Inline{w.Text("Заметка со встречи 10.08")},
 								Strong:     true,
@@ -125,6 +126,7 @@ func Notes1() Screen {
 								On:         true,
 							},
 							w.ExcerptRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n2"}},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Title:      []w.Inline{w.Text("Что почитать про CRDT")},
 								TitleBadge: &w.Badge{Label: "linked ×2", Tone: w.BadgeLinked},
@@ -134,6 +136,7 @@ func Notes1() Screen {
 								SourceHint: "nextcloud · Записи, nextcloud · Дневник",
 							},
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n3"}},
 								Mark:    w.Mark{Colour: "#6B4E7A"},
 								Title:   []w.Inline{w.Text("Про дорогу до дачи")},
 								Excerpt: "Съезд после заправки, потом грунтовка два километра…",
@@ -146,6 +149,7 @@ func Notes1() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n4"}},
 								Mark:    w.Mark{Colour: "#4A6B52"},
 								Title:   []w.Inline{w.Text("Про сроки по сборнику")},
 								Excerpt: "Анна просит две недели на вёрстку после сдачи текста.",
@@ -153,6 +157,12 @@ func Notes1() Screen {
 								Source:  "nextcloud · Записи",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "notes-sel",
+						Action: "/app/notes/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/notes",
 					},
 				},
 			},

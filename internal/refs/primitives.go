@@ -41,6 +41,7 @@ func primitive(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-btn — every form of the button.
+	primitive("with-content", w.Button{Folds: true, Label: "Export", Icon: "export", Title: "Export", Form: "contacts-sel", Name: "op", Value: "export", Aside: &w.Mono{Text: ".vcf", Variant: w.Mono11}}, "s-contacts-39", "tc-btn"),
 	primitive("primary-sm", w.Button{Label: "Open the release", Kind: w.ButtonPrimary, Small: true, Href: "https://github.com/mixeme/carrel/releases/tag/desktop-v0.9.0"}, "desktop-24", "tc-btn"),
 	primitive("plain", w.Button{Icon: "dots", Variant: w.ButtonPadX3, Title: "More"}, "s-mailbox-1", "tc-btn"),
 	primitive("link-icon", w.Button{Label: "Edit", Icon: "pencil", Small: true, Href: "/app/contacts/linked/4f2b-9c31-a0e7/copies"}, "s-contacts-1", "tc-btn"),
