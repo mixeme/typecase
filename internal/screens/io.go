@@ -128,6 +128,7 @@ func Io1() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c1"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "АС"},
 									Title:    []w.Inline{w.Text("Алексей Смирнов")},
@@ -137,6 +138,7 @@ func Io1() Screen {
 									Single:   true,
 								},
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c2"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "АК"},
 									Title:    []w.Inline{w.Text("Анна Ковалёва")},
@@ -151,6 +153,7 @@ func Io1() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c5"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "ВГ"},
 									Title:    []w.Inline{w.Text("Виктор Гончаров")},
@@ -160,6 +163,12 @@ func Io1() Screen {
 									Single:   true,
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "contacts-sel",
+							Action: "/app/contacts/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/contacts",
 						},
 					},
 				},
@@ -351,6 +360,7 @@ func Io2() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e1"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -359,6 +369,7 @@ func Io2() Screen {
 								Source: "nextcloud · Работа",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e2"}},
 								Mark:   w.Mark{Colour: "#8C6239"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -367,6 +378,7 @@ func Io2() Screen {
 								Source: "radicale · vps · Дежурства",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "10:00",
 								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -377,6 +389,7 @@ func Io2() Screen {
 								On:     true,
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e4"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "15:00",
 								Title:  []w.Inline{w.Text("Созвон с подрядчиком")},
@@ -390,6 +403,7 @@ func Io2() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e5"}},
 								Mark:   w.Mark{Colour: "#6B4E7A"},
 								Time:   "09:30",
 								Title:  []w.Inline{w.Text("Ревью архитектуры")},
@@ -398,6 +412,7 @@ func Io2() Screen {
 								Source: "radicale · vps · Проекты",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "18:00",
 								Title:  []w.Inline{w.Text("Забрать документы")},
@@ -410,6 +425,7 @@ func Io2() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -423,6 +439,7 @@ func Io2() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -436,6 +453,7 @@ func Io2() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -444,6 +462,12 @@ func Io2() Screen {
 								Source: "nextcloud · Личный",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "events-sel",
+						Action: "/app/calendar/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/calendar",
 					},
 				},
 			},

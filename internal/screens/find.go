@@ -543,6 +543,7 @@ func Find2() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c1"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Initials: "АС"},
 								Title:    []w.Inline{w.Text("Алексей Смирнов")},
@@ -552,6 +553,7 @@ func Find2() Screen {
 								Source:   "nextcloud · Контакты",
 							},
 							w.FaceRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c2"}},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Avatar:     w.Avatar{Initials: "АК"},
 								Title:      []w.Inline{w.Text("Анна Ковалёва")},
@@ -565,6 +567,7 @@ func Find2() Screen {
 								On:         true,
 							},
 							w.FaceRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c3"}},
 								Mark:       w.Mark{Colour: "#6B4E7A"},
 								Avatar:     w.Avatar{Photo: true},
 								Title:      []w.Inline{w.Text("Артём Белов")},
@@ -581,6 +584,7 @@ func Find2() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c4"}},
 								Mark:     w.Mark{Colour: "#A05A2C"},
 								Avatar:   w.Avatar{Initials: "ВЛ"},
 								Title:    []w.Inline{w.Text("Вера Лебедева")},
@@ -590,6 +594,7 @@ func Find2() Screen {
 								Source:   "nextcloud · Архив",
 							},
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c5"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Initials: "ВГ"},
 								Title:    []w.Inline{w.Text("Виктор Гончаров")},
@@ -604,6 +609,7 @@ func Find2() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c6"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Photo: true},
 								Title:    []w.Inline{w.Text("Лебедева Вера")},
@@ -618,6 +624,7 @@ func Find2() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c7"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Initials: "МЕ"},
 								Title:    []w.Inline{w.Text("Михаил Енученко")},
@@ -627,6 +634,12 @@ func Find2() Screen {
 								Source:   "nextcloud · Контакты",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "contacts-sel",
+						Action: "/app/contacts/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/contacts",
 					},
 				},
 			},
@@ -828,6 +841,7 @@ func Find3() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e1"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -836,6 +850,7 @@ func Find3() Screen {
 								Source: "nextcloud · Работа",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e2"}},
 								Mark:   w.Mark{Colour: "#8C6239"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -844,6 +859,7 @@ func Find3() Screen {
 								Source: "radicale · vps · Дежурства",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "10:00",
 								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -852,6 +868,7 @@ func Find3() Screen {
 								Source: "nextcloud · Личный",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e4"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "15:00",
 								Title:  []w.Inline{w.Text("Созвон с подрядчиком")},
@@ -865,6 +882,7 @@ func Find3() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e5"}},
 								Mark:   w.Mark{Colour: "#6B4E7A"},
 								Time:   "09:30",
 								Title:  []w.Inline{w.Text("Ревью архитектуры")},
@@ -873,6 +891,7 @@ func Find3() Screen {
 								Source: "radicale · vps · Проекты",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "18:00",
 								Title:  []w.Inline{w.Text("Забрать документы")},
@@ -885,6 +904,7 @@ func Find3() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -898,6 +918,7 @@ func Find3() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -911,6 +932,7 @@ func Find3() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -919,6 +941,12 @@ func Find3() Screen {
 								Source: "nextcloud · Личный",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "events-sel",
+						Action: "/app/calendar/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/calendar",
 					},
 				},
 			},

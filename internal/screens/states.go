@@ -576,6 +576,7 @@ func States4() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c2"}},
 								Mark:     w.Mark{Colour: "#6B4E7A"},
 								Avatar:   w.Avatar{Initials: "АК"},
 								Title:    []w.Inline{w.Text("Анна Ковалёва")},
@@ -585,6 +586,7 @@ func States4() Screen {
 								Single:   true,
 							},
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c3"}},
 								Mark:     w.Mark{Colour: "#6B4E7A"},
 								Avatar:   w.Avatar{Photo: true},
 								Title:    []w.Inline{w.Text("Артём Белов")},
@@ -594,6 +596,12 @@ func States4() Screen {
 								Single:   true,
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "contacts-sel",
+						Action: "/app/contacts/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/contacts",
 					},
 				},
 			},
@@ -697,6 +705,7 @@ func States5() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "10:00",
 								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -705,6 +714,7 @@ func States5() Screen {
 								Past:   true,
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e4"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "15:00",
 								Title:  []w.Inline{w.Text("Созвон с подрядчиком")},
@@ -719,6 +729,12 @@ func States5() Screen {
 							w.Text("Creating and editing are not possible now: writing goes to the server, and the server is not there. The buttons are not hidden — they say the same if pressed."),
 						},
 						Variant: w.EmptySmall,
+					},
+					w.PostForm{
+						ID:     "events-sel",
+						Action: "/app/calendar/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/calendar",
 					},
 				},
 			},
@@ -981,6 +997,7 @@ func States6() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e1"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -989,6 +1006,7 @@ func States6() Screen {
 								Source: "nextcloud · Работа",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e2"}},
 								Mark:   w.Mark{Colour: "#8C6239"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -997,6 +1015,7 @@ func States6() Screen {
 								Source: "radicale · vps · Дежурства",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "10:00",
 								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -1005,6 +1024,7 @@ func States6() Screen {
 								Source: "nextcloud · Личный",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e4"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "15:00",
 								Title:  []w.Inline{w.Text("Созвон с подрядчиком")},
@@ -1018,6 +1038,7 @@ func States6() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e5"}},
 								Mark:   w.Mark{Colour: "#6B4E7A"},
 								Time:   "09:30",
 								Title:  []w.Inline{w.Text("Ревью архитектуры")},
@@ -1026,6 +1047,7 @@ func States6() Screen {
 								Source: "radicale · vps · Проекты",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "18:00",
 								Title:  []w.Inline{w.Text("Забрать документы")},
@@ -1038,6 +1060,7 @@ func States6() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -1051,6 +1074,7 @@ func States6() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -1064,6 +1088,7 @@ func States6() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -1078,6 +1103,12 @@ func States6() Screen {
 							w.Text("What arrived in time is shown. Records from the unavailable source are missing — not “there are none”, but “we have not seen them”."),
 						},
 						Variant: w.EmptySmall,
+					},
+					w.PostForm{
+						ID:     "events-sel",
+						Action: "/app/calendar/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/calendar",
 					},
 				},
 				ID: "list-main",
@@ -2332,6 +2363,7 @@ func States8() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c1"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Initials: "АС"},
 								Title:    []w.Inline{w.Text("Алексей Смирнов")},
@@ -2341,6 +2373,7 @@ func States8() Screen {
 								Source:   "nextcloud · Контакты",
 							},
 							w.FaceRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c2"}},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Avatar:     w.Avatar{Initials: "АК"},
 								Title:      []w.Inline{w.Text("Анна Ковалёва")},
@@ -2352,6 +2385,7 @@ func States8() Screen {
 								SourceHint: "nextcloud · Контакты, nextcloud · Архив",
 							},
 							w.FaceRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c3"}},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Avatar:     w.Avatar{Initials: "АБ"},
 								Title:      []w.Inline{w.Text("Артём Белов")},
@@ -2367,6 +2401,7 @@ func States8() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c4"}},
 								Mark:     w.Mark{Colour: "#A05A2C"},
 								Avatar:   w.Avatar{Initials: "ВЛ"},
 								Title:    []w.Inline{w.Text("Вера Лебедева")},
@@ -2376,6 +2411,7 @@ func States8() Screen {
 								Source:   "nextcloud · Архив",
 							},
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c5"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Initials: "ВГ"},
 								Title:    []w.Inline{w.Text("Виктор Гончаров")},
@@ -2390,6 +2426,7 @@ func States8() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c6"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Photo: true},
 								Title:    []w.Inline{w.Text("Лебедева Вера")},
@@ -2404,6 +2441,7 @@ func States8() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c7"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Initials: "МЕ"},
 								Title:    []w.Inline{w.Text("Михаил Енученко")},
@@ -2413,6 +2451,12 @@ func States8() Screen {
 								Source:   "nextcloud · Контакты",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "contacts-sel",
+						Action: "/app/contacts/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/contacts",
 					},
 				},
 			},
@@ -2598,6 +2642,7 @@ func States9() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c1"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Initials: "АС"},
 								Title:    []w.Inline{w.Text("Алексей Смирнов")},
@@ -2607,6 +2652,7 @@ func States9() Screen {
 								Source:   "nextcloud · Контакты",
 							},
 							w.FaceRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c2"}},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Avatar:     w.Avatar{Initials: "АК"},
 								Title:      []w.Inline{w.Text("Анна Ковалёва")},
@@ -2618,6 +2664,7 @@ func States9() Screen {
 								SourceHint: "nextcloud · Контакты, nextcloud · Архив",
 							},
 							w.FaceRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c3"}},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Avatar:     w.Avatar{Initials: "АБ"},
 								Title:      []w.Inline{w.Text("Артём Белов")},
@@ -2633,6 +2680,7 @@ func States9() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c4"}},
 								Mark:     w.Mark{Colour: "#A05A2C"},
 								Avatar:   w.Avatar{Initials: "ВЛ"},
 								Title:    []w.Inline{w.Text("Вера Лебедева")},
@@ -2642,6 +2690,7 @@ func States9() Screen {
 								Source:   "nextcloud · Архив",
 							},
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c5"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Initials: "ВГ"},
 								Title:    []w.Inline{w.Text("Виктор Гончаров")},
@@ -2656,6 +2705,7 @@ func States9() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c6"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Photo: true},
 								Title:    []w.Inline{w.Text("Лебедева Вера")},
@@ -2670,6 +2720,7 @@ func States9() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FaceRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c7"}},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Avatar:   w.Avatar{Initials: "МЕ"},
 								Title:    []w.Inline{w.Text("Михаил Енученко")},
@@ -2685,6 +2736,12 @@ func States9() Screen {
 							w.Text("What arrived in time is shown. Cards from the unavailable book are missing — not “there are none”, but “we have not seen them”."),
 						},
 						Variant: w.EmptySmall,
+					},
+					w.PostForm{
+						ID:     "contacts-sel",
+						Action: "/app/contacts/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/contacts",
 					},
 				},
 			},
@@ -3455,6 +3512,7 @@ func States13() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e1"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -3463,6 +3521,7 @@ func States13() Screen {
 								Source: "nextcloud · Работа",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e2"}},
 								Mark:   w.Mark{Colour: "#8C6239"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -3471,6 +3530,7 @@ func States13() Screen {
 								Source: "radicale · vps · Дежурства",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "10:00",
 								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -3479,6 +3539,7 @@ func States13() Screen {
 								Source: "nextcloud · Личный",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e4"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "15:00",
 								Title:  []w.Inline{w.Text("Созвон с подрядчиком")},
@@ -3492,6 +3553,7 @@ func States13() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "18:00",
 								Title:  []w.Inline{w.Text("Забрать документы")},
@@ -3504,6 +3566,7 @@ func States13() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -3517,6 +3580,7 @@ func States13() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -3530,6 +3594,7 @@ func States13() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -3538,6 +3603,12 @@ func States13() Screen {
 								Source: "nextcloud · Личный",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "events-sel",
+						Action: "/app/calendar/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/calendar",
 					},
 				},
 				ID: "list-main",
@@ -4175,6 +4246,7 @@ func States19() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t1"}},
 								Tick:     w.Tick{Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Отправить документы в МФЦ")},
@@ -4190,6 +4262,7 @@ func States19() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t3"}},
 								Tick:     w.Tick{Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Собрать чемодан")},
@@ -4204,6 +4277,7 @@ func States19() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t5"}},
 								Tick:     w.Tick{Done: true, Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Продлить страховку")},
@@ -4213,6 +4287,12 @@ func States19() Screen {
 								Href:     "#",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "tasks-sel",
+						Action: "/app/tasks/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/tasks",
 					},
 				},
 			},
@@ -4358,6 +4438,7 @@ func States20() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t1"}},
 								Tick:     w.Tick{Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Отправить документы в МФЦ")},
@@ -4373,6 +4454,7 @@ func States20() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t3"}},
 								Tick:     w.Tick{Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Собрать чемодан")},
@@ -4387,6 +4469,7 @@ func States20() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t5"}},
 								Tick:     w.Tick{Done: true, Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Продлить страховку")},
@@ -4402,6 +4485,12 @@ func States20() Screen {
 							w.Text("What arrived in time is shown. Tasks from the unavailable list are missing — not “there are none”, but “we have not seen them”."),
 						},
 						Variant: w.EmptySmall,
+					},
+					w.PostForm{
+						ID:     "tasks-sel",
+						Action: "/app/tasks/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/tasks",
 					},
 				},
 			},
@@ -4751,6 +4840,7 @@ func States23() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t9"}},
 								Tick:     w.Tick{Sign: true},
 								Mark:     w.Mark{Colour: "#8C6239"},
 								Title:    []w.Inline{w.Text("День Воздушного флота — поздравить отца")},
@@ -4760,6 +4850,7 @@ func States23() Screen {
 								Href:     "#",
 							},
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t10"}},
 								Tick:     w.Tick{Sign: true},
 								Mark:     w.Mark{Colour: "#8C6239"},
 								Title:    []w.Inline{w.Text("День археолога — открытка Вере")},
@@ -4769,6 +4860,12 @@ func States23() Screen {
 								Href:     "#",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "tasks-sel",
+						Action: "/app/tasks/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/tasks",
 					},
 				},
 			},
@@ -5402,6 +5499,7 @@ func States26() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n1"}},
 								Mark:    w.Mark{Colour: "#4A6B52"},
 								Title:   []w.Inline{w.Text("Заметка со встречи 10.08")},
 								Excerpt: "Договорились заморозить ветку в среду.",
@@ -5409,6 +5507,7 @@ func States26() Screen {
 								Source:  "nextcloud · Записи",
 							},
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n2"}},
 								Mark:    w.Mark{Colour: "#4A6B52"},
 								Title:   []w.Inline{w.Text("Что почитать про CRDT")},
 								Excerpt: "Кляйн, глава 5; статья Шапиро 2011; демка automerge — посмотреть, как они решают конфликт двух правок одного поля.",
@@ -5421,6 +5520,7 @@ func States26() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n4"}},
 								Mark:    w.Mark{Colour: "#4A6B52"},
 								Title:   []w.Inline{w.Text("Про сроки по сборнику")},
 								Excerpt: "Анна просит две недели на вёрстку после сдачи текста.",
@@ -5428,6 +5528,12 @@ func States26() Screen {
 								Source:  "nextcloud · Записи",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "notes-sel",
+						Action: "/app/notes/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/notes",
 					},
 				},
 			},
@@ -5567,6 +5673,7 @@ func States27() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n1"}},
 								Mark:    w.Mark{Colour: "#4A6B52"},
 								Title:   []w.Inline{w.Text("Заметка со встречи 10.08")},
 								Excerpt: "Договорились заморозить ветку в среду.",
@@ -5574,6 +5681,7 @@ func States27() Screen {
 								Source:  "nextcloud · Записи",
 							},
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n2"}},
 								Mark:    w.Mark{Colour: "#4A6B52"},
 								Title:   []w.Inline{w.Text("Что почитать про CRDT")},
 								Excerpt: "Кляйн, глава 5; статья Шапиро 2011; демка automerge — посмотреть, как они решают конфликт двух правок одного поля.",
@@ -5586,6 +5694,7 @@ func States27() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n4"}},
 								Mark:    w.Mark{Colour: "#4A6B52"},
 								Title:   []w.Inline{w.Text("Про сроки по сборнику")},
 								Excerpt: "Анна просит две недели на вёрстку после сдачи текста.",
@@ -5599,6 +5708,12 @@ func States27() Screen {
 							w.Text("What arrived in time is shown. Notes from the unavailable notebook are missing — not “there are none”, but “we have not seen them”."),
 						},
 						Variant: w.EmptySmall,
+					},
+					w.PostForm{
+						ID:     "notes-sel",
+						Action: "/app/notes/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/notes",
 					},
 				},
 			},
@@ -5938,6 +6053,7 @@ func States30() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n5"}},
 								Mark:    w.Mark{Colour: "#3F6E8C"},
 								Title:   []w.Inline{w.Text("Список на дачу")},
 								Excerpt: "Семена, шланг, две банки краски для забора…",
@@ -5950,6 +6066,7 @@ func States30() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n6"}},
 								Mark:    w.Mark{Colour: "#3F6E8C"},
 								Title:   []w.Inline{w.Text("Рецепт бабушкиного пирога")},
 								Excerpt: "Мука — три стакана, кефир — стакан, яблоки кислые…",
@@ -5957,6 +6074,12 @@ func States30() Screen {
 								Single:  true,
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "notes-sel",
+						Action: "/app/notes/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/notes",
 					},
 				},
 			},

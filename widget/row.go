@@ -204,10 +204,10 @@ func (r TimeRow) html(m mix) string {
 // Роль. Строка списка, пока он грузится: заготовки на местах колонок.
 // Вход. SkelRow{Title}.
 // Состояния. loading.
-// Инварианты. Колонки — те же, что у строки времени; ширина заготовки названия задаёт ширины остальных, чтобы список не выглядел разлинованным; строка печатает фрагмент своего кадра.
+// Инварианты. Колонки — те же, что у строки времени со отметкой выбора: каркас держит и её место пустым квадратом, чтобы список не сдвигался, когда приходят данные (задача Carrel 342); ширина заготовки названия задаёт ширины остальных, чтобы список не выглядел разлинованным; строка печатает фрагмент своего кадра.
 // Поведение. нет.
 // Эталон. кадр `states-3`, фрагмент `.tc-row`.
-// Содержимое. Пустая метка на линии, заготовки времени, названия, места и источника.
+// Содержимое. Пустой квадрат на месте отметки выбора, пустая метка на линии, заготовки времени, названия, места и источника.
 // Чего нет. Текста: что грузится, говорит шапка.
 type SkelRow struct {
 	Title Skel // Skel60, Skel45 or Skel52: one of the three drawn lines
@@ -221,7 +221,7 @@ func (r SkelRow) html(m mix) string {
 	if w[0] == "" {
 		w = [2]string{"40pc", "70pc"}
 	}
-	return `<div` + class(m, "tc-row", "tc-row--timecols") + `>` + Mark{Size: MarkOnHair}.html(nil) +
+	return `<div` + class(m, "tc-row", "tc-row--timecols") + `>` + `<span class="tc-tickrow__tick is-off"></span>` + Mark{Size: MarkOnHair}.html(nil) +
 		Skel{}.html(mix{"tc-row__lead", "tc-row__lead--w36"}) + r.Title.html(nil) +
 		Skel{}.html(mix{"tc-row__detail", "tc-row__detail--w" + w[0]}) + `<span class="tc-row__caption"></span>` +
 		Skel{}.html(mix{"tc-row__source", "tc-row__source--w" + w[1]}) + `</div>`

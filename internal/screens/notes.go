@@ -305,6 +305,385 @@ func Notes1() Screen {
 	}
 }
 
+// Notes37 is frame «Заметки · выделено несколько» (s-notes-37).
+func Notes37() Screen {
+	return w.Shell{
+		Top: &w.Top{
+			Brand:  w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}},
+			Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}},
+			Actions: []w.TopAction{
+				w.Split{
+					Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary},
+					More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+				},
+				w.Button{Label: "2 min ago", Icon: "refresh"},
+				w.UserMenu{Name: "mix"},
+			},
+		},
+		Body: w.ShellBody{
+			Rail: []w.RailPart{
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On:   4,
+					Fold: true,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.TickRow{
+							Ticked:  w.TickedPart,
+							Kind:    w.TickRowAll,
+							Mark:    w.Mark{Kind: w.MarkMulti},
+							Label:   "Combined notebook",
+							Href:    "/app/notes",
+							Meta:    "19",
+							Current: true,
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "nextcloud"},
+						w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Записи", Href: "/app/notes/nextcloud/zapisi", Meta: "3"},
+						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Дневник", Href: "/app/notes/nextcloud/dnevnik", Meta: "3"},
+						w.TickRow{
+							Ticked: w.TickedOff,
+							Mark:   w.Mark{Colour: "#3F6E8C"},
+							Label:  "Общие с семьёй",
+							Href:   "/app/notes/nextcloud/obshchie-s-semei",
+							Meta:   "—",
+							Hidden: true,
+							Trail:  w.Badge{Label: "ro"},
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Tags"}},
+					Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "встречи"}, w.Tag{Label: "книги"}, w.Tag{Label: "релиз"}},
+				},
+				w.RailFoot{
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New notebook"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
+					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
+				},
+			},
+			Main: w.Main{
+				Items: []w.MainPart{
+					w.Head{
+						Title: &w.HeadTitle{Mark: &w.Mark{Kind: w.MarkMulti, Size: w.MarkH20}, Text: "Combined notebook"},
+						Subs:  []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("2 of 3 notebooks · 17 notes · VJOURNAL")}}},
+						Acts: &w.Acts{
+							Items: []w.ActsPart{
+								w.Split{
+									Main: w.Button{Label: "New note", Icon: "plus", Kind: w.ButtonPrimary},
+									More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+								},
+								w.Button{Label: "Import", Icon: "import"},
+								w.Button{Label: "Export", Icon: "export"},
+								w.Button{Label: "Print", Icon: "print"},
+							},
+						},
+					},
+					w.Bar{
+						Items: []w.BarPart{
+							w.BarSep{},
+							w.Button{
+								Folds: true,
+								Label: "Move",
+								Icon:  "move",
+								Title: "Move",
+								Form:  "notes-sel",
+								Name:  "op",
+								Value: "move",
+							},
+							w.Button{Folds: true, Label: "Copy", Icon: "dup", Title: "Copy", Form: "notes-sel", Name: "op", Value: "copy"},
+							w.Button{
+								Folds: true,
+								Label: "Add to album",
+								Icon:  "grid",
+								Title: "Add to album",
+								Form:  "notes-sel",
+								Name:  "op",
+								Value: "album",
+							},
+							w.Button{
+								Folds: true,
+								Label: "Export",
+								Icon:  "export",
+								Title: "Export",
+								Form:  "notes-sel",
+								Name:  "op",
+								Value: "export",
+								Aside: &w.Mono{Text: ".md", Variant: w.Mono11},
+							},
+							w.Button{
+								Folds: true,
+								Label: "Publish a link",
+								Icon:  "link",
+								Title: "Publish a link",
+								Form:  "notes-sel",
+								Name:  "op",
+								Value: "publish",
+							},
+							w.Button{
+								Folds: true,
+								Label: "Delete",
+								Icon:  "trash",
+								Kind:  w.ButtonDangerSolid,
+								Title: "Delete",
+								Form:  "notes-sel",
+								Name:  "op",
+								Value: "delete",
+							},
+						},
+						Count: &w.BarCount{Text: "3 selected"},
+						Right: &w.BarRight{
+							Items: []w.BarPart{
+								w.Button{
+									Folds:      true,
+									Label:      "Select all",
+									Icon:       "selectall",
+									Small:      true,
+									Title:      "Select all",
+									Form:       "notes-sel",
+									Pick:       "all",
+									ScriptOnly: true,
+								},
+								w.Button{
+									Folds: true,
+									Label: "Clear selection",
+									Icon:  "close",
+									Small: true,
+									Title: "Clear selection",
+									Form:  "notes-sel",
+									Pick:  "none",
+								},
+							},
+						},
+						Variant: w.BarSelection,
+					},
+					w.Bar{
+						Items: []w.BarPart{
+							w.Filter{
+								Query:   w.Query{Placeholder: "Filter by word", Short: "Filter", Label: "Filter by word"},
+								Waiting: true,
+								Variant: w.FilterH26W200,
+							},
+							w.Seg{
+								Options:   []w.SegOption{{Label: "Newest", On: true}, {Label: "Oldest"}, {Label: "Title"}, {Label: "Recently changed"}},
+								Secondary: true,
+							},
+							w.Button{Label: "Columns", Icon: "cols"},
+						},
+						Right: &w.BarRight{Items: []w.BarPart{w.Mono{Text: "17"}}, Secondary: true},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "August 2026", Form: w.RubricInline}, Count: &w.Num{Value: 3}},
+					w.List{
+						Rows: []w.ListRow{
+							w.ExcerptRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n1"}},
+								Mark:       w.Mark{Colour: "#4A6B52"},
+								Title:      []w.Inline{w.Text("Заметка со встречи 10.08")},
+								Strong:     true,
+								TitleBadge: &w.Badge{Label: "linked ×2", Tone: w.BadgeLinked},
+								Excerpt:    "Договорились заморозить ветку в среду.",
+								Date:       "10 Aug",
+								Source:     "2 sources",
+								SourceHint: "nextcloud · Записи, nextcloud · Дневник",
+								On:         true,
+							},
+							w.ExcerptRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOn, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n2"}},
+								Mark:       w.Mark{Colour: "#4A6B52"},
+								Title:      []w.Inline{w.Text("Что почитать про CRDT")},
+								TitleBadge: &w.Badge{Label: "linked ×2", Tone: w.BadgeLinked},
+								Excerpt:    "Кляйн, глава 5; статья Шапиро 2011; демка automerge — посмотреть, как они решают конфликт двух правок одного поля.",
+								Date:       "8 Aug",
+								Source:     "2 sources",
+								SourceHint: "nextcloud · Записи, nextcloud · Дневник",
+							},
+							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOn, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n3"}},
+								Mark:    w.Mark{Colour: "#6B4E7A"},
+								Title:   []w.Inline{w.Text("Про дорогу до дачи")},
+								Excerpt: "Съезд после заправки, потом грунтовка два километра…",
+								Date:    "3 Aug",
+								Source:  "nextcloud · Дневник",
+							},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "July 2026", Form: w.RubricInline}, Count: &w.Num{Value: 14}},
+					w.List{
+						Rows: []w.ListRow{
+							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOn, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n4"}},
+								Mark:    w.Mark{Colour: "#4A6B52"},
+								Title:   []w.Inline{w.Text("Про сроки по сборнику")},
+								Excerpt: "Анна просит две недели на вёрстку после сдачи текста.",
+								Date:    "21 Jul",
+								Source:  "nextcloud · Записи",
+							},
+						},
+					},
+					w.PostForm{
+						ID:     "notes-sel",
+						Action: "/app/notes/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/notes",
+					},
+				},
+			},
+			Side: &w.Side{
+				Items: []w.SidePart{
+					w.Head{
+						Title: &w.HeadTitle{Text: "Заметка со встречи 10.08", Size: w.HeadTitle19},
+						Tools: []w.HeadTool{
+							w.Button{Label: "Edit", Small: true, Href: "/app/notes/linked/9e31/copies"},
+							w.Button{Icon: "expand", Small: true, Title: "Open the note page"},
+							w.Button{Icon: "dots", Small: true, Title: "More"},
+						},
+						Subs: []w.HeadSub{
+							w.HeadSub{
+								Parts: []w.HeadSubPart{
+									w.Text("in 2 notebooks · text from "),
+									w.Mark{Colour: "#4A6B52", Size: w.MarkH11},
+									w.Text("Записи · "),
+									w.Mono{Text: "10 August 2026, 11:05"},
+								},
+							},
+						},
+						Acts:   &w.Acts{Items: []w.ActsPart{w.Close{Label: "Close the panel"}}},
+						Middle: true,
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Prose{
+								Parts: []w.Inline{
+									w.Text("Договорились заморозить ветку в среду.\n\nПисьмо пользователям пишет Анна, черновик к вечеру вторника. Виктор проверяет миграцию на копии базы — если не успевает, переносим на следующий спринт."),
+								},
+								Variant: w.ProseRead,
+							},
+							w.DocHeading{Text: "Что делаем"},
+							w.SecTasks{
+								Items: []w.DocTask{
+									{Tick: w.Tick{Variant: w.TickNudge, Sign: true}, Text: "проверить changelog"},
+									{Tick: w.Tick{Done: true, Variant: w.TickNudge, Sign: true}, Text: "попросить у Артёма скриншоты"},
+								},
+							},
+							w.Prose{
+								Parts: []w.Inline{
+									w.Text("Перенос старых вложений в новую папку — Виктор посмотрит, сколько их вообще, и скажет в четверг."),
+								},
+								Variant: w.ProseRead,
+							},
+						},
+					},
+					w.Fields{
+						Items: []w.FieldsItem{
+							{
+								Term: "Tags",
+								Value: []w.ValuePart{
+									w.Tag{Label: "встречи"},
+									w.Text(" "),
+									w.Tag{Label: "релиз"},
+									w.Text(" "),
+									w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}},
+								},
+							},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{Text: "Attachments"},
+							w.SecList{
+								Items: [][]w.SecItemPart{
+									[]w.SecItemPart{
+										w.Link{Text: "2026-08-10-sync-board.png", Href: "#"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("image/png · 412 KB")}},
+										w.Text(" "),
+										w.Badge{Label: "in the note"},
+										w.Text(" "),
+										w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}},
+									},
+									[]w.SecItemPart{
+										w.Link{Text: "запись-встречи.m4a", Href: "#"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("audio/mp4 · 24 MB")}},
+										w.Text(" "),
+										w.Badge{Label: "sftpgo · vps / Documents / carrel"},
+										w.Text(" "),
+										w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}},
+									},
+								},
+								Gap: w.StackGapTight,
+							},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{Text: "Related"},
+							w.SecList{
+								Items: [][]w.SecItemPart{
+									[]w.SecItemPart{
+										w.Span{Face: w.FaceAccent, Text: "Синк-ап по релизу"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("· event · 10 Aug")}},
+										w.Text(" "),
+										w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}},
+									},
+									[]w.SecItemPart{
+										w.Span{Face: w.FaceAccent, Text: "Дописать раздел про кэш"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("· task")}},
+										w.Text(" "),
+										w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Записи")}},
+									},
+								},
+								Gap: w.StackGapTight,
+							},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{Text: "Where this note is kept", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}},
+							w.SecList{
+								Items: [][]w.SecItemPart{
+									[]w.SecItemPart{
+										w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline},
+										w.Text(" "),
+										w.Link{Text: "nextcloud · Записи", Href: "#"},
+									},
+									[]w.SecItemPart{
+										w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline},
+										w.Text(" "),
+										w.Link{Text: "nextcloud · Дневник", Href: "#"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("· Text, tags differ")}},
+									},
+								},
+								Gap: w.StackGapTight,
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
 // Notes33 is frame «Заметки · панель заметки одной тетради» (s-notes-33).
 func Notes33() Screen {
 	return w.Shell{
@@ -415,6 +794,7 @@ func Notes33() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n1"}},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Title:      []w.Inline{w.Text("Заметка со встречи 10.08")},
 								TitleBadge: &w.Badge{Label: "linked ×2", Tone: w.BadgeLinked},
@@ -424,6 +804,7 @@ func Notes33() Screen {
 								SourceHint: "nextcloud · Записи, nextcloud · Дневник",
 							},
 							w.ExcerptRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n2"}},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Title:      []w.Inline{w.Text("Что почитать про CRDT")},
 								TitleBadge: &w.Badge{Label: "linked ×2", Tone: w.BadgeLinked},
@@ -433,6 +814,7 @@ func Notes33() Screen {
 								SourceHint: "nextcloud · Записи, nextcloud · Дневник",
 							},
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n3"}},
 								Mark:    w.Mark{Colour: "#6B4E7A"},
 								Title:   []w.Inline{w.Text("Про дорогу до дачи")},
 								Strong:  true,
@@ -447,6 +829,7 @@ func Notes33() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n4"}},
 								Mark:    w.Mark{Colour: "#4A6B52"},
 								Title:   []w.Inline{w.Text("Про сроки по сборнику")},
 								Excerpt: "Анна просит две недели на вёрстку после сдачи текста.",
@@ -454,6 +837,12 @@ func Notes33() Screen {
 								Source:  "nextcloud · Записи",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "notes-sel",
+						Action: "/app/notes/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/notes",
 					},
 				},
 			},
@@ -650,6 +1039,7 @@ func Notes31() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n1"}},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Title:      []w.Inline{w.Text("Заметка со встречи 10.08")},
 								TitleBadge: &w.Badge{Label: "linked ×2", Tone: w.BadgeLinked, Title: "nextcloud · Записи, nextcloud · Дневник"},
@@ -658,6 +1048,7 @@ func Notes31() Screen {
 								Single:     true,
 							},
 							w.ExcerptRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n2"}},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Title:      []w.Inline{w.Text("Что почитать про CRDT")},
 								TitleBadge: &w.Badge{Label: "linked ×2", Tone: w.BadgeLinked, Title: "nextcloud · Записи, nextcloud · Дневник"},
@@ -671,6 +1062,7 @@ func Notes31() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ExcerptRow{
+								Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n4"}},
 								Mark:    w.Mark{Colour: "#4A6B52"},
 								Title:   []w.Inline{w.Text("Про сроки по сборнику")},
 								Excerpt: "Анна просит две недели на вёрстку после сдачи текста.",
@@ -678,6 +1070,12 @@ func Notes31() Screen {
 								Single:  true,
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "notes-sel",
+						Action: "/app/notes/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/notes",
 					},
 				},
 			},
@@ -2667,6 +3065,7 @@ func Notes5() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e1"}},
 									Mark:   w.Mark{Colour: "#3F6E8C"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -2675,6 +3074,7 @@ func Notes5() Screen {
 									Source: "nextcloud · Работа",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e2"}},
 									Mark:   w.Mark{Colour: "#8C6239"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -2683,6 +3083,7 @@ func Notes5() Screen {
 									Source: "radicale · vps · Дежурства",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "10:00",
 									Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -2691,6 +3092,7 @@ func Notes5() Screen {
 									Source: "nextcloud · Личный",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e4"}},
 									Mark:   w.Mark{Colour: "#3F6E8C"},
 									Time:   "15:00",
 									Title:  []w.Inline{w.Text("Созвон с подрядчиком")},
@@ -2704,6 +3106,7 @@ func Notes5() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e5"}},
 									Mark:   w.Mark{Colour: "#6B4E7A"},
 									Time:   "09:30",
 									Title:  []w.Inline{w.Text("Ревью архитектуры")},
@@ -2712,6 +3115,7 @@ func Notes5() Screen {
 									Source: "radicale · vps · Проекты",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "18:00",
 									Title:  []w.Inline{w.Text("Забрать документы")},
@@ -2724,6 +3128,7 @@ func Notes5() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -2737,6 +3142,7 @@ func Notes5() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -2750,6 +3156,7 @@ func Notes5() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -2758,6 +3165,12 @@ func Notes5() Screen {
 									Source: "nextcloud · Личный",
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "events-sel",
+							Action: "/app/calendar/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/calendar",
 						},
 					},
 				},
@@ -3072,6 +3485,7 @@ func Notes7() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e1"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -3080,6 +3494,7 @@ func Notes7() Screen {
 								Source: "nextcloud · Работа",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e2"}},
 								Mark:   w.Mark{Colour: "#8C6239"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -3088,6 +3503,7 @@ func Notes7() Screen {
 								Source: "radicale · vps · Дежурства",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "10:00",
 								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -3096,6 +3512,7 @@ func Notes7() Screen {
 								Source: "nextcloud · Личный",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e4"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "15:00",
 								Title:  []w.Inline{w.Text("Созвон с подрядчиком")},
@@ -3109,6 +3526,7 @@ func Notes7() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e5"}},
 								Mark:   w.Mark{Colour: "#6B4E7A"},
 								Time:   "09:30",
 								Title:  []w.Inline{w.Text("Ревью архитектуры")},
@@ -3117,6 +3535,7 @@ func Notes7() Screen {
 								Source: "radicale · vps · Проекты",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "18:00",
 								Title:  []w.Inline{w.Text("Забрать документы")},
@@ -3129,6 +3548,7 @@ func Notes7() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -3142,6 +3562,7 @@ func Notes7() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -3155,6 +3576,7 @@ func Notes7() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -3163,6 +3585,12 @@ func Notes7() Screen {
 								Source: "nextcloud · Личный",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "events-sel",
+						Action: "/app/calendar/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/calendar",
 					},
 				},
 			},
@@ -3312,6 +3740,7 @@ func Notes8() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e1"}},
 									Mark:   w.Mark{Colour: "#3F6E8C"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -3320,6 +3749,7 @@ func Notes8() Screen {
 									Source: "nextcloud · Работа",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e2"}},
 									Mark:   w.Mark{Colour: "#8C6239"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -3328,6 +3758,7 @@ func Notes8() Screen {
 									Source: "radicale · vps · Дежурства",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "10:00",
 									Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -3336,6 +3767,7 @@ func Notes8() Screen {
 									Source: "nextcloud · Личный",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e4"}},
 									Mark:   w.Mark{Colour: "#3F6E8C"},
 									Time:   "15:00",
 									Title:  []w.Inline{w.Text("Созвон с подрядчиком")},
@@ -3349,6 +3781,7 @@ func Notes8() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e5"}},
 									Mark:   w.Mark{Colour: "#6B4E7A"},
 									Time:   "09:30",
 									Title:  []w.Inline{w.Text("Ревью архитектуры")},
@@ -3357,6 +3790,7 @@ func Notes8() Screen {
 									Source: "radicale · vps · Проекты",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "18:00",
 									Title:  []w.Inline{w.Text("Забрать документы")},
@@ -3369,6 +3803,7 @@ func Notes8() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -3382,6 +3817,7 @@ func Notes8() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -3395,6 +3831,7 @@ func Notes8() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -3403,6 +3840,12 @@ func Notes8() Screen {
 									Source: "nextcloud · Личный",
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "events-sel",
+							Action: "/app/calendar/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/calendar",
 						},
 					},
 				},
@@ -3586,6 +4029,7 @@ func Notes9() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c1"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "АС"},
 									Title:    []w.Inline{w.Text("Алексей Смирнов")},
@@ -3595,6 +4039,7 @@ func Notes9() Screen {
 									Source:   "nextcloud · Контакты",
 								},
 								w.FaceRow{
+									Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c2"}},
 									Mark:       w.Mark{Colour: "#4A6B52"},
 									Avatar:     w.Avatar{Initials: "АК"},
 									Title:      []w.Inline{w.Text("Анна Ковалёва")},
@@ -3608,6 +4053,7 @@ func Notes9() Screen {
 									On:         true,
 								},
 								w.FaceRow{
+									Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c3"}},
 									Mark:       w.Mark{Colour: "#6B4E7A"},
 									Avatar:     w.Avatar{Photo: true},
 									Title:      []w.Inline{w.Text("Артём Белов")},
@@ -3624,6 +4070,7 @@ func Notes9() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c4"}},
 									Mark:     w.Mark{Colour: "#A05A2C"},
 									Avatar:   w.Avatar{Initials: "ВЛ"},
 									Title:    []w.Inline{w.Text("Вера Лебедева")},
@@ -3633,6 +4080,7 @@ func Notes9() Screen {
 									Source:   "nextcloud · Архив",
 								},
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c5"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "ВГ"},
 									Title:    []w.Inline{w.Text("Виктор Гончаров")},
@@ -3647,6 +4095,7 @@ func Notes9() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c6"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Photo: true},
 									Title:    []w.Inline{w.Text("Лебедева Вера")},
@@ -3661,6 +4110,7 @@ func Notes9() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c7"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "МЕ"},
 									Title:    []w.Inline{w.Text("Михаил Енученко")},
@@ -3670,6 +4120,12 @@ func Notes9() Screen {
 									Source:   "nextcloud · Контакты",
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "contacts-sel",
+							Action: "/app/contacts/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/contacts",
 						},
 					},
 				},
@@ -3910,6 +4366,7 @@ func Notes10() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.ExcerptRow{
+									Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n1"}},
 									Mark:       w.Mark{Colour: "#4A6B52"},
 									Title:      []w.Inline{w.Text("Заметка со встречи 10.08")},
 									Strong:     true,
@@ -3920,6 +4377,7 @@ func Notes10() Screen {
 									On:         true,
 								},
 								w.ExcerptRow{
+									Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n2"}},
 									Mark:       w.Mark{Colour: "#4A6B52"},
 									Title:      []w.Inline{w.Text("Что почитать про CRDT")},
 									TitleBadge: &w.Badge{Label: "linked ×2", Tone: w.BadgeLinked},
@@ -3929,6 +4387,7 @@ func Notes10() Screen {
 									SourceHint: "nextcloud · Записи, nextcloud · Дневник",
 								},
 								w.ExcerptRow{
+									Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n3"}},
 									Mark:    w.Mark{Colour: "#6B4E7A"},
 									Title:   []w.Inline{w.Text("Про дорогу до дачи")},
 									Excerpt: "Съезд после заправки, потом грунтовка два километра…",
@@ -3941,6 +4400,7 @@ func Notes10() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.ExcerptRow{
+									Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n4"}},
 									Mark:    w.Mark{Colour: "#4A6B52"},
 									Title:   []w.Inline{w.Text("Про сроки по сборнику")},
 									Excerpt: "Анна просит две недели на вёрстку после сдачи текста.",
@@ -3948,6 +4408,12 @@ func Notes10() Screen {
 									Source:  "nextcloud · Записи",
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "notes-sel",
+							Action: "/app/notes/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/notes",
 						},
 					},
 				},
@@ -4162,6 +4628,7 @@ func Notes35() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.ExcerptRow{
+									Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n1"}},
 									Mark:       w.Mark{Colour: "#4A6B52"},
 									Title:      []w.Inline{w.Text("Заметка со встречи 10.08")},
 									Strong:     true,
@@ -4172,6 +4639,7 @@ func Notes35() Screen {
 									On:         true,
 								},
 								w.ExcerptRow{
+									Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n2"}},
 									Mark:       w.Mark{Colour: "#4A6B52"},
 									Title:      []w.Inline{w.Text("Что почитать про CRDT")},
 									TitleBadge: &w.Badge{Label: "linked ×2", Tone: w.BadgeLinked},
@@ -4181,6 +4649,7 @@ func Notes35() Screen {
 									SourceHint: "nextcloud · Записи, nextcloud · Дневник",
 								},
 								w.ExcerptRow{
+									Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n3"}},
 									Mark:    w.Mark{Colour: "#6B4E7A"},
 									Title:   []w.Inline{w.Text("Про дорогу до дачи")},
 									Excerpt: "Съезд после заправки, потом грунтовка два километра…",
@@ -4193,6 +4662,7 @@ func Notes35() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.ExcerptRow{
+									Pick:    &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "notes-sel", Name: "item", Value: "n4"}},
 									Mark:    w.Mark{Colour: "#4A6B52"},
 									Title:   []w.Inline{w.Text("Про сроки по сборнику")},
 									Excerpt: "Анна просит две недели на вёрстку после сдачи текста.",
@@ -4200,6 +4670,12 @@ func Notes35() Screen {
 									Source:  "nextcloud · Записи",
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "notes-sel",
+							Action: "/app/notes/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/notes",
 						},
 					},
 				},
@@ -4469,6 +4945,7 @@ func Notes11() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e1"}},
 									Mark:   w.Mark{Colour: "#3F6E8C"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -4477,6 +4954,7 @@ func Notes11() Screen {
 									Source: "nextcloud · Работа",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e2"}},
 									Mark:   w.Mark{Colour: "#8C6239"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -4485,6 +4963,7 @@ func Notes11() Screen {
 									Source: "radicale · vps · Дежурства",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "10:00",
 									Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -4493,6 +4972,7 @@ func Notes11() Screen {
 									Source: "nextcloud · Личный",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e4"}},
 									Mark:   w.Mark{Colour: "#3F6E8C"},
 									Time:   "15:00",
 									Title:  []w.Inline{w.Text("Созвон с подрядчиком")},
@@ -4506,6 +4986,7 @@ func Notes11() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e5"}},
 									Mark:   w.Mark{Colour: "#6B4E7A"},
 									Time:   "09:30",
 									Title:  []w.Inline{w.Text("Ревью архитектуры")},
@@ -4514,6 +4995,7 @@ func Notes11() Screen {
 									Source: "radicale · vps · Проекты",
 								},
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "18:00",
 									Title:  []w.Inline{w.Text("Забрать документы")},
@@ -4526,6 +5008,7 @@ func Notes11() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -4539,6 +5022,7 @@ func Notes11() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -4552,6 +5036,7 @@ func Notes11() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -4560,6 +5045,12 @@ func Notes11() Screen {
 									Source: "nextcloud · Личный",
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "events-sel",
+							Action: "/app/calendar/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/calendar",
 						},
 					},
 				},

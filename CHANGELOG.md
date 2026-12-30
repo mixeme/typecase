@@ -67,13 +67,24 @@ do, not what the authors did.
   (`PostForm.Select`), a picked row lit like a picked table row (`is-sel`). A
   row with a pick is not a link itself — its title is; Space on a row presses
   the row's own tick first (a task's done mark) and the selection tick only
-  where the row has no other. Frames: `s-contacts-1`, `s-tasks-1` and
-  `s-notes-1` carry the tick; the new `s-contacts-39` shows three picked rows
-  and the bar of what can be done with them (Move, Copy, Export, Publish a
-  link, Delete). The count of a selection bar is the height of its buttons'
-  labels (20 frames: files, mail, backups, phone, dark, states); in a task row
-  with a pick the done tick stands by the title with a check mark inside, the
-  pick alone at the row's edge (the owner, 30.12.2026).
+  where the row has no other. Every list of the four sections carries the
+  tick now — the states of a list and the sheets over it too: a read-only
+  list picks for what the server allows (selection is no edit), and the
+  loading skeleton keeps the pick's place with an empty box, so the list
+  does not shift when the data arrive; on the phone selection is a mode
+  turned on by a long press (`phone-6`), its everyday rows keep the mark.
+  Frames: `s-contacts-1`, `s-tasks-1` and `s-notes-1` carry the tick;
+  `s-contacts-39`, `s-agenda-38`, `s-tasks-22` and `s-notes-37` show three
+  picked rows and the bar of what can be done with them (Move, Copy, Add to
+  album, Export .vcf / .ics / .md, Publish a link, Delete). A task's bar
+  opens with Done, whose menu holds Mark as done and Mark as not done (the
+  owner, 30.12.2026) — the pair sets the state of every picked row, as Read
+  and Unread do for letters, and a picked set may hold done and undone tasks
+  alike; which of the two applies is the server's to say. The count of a selection bar
+  is the height of its buttons' labels (20 frames: files, mail, backups,
+  phone, dark, states); in a task row with a pick the done tick stands by
+  the title with a check mark inside, the pick alone at the row's edge (the
+  owner, 30.12.2026).
 
 ### Mockup
 

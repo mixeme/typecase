@@ -238,6 +238,7 @@ func Agenda1() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e1"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -246,6 +247,7 @@ func Agenda1() Screen {
 								Source: "nextcloud · Работа",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e2"}},
 								Mark:   w.Mark{Colour: "#8C6239"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
@@ -254,6 +256,7 @@ func Agenda1() Screen {
 								Source: "radicale · vps · Дежурства",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "10:00",
 								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -264,6 +267,7 @@ func Agenda1() Screen {
 								On:     true,
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e4"}},
 								Mark:   w.Mark{Colour: "#3F6E8C"},
 								Time:   "15:00",
 								Title:  []w.Inline{w.Text("Созвон с подрядчиком")},
@@ -277,6 +281,7 @@ func Agenda1() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e5"}},
 								Mark:   w.Mark{Colour: "#6B4E7A"},
 								Time:   "09:30",
 								Title:  []w.Inline{w.Text("Ревью архитектуры")},
@@ -285,6 +290,7 @@ func Agenda1() Screen {
 								Source: "radicale · vps · Проекты",
 							},
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "18:00",
 								Title:  []w.Inline{w.Text("Забрать документы")},
@@ -297,6 +303,7 @@ func Agenda1() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -310,6 +317,7 @@ func Agenda1() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -323,6 +331,7 @@ func Agenda1() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -337,6 +346,599 @@ func Agenda1() Screen {
 							w.Text("What arrived in time is shown. Records from the unavailable source are missing — not “there are none”, but “we have not seen them”."),
 						},
 						Variant: w.EmptySmall,
+					},
+					w.PostForm{
+						ID:     "events-sel",
+						Action: "/app/calendar/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/calendar",
+					},
+				},
+				ID: "list-main",
+			},
+			Side: &w.Side{
+				Items: []w.SidePart{
+					w.Head{
+						Title: &w.HeadTitle{Text: "Синк-ап по релизу", Size: w.HeadTitle19},
+						Subs: []w.HeadSub{
+							w.HeadSub{Parts: []w.HeadSubPart{w.Mark{Colour: "#4A6B52", Size: w.MarkH11}, w.Text("nextcloud · Личный")}},
+						},
+						Acts: &w.Acts{
+							Items: []w.ActsPart{
+								w.Button{Label: "Edit", Icon: "pencil", Small: true},
+								w.Button{Icon: "dots", Small: true, Title: "More"},
+								w.Close{Label: "Close the panel"},
+							},
+						},
+					},
+					w.Fields{
+						Items: []w.FieldsItem{
+							{
+								Term: "When",
+								Value: []w.ValuePart{
+									w.Mono{Text: "10:00 – 11:00"},
+									w.Text(", Monday, 10 August "),
+									w.Badge{Label: "created 12:00 Asia/Yekaterinburg", Title: "Created in another time zone"},
+								},
+							},
+							{Term: "Repeats", Value: []w.ValuePart{w.Text("Weekly on Mon "), w.Badge{Label: "until 28 December"}}},
+							{Term: "Reminders", Value: []w.ValuePart{w.Text("10 minutes before · 2 days before")}},
+							{Term: "Where", Value: []w.ValuePart{w.Text("Переговорная 2")}},
+							{Term: "Status", Value: []w.ValuePart{w.Text("Confirmed")}},
+							{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "релиз"}, w.Text(" "), w.Tag{Label: "работа"}}},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{Text: "Description"},
+							w.Prose{
+								Parts:   []w.Inline{w.Text("Обсудить оставшиеся блокеры, дату заморозки и кто пишет письмо пользователям.")},
+								Variant: w.Prose13,
+							},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{Text: "Attendees", Items: []w.RubricPart{w.Mono{Text: "4", Variant: w.MonoTight}}},
+							w.SecList{
+								Items: [][]w.SecItemPart{
+									[]w.SecItemPart{
+										w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline},
+										w.Text(" "),
+										w.Link{Text: "Михаил Енученко", Href: "#"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("· organiser")}},
+									},
+									[]w.SecItemPart{
+										w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline},
+										w.Text(" "),
+										w.Link{Text: "Анна Ковалёва", Href: "#"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("· accepted")}},
+									},
+									[]w.SecItemPart{
+										w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline},
+										w.Text(" "),
+										w.Link{Text: "Артём Белов", Href: "#"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("· tentative")}},
+									},
+									[]w.SecItemPart{w.Mono{Text: "v@example.org"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· no reply")}}},
+								},
+								Columns: true,
+							},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{
+								Text: "Attachments",
+								Items: []w.RubricPart{
+									w.Badge{Label: "0"},
+									w.Drop{
+										Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true},
+										Menu: w.Menu{
+											Items: []w.MenuPart{
+												w.MenuItem{
+													Icon:  "upload",
+													File:  &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"},
+													Label: "From this computer",
+												},
+												w.MenuItem{Icon: "file", Label: "From Files"},
+												w.MenuItem{Label: "Upload", NoScript: true, Form: "post-attach"},
+											},
+											Width: w.MenuWidth212,
+											Pop:   w.MenuUnder,
+										},
+									},
+								},
+							},
+							w.PostForm{
+								ID:        "post-attach",
+								Action:    "/app/calendar/nextcloud/lichnyj/8f1c/edit?op=attach",
+								Fields:    []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+								Multipart: true,
+							},
+							w.SecList{
+								Items: [][]w.SecItemPart{
+									[]w.SecItemPart{
+										w.Link{Text: "release-checklist.md", Href: "#"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("text/markdown · 3 KB")}},
+										w.Text(" "),
+										w.Badge{Label: "in the event"},
+									},
+								},
+								Gap: w.StackGapTight,
+							},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "0"}}},
+							w.SecList{
+								Items: [][]w.SecItemPart{
+									[]w.SecItemPart{
+										w.Span{Face: w.FaceAccent, Text: "Заметка со встречи 10.08"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("· note")}},
+									},
+								},
+							},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{Text: "Source"},
+							w.Diag{
+								Text: "Path  /remote.php/dav/calendars/mix/personal/8f1c.ics\nRead  2 min ago · changed on server 3 days ago",
+							},
+						},
+					},
+					w.Danger{
+						Button: w.Button{Label: "Delete event", Kind: w.ButtonDangerSolid},
+						Note:   "Series is edited and deleted whole.",
+					},
+				},
+			},
+		},
+	}
+}
+
+// Agenda38 is frame «Календарь · выделено несколько» (s-agenda-38).
+func Agenda38() Screen {
+	return w.Shell{
+		Top: &w.Top{
+			Brand:  w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}},
+			Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}},
+			Actions: []w.TopAction{
+				w.Split{
+					Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary},
+					More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+				},
+				w.Button{Label: "2 min ago", Icon: "refresh"},
+				w.UserMenu{Name: "mix"},
+			},
+		},
+		Body: w.ShellBody{
+			Rail: []w.RailPart{
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On:   2,
+					Fold: true,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.TickRow{
+							Ticked:  w.TickedPart,
+							Kind:    w.TickRowAll,
+							Mark:    w.Mark{Kind: w.MarkMulti},
+							Label:   "Combined calendar",
+							Href:    "/app/calendar",
+							Meta:    "10",
+							Current: true,
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "nextcloud"},
+						w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Личный", Href: "/app/calendar/nextcloud/lichnyi", Meta: "5"},
+						w.TickRow{Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Работа", Href: "/app/calendar/nextcloud/rabota", Meta: "2"},
+						w.TickRow{
+							Ticked: w.TickedOff,
+							Mark:   w.Mark{Colour: "#A05A2C"},
+							Label:  "Дни рождения",
+							Href:   "/app/calendar/nextcloud/dni-rozhdeniya",
+							Meta:   "—",
+							Hidden: true,
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "radicale · vps"},
+						w.TickRow{Mark: w.Mark{Colour: "#6B4E7A"}, Label: "Проекты", Href: "/app/calendar/radicale/proekty", Meta: "2"},
+						w.TickRow{
+							Mark:  w.Mark{Colour: "#8C6239"},
+							Label: "Дежурства",
+							Href:  "/app/calendar/radicale/dezhurstva",
+							Meta:  "1",
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "baikal"},
+						w.TickRow{Mark: w.Mark{Colour: "#9A9280"}, Label: "Общий", Href: "/app/calendar/baikal/obshchii", Error: true},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Subscriptions", Items: []w.RubricPart{w.Badge{Label: "external"}}},
+						w.TickRow{
+							Kind:  w.TickRowExternal,
+							Mark:  w.Mark{Colour: "#8C6239"},
+							Label: "Праздники РФ",
+							Href:  "/app/calendar/prazdniki-rf/feed",
+							Meta:  "3",
+							Trail: w.Badge{Label: "ro"},
+						},
+						w.TickRow{
+							Ticked: w.TickedOff,
+							Kind:   w.TickRowExternal,
+							Mark:   w.Mark{Colour: "#6B4E7A"},
+							Label:  "Расписание лиги",
+							Href:   "/app/calendar/raspisanie-ligi/feed",
+							Meta:   "—",
+							Hidden: true,
+							Trail:  w.Badge{Label: "ro"},
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Tags"}},
+					Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "релиз"}, w.Tag{Label: "работа"}},
+				},
+				w.RailFoot{
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New calendar"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
+					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
+				},
+			},
+			Main: w.Main{
+				Items: []w.MainPart{
+					w.Head{
+						Title: &w.HeadTitle{Mark: &w.Mark{Kind: w.MarkMulti, Size: w.MarkH20}, Text: "Combined calendar"},
+						Subs: []w.HeadSub{
+							w.HeadSub{
+								Parts: []w.HeadSubPart{
+									w.Text("5 of 7 calendars · 3 accounts · 10 – 16 August 2026 · "),
+									w.Mono{Text: "Europe/Moscow"},
+									w.Text(" · 7 events"),
+								},
+							},
+						},
+						Acts: &w.Acts{
+							Items: []w.ActsPart{
+								w.Split{
+									Main: w.Button{Label: "New event", Icon: "plus", Kind: w.ButtonPrimary},
+									More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+								},
+								w.Button{Label: "Import", Icon: "import"},
+								w.Button{Label: "Export", Icon: "export"},
+								w.Button{Label: "Print", Icon: "print"},
+							},
+						},
+					},
+					w.Bar{
+						Items: []w.BarPart{
+							w.BarSep{},
+							w.Button{
+								Folds: true,
+								Label: "Move",
+								Icon:  "move",
+								Title: "Move",
+								Form:  "events-sel",
+								Name:  "op",
+								Value: "move",
+							},
+							w.Button{
+								Folds: true,
+								Label: "Copy",
+								Icon:  "dup",
+								Title: "Copy",
+								Form:  "events-sel",
+								Name:  "op",
+								Value: "copy",
+							},
+							w.Button{
+								Folds: true,
+								Label: "Add to album",
+								Icon:  "grid",
+								Title: "Add to album",
+								Form:  "events-sel",
+								Name:  "op",
+								Value: "album",
+							},
+							w.Button{
+								Folds: true,
+								Label: "Export",
+								Icon:  "export",
+								Title: "Export",
+								Form:  "events-sel",
+								Name:  "op",
+								Value: "export",
+								Aside: &w.Mono{Text: ".ics", Variant: w.Mono11},
+							},
+							w.Button{
+								Folds: true,
+								Label: "Publish a link",
+								Icon:  "link",
+								Title: "Publish a link",
+								Form:  "events-sel",
+								Name:  "op",
+								Value: "publish",
+							},
+							w.Button{
+								Folds: true,
+								Label: "Delete",
+								Icon:  "trash",
+								Kind:  w.ButtonDangerSolid,
+								Title: "Delete",
+								Form:  "events-sel",
+								Name:  "op",
+								Value: "delete",
+							},
+						},
+						Count: &w.BarCount{Text: "3 selected"},
+						Right: &w.BarRight{
+							Items: []w.BarPart{
+								w.Button{
+									Folds:      true,
+									Label:      "Select all",
+									Icon:       "selectall",
+									Small:      true,
+									Title:      "Select all",
+									Form:       "events-sel",
+									Pick:       "all",
+									ScriptOnly: true,
+								},
+								w.Button{
+									Folds: true,
+									Label: "Clear selection",
+									Icon:  "close",
+									Small: true,
+									Title: "Clear selection",
+									Form:  "events-sel",
+									Pick:  "none",
+								},
+							},
+						},
+						Variant: w.BarSelection,
+					},
+					w.Bar{
+						Items: []w.BarPart{
+							w.Filter{
+								Query:   w.Query{Placeholder: "Filter by word", Short: "Filter", Label: "Filter by word", Name: "filter"},
+								Waiting: true,
+								Action:  "/app/calendar",
+								Swap:    "list-main",
+								Variant: w.FilterH26W200,
+							},
+							w.Button{Icon: "back", Title: "Previous week", Href: "/app/calendar?from=2026-08-03"},
+							w.Button{Label: "Today", Href: "/app/calendar"},
+							w.Button{Icon: "next", Title: "Next week", Href: "/app/calendar?from=2026-08-17"},
+							w.SegFold{
+								Seg: w.Seg{
+									Options: []w.SegOption{
+										{Label: "Day", Href: "/app/calendar?view=day"},
+										{Label: "Week", Href: "/app/calendar?view=week", On: true},
+										{Label: "Month", Href: "/app/calendar?view=month"},
+										{Label: "Range", Href: "/app/calendar?view=range"},
+									},
+								},
+								Phone: true,
+							},
+							w.Range{
+								From:      w.Input{Name: "from", Value: "10.08.2026", Label: "From", Mono: true, Numeric: true},
+								To:        w.Input{Name: "to", Value: "16.08.2026", Label: "To", Mono: true, Numeric: true},
+								Show:      w.Button{Label: "Show", Submit: true},
+								Hidden:    []w.Hidden{{Name: "view", Value: "range"}},
+								Secondary: true,
+								Action:    "/app/calendar",
+							},
+							w.Button{Label: "Columns", Icon: "cols"},
+							w.Drop{
+								Trigger: w.Button{Icon: "dots", Title: "More"},
+								More:    true,
+								Menu: w.Menu{
+									Items: []w.MenuPart{
+										w.Range{
+											From:   w.Input{Name: "from", Value: "10.08.2026", Label: "From", Mono: true, Numeric: true},
+											To:     w.Input{Name: "to", Value: "16.08.2026", Label: "To", Mono: true, Numeric: true},
+											Show:   w.Button{Label: "Show", Submit: true},
+											Hidden: []w.Hidden{{Name: "view", Value: "range"}},
+											Action: "/app/calendar",
+											Wrap:   true,
+										},
+										w.MenuSep{},
+										w.CheckForm{
+											Checks: []w.Check{w.Check{Name: "compact", Value: "1", Parts: []w.CheckPart{w.Text("Compact rows")}}},
+											Action: "/app/calendar",
+											Apply:  w.Button{Label: "Apply", Small: true, Submit: true},
+										},
+									},
+									Pop:    w.MenuUnderEnd,
+									Inline: true,
+								},
+							},
+						},
+						Right: &w.BarRight{
+							Items: []w.BarPart{
+								w.CheckForm{
+									Checks: []w.Check{w.Check{Name: "compact", Value: "1", Parts: []w.CheckPart{w.Text("Compact rows")}}},
+									Action: "/app/calendar",
+									Apply:  w.Button{Label: "Apply", Small: true, Submit: true},
+								},
+							},
+							Secondary: true,
+						},
+						Variant: w.BarWide,
+					},
+					w.Runbar{
+						Result: w.RunFailed,
+						Parts: []w.RunbarPart{
+							w.Say{Full: "Polled · 5 of 6 answered · 7 events ·", Short: "5 of 6 · 7 events ·"},
+							w.Drop{
+								Trigger: w.Button{Label: "1 failed", Menu: true, Kind: w.ButtonDanger, Small: true},
+								Menu: w.Menu{
+									Items: []w.MenuPart{
+										w.MenuRefusal{
+											Mark:   w.Mark{Colour: "#9A9280", Size: w.MarkH11},
+											Source: "baikal · Общий",
+											Answer: "PROPFIND /dav.php/calendars/mix/ → 401 Unauthorized: the saved password was refused. Open Connections to update it.",
+											Retry:  w.Button{Label: "Retry", Small: true},
+										},
+									},
+									Width: w.MenuWidth420,
+									Pop:   w.MenuUnderEnd,
+								},
+							},
+							w.Mono{Text: "from cache · 2 min ago", Place: w.Pushed},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "Monday · 10 August", Form: w.RubricInline}, Count: &w.Num{Value: 4}},
+					w.List{
+						Rows: []w.ListRow{
+							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOn, Send: w.Send{Of: "events-sel", Name: "item", Value: "e1"}},
+								Mark:   w.Mark{Colour: "#3F6E8C"},
+								Time:   "all day",
+								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
+								Detail: "—",
+								Badges: []w.Badge{w.Badge{Label: "repeats weekly"}},
+								Source: "nextcloud · Работа",
+							},
+							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOn, Send: w.Send{Of: "events-sel", Name: "item", Value: "e2"}},
+								Mark:   w.Mark{Colour: "#8C6239"},
+								Time:   "all day",
+								Title:  []w.Inline{w.Text("Дежурство: первая линия")},
+								Detail: "—",
+								Badges: []w.Badge{w.Badge{Label: "repeats weekly"}},
+								Source: "radicale · vps · Дежурства",
+							},
+							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
+								Mark:   w.Mark{Colour: "#4A6B52"},
+								Time:   "10:00",
+								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
+								Strong: true,
+								Detail: "Переговорная 2",
+								Badges: []w.Badge{w.Badge{Label: "4 attendees"}, w.Badge{Label: "repeats weekly"}},
+								Source: "nextcloud · Личный",
+								On:     true,
+							},
+							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOn, Send: w.Send{Of: "events-sel", Name: "item", Value: "e4"}},
+								Mark:   w.Mark{Colour: "#3F6E8C"},
+								Time:   "15:00",
+								Title:  []w.Inline{w.Text("Созвон с подрядчиком")},
+								Detail: "Jitsi",
+								Badges: []w.Badge{w.Badge{Label: "tentative", Tone: w.BadgeAlert}},
+								Source: "nextcloud · Работа",
+							},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "Tuesday · 11 August", Form: w.RubricInline}, Count: &w.Num{Value: 2}},
+					w.List{
+						Rows: []w.ListRow{
+							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e5"}},
+								Mark:   w.Mark{Colour: "#6B4E7A"},
+								Time:   "09:30",
+								Title:  []w.Inline{w.Text("Ревью архитектуры")},
+								Detail: "Переговорная 1",
+								Badges: []w.Badge{w.Badge{Label: "2 attendees"}},
+								Source: "radicale · vps · Проекты",
+							},
+							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
+								Mark:   w.Mark{Colour: "#4A6B52"},
+								Time:   "18:00",
+								Title:  []w.Inline{w.Text("Забрать документы")},
+								Detail: "МФЦ, Мясницкая 13",
+								Source: "nextcloud · Личный",
+							},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "Wednesday · 12 August", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+					w.List{
+						Rows: []w.ListRow{
+							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
+								Mark:   w.Mark{Colour: "#4A6B52"},
+								Time:   "all day",
+								Title:  []w.Inline{w.Text("Поездка в Казань")},
+								Detail: "—",
+								Badges: []w.Badge{w.Badge{Label: "day 1 of 3"}},
+								Source: "nextcloud · Личный",
+							},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "Thursday · 13 August", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+					w.List{
+						Rows: []w.ListRow{
+							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
+								Mark:   w.Mark{Colour: "#4A6B52"},
+								Time:   "all day",
+								Title:  []w.Inline{w.Text("Поездка в Казань")},
+								Detail: "—",
+								Badges: []w.Badge{w.Badge{Label: "day 2 of 3"}},
+								Source: "nextcloud · Личный",
+							},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "Friday · 14 August", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+					w.List{
+						Rows: []w.ListRow{
+							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
+								Mark:   w.Mark{Colour: "#4A6B52"},
+								Time:   "all day",
+								Title:  []w.Inline{w.Text("Поездка в Казань")},
+								Detail: "—",
+								Badges: []w.Badge{w.Badge{Label: "day 3 of 3"}},
+								Source: "nextcloud · Личный",
+							},
+						},
+					},
+					w.Empty{
+						Parts: []w.EmptyPart{
+							w.Text("What arrived in time is shown. Records from the unavailable source are missing — not “there are none”, but “we have not seen them”."),
+						},
+						Variant: w.EmptySmall,
+					},
+					w.PostForm{
+						ID:     "events-sel",
+						Action: "/app/calendar/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/calendar",
 					},
 				},
 				ID: "list-main",
@@ -1509,6 +2111,7 @@ func Agenda17() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "10:00",
 								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -1522,6 +2125,7 @@ func Agenda17() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "18:00",
 								Title:  []w.Inline{w.Text("Забрать документы")},
@@ -1534,6 +2138,7 @@ func Agenda17() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -1547,6 +2152,7 @@ func Agenda17() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -1560,6 +2166,7 @@ func Agenda17() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "all day",
 								Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -1568,6 +2175,12 @@ func Agenda17() Screen {
 								Single: true,
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "events-sel",
+						Action: "/app/calendar/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/calendar",
 					},
 				},
 				ID: "list-main",
@@ -1787,6 +2400,7 @@ func Agenda35() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "10:00",
 									Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -1800,6 +2414,7 @@ func Agenda35() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "18:00",
 									Title:  []w.Inline{w.Text("Забрать документы")},
@@ -1812,6 +2427,7 @@ func Agenda35() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -1825,6 +2441,7 @@ func Agenda35() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -1838,6 +2455,7 @@ func Agenda35() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -1846,6 +2464,12 @@ func Agenda35() Screen {
 									Single: true,
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "events-sel",
+							Action: "/app/calendar/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/calendar",
 						},
 					},
 					ID: "list-main",
@@ -2118,6 +2742,7 @@ func Agenda36() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "10:00",
 									Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -2131,6 +2756,7 @@ func Agenda36() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "18:00",
 									Title:  []w.Inline{w.Text("Забрать документы")},
@@ -2143,6 +2769,7 @@ func Agenda36() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -2156,6 +2783,7 @@ func Agenda36() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -2169,6 +2797,7 @@ func Agenda36() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -2177,6 +2806,12 @@ func Agenda36() Screen {
 									Single: true,
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "events-sel",
+							Action: "/app/calendar/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/calendar",
 						},
 					},
 					ID: "list-main",
@@ -2465,6 +3100,7 @@ func Agenda37() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "10:00",
 									Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -2478,6 +3114,7 @@ func Agenda37() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "18:00",
 									Title:  []w.Inline{w.Text("Забрать документы")},
@@ -2490,6 +3127,7 @@ func Agenda37() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -2503,6 +3141,7 @@ func Agenda37() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e8"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -2516,6 +3155,7 @@ func Agenda37() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.TimeRow{
+									Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e9"}},
 									Mark:   w.Mark{Colour: "#4A6B52"},
 									Time:   "all day",
 									Title:  []w.Inline{w.Text("Поездка в Казань")},
@@ -2524,6 +3164,12 @@ func Agenda37() Screen {
 									Single: true,
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "events-sel",
+							Action: "/app/calendar/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/calendar",
 						},
 					},
 					ID: "list-main",
@@ -2840,6 +3486,7 @@ func Agenda31() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
+								Pick:   &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e3"}},
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Time:   "10:00",
 								Title:  []w.Inline{w.Text("Синк-ап по релизу")},
@@ -2848,6 +3495,12 @@ func Agenda31() Screen {
 								Single: true,
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "events-sel",
+						Action: "/app/calendar/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/calendar",
 					},
 				},
 				ID: "list-main",

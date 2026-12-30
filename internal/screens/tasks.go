@@ -304,6 +304,395 @@ func Tasks1() Screen {
 	}
 }
 
+// Tasks22 is frame «Задачи · выделено несколько» (s-tasks-22).
+func Tasks22() Screen {
+	return w.Shell{
+		Top: &w.Top{
+			Brand:  w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}},
+			Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}},
+			Actions: []w.TopAction{
+				w.Split{
+					Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary},
+					More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+				},
+				w.Button{Label: "2 min ago", Icon: "refresh"},
+				w.UserMenu{Name: "mix"},
+			},
+		},
+		Body: w.ShellBody{
+			Rail: []w.RailPart{
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On:   3,
+					Fold: true,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.TickRow{
+							Ticked:  w.TickedPart,
+							Kind:    w.TickRowAll,
+							Mark:    w.Mark{Kind: w.MarkMulti},
+							Label:   "Combined list",
+							Href:    "/app/tasks",
+							Meta:    "8",
+							Current: true,
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "nextcloud"},
+						w.TickRow{Mark: w.Mark{Colour: "#4A6B52"}, Label: "Дела", Href: "/app/tasks/nextcloud/dela", Meta: "4"},
+						w.TickRow{Mark: w.Mark{Colour: "#3F6E8C"}, Label: "Работа", Href: "/app/tasks/nextcloud/rabota", Meta: "4"},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Subscriptions", Items: []w.RubricPart{w.Badge{Label: "external"}}},
+						w.TickRow{
+							Ticked: w.TickedOff,
+							Kind:   w.TickRowExternal,
+							Mark:   w.Mark{Colour: "#8C6239"},
+							Label:  "Праздники РФ",
+							Href:   "/app/tasks/prazdniki-rf/feed",
+							Meta:   "—",
+							Hidden: true,
+							Trail:  w.Badge{Label: "ro"},
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{Text: "Tags"}},
+					Tags: []w.Tag{w.Tag{Label: "all", On: true}, w.Tag{Label: "дом"}, w.Tag{Label: "релиз"}, w.Tag{Label: "read"}},
+				},
+				w.RailFoot{
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New list"},
+						w.Button{Icon: "server", Title: "Connect account"},
+						w.Button{Icon: "link", Title: "Subscribe to a feed"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
+					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
+				},
+			},
+			Main: w.Main{
+				Items: []w.MainPart{
+					w.Head{
+						Title: &w.HeadTitle{Mark: &w.Mark{Kind: w.MarkMulti, Size: w.MarkH20}, Text: "Combined list"},
+						Subs:  []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("2 of 3 lists · nextcloud · 7 tasks")}}},
+						Acts: &w.Acts{
+							Items: []w.ActsPart{
+								w.Split{
+									Main: w.Button{Label: "New task", Icon: "plus", Kind: w.ButtonPrimary},
+									More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+								},
+								w.Button{Label: "Import", Icon: "import"},
+								w.Button{Label: "Export", Icon: "export"},
+								w.Button{Label: "Print", Icon: "print"},
+							},
+						},
+					},
+					w.Bar{
+						Items: []w.BarPart{
+							w.BarSep{},
+							w.Drop{
+								Trigger: w.Button{Folds: true, Label: "Done", Menu: true, Icon: "task", Title: "Mark as done or not done"},
+								Menu: w.Menu{
+									Items: []w.MenuPart{
+										w.MenuItem{Icon: "task", Label: "Mark as done", Form: "tasks-sel", Name: "op", Value: "done"},
+										w.MenuItem{Icon: "taskopen", Label: "Mark as not done", Form: "tasks-sel", Name: "op", Value: "undone"},
+									},
+									Pop:    w.MenuUnderEnd,
+									Inline: true,
+								},
+							},
+							w.Button{
+								Folds: true,
+								Label: "Move",
+								Icon:  "move",
+								Title: "Move",
+								Form:  "tasks-sel",
+								Name:  "op",
+								Value: "move",
+							},
+							w.Button{Folds: true, Label: "Copy", Icon: "dup", Title: "Copy", Form: "tasks-sel", Name: "op", Value: "copy"},
+							w.Button{
+								Folds: true,
+								Label: "Add to album",
+								Icon:  "grid",
+								Title: "Add to album",
+								Form:  "tasks-sel",
+								Name:  "op",
+								Value: "album",
+							},
+							w.Button{
+								Folds: true,
+								Label: "Export",
+								Icon:  "export",
+								Title: "Export",
+								Form:  "tasks-sel",
+								Name:  "op",
+								Value: "export",
+								Aside: &w.Mono{Text: ".ics", Variant: w.Mono11},
+							},
+							w.Button{
+								Folds: true,
+								Label: "Publish a link",
+								Icon:  "link",
+								Title: "Publish a link",
+								Form:  "tasks-sel",
+								Name:  "op",
+								Value: "publish",
+							},
+							w.Button{
+								Folds: true,
+								Label: "Delete",
+								Icon:  "trash",
+								Kind:  w.ButtonDangerSolid,
+								Title: "Delete",
+								Form:  "tasks-sel",
+								Name:  "op",
+								Value: "delete",
+							},
+						},
+						Count: &w.BarCount{Text: "3 selected"},
+						Right: &w.BarRight{
+							Items: []w.BarPart{
+								w.Button{
+									Folds:      true,
+									Label:      "Select all",
+									Icon:       "selectall",
+									Small:      true,
+									Title:      "Select all",
+									Form:       "tasks-sel",
+									Pick:       "all",
+									ScriptOnly: true,
+								},
+								w.Button{
+									Folds: true,
+									Label: "Clear selection",
+									Icon:  "close",
+									Small: true,
+									Title: "Clear selection",
+									Form:  "tasks-sel",
+									Pick:  "none",
+								},
+							},
+						},
+						Variant: w.BarSelection,
+					},
+					w.Bar{
+						Items: []w.BarPart{
+							w.Filter{
+								Query:   w.Query{Placeholder: "Filter by word", Short: "Filter", Label: "Filter by word"},
+								Waiting: true,
+								Variant: w.FilterH26W200,
+							},
+							w.Seg{Options: []w.SegOption{{Label: "Open 5", On: true}, {Label: "Done 2"}, {Label: "All 7"}}},
+							w.Seg{
+								Options:   []w.SegOption{{Label: "By due", On: true}, {Label: "By priority"}, {Label: "Recently changed"}},
+								Secondary: true,
+							},
+							w.Button{Label: "Columns", Icon: "cols"},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "Overdue", Form: w.RubricInline}, Count: &w.Num{Value: 2, Alert: true}},
+					w.List{
+						Rows: []w.ListRow{
+							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOn, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t1"}},
+								Tick:     w.Tick{Label: "Done"},
+								Mark:     w.Mark{Colour: "#4A6B52"},
+								Title:    []w.Inline{w.Text("Отправить документы в МФЦ")},
+								Due:      "7 Aug",
+								Progress: "—",
+								Source:   "nextcloud · Дела",
+								Overdue:  true,
+								Href:     "#",
+							},
+							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t2"}},
+								Tick:     w.Tick{Label: "Done"},
+								Mark:     w.Mark{Colour: "#3F6E8C"},
+								Title:    []w.Inline{w.Text("Ответить подрядчику по смете")},
+								Due:      "8 Aug",
+								Progress: "40%",
+								Source:   "nextcloud · Работа",
+								Overdue:  true,
+								Href:     "#",
+							},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "This week", Form: w.RubricInline}, Count: &w.Num{Value: 2}},
+					w.List{
+						Rows: []w.ListRow{
+							w.DueRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t3"}},
+								Tick:       w.Tick{Label: "Done"},
+								Mark:       w.Mark{Colour: "#4A6B52"},
+								Title:      []w.Inline{w.Text("Собрать чемодан")},
+								Strong:     true,
+								TitleBadge: &w.Badge{Label: "linked ×2", Tone: w.BadgeLinked},
+								Due:        "12 Aug 18:00",
+								Progress:   "—",
+								Source:     "2 sources",
+								SourceHint: "nextcloud · Дела, nextcloud · Работа",
+								On:         true,
+								Href:       "#",
+							},
+							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOn, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t4"}},
+								Tick:     w.Tick{Label: "Done"},
+								Mark:     w.Mark{Colour: "#3F6E8C"},
+								Title:    []w.Inline{w.Text("Дописать раздел про кэш")},
+								Due:      "14 Aug",
+								Progress: "70%",
+								Source:   "nextcloud · Работа",
+								Href:     "#",
+							},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "No due date", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+					w.List{
+						Rows: []w.ListRow{
+							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOn, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t5"}},
+								Tick:     w.Tick{Done: true, Label: "Done"},
+								Mark:     w.Mark{Colour: "#4A6B52"},
+								Title:    []w.Inline{w.Text("Продлить страховку")},
+								Due:      "—",
+								Progress: "100%",
+								Source:   "nextcloud · Дела",
+								Href:     "#",
+							},
+						},
+					},
+					w.PostForm{
+						ID:     "tasks-sel",
+						Action: "/app/tasks/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/tasks",
+					},
+				},
+			},
+			Side: &w.Side{
+				Items: []w.SidePart{
+					w.Head{
+						Title: &w.HeadTitle{Text: "Собрать чемодан", Size: w.HeadTitle19},
+						Subs:  []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("in 2 lists")}}},
+						Acts: &w.Acts{
+							Items: []w.ActsPart{
+								w.Button{Label: "Edit", Icon: "pencil", Small: true, Href: "/app/tasks/linked/c41a/copies"},
+								w.Button{Icon: "dots", Small: true, Title: "More"},
+								w.Close{Label: "Close the panel"},
+							},
+						},
+					},
+					w.Fields{
+						Items: []w.FieldsItem{
+							{Term: "Status", Value: []w.ValuePart{w.Text("Needs action")}},
+							{
+								Term: "Due",
+								Value: []w.ValuePart{
+									w.Text("12 August 2026, 18:00 "),
+									w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Дела")}},
+								},
+								Face: w.ValueMono,
+							},
+							{Term: "Complete", Value: []w.ValuePart{w.Text("0%")}, Face: w.ValueMono},
+							{
+								Term: "Priority",
+								Value: []w.ValuePart{
+									w.Text("3 "),
+									w.Dim{Mark: &w.Mark{Colour: "#3F6E8C", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Работа")}},
+								},
+								Face: w.ValueMono,
+							},
+							{Term: "Reminders", Value: []w.ValuePart{w.Text("1 day before")}},
+							{Term: "Tags", Value: []w.ValuePart{w.Tag{Label: "дом"}}},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{Text: "Description"},
+							w.Prose{Parts: []w.Inline{w.Text("Зарядки, переходник, распечатать посадочный.")}, Variant: w.Prose13},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{Text: "Attachments"},
+							w.SecList{
+								Items: [][]w.SecItemPart{
+									[]w.SecItemPart{
+										w.Link{Text: "посадочный-казань.pdf", Href: "#"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("application/pdf · 128 KB")}},
+										w.Text(" "),
+										w.Badge{Label: "in the task"},
+										w.Text(" "),
+										w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Дела")}},
+									},
+								},
+								Gap: w.StackGapTight,
+							},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "0"}}},
+							w.SecList{
+								Items: [][]w.SecItemPart{
+									[]w.SecItemPart{
+										w.Span{Face: w.FaceAccent, Text: "Поездка в Казань"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("· event · 12 Aug")}},
+										w.Text(" "),
+										w.Dim{Mark: &w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline}, Parts: []w.Inline{w.Text("Дела")}},
+									},
+								},
+								Gap: w.StackGapTight,
+							},
+						},
+					},
+					w.Sec{
+						Items: []w.SecPart{
+							w.Rubric{Text: "Where this task is kept", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}},
+							w.SecList{
+								Items: [][]w.SecItemPart{
+									[]w.SecItemPart{
+										w.Mark{Colour: "#4A6B52", Size: w.MarkH11Inline},
+										w.Text(" "),
+										w.Link{Text: "nextcloud · Дела", Href: "#"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("· Priority differs")}},
+									},
+									[]w.SecItemPart{
+										w.Mark{Colour: "#3F6E8C", Size: w.MarkH11Inline},
+										w.Text(" "),
+										w.Link{Text: "nextcloud · Работа", Href: "#"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("· Due differs")}},
+									},
+								},
+								Gap: w.StackGapTight,
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
 // Tasks20 is frame «Задачи · панель задачи одного списка» (s-tasks-20).
 func Tasks20() Screen {
 	return w.Shell{
@@ -420,6 +809,7 @@ func Tasks20() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t1"}},
 								Tick:     w.Tick{Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Отправить документы в МФЦ")},
@@ -432,6 +822,7 @@ func Tasks20() Screen {
 								Href:     "#",
 							},
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t2"}},
 								Tick:     w.Tick{Label: "Done"},
 								Mark:     w.Mark{Colour: "#3F6E8C"},
 								Title:    []w.Inline{w.Text("Ответить подрядчику по смете")},
@@ -447,6 +838,7 @@ func Tasks20() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t3"}},
 								Tick:       w.Tick{Label: "Done"},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Title:      []w.Inline{w.Text("Собрать чемодан")},
@@ -458,6 +850,7 @@ func Tasks20() Screen {
 								Href:       "#",
 							},
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t4"}},
 								Tick:     w.Tick{Label: "Done"},
 								Mark:     w.Mark{Colour: "#3F6E8C"},
 								Title:    []w.Inline{w.Text("Дописать раздел про кэш")},
@@ -472,6 +865,7 @@ func Tasks20() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t5"}},
 								Tick:     w.Tick{Done: true, Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Продлить страховку")},
@@ -481,6 +875,12 @@ func Tasks20() Screen {
 								Href:     "#",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "tasks-sel",
+						Action: "/app/tasks/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/tasks",
 					},
 				},
 			},
@@ -703,6 +1103,7 @@ func Tasks15() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t1"}},
 								Tick:     w.Tick{Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Отправить документы в МФЦ")},
@@ -718,6 +1119,7 @@ func Tasks15() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t3"}},
 								Tick:       w.Tick{Label: "Done"},
 								Mark:       w.Mark{Colour: "#4A6B52"},
 								Title:      []w.Inline{w.Text("Собрать чемодан")},
@@ -733,6 +1135,7 @@ func Tasks15() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.DueRow{
+								Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t5"}},
 								Tick:     w.Tick{Done: true, Label: "Done"},
 								Mark:     w.Mark{Colour: "#4A6B52"},
 								Title:    []w.Inline{w.Text("Продлить страховку")},
@@ -742,6 +1145,12 @@ func Tasks15() Screen {
 								Href:     "#",
 							},
 						},
+					},
+					w.PostForm{
+						ID:     "tasks-sel",
+						Action: "/app/tasks/op",
+						Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+						Select: "/app/tasks",
 					},
 				},
 			},
@@ -1831,6 +2240,7 @@ func Tasks19() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.DueRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t1"}},
 									Tick:     w.Tick{Label: "Done"},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Title:    []w.Inline{w.Text("Отправить документы в МФЦ")},
@@ -1841,6 +2251,7 @@ func Tasks19() Screen {
 									Href:     "#",
 								},
 								w.DueRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t2"}},
 									Tick:     w.Tick{Label: "Done"},
 									Mark:     w.Mark{Colour: "#3F6E8C"},
 									Title:    []w.Inline{w.Text("Ответить подрядчику по смете")},
@@ -1856,6 +2267,7 @@ func Tasks19() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.DueRow{
+									Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t3"}},
 									Tick:       w.Tick{Label: "Done"},
 									Mark:       w.Mark{Colour: "#4A6B52"},
 									Title:      []w.Inline{w.Text("Собрать чемодан")},
@@ -1869,6 +2281,7 @@ func Tasks19() Screen {
 									Href:       "#",
 								},
 								w.DueRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t4"}},
 									Tick:     w.Tick{Label: "Done"},
 									Mark:     w.Mark{Colour: "#3F6E8C"},
 									Title:    []w.Inline{w.Text("Дописать раздел про кэш")},
@@ -1883,6 +2296,7 @@ func Tasks19() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.DueRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "tasks-sel", Name: "item", Value: "t5"}},
 									Tick:     w.Tick{Done: true, Label: "Done"},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Title:    []w.Inline{w.Text("Продлить страховку")},
@@ -1892,6 +2306,12 @@ func Tasks19() Screen {
 									Href:     "#",
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "tasks-sel",
+							Action: "/app/tasks/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/tasks",
 						},
 					},
 				},

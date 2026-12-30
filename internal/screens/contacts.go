@@ -508,6 +508,15 @@ func Contacts39() Screen {
 							},
 							w.Button{
 								Folds: true,
+								Label: "Add to album",
+								Icon:  "grid",
+								Title: "Add to album",
+								Form:  "contacts-sel",
+								Name:  "op",
+								Value: "album",
+							},
+							w.Button{
+								Folds: true,
 								Label: "Export",
 								Icon:  "export",
 								Title: "Export",
@@ -987,6 +996,7 @@ func Contacts2() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c1"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "АС"},
 									Title:    []w.Inline{w.Text("Алексей Смирнов")},
@@ -996,6 +1006,7 @@ func Contacts2() Screen {
 									Source:   "nextcloud · Контакты",
 								},
 								w.FaceRow{
+									Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c2"}},
 									Mark:       w.Mark{Colour: "#4A6B52"},
 									Avatar:     w.Avatar{Initials: "АК"},
 									Title:      []w.Inline{w.Text("Анна Ковалёва")},
@@ -1009,6 +1020,7 @@ func Contacts2() Screen {
 									On:         true,
 								},
 								w.FaceRow{
+									Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c3"}},
 									Mark:       w.Mark{Colour: "#6B4E7A"},
 									Avatar:     w.Avatar{Photo: true},
 									Title:      []w.Inline{w.Text("Артём Белов")},
@@ -1025,6 +1037,7 @@ func Contacts2() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c4"}},
 									Mark:     w.Mark{Colour: "#A05A2C"},
 									Avatar:   w.Avatar{Initials: "ВЛ"},
 									Title:    []w.Inline{w.Text("Вера Лебедева")},
@@ -1034,6 +1047,7 @@ func Contacts2() Screen {
 									Source:   "nextcloud · Архив",
 								},
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c5"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "ВГ"},
 									Title:    []w.Inline{w.Text("Виктор Гончаров")},
@@ -1048,6 +1062,7 @@ func Contacts2() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c6"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Photo: true},
 									Title:    []w.Inline{w.Text("Лебедева Вера")},
@@ -1062,6 +1077,7 @@ func Contacts2() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c7"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "МЕ"},
 									Title:    []w.Inline{w.Text("Михаил Енученко")},
@@ -1071,6 +1087,12 @@ func Contacts2() Screen {
 									Source:   "nextcloud · Контакты",
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "contacts-sel",
+							Action: "/app/contacts/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/contacts",
 						},
 					},
 				},
@@ -3340,6 +3362,7 @@ func Contacts35() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c1"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "АС"},
 									Title:    []w.Inline{w.Text("Алексей Смирнов")},
@@ -3349,6 +3372,7 @@ func Contacts35() Screen {
 									Source:   "nextcloud · Контакты",
 								},
 								w.FaceRow{
+									Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c2"}},
 									Mark:       w.Mark{Colour: "#4A6B52"},
 									Avatar:     w.Avatar{Initials: "АК"},
 									Title:      []w.Inline{w.Text("Анна Ковалёва")},
@@ -3360,6 +3384,7 @@ func Contacts35() Screen {
 									SourceHint: "nextcloud · Контакты, nextcloud · Архив, radicale · vps · Команда",
 								},
 								w.FaceRow{
+									Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c3"}},
 									Mark:       w.Mark{Colour: "#6B4E7A"},
 									Avatar:     w.Avatar{Photo: true},
 									Title:      []w.Inline{w.Text("Артём Белов")},
@@ -3376,6 +3401,7 @@ func Contacts35() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c4"}},
 									Mark:     w.Mark{Colour: "#A05A2C"},
 									Avatar:   w.Avatar{Initials: "ВЛ"},
 									Title:    []w.Inline{w.Text("Вера Лебедева")},
@@ -3387,6 +3413,7 @@ func Contacts35() Screen {
 									On:       true,
 								},
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c5"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "ВГ"},
 									Title:    []w.Inline{w.Text("Виктор Гончаров")},
@@ -3401,6 +3428,7 @@ func Contacts35() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c6"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Photo: true},
 									Title:    []w.Inline{w.Text("Лебедева Вера")},
@@ -3415,6 +3443,7 @@ func Contacts35() Screen {
 						w.List{
 							Rows: []w.ListRow{
 								w.FaceRow{
+									Pick:     &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "contacts-sel", Name: "item", Value: "c7"}},
 									Mark:     w.Mark{Colour: "#4A6B52"},
 									Avatar:   w.Avatar{Initials: "МЕ"},
 									Title:    []w.Inline{w.Text("Михаил Енученко")},
@@ -3424,6 +3453,12 @@ func Contacts35() Screen {
 									Source:   "nextcloud · Контакты",
 								},
 							},
+						},
+						w.PostForm{
+							ID:     "contacts-sel",
+							Action: "/app/contacts/op",
+							Fields: []w.Hidden{{Name: "csrf", Value: "7f3a91de"}},
+							Select: "/app/contacts",
 						},
 					},
 				},
