@@ -277,7 +277,7 @@ func Agenda1() Screen {
 							},
 						},
 					},
-					w.ListGroup{Title: w.Rubric{Text: "Tuesday · 11 August", Form: w.RubricInline}, Count: &w.Num{Value: 2}},
+					w.ListGroup{Title: w.Rubric{Text: "Tuesday · 11 August", Form: w.RubricInline}, Count: &w.Num{Value: 3}},
 					w.List{
 						Rows: []w.ListRow{
 							w.TimeRow{
@@ -296,6 +296,15 @@ func Agenda1() Screen {
 								Title:  []w.Inline{w.Text("Забрать документы")},
 								Detail: "МФЦ, Мясницкая 13",
 								Source: "nextcloud · Личный",
+							},
+							w.TimeRow{
+								Pick:       &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "a1"}},
+								Mark:       w.Mark{Colour: "#8C6239"},
+								Time:       "all day",
+								Title:      []w.Inline{w.Text("Казань 2026")},
+								TitleBadge: &w.Badge{Label: "project"},
+								Detail:     "—",
+								Source:     "sftpgo · vps · albums",
 							},
 						},
 					},
@@ -475,13 +484,20 @@ func Agenda1() Screen {
 					},
 					w.Sec{
 						Items: []w.SecPart{
-							w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "0"}}},
+							w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "2"}}},
 							w.SecList{
 								Items: [][]w.SecItemPart{
 									[]w.SecItemPart{
 										w.Span{Face: w.FaceAccent, Text: "Заметка со встречи 10.08"},
 										w.Text(" "),
 										w.Dim{Parts: []w.Inline{w.Text("· note")}},
+									},
+									[]w.SecItemPart{
+										w.Span{Face: w.FaceAccent, Text: "Казань 2026"},
+										w.Text(" "),
+										w.Badge{Label: "project"},
+										w.Text(" "),
+										w.Dim{Parts: []w.Inline{w.Text("· album")}},
 									},
 								},
 							},

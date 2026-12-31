@@ -61,6 +61,12 @@ do, not what the authors did.
   box of the form it names (`Form`) or none and asks again; the tick in the
   head of a table does the same with its rows. Without a script the bar
   stands and the ticks are fields of the form, as before.
+- **A row carries the album's mark** (Carrel's task 345) — `TitleBadge` on
+  `TimeRow` and `FindRow`, as `FaceRow`, `DueRow` and `ColumnRow` already had:
+  a mark beside the name of a record that is not doable, its word comes with
+  the server (the owner's decision of 25.12.2026 calls it «project»). The
+  agenda, the person's timeline, the search results and «Related to» show the
+  album so — with no done tick in the row (an album is assembled, not done).
 - **A row of chosen columns carries its own «⋯»** (Carrel's task 344) — `More`
   (`*Button`) on `ColumnRow`, printed at the row's end in its own place, like
   the clip of a letter — not one of the chosen columns. A row with it is not a

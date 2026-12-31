@@ -154,7 +154,7 @@ var _ = add(
 		w.MenuRefusal{Mark: w.Mark{Colour: "#9A9280", Size: w.MarkH11}, Source: "baikal · Общий", Answer: "PROPFIND /dav.php/calendars/mix/ → 401 Unauthorized: the saved password was refused. Open Connections to update it.", Retry: w.Button{Label: "Retry", Small: true}}}, Width: w.MenuWidth420, Pop: w.MenuUnderEnd}}, w.Mono{Text: "2 min ago", Place: w.Pushed}}}, "s-contacts-7", "tc-runbar"),
 	cards("plain", w.Runbar{Result: w.RunFailed, Parts: []w.RunbarPart{w.Say{Full: "Polled · 5 of 6 answered · 7 events ·", Short: "5 of 6 · 7 events ·"}, w.Drop{Trigger: w.Button{Label: "1 failed", Menu: true, Kind: w.ButtonDanger, Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 		w.MenuRefusal{Mark: w.Mark{Colour: "#9A9280", Size: w.MarkH11}, Source: "baikal · Общий", Answer: "PROPFIND /dav.php/calendars/mix/ → 401 Unauthorized: the saved password was refused. Open Connections to update it.", Retry: w.Button{Label: "Retry", Small: true}}}, Width: w.MenuWidth420, Pop: w.MenuUnderEnd}}, w.Mono{Text: "from cache · 2 min ago", Place: w.Pushed}}}, "s-agenda-1", "tc-runbar"),
-	cards("stop", w.Runbar{Result: w.RunFailed, Parts: []w.RunbarPart{w.Say{Full: "Searched · 13 of 14 answered · 7 records ·", Short: "13 of 14 · 7 records ·"}, w.Drop{Trigger: w.Button{Label: "1 failed", Menu: true, Kind: w.ButtonDanger, Small: true}, Menu: w.Menu{Items: []w.MenuPart{
+	cards("stop", w.Runbar{Result: w.RunFailed, Parts: []w.RunbarPart{w.Say{Full: "Searched · 13 of 14 answered · 8 records ·", Short: "13 of 14 · 8 records ·"}, w.Drop{Trigger: w.Button{Label: "1 failed", Menu: true, Kind: w.ButtonDanger, Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 		w.MenuRefusal{Mark: w.Mark{Colour: "#9A9280", Size: w.MarkH11}, Source: "baikal · Общий", Answer: "REPORT /dav.php/calendars/mix/obshchij/ → no answer in 10 s; the search went on without it.", Retry: w.Button{Label: "Retry", Small: true}}}, Width: w.MenuWidth420, Pop: w.MenuUnderEnd}}, w.Mono{Text: "just now", Place: w.Pushed}}}, "s-find-1", "tc-runbar"),
 	cards("plain", w.Runbar{Result: w.RunFailed, Parts: []w.RunbarPart{w.Text("11 checks · "), w.Span{Face: w.FaceAccent, Text: "8 fine"}, w.Text(" · "), w.Span{Face: w.FaceDanger, Text: "2 broken"}, w.Text(" · 1 not measured"), w.Mono{Text: "4.2 s", Place: w.Pushed}}}, "s-admin-4", "tc-runbar"),
 	cards("plain", w.Runbar{Result: w.RunFailed, Parts: []w.RunbarPart{w.Say{Full: "Searched · 6 of 7 answered · 8 records ·", Short: "6 of 7 · 8 records ·"}, w.Drop{Trigger: w.Button{Label: "1 failed", Menu: true, Kind: w.ButtonDanger, Small: true}, Menu: w.Menu{Items: []w.MenuPart{
@@ -431,6 +431,9 @@ var _ = add(
 		{Term: "Where", Value: []w.ValuePart{w.Text("Переговорная 2")}}}}, "desktop-1", "tc-fields"),
 
 	// tc-sec
+	cards("marked", w.Sec{Items: []w.SecPart{
+		w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "0"}}},
+		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Span{Face: w.FaceAccent, Text: "Заметка со встречи 10.08"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· note")}}}}}}}, "s-agenda-38", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "The same person in other books", Items: []w.RubricPart{w.Badge{Label: "2", Tone: w.BadgeLinked}}},
 		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "nextcloud · Архив", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}, []w.SecItemPart{w.Mark{Colour: "#6B4E7A", Size: w.MarkH11Inline}, w.Text(" "), w.Link{Text: "radicale · vps · Команда", Href: "#"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· Phone, email differ")}}}}, Gap: w.StackGapTight}}}, "s-contacts-16", "tc-sec"),
@@ -496,8 +499,8 @@ var _ = add(
 		w.DocCode{Text: "./carrel migrate --dry-run --from 0.2 --to 0.3"},
 		w.DocTable{Head: [][]w.Inline{[]w.Inline{w.Text("Что")}, []w.Inline{w.Text("Кто")}, []w.Inline{w.Text("Когда")}}, Rows: [][][]w.Inline{{[]w.Inline{w.Text("Миграция схемы")}, []w.Inline{w.Text("Виктор")}, []w.Inline{w.Text("до 14.08")}}, {[]w.Inline{w.Text("Письмо пользователям")}, []w.Inline{w.Text("Анна")}, []w.Inline{w.Text("13.08")}}}, Align: []w.DocAlign{w.DocAlignStart, w.DocAlignStart, w.DocAlignCenter}, Switch: w.Seg{Options: []w.SegOption{{Label: "Wrap", On: true}, {Label: "One line"}}, Variant: w.SegCompactSmall}}}}, "s-notes-28", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
-		w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "0"}}},
-		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Span{Face: w.FaceAccent, Text: "Заметка со встречи 10.08"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· note")}}}}}}}, "s-agenda-1", "tc-sec"),
+		w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "2"}}},
+		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Span{Face: w.FaceAccent, Text: "Заметка со встречи 10.08"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· note")}}}, []w.SecItemPart{w.Span{Face: w.FaceAccent, Text: "Казань 2026"}, w.Text(" "), w.Badge{Label: "project"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· album")}}}}}}}, "s-agenda-1", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "0"}, w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 			w.MenuItem{Icon: "upload", File: &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"}, Label: "From this computer"},

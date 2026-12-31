@@ -233,7 +233,7 @@ var _ = add(
 
 	// tc-mono
 	// words in two lengths (Р-65): the run of a search, its answer's time
-	primitive("plain", w.Say{Full: "Searched · 13 of 14 answered · 7 records ·", Short: "13 of 14 · 7 records ·"}, "s-find-1", "tc-say"),
+	primitive("plain", w.Say{Full: "Searched · 13 of 14 answered · 8 records ·", Short: "13 of 14 · 8 records ·"}, "s-find-1", "tc-say"),
 	primitive("variant", w.Mono{Text: "80 points · same phone, same name", Variant: w.MonoTightDusty}, "s-dup-1", "tc-mono"),
 	primitive("code", w.Mono{Text: ".well-known", Form: w.MonoCode}, "s-profile-2", "tc-mono"),
 	primitive("plain", w.Mono{Text: "7 found · 2 min ago", Variant: w.Mono11DustyTight}, "s-find-6", "tc-mono"),

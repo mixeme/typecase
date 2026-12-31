@@ -3719,6 +3719,16 @@ func Contacts7() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.FindRow{
+								Mark:       w.Mark{Colour: "#8C6239"},
+								Date:       "12 Aug",
+								Icon:       "grid",
+								Title:      []w.Inline{w.Text("Казань 2026")},
+								TitleBadge: &w.Badge{Label: "project"},
+								Detail:     []w.Inline{w.Text("12 materials")},
+								What:       "album",
+								Source:     "sftpgo · vps · albums",
+							},
+							w.FindRow{
 								Mark:   w.Mark{Colour: "#4A6B52"},
 								Date:   "10 Aug",
 								Icon:   "cal",

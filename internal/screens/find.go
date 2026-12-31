@@ -66,17 +66,20 @@ func Find1() Screen {
 				Items: []w.MainPart{
 					w.Head{
 						Title: &w.HeadTitle{Text: "«ковал»"},
-						Subs:  []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("7 records")}}},
+						Subs:  []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("8 records")}}},
 						Acts: &w.Acts{
 							Items: []w.ActsPart{
-								w.Seg{
-									Options: []w.SegOption{
-										{Label: "All", On: true},
-										{Label: "Contacts"},
-										{Label: "Events"},
-										{Label: "Tasks"},
-										{Label: "Notes"},
-										{Label: "Files"},
+								w.SegFold{
+									Seg: w.Seg{
+										Options: []w.SegOption{
+											{Label: "All", Href: "", On: true},
+											{Label: "Contacts", Href: ""},
+											{Label: "Events", Href: ""},
+											{Label: "Tasks", Href: ""},
+											{Label: "Notes", Href: ""},
+											{Label: "Files", Href: ""},
+											{Label: "Albums", Href: ""},
+										},
 									},
 								},
 							},
@@ -85,7 +88,7 @@ func Find1() Screen {
 					w.Runbar{
 						Result: w.RunFailed,
 						Parts: []w.RunbarPart{
-							w.Say{Full: "Searched · 13 of 14 answered · 7 records ·", Short: "13 of 14 · 7 records ·"},
+							w.Say{Full: "Searched · 13 of 14 answered · 8 records ·", Short: "13 of 14 · 8 records ·"},
 							w.Drop{
 								Trigger: w.Button{Label: "1 failed", Menu: true, Kind: w.ButtonDanger, Small: true},
 								Menu: w.Menu{
@@ -221,6 +224,22 @@ func Find1() Screen {
 									{Column: w.ColumnChanged, Text: "2026-07-21 16:02"},
 									{Column: w.ColumnDetail, Text: "rw"},
 									{Column: w.ColumnSource, Text: "sftpgo · vps · Files"},
+								},
+							},
+						},
+					},
+					w.ListGroup{Title: w.Rubric{Text: "ALBUMS", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
+					w.List{
+						Rows: []w.ListRow{
+							w.ColumnRow{
+								Mark:       w.Mark{Colour: "#8C6239"},
+								TitleBadge: &w.Badge{Label: "project"},
+								Cells: []w.ColumnCell{
+									{Column: w.ColumnName, Parts: []w.Inline{w.Text("Казань 2026")}, Icon: "grid"},
+									{Column: w.ColumnDetail, Text: "12 materials"},
+									{Column: w.ColumnKind, Text: "album"},
+									{Column: w.ColumnSource, Text: "sftpgo · vps · albums"},
+									{Column: w.ColumnDate, Text: "5 Dec"},
 								},
 							},
 						},
