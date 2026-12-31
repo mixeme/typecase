@@ -1784,7 +1784,6 @@ label.tc-menu__item{position:relative;cursor:pointer}
 .tc-card__top2.tc-card__top2{margin-top:2px}
 .tc-form__col--460.tc-form__col--460{flex:1 1 460px}
 .tc-form__col--300.tc-form__col--300{flex:1 1 300px}
-.tc-card__top9.tc-card__top9{margin-top:9px}
 .tc-card__split.tc-card__split{align-items:flex-start;display:flex;flex-wrap:wrap;gap:12px}
 .tc-card__qr.tc-card__qr{border:.5px solid var(--tc-edge);border-radius:4px;flex:none;padding:8px}
 .tc-card__qr-img.tc-card__qr-img{display:block;width:104px;height:104px;image-rendering:pixelated}

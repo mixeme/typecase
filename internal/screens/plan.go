@@ -152,13 +152,22 @@ func Plan1() Screen {
 													},
 												},
 											},
-											w.CardHint{Parts: []w.CardTextPart{w.Text("Opens once, for you signed in to Carrel.")}},
-											w.CardRow{
-												Kind: w.CardTop9,
-												Gap:  w.LineGapNormal,
-												Items: []w.CardRowPart{
-													w.Button{Label: "Download profile", Icon: "download"},
-													w.Button{Label: "Revoke", Kind: w.ButtonDanger},
+											w.CardQR{
+												Colour: "#FFFDF7",
+												Src:    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAABsAQMAAAC1qMWOAAAABlBMVEX//fcAAADqtqjxAAAAwUlEQVR42qWTsW1FMQwDz0F6eoO3/1h/A3qCS5EgwK8COeoE+QCJNOEfFTWticrH+/Cvdq1N4LDWnrKRc0AiUxaAZw8ev7fhtW/Ys2DxvDhryH4ibOBBWCP2xyjofGfAxJgSp2xsLASmbKIqWjJlTROwOL83UYp2zhbaNNKxVpHgt9RDtmBL6cW9TYAyzu8vTzv3V8XWZurvB2vtnLA58+xH2PuBnE4zCCCbdN2w58DZJ+P/DEktam90Tmxy6e9VfQFbsnKSXbiN/QAAAABJRU5ErkJggg==",
+												Side: []w.CardQRPart{
+													w.Dim{
+														Parts:   []w.Inline{w.Text("Scan it with the iPhone camera: the profile downloads at once.")},
+														Size:    w.Dim11_5,
+														Variant: w.DimWrap,
+													},
+													w.Dim{
+														Parts:   []w.Inline{w.Text("Opens once, for you signed in to Carrel.")},
+														Size:    w.Dim11_5,
+														Variant: w.DimWrap,
+													},
+													w.Button{Label: "Download profile", Icon: "download", Variant: w.ButtonSelfStart},
+													w.Button{Label: "Revoke", Kind: w.ButtonDanger, Variant: w.ButtonSelfStart},
 												},
 											},
 										},
@@ -449,22 +458,20 @@ func Plan2() Screen {
 												Src:    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAABsAQMAAAC1qMWOAAAABlBMVEX//fcAAADqtqjxAAAAwUlEQVR42qWTsW1FMQwDz0F6eoO3/1h/A3qCS5EgwK8COeoE+QCJNOEfFTWticrH+/Cvdq1N4LDWnrKRc0AiUxaAZw8ev7fhtW/Ys2DxvDhryH4ibOBBWCP2xyjofGfAxJgSp2xsLASmbKIqWjJlTROwOL83UYp2zhbaNNKxVpHgt9RDtmBL6cW9TYAyzu8vTzv3V8XWZurvB2vtnLA58+xH2PuBnE4zCCCbdN2w58DZJ+P/DEktam90Tmxy6e9VfQFbsnKSXbiN/QAAAABJRU5ErkJggg==",
 												Side: []w.CardQRPart{
 													w.Dim{Parts: []w.Inline{w.Text("Address and login are in the code.")}, Size: w.Dim11_5, Variant: w.DimWrap},
-													w.Button{Label: "Open in DAVx5", Small: true},
-												},
-											},
-											w.SpacedField{
-												Field: w.Field{
-													Label: "Password",
-													Parts: []w.FieldPart{
-														w.Line{
-															Items: []w.LinePart{
-																w.Input{Value: "z3-brick-lamp-9f2", Label: "Password", Mono: true, ReadOnly: true, Variant: w.InputFill},
-																w.Button{Label: "Copy", Small: true},
+													w.Button{Label: "Open in DAVx5", Small: true, Variant: w.ButtonSelfStart},
+													w.Field{
+														Label: "Password",
+														Parts: []w.FieldPart{
+															w.Line{
+																Items: []w.LinePart{
+																	w.Input{Value: "z3-brick-lamp-9f2", Label: "Password", Mono: true, ReadOnly: true, Variant: w.InputFill},
+																	w.Button{Label: "Copy", Small: true},
+																},
+																Gap: w.LineGapNormal,
 															},
-															Gap: w.LineGapNormal,
 														},
+														Width: w.FieldW100,
 													},
-													Width: w.FieldW100,
 												},
 											},
 										},
@@ -477,22 +484,20 @@ func Plan2() Screen {
 												Src:    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAABsAQMAAAC1qMWOAAAABlBMVEX//fcAAADqtqjxAAAAwUlEQVR42qWTsW1FMQwDz0F6eoO3/1h/A3qCS5EgwK8COeoE+QCJNOEfFTWticrH+/Cvdq1N4LDWnrKRc0AiUxaAZw8ev7fhtW/Ys2DxvDhryH4ibOBBWCP2xyjofGfAxJgSp2xsLASmbKIqWjJlTROwOL83UYp2zhbaNNKxVpHgt9RDtmBL6cW9TYAyzu8vTzv3V8XWZurvB2vtnLA58+xH2PuBnE4zCCCbdN2w58DZJ+P/DEktam90Tmxy6e9VfQFbsnKSXbiN/QAAAABJRU5ErkJggg==",
 												Side: []w.CardQRPart{
 													w.Dim{Parts: []w.Inline{w.Text("Address and login are in the code.")}, Size: w.Dim11_5, Variant: w.DimWrap},
-													w.Button{Label: "Open in DAVx5", Small: true},
-												},
-											},
-											w.SpacedField{
-												Field: w.Field{
-													Label: "Password",
-													Parts: []w.FieldPart{
-														w.Line{
-															Items: []w.LinePart{
-																w.Input{Value: "q7-otter-fern-41c", Label: "Password", Mono: true, ReadOnly: true, Variant: w.InputFill},
-																w.Button{Label: "Copy", Small: true},
+													w.Button{Label: "Open in DAVx5", Small: true, Variant: w.ButtonSelfStart},
+													w.Field{
+														Label: "Password",
+														Parts: []w.FieldPart{
+															w.Line{
+																Items: []w.LinePart{
+																	w.Input{Value: "q7-otter-fern-41c", Label: "Password", Mono: true, ReadOnly: true, Variant: w.InputFill},
+																	w.Button{Label: "Copy", Small: true},
+																},
+																Gap: w.LineGapNormal,
 															},
-															Gap: w.LineGapNormal,
 														},
+														Width: w.FieldW100,
 													},
-													Width: w.FieldW100,
 												},
 											},
 										},

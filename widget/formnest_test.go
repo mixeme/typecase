@@ -51,5 +51,5 @@ func TestSheetHoldsNoForm(t *testing.T) {
 
 func TestCardHoldsNoForm(t *testing.T) {
 	nestedForms(t, "card with an acting field",
-		Card{Action: "/save", Items: []CardPart{SpacedField{Field: Field{Label: "x", Action: "/y"}}}}.Render())
+		Card{Action: "/save", Items: []CardPart{Field{Label: "x", Action: "/y"}}}.Render())
 }

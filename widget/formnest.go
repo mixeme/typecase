@@ -15,8 +15,6 @@ func opensForm(p part) bool {
 		return v.Action != "" || anyForm(v.Items)
 	case Field:
 		return v.Action != "" || anyForm(v.Parts)
-	case SpacedField:
-		return opensForm(v.Field)
 	case Group:
 		return anyForm(v.Items)
 	case FieldSet:
@@ -84,9 +82,6 @@ func demoteForm(p part) part {
 	case Field:
 		v.Action, v.Sends = "", nil
 		v.Parts = demoteAll(v.Parts)
-		return v
-	case SpacedField:
-		v.Field = demoteForm(v.Field).(Field)
 		return v
 	case Group:
 		v.Items = demoteAll(v.Items)

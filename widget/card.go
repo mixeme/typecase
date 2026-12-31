@@ -78,7 +78,6 @@ const (
 	CardActs     CardRowKind = iota // the card's buttons
 	CardTop2                        // 2 px above: a key and its button
 	CardTop8                        // 8 px above
-	CardTop9                        // 9 px above
 	CardTop10                       // 10 px above
 	CardTop11                       // 11 px above: fields side by side
 	CardAttached                    // a letter's attachments
@@ -86,7 +85,7 @@ const (
 )
 
 func (k CardRowKind) class() string {
-	return [...]string{"tc-card__acts", "tc-card__top2", "tc-card__top8", "tc-card__top9", "tc-card__top10", "tc-card__top11", "tc-card__files", "tc-card__foot"}[k]
+	return [...]string{"tc-card__acts", "tc-card__top2", "tc-card__top8", "tc-card__top10", "tc-card__top11", "tc-card__files", "tc-card__foot"}[k]
 }
 
 // CardRowPart is what a card's row holds.
@@ -189,6 +188,7 @@ type CardQRPart interface {
 
 func (Dim) cardQRPart()    {}
 func (Button) cardQRPart() {}
+func (Field) cardQRPart()  {}
 
 // CardQR is a code to scan and what to do with it.
 type CardQR struct {
@@ -307,43 +307,35 @@ func (h CardHead) html(mix) string {
 	return s.String()
 }
 
-// SpacedField is a field set 9 px under what is above it in a card.
-type SpacedField struct {
-	Field Field
-}
-
-func (f SpacedField) html(mix) string { return f.Field.html(mix{"tc-card__top9"}) }
-
 // CardPart is what a card holds.
 type CardPart interface {
 	part
 	cardPart()
 }
 
-func (Rubric) cardPart()      {}
-func (List) cardPart()        {}
-func (Tree) cardPart()        {}
-func (Seg) cardPart()         {}
-func (Diag) cardPart()        {}
-func (Mono) cardPart()        {}
-func (Line) cardPart()        {}
-func (Msg) cardPart()         {}
-func (Prose) cardPart()       {}
-func (Table) cardPart()       {}
-func (Check) cardPart()       {}
-func (CardText) cardPart()    {}
-func (CardHint) cardPart()    {}
-func (CardRow) cardPart()     {}
-func (CardList) cardPart()    {}
-func (CardFields) cardPart()  {}
-func (CardQR) cardPart()      {}
-func (CardPick) cardPart()    {}
-func (CardGrid) cardPart()    {}
-func (CardRows) cardPart()    {}
-func (CardHead) cardPart()    {}
-func (SpacedField) cardPart() {}
-func (Field) cardPart()       {}
-func (Button) cardPart()      {}
+func (Rubric) cardPart()     {}
+func (List) cardPart()       {}
+func (Tree) cardPart()       {}
+func (Seg) cardPart()        {}
+func (Diag) cardPart()       {}
+func (Mono) cardPart()       {}
+func (Line) cardPart()       {}
+func (Msg) cardPart()        {}
+func (Prose) cardPart()      {}
+func (Table) cardPart()      {}
+func (Check) cardPart()      {}
+func (CardText) cardPart()   {}
+func (CardHint) cardPart()   {}
+func (CardRow) cardPart()    {}
+func (CardList) cardPart()   {}
+func (CardFields) cardPart() {}
+func (CardQR) cardPart()     {}
+func (CardPick) cardPart()   {}
+func (CardGrid) cardPart()   {}
+func (CardRows) cardPart()   {}
+func (CardHead) cardPart()   {}
+func (Field) cardPart()      {}
+func (Button) cardPart()     {}
 
 // CardVariant is the drawn form of a card.
 type CardVariant int

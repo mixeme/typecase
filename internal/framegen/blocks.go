@@ -25,7 +25,7 @@ var (
 	cardText = []kv{{"tc-card__line", "CardLine"}, {"tc-card__num", "CardNum"}, {"tc-card__term", "CardTerm"}, {"tc-card__note", "CardUsage"},
 		{"tc-card__note-dusty", "CardSmallPrint"}, {"tc-card__why", "CardWhy"}, {"tc-card__warn", "CardWarn"}, {"tc-card__alert-note", "CardAlertText"},
 		{"tc-card__lede", "CardLede"}, {"tc-card__caption", "CardCaption"}, {"tc-card__above", "CardAbove"}}
-	cardRow = []kv{{"tc-card__acts", "CardActs"}, {"tc-card__top2", "CardTop2"}, {"tc-card__top8", "CardTop8"}, {"tc-card__top9", "CardTop9"},
+	cardRow = []kv{{"tc-card__acts", "CardActs"}, {"tc-card__top2", "CardTop2"}, {"tc-card__top8", "CardTop8"},
 		{"tc-card__top10", "CardTop10"}, {"tc-card__top11", "CardTop11"}, {"tc-card__files", "CardAttached"}, {"tc-card__foot", "CardFoot"}}
 	colWidth = []kv{{"tc-table__col--tick", "ColTick"}, {"tc-table__col--tick-sm", "ColTickSmall"}, {"tc-table__col--size", "ColSize"},
 		{"tc-table__col--type", "ColType"}, {"tc-table__col--time", "ColTime"}, {"tc-table__col--num", "ColNum"}, {"tc-table__col--menu", "ColMenu"},
@@ -780,8 +780,8 @@ func (g *gen) card(e *El) string {
 		switch {
 		case kind != "":
 			items = append(items, "w.CardText{Kind: w."+kind+", Parts: "+g.tparts(k, "[]w.CardTextPart{")+"}")
-		case k.Has("tc-field") && k.Has("tc-card__top9"):
-			items = append(items, "w.SpacedField{Field: "+g.field(k)+"}")
+		case k.Has("tc-field"):
+			items = append(items, g.field(k))
 		case row != "":
 			s := "w.CardRow{Kind: w." + row
 			if v := g.en.of(k, "LineGap"); v != "" && v != "w.LineGap0" {
@@ -822,6 +822,9 @@ func (g *gen) card(e *El) string {
 			sp := g.each(side.Els(), func(x *El) string {
 				if x.Has("tc-btn") {
 					return g.button(x)
+				}
+				if x.Has("tc-field") {
+					return g.field(x)
 				}
 				return g.dimx(x)
 			})

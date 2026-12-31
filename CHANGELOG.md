@@ -105,6 +105,16 @@ do, not what the authors did.
 
 ### Mockup
 
+- **The code of a ready link on the Apple tab** (Carrel's task 343; the
+  owner, 30.12.2026) — the card of the one-time link carries the QR on
+  both device tabs: the iPhone camera opens the link and the profile file
+  downloads at once, no Carrel sign-in on the phone. The words of the
+  caption come with the server. **The card is packed to its code** (the
+  owner, 31.12.2026: «В карточке QR много пустого места», «Очень широкие
+  кнопки», «У Android поле пароля перенести под кнопку»): the caption,
+  the hint and the buttons stand beside the code in one column, the
+  buttons hug their labels (`tc-btn--self-start`), and the Android tab's
+  password field goes under «Open in DAVx5» in the same column.
 - **«Движение» in §1** — the rule of motion stands beside the redesign
   principles: what moves, for how long, and what never does. The CSS of
   the cut carries it (`tc-fade-in`, `tc-drop-in`, `tc-slide-in`).
@@ -187,6 +197,12 @@ do, not what the authors did.
 
 ### Breaking
 
+- **`SpacedField` and `CardTop9` are gone; a field stands beside a code**
+  (the owner's clean-up of the QR card, 31.12.2026): `CardQR.Side` takes
+  `Field` now — the DAVx5 password lives under «Open in DAVx5» in the
+  code's own column, and the stack's gap is the spacing. The 9 px top
+  margin (`tc-card__top9`) has no drawing left and its rule leaves the
+  cut with the variant that printed it.
 - **The import path is `github.com/mixeme/typecase` now** (the owner,
   22.12.2026: «go get carrel.dev/typecase — Адрес команды неправильный»):
   `carrel.dev/typecase` never resolved — the domain serves no `go-import`

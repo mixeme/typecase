@@ -1966,7 +1966,6 @@ label.tc-menu__item{position:relative;cursor:pointer}
 .tc-card__top2.tc-card__top2{margin-top:2px}
 .tc-form__col--460.tc-form__col--460{flex:1 1 460px}
 .tc-form__col--300.tc-form__col--300{flex:1 1 300px}
-.tc-card__top9.tc-card__top9{margin-top:9px}
 .tc-card__split.tc-card__split{align-items:flex-start;display:flex;flex-wrap:wrap;gap:12px}
 .tc-card__qr.tc-card__qr{border:.5px solid var(--tc-edge);border-radius:4px;flex:none;padding:8px}
 .tc-card__qr-img.tc-card__qr-img{display:block;width:104px;height:104px;image-rendering:pixelated}
@@ -21940,10 +21939,16 @@ dav: HTTP 503: the server is busy</div>
             </div>
             <div class="tc-card">
               <div class="tc-rubric">Link ready until 09:46 <span class="tc-badge is-local" title="Local instance: the link will not open from outside your network">local</span></div>
-              <span class="tc-field__hint">Opens once, for you signed in to Carrel.</span>
-              <div class="tc-line tc-line--normal tc-card__top9">
-                <button class="tc-btn" type="button"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg>Download profile</button>
-                <button class="tc-btn is-danger" type="button">Revoke</button>
+              <div class="tc-card__split">
+                <div data-tc-colour="#FFFDF7" class="tc-card__qr">
+                  <img class="tc-card__qr-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAABsAQMAAAC1qMWOAAAABlBMVEX//fcAAADqtqjxAAAAwUlEQVR42qWTsW1FMQwDz0F6eoO3/1h/A3qCS5EgwK8COeoE+QCJNOEfFTWticrH+/Cvdq1N4LDWnrKRc0AiUxaAZw8ev7fhtW/Ys2DxvDhryH4ibOBBWCP2xyjofGfAxJgSp2xsLASmbKIqWjJlTROwOL83UYp2zhbaNNKxVpHgt9RDtmBL6cW9TYAyzu8vTzv3V8XWZurvB2vtnLA58+xH2PuBnE4zCCCbdN2w58DZJ+P/DEktam90Tmxy6e9VfQFbsnKSXbiN/QAAAABJRU5ErkJggg==" width="104" height="104" alt="QR">
+                </div>
+                <div class="tc-stack tc-stack--normal tc-card__qr-side">
+                  <span class="tc-dim tc-dim--t11-5 tc-dim--wrap">Scan it with the iPhone camera: the profile downloads at once.</span>
+                  <span class="tc-dim tc-dim--t11-5 tc-dim--wrap">Opens once, for you signed in to Carrel.</span>
+                  <button class="tc-btn tc-btn--self-start" type="button"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg>Download profile</button>
+                  <button class="tc-btn is-danger tc-btn--self-start" type="button">Revoke</button>
+                </div>
               </div>
             </div>
           </div>
@@ -21952,7 +21957,7 @@ dav: HTTP 503: the server is busy</div>
     </div>
   </div>
 </div>
-<figcaption>Опасность названа словами и стоит рядом с кнопкой, а не в конце страницы: профиль Apple — это файл с паролями, и человек должен узнать об этом до того, как перешлёт его себе в мессенджер. Время у ссылки — не украшение: ссылка одноразовая, живёт пять минут и открывается только тому, кто вошёл в Carrel на этом устройстве, — копировать её некуда, поэтому и «Copy» у неё нет. Профиль выдаётся внутри общего окна разблокировки (<a href="#reveal">ниже</a>), своего поля пароля у экрана нет. <b>Выбор — по аккаунту целиком:</b> профиль берёт аккаунт, отдельную коллекцию из него не вынуть, поэтому галочка стоит у строки аккаунта, а логин — в её заголовке.</figcaption>
+<figcaption>Опасность названа словами и стоит рядом с кнопкой, а не в конце страницы: профиль Apple — это файл с паролями, и человек должен узнать об этом до того, как перешлёт его себе в мессенджер. Время у ссылки — не украшение: ссылка одноразовая, живёт пять минут и открывается только тому, кто вошёл в Carrel на этом устройстве, — копировать её некуда, поэтому и «Copy» у неё нет. Профиль выдаётся внутри общего окна разблокировки (<a href="#reveal">ниже</a>), своего поля пароля у экрана нет. <b>Выбор — по аккаунту целиком:</b> профиль берёт аккаунт, отдельную коллекцию из него не вынуть, поэтому галочка стоит у строки аккаунта, а логин — в её заголовке. Код в карточке выданной ссылки — как на Android: камера iPhone открывает ссылку, и файл профиля скачивается сразу, без входа в Carrel на телефоне (решение владельца 30.12.2026). Слова подписи под кодом шлёт сервер — за кадром.</figcaption>
 </figure>
 
 <figure>
@@ -22100,11 +22105,11 @@ dav: HTTP 503: the server is busy</div>
                 </div>
                 <div class="tc-stack tc-stack--normal tc-card__qr-side">
                   <span class="tc-dim tc-dim--t11-5 tc-dim--wrap">Address and login are in the code.</span>
-                  <button class="tc-btn is-sm" type="button">Open in DAVx5</button>
+                  <button class="tc-btn is-sm tc-btn--self-start" type="button">Open in DAVx5</button>
+                  <div class="tc-field tc-field--w100"><label>Password</label>
+                    <span class="tc-line tc-line--normal"><input class="tc-in is-mono tc-in--fill" type="text" value="z3-brick-lamp-9f2" aria-label="Password" readonly><button class="tc-btn is-sm" type="button">Copy</button></span></div>
                 </div>
               </div>
-              <div class="tc-field tc-field--w100 tc-card__top9"><label>Password</label>
-                <span class="tc-line tc-line--normal"><input class="tc-in is-mono tc-in--fill" type="text" value="z3-brick-lamp-9f2" aria-label="Password" readonly><button class="tc-btn is-sm" type="button">Copy</button></span></div>
             </div>
             <div class="tc-card">
               <div class="tc-rubric">radicale · vps · mix</div>
@@ -22114,11 +22119,11 @@ dav: HTTP 503: the server is busy</div>
                 </div>
                 <div class="tc-stack tc-stack--normal tc-card__qr-side">
                   <span class="tc-dim tc-dim--t11-5 tc-dim--wrap">Address and login are in the code.</span>
-                  <button class="tc-btn is-sm" type="button">Open in DAVx5</button>
+                  <button class="tc-btn is-sm tc-btn--self-start" type="button">Open in DAVx5</button>
+                  <div class="tc-field tc-field--w100"><label>Password</label>
+                    <span class="tc-line tc-line--normal"><input class="tc-in is-mono tc-in--fill" type="text" value="q7-otter-fern-41c" aria-label="Password" readonly><button class="tc-btn is-sm" type="button">Copy</button></span></div>
                 </div>
               </div>
-              <div class="tc-field tc-field--w100 tc-card__top9"><label>Password</label>
-                <span class="tc-line tc-line--normal"><input class="tc-in is-mono tc-in--fill" type="text" value="q7-otter-fern-41c" aria-label="Password" readonly><button class="tc-btn is-sm" type="button">Copy</button></span></div>
             </div>
           </div>
         </div>

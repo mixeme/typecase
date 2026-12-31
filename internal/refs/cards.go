@@ -724,8 +724,7 @@ var _ = add(
 		w.CardRow{Kind: w.CardActs, Items: []w.CardRowPart{w.Button{Label: "Generate profile", Kind: w.ButtonDanger}}}}}, "s-plan-1", "tc-card"),
 	cards("plain", w.Card{Items: []w.CardPart{
 		w.Rubric{Text: "nextcloud · mix"},
-		w.CardQR{Colour: "#FFFDF7", Src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAABsAQMAAAC1qMWOAAAABlBMVEX//fcAAADqtqjxAAAAwUlEQVR42qWTsW1FMQwDz0F6eoO3/1h/A3qCS5EgwK8COeoE+QCJNOEfFTWticrH+/Cvdq1N4LDWnrKRc0AiUxaAZw8ev7fhtW/Ys2DxvDhryH4ibOBBWCP2xyjofGfAxJgSp2xsLASmbKIqWjJlTROwOL83UYp2zhbaNNKxVpHgt9RDtmBL6cW9TYAyzu8vTzv3V8XWZurvB2vtnLA58+xH2PuBnE4zCCCbdN2w58DZJ+P/DEktam90Tmxy6e9VfQFbsnKSXbiN/QAAAABJRU5ErkJggg==", Side: []w.CardQRPart{w.Dim{Parts: []w.Inline{w.Text("Address and login are in the code.")}, Size: w.Dim11_5, Variant: w.DimWrap}, w.Button{Label: "Open in DAVx5", Small: true}}},
-		w.SpacedField{Field: w.Field{Label: "Password", Parts: []w.FieldPart{w.Line{Items: []w.LinePart{w.Input{Value: "z3-brick-lamp-9f2", Label: "Password", Mono: true, ReadOnly: true, Variant: w.InputFill}, w.Button{Label: "Copy", Small: true}}, Gap: w.LineGapNormal}}, Width: w.FieldW100}}}}, "s-plan-2", "tc-card"),
+		w.CardQR{Colour: "#FFFDF7", Src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAABsAQMAAAC1qMWOAAAABlBMVEX//fcAAADqtqjxAAAAwUlEQVR42qWTsW1FMQwDz0F6eoO3/1h/A3qCS5EgwK8COeoE+QCJNOEfFTWticrH+/Cvdq1N4LDWnrKRc0AiUxaAZw8ev7fhtW/Ys2DxvDhryH4ibOBBWCP2xyjofGfAxJgSp2xsLASmbKIqWjJlTROwOL83UYp2zhbaNNKxVpHgt9RDtmBL6cW9TYAyzu8vTzv3V8XWZurvB2vtnLA58+xH2PuBnE4zCCCbdN2w58DZJ+P/DEktam90Tmxy6e9VfQFbsnKSXbiN/QAAAABJRU5ErkJggg==", Side: []w.CardQRPart{w.Dim{Parts: []w.Inline{w.Text("Address and login are in the code.")}, Size: w.Dim11_5, Variant: w.DimWrap}, w.Button{Label: "Open in DAVx5", Small: true, Variant: w.ButtonSelfStart}, w.Field{Label: "Password", Parts: []w.FieldPart{w.Line{Items: []w.LinePart{w.Input{Value: "z3-brick-lamp-9f2", Label: "Password", Mono: true, ReadOnly: true, Variant: w.InputFill}, w.Button{Label: "Copy", Small: true}}, Gap: w.LineGapNormal}}, Width: w.FieldW100}}}}}, "s-plan-2", "tc-card"),
 	cards("snug", w.Card{Items: []w.CardPart{
 		w.CardText{Kind: w.CardTerm, Parts: []w.CardTextPart{w.Text("Wipe the account")}},
 		w.Prose{Parts: []w.Inline{w.Text("We send a letter to the confirmed address. The link in it is not a reset: after you confirm, everything stored here is erased — connections become unreadable and are deleted — and the same link then lets you set a new password. Address books, calendars, tasks and notes on the servers stay where they are.")}, Variant: w.ProseMutedClose},
@@ -799,8 +798,7 @@ var _ = add(
 		w.CardText{Kind: w.CardNum, Parts: []w.CardTextPart{w.Text("117")}}}}, "s-io-9", "tc-card"),
 	cards("plain", w.Card{Items: []w.CardPart{
 		w.Rubric{Text: "Link ready until 09:46", Items: []w.RubricPart{w.Badge{Label: "local", Tone: w.BadgeLocal, Title: "Local instance: the link will not open from outside your network"}}},
-		w.CardHint{Parts: []w.CardTextPart{w.Text("Opens once, for you signed in to Carrel.")}},
-		w.CardRow{Kind: w.CardTop9, Gap: w.LineGapNormal, Items: []w.CardRowPart{w.Button{Label: "Download profile", Icon: "download"}, w.Button{Label: "Revoke", Kind: w.ButtonDanger}}}}}, "s-plan-1", "tc-card"),
+		w.CardQR{Colour: "#FFFDF7", Src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAABsAQMAAAC1qMWOAAAABlBMVEX//fcAAADqtqjxAAAAwUlEQVR42qWTsW1FMQwDz0F6eoO3/1h/A3qCS5EgwK8COeoE+QCJNOEfFTWticrH+/Cvdq1N4LDWnrKRc0AiUxaAZw8ev7fhtW/Ys2DxvDhryH4ibOBBWCP2xyjofGfAxJgSp2xsLASmbKIqWjJlTROwOL83UYp2zhbaNNKxVpHgt9RDtmBL6cW9TYAyzu8vTzv3V8XWZurvB2vtnLA58+xH2PuBnE4zCCCbdN2w58DZJ+P/DEktam90Tmxy6e9VfQFbsnKSXbiN/QAAAABJRU5ErkJggg==", Side: []w.CardQRPart{w.Dim{Parts: []w.Inline{w.Text("Scan it with the iPhone camera: the profile downloads at once.")}, Size: w.Dim11_5, Variant: w.DimWrap}, w.Dim{Parts: []w.Inline{w.Text("Opens once, for you signed in to Carrel.")}, Size: w.Dim11_5, Variant: w.DimWrap}, w.Button{Label: "Download profile", Icon: "download", Variant: w.ButtonSelfStart}, w.Button{Label: "Revoke", Kind: w.ButtonDanger, Variant: w.ButtonSelfStart}}}}}, "s-plan-1", "tc-card"),
 	cards("chosen", w.Card{Items: []w.CardPart{
 		w.Rubric{Text: "Device password"},
 		w.CardRow{Kind: w.CardTop2, Gap: w.LineGapNormal, Items: []w.CardRowPart{w.Input{Value: "brick-lamp-9f2-carrel", Mono: true, Variant: w.InputKeyFill, Label: "Key"}, w.Button{Label: "Copy"}}},
@@ -1294,6 +1292,6 @@ func init() {
 	Parts = append(Parts, w.Break{}, w.Key(""), w.QueueItem{}, w.DiffItem{}, w.FieldsItem{}, w.SecList{}, w.SecHint{}, w.SecNote{}, w.SecActs{},
 		w.SecTasks{}, w.SecFile{}, w.SecFiles{}, w.SecOpened{}, w.SecOpen{}, w.CardText{}, w.CardHint{}, w.CardRow{}, w.FillHint{},
 		w.CardList{}, w.CardFields{}, w.CardQR{}, w.CardPick{}, w.CardGrid{}, w.CardRowsItem{}, w.CardRows{}, w.CardHeadLine{}, w.CardHead{},
-		w.SpacedField{}, w.TableCol{}, w.TableCell{}, w.TableRow{}, w.TableFile{}, w.CellWrap{}, w.DocRef{}, w.DocRefs{},
+		w.TableCol{}, w.TableCell{}, w.TableRow{}, w.TableFile{}, w.CellWrap{}, w.DocRef{}, w.DocRefs{},
 		w.DocAttach{}, w.DocmetaSec{}, w.MainResults{}, w.MainCards{}, w.MainDiag{}, w.MainThumbs{}, w.Bold{}, w.Emphasis(""), w.FilePick{}, w.Aside{})
 }
