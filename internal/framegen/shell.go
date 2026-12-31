@@ -2040,6 +2040,10 @@ func (g *gen) columnRow(e *El) string {
 			f = append(f, "Avatar: &"+g.avatar(k))
 			continue
 		}
+		if k.Has("tc-btn") { // the row's own «⋯» (Carrel's task 344)
+			f = append(f, "More: &"+g.button(k))
+			continue
+		}
 		for _, c := range columnOf {
 			if !k.Has(c.k) {
 				continue
@@ -2071,11 +2075,19 @@ func (g *gen) columnRow(e *El) string {
 					ic = ", Icon: " + icon(k.Els()[0])
 				}
 				cells = append(cells, "{Column: w.ColumnName, Parts: "+g.inl(k.Kid("tc-row__words"))+ic+"}")
+				if k.Tag == "a" {
+					f = append(f, "Href: "+q(k.Attr("href"))) // the name is the link
+				}
 				if b := k.Kid("tc-badge"); b != nil {
 					f = append(f, "TitleBadge: &"+g.badge(b))
 				}
 			} else if h := k.Attr("title"); h != "" {
 				cells = append(cells, "{Column: w."+c.v+", Text: "+q(k.Text())+", Hint: "+q(h)+"}")
+			} else if c.v == "ColumnName" && k.Tag == "a" {
+				// the name is the link of a row that carries its own control
+				// (Carrel's task 344)
+				cells = append(cells, "{Column: w."+c.v+", Text: "+q(k.Text())+"}")
+				f = append(f, "Href: "+q(k.Attr("href")))
 			} else if len(k.Els()) > 0 {
 				cells = append(cells, "{Column: w."+c.v+", Parts: "+g.inl(k)+"}")
 			} else {

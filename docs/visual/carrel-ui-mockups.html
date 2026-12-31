@@ -39557,6 +39557,27 @@ Read  2 min ago · changed on server 3 days ago</div>
 <figcaption>Один календарь — свой заголовок: его название и дни; источник назван один раз, в строке под заголовком, и в строках не повторяется.</figcaption>
 </figure>
 
+<figure>
+<div class="frame cap760" data-frame="print-9">
+  <div class="frame-label"><span>Список альбомов на бумаге</span><i>@media print · ?print=1</i></div>
+  <div class="tc-root tc-root--print">
+    <div class="tc-print__h1">Albums · Combined album</div>
+    <div class="tc-print__sources">nextcloud · Альбомы · radicale · vps · Альбомы · sftpgo · vps · albums</div>
+    <div class="tc-print__row tc-print__row--3col tc-print__row--head"><span class="tc-print__cell">Name</span><span class="tc-print__num">Materials</span><span class="tc-print__num">Changed</span></div>
+    <div class="tc-print__rub">nextcloud · Альбомы</div>
+    <div class="tc-print__row tc-print__row--3col"><span class="tc-print__cell"><b>Друзья</b><br><span class="tc-dim--print tc-dim--t11">album · дом</span></span><span class="tc-print__num">15 materials</span><span class="tc-print__num">2 min ago</span></div>
+    <div class="tc-print__row tc-print__row--3col"><span class="tc-print__cell"><b>Поездки</b><br><span class="tc-dim--print tc-dim--t11">album · путешествия</span></span><span class="tc-print__num">8 materials</span><span class="tc-print__num">yesterday</span></div>
+    <div class="tc-print__row tc-print__row--3col"><span class="tc-print__cell"><b>Дом</b><br><span class="tc-dim--print tc-dim--t11">album · дом</span></span><span class="tc-print__num">5 materials</span><span class="tc-print__num">11 Dec</span></div>
+    <div class="tc-print__rub">radicale · vps · Альбомы</div>
+    <div class="tc-print__row tc-print__row--3col"><span class="tc-print__cell"><b>Сканы к сборнику</b><br><span class="tc-dim--print tc-dim--t11">album · работа</span></span><span class="tc-print__num">4 materials</span><span class="tc-print__num">4 Dec</span></div>
+    <div class="tc-print__rub">sftpgo · vps · albums</div>
+    <div class="tc-print__row tc-print__row--3col"><span class="tc-print__cell"><b>Крым</b><br><span class="tc-dim--print tc-dim--t11">album · путешествия</span></span><span class="tc-print__num">6 materials</span><span class="tc-print__num">5 Dec</span></div>
+    <div class="tc-print__foot">Carrel · albums · 5 albums · captured 2026-08-15 09:41 · 5 of 13 shown</div>
+  </div>
+</div>
+<figcaption>Список альбомов на бумаге: те же строки, что на экране, по местам — рубрика называет, где альбомы лежат. Имя, под ним род и метка темы словами (C-10), справа сколько материалов и когда обновлён. Подвал говорит, сколько альбомов в снимке и сколько показано из скольких: список прячет пустые альбомы, и бумага не молчит об этом.</figcaption>
+</figure>
+
 <h2 id="desktop">12. Настольное приложение</h2>
 <p>Приложение — это окно вокруг того же интерфейса плюс то, чего браузер не умеет. Не второй продукт, не клиент с локальной базой: <b>C-2 действует и здесь</b> — на диск не ложится ни события, ни контакта, ни заметки. Всё, что приложение хранит у себя, — адрес экземпляра, имя, признак «запускаться при входе в систему» и токен сессии в хранилище ключей ОС.</p>
 <p>Тогда зачем оно. Ровно за шестью вещами, каждая из которых недоступна вкладке браузера:</p>
@@ -41044,47 +41065,52 @@ Read  2 min ago · changed on server 3 days ago</div>
         </div>
         <div class="tc-list__group"><span class="tc-rubric">nextcloud · Альбомы</span><span class="tc-num">3</span></div>
         <div class="tc-list">
-          <a class="tc-row tc-row--cols" href="/app/albums/nextcloud/albumy/2b41-9c07-6e5d">
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span>
-            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Друзья</span></span>
+            <a class="tc-row__title tc-row__name tc-col--name" href="/app/albums/nextcloud/albumy/2b41-9c07-6e5d"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Друзья</span></a>
             <span class="tc-row__cell tc-mono tc-col--value">15 materials</span>
             <span class="tc-row__cell tc-mono tc-col--date">2 min ago</span>
             <span class="tc-row__cell tc-col--source">nextcloud · Альбомы</span>
-          </a>
-          <a class="tc-row tc-row--cols" href="/app/albums/nextcloud/albumy/c4e2-8b15-3a71">
+          <button class="tc-btn is-sm tc-btn--padx3" title="More" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button>
+          </div>
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#A05A2C"></span>
-            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Поездки</span></span>
+            <a class="tc-row__title tc-row__name tc-col--name" href="/app/albums/nextcloud/albumy/c4e2-8b15-3a71"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Поездки</span></a>
             <span class="tc-row__cell tc-mono tc-col--value">8 materials</span>
             <span class="tc-row__cell tc-mono tc-col--date">yesterday</span>
             <span class="tc-row__cell tc-col--source">nextcloud · Альбомы</span>
-          </a>
-          <a class="tc-row tc-row--cols" href="/app/albums/nextcloud/albumy/1f6d-a092-4c58">
+          <button class="tc-btn is-sm tc-btn--padx3" title="More" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button>
+          </div>
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#3F6E8C"></span>
-            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Дом</span></span>
+            <a class="tc-row__title tc-row__name tc-col--name" href="/app/albums/nextcloud/albumy/1f6d-a092-4c58"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Дом</span></a>
             <span class="tc-row__cell tc-mono tc-col--value">5 materials</span>
             <span class="tc-row__cell tc-mono tc-col--date">11 Dec</span>
             <span class="tc-row__cell tc-col--source">nextcloud · Альбомы</span>
-          </a>
+          <button class="tc-btn is-sm tc-btn--padx3" title="More" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button>
+          </div>
         </div>
         <div class="tc-list__group"><span class="tc-rubric">radicale · vps · Альбомы</span><span class="tc-num">1</span></div>
         <div class="tc-list">
-          <a class="tc-row tc-row--cols" href="/app/albums/radicale/albumy/9b3e-71c4-0d2a">
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#6B4E7A"></span>
-            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Сканы к сборнику</span></span>
+            <a class="tc-row__title tc-row__name tc-col--name" href="/app/albums/radicale/albumy/9b3e-71c4-0d2a"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Сканы к сборнику</span></a>
             <span class="tc-row__cell tc-mono tc-col--value">4 materials</span>
             <span class="tc-row__cell tc-mono tc-col--date">4 Dec</span>
             <span class="tc-row__cell tc-col--source">radicale · vps · Альбомы</span>
-          </a>
+          <button class="tc-btn is-sm tc-btn--padx3" title="More" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button>
+          </div>
         </div>
         <div class="tc-list__group"><span class="tc-rubric">sftpgo · vps · albums</span><span class="tc-num">1</span></div>
         <div class="tc-list">
-          <a class="tc-row tc-row--cols" href="/app/albums/sftpgo/documents/albums/7d20-4f31-b8a6">
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#8C6239"></span>
-            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Крым</span></span>
+            <a class="tc-row__title tc-row__name tc-col--name" href="/app/albums/sftpgo/documents/albums/7d20-4f31-b8a6"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Крым</span></a>
             <span class="tc-row__cell tc-mono tc-col--value">6 materials</span>
             <span class="tc-row__cell tc-mono tc-col--date">5 Dec</span>
             <span class="tc-row__cell tc-col--source">sftpgo · vps · albums</span>
-          </a>
+          <button class="tc-btn is-sm tc-btn--padx3" title="More" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button>
+          </div>
         </div>
       </div>
     </div>
@@ -41306,37 +41332,41 @@ Read  2 min ago · changed on server 3 days ago</div>
         </div>
         <div class="tc-list__group"><span class="tc-rubric">nextcloud · Альбомы</span><span class="tc-num">3</span></div>
         <div class="tc-list">
-          <a class="tc-row tc-row--cols" href="/app/albums/nextcloud/albumy/2b41-9c07-6e5d">
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span>
-            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Друзья</span></span>
+            <a class="tc-row__title tc-row__name tc-col--name" href="/app/albums/nextcloud/albumy/2b41-9c07-6e5d"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Друзья</span></a>
             <span class="tc-row__cell tc-mono tc-col--value">15 materials</span>
             <span class="tc-row__cell tc-mono tc-col--date">2 min ago</span>
             <span class="tc-row__cell tc-col--source">nextcloud · Альбомы</span>
-          </a>
-          <a class="tc-row tc-row--cols" href="/app/albums/nextcloud/albumy/c4e2-8b15-3a71">
+          <button class="tc-btn is-sm tc-btn--padx3" title="More" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button>
+          </div>
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#A05A2C"></span>
-            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Поездки</span></span>
+            <a class="tc-row__title tc-row__name tc-col--name" href="/app/albums/nextcloud/albumy/c4e2-8b15-3a71"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Поездки</span></a>
             <span class="tc-row__cell tc-mono tc-col--value">8 materials</span>
             <span class="tc-row__cell tc-mono tc-col--date">yesterday</span>
             <span class="tc-row__cell tc-col--source">nextcloud · Альбомы</span>
-          </a>
-          <a class="tc-row tc-row--cols" href="/app/albums/nextcloud/albumy/1f6d-a092-4c58">
+          <button class="tc-btn is-sm tc-btn--padx3" title="More" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button>
+          </div>
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#3F6E8C"></span>
-            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Дом</span></span>
+            <a class="tc-row__title tc-row__name tc-col--name" href="/app/albums/nextcloud/albumy/1f6d-a092-4c58"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Дом</span></a>
             <span class="tc-row__cell tc-mono tc-col--value">5 materials</span>
             <span class="tc-row__cell tc-mono tc-col--date">11 Dec</span>
             <span class="tc-row__cell tc-col--source">nextcloud · Альбомы</span>
-          </a>
+          <button class="tc-btn is-sm tc-btn--padx3" title="More" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button>
+          </div>
         </div>
         <div class="tc-list__group"><span class="tc-rubric">radicale · vps · Альбомы</span><span class="tc-num">1</span></div>
         <div class="tc-list">
-          <a class="tc-row tc-row--cols" href="/app/albums/radicale/albumy/9b3e-71c4-0d2a">
+          <div class="tc-row tc-row--cols">
             <span class="tc-mark" data-tc-colour="#6B4E7A"></span>
-            <span class="tc-row__title tc-row__name tc-col--name"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Сканы к сборнику</span></span>
+            <a class="tc-row__title tc-row__name tc-col--name" href="/app/albums/radicale/albumy/9b3e-71c4-0d2a"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span class="tc-row__words">Сканы к сборнику</span></a>
             <span class="tc-row__cell tc-mono tc-col--value">4 materials</span>
             <span class="tc-row__cell tc-mono tc-col--date">4 Dec</span>
             <span class="tc-row__cell tc-col--source">radicale · vps · Альбомы</span>
-          </a>
+          <button class="tc-btn is-sm tc-btn--padx3" title="More" type="button"><svg class="tc-ico--alone" viewBox="0 0 24 24"><use href="#i-dots"/></svg></button>
+          </div>
         </div>
       </div>
     </div>

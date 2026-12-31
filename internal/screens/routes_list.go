@@ -316,6 +316,7 @@ var Routes = []Route{
 	{Frame: "print-8", Caption: "Список заметок на бумаге", Screen: Print8},
 	{Frame: "print-6", Caption: "Список файлов на бумаге", Screen: Print6},
 	{Frame: "print-7", Caption: "Агенда одного календаря на бумаге", Screen: Print7},
+	{Frame: "print-9", Caption: "Список альбомов на бумаге", Screen: Print9},
 	{Frame: "desktop-1", Caption: "Окно приложения", Screen: Desktop1},
 	{Frame: "desktop-3", Caption: "Установка · кому эта копия", Screen: Desktop3},
 	{Frame: "desktop-4", Caption: "Portable · настройки приложения", Screen: Desktop4},

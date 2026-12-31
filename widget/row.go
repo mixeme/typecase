@@ -720,12 +720,12 @@ type ColumnCell struct {
 // ColumnRow — tc-row
 //
 // Роль. Строка списка со столбцами, которые выбрал человек (Columns): набор и порядок — его, ширина — рода столбца.
-// Вход. ColumnRow{Tick, Pick, Mark, Avatar, Cells, Strong, TitleBadge, On, Overdue, Href, Page}.
-// Состояния. plain | on | sel | overdue | done | link | badge.
-// Инварианты. Столбцы ровны: у всех строк списка один набор в одном порядке; ширина столбца и ступень, на которой он уходит, — его рода; строка печатает фрагмент своего кадра.
-// Поведение. Нажатие выбирает строку; строка со ссылкой ведёт на запись; галка дела отмечает его сделанным; с Page, где ширина не рисует панель, нажатие ведёт на страницу записи (задача Carrel 290). С Pick строка отмечается для операций над выбранным: её флажок — поле формы выделения; галка дела в такой строке встаёт у названия и несёт галочку внутри (задача Carrel 342).
+// Вход. ColumnRow{Tick, Pick, Mark, Avatar, Cells, Strong, TitleBadge, More, On, Overdue, Href, Page}.
+// Состояния. plain | on | sel | overdue | done | link | badge | more.
+// Инварианты. Столбцы ровны: у всех строк списка один набор в одном порядке; ширина столбца и ступень, на которой он уходит, — его рода; кнопка «⋯» — не колонка, а своё место в конце строки, как скрепка у письма; строка печатает фрагмент своего кадра.
+// Поведение. Нажатие выбирает строку; строка со ссылкой ведёт на запись; галка дела отмечает его сделанным; с Page, где ширина не рисует панель, нажатие ведёт на страницу записи (задача Carrel 290). С Pick строка отмечается для операций над выбранным: её флажок — поле формы выделения; галка дела в такой строке встаёт у названия и несёт галочку внутри (задача Carrel 342). С More строка несёт своё «⋯» — меню одной записи; строка с ним не ссылка целиком, ссылкой становится название, как с Pick (задача Carrel 344).
 // Эталон. кадр `s-contacts-23`, фрагмент `.tc-row--cols`.
-// Содержимое. Галка дела, метка источника, аватар, ячейки столбцов: слова, моноширинное, первый тег со счётчиком остальных, плашки события; у имени — бейдж, как у соседних строк («linked ×3»).
+// Содержимое. Галка дела, метка источника, аватар, ячейки столбцов: слова, моноширинное, первый тег со счётчиком остальных, плашки события; у имени — бейдж, как у соседних строк («linked ×3»); в конце — кнопка «⋯».
 // Чего нет. Своих ширин: столбец задаёт род, а не данные строки.
 type ColumnRow struct {
 	Tick *Tick // a task's tick, before the mark
@@ -740,8 +740,12 @@ type ColumnRow struct {
 	// TitleBadge stands after the name, as FaceRow's: «linked ×3» of a
 	// folded duplicate (Carrel's task 305).
 	TitleBadge *Badge
-	On         bool
-	Overdue    bool // a task past its due: the due in the alert colour
+	// More is the row's own «⋯» at its end (Carrel's task 344): the menu of
+	// one record, as PhoneRow's More. A row with it is not a link itself —
+	// its name is.
+	More    *Button
+	On      bool
+	Overdue bool // a task past its due: the due in the alert colour
 	// Href makes the row a link to the record; a row with a Tick cannot be
 	// one, its name is the link then, as DueRow's title (Carrel's task 123).
 	Href string
@@ -756,7 +760,7 @@ func (r ColumnRow) Render() string { return r.html(nil) }
 func (r ColumnRow) html(m mix) string {
 	var s strings.Builder
 	done := r.Tick != nil && r.Tick.Done
-	row := pick(r.Tick == nil && r.Pick == nil, r.Href) // a row with its own control is not a link
+	row := pick(r.Tick == nil && r.Pick == nil && r.More == nil, r.Href) // a row with its own control is not a link
 	s.WriteString(`<` + rowTag(row) + class(m, "tc-row", "tc-row--cols", is("on", r.On), is("sel", picked(r.Pick)), is("overdue", r.Overdue), is("done", done)) + attr("href", row) + attr("data-tc-page", pick(row != "", r.Page)) + `>`)
 	if r.Pick != nil {
 		s.WriteString(r.Pick.Ticked.box("Select", r.Pick.Send))
@@ -819,6 +823,9 @@ func (r ColumnRow) html(m mix) string {
 			s.WriteString(esc(c.Text))
 		}
 		s.WriteString(`</` + tag + `>`)
+	}
+	if r.More != nil {
+		s.WriteString(r.More.html(nil))
 	}
 	s.WriteString(`</` + rowTag(row) + `>`)
 	return s.String()

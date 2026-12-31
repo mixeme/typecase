@@ -61,6 +61,13 @@ do, not what the authors did.
   box of the form it names (`Form`) or none and asks again; the tick in the
   head of a table does the same with its rows. Without a script the bar
   stands and the ticks are fields of the form, as before.
+- **A row of chosen columns carries its own «⋯»** (Carrel's task 344) — `More`
+  (`*Button`) on `ColumnRow`, printed at the row's end in its own place, like
+  the clip of a letter — not one of the chosen columns. A row with it is not a
+  link itself — its name is, as with `Pick`. The albums list draws it
+  (`s-album-15`, `s-album-26`; the menu is `s-album-17`). Also drawn: the
+  albums list on paper (`print-9`) — rows by places, the foot says how many
+  albums are in the snapshot and how many are shown of how many.
 - **A row of a list can carry a selection tick** (Carrel's task 342) — `Pick`
   (`*TickBox`) on `TimeRow`, `FaceRow`, `ExcerptRow`, `DueRow` and
   `ColumnRow`: a checkbox of the form that names the address of the selection

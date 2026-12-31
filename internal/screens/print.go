@@ -469,3 +469,63 @@ func Print7() Screen {
 		Variant: w.PagePrint,
 	}
 }
+
+// Print9 is frame «Список альбомов на бумаге» (print-9).
+func Print9() Screen {
+	return w.Page{
+		Items: []w.PagePart{
+			w.PrintTitle{Text: "Albums · Combined album"},
+			w.PrintSources{Text: "nextcloud · Альбомы · radicale · vps · Альбомы · sftpgo · vps · albums"},
+			w.PrintRow{
+				Items:   []w.PrintRowPart{w.PrintCell{Name: "Name"}, w.PrintNum{Text: "Materials"}, w.PrintNum{Text: "Changed"}},
+				Columns: true,
+				Head:    true,
+			},
+			w.PrintRubric{Text: "nextcloud · Альбомы"},
+			w.PrintRow{
+				Items: []w.PrintRowPart{
+					w.PrintCell{Name: "Друзья", Detail: "album · дом"},
+					w.PrintNum{Text: "15 materials"},
+					w.PrintNum{Text: "2 min ago"},
+				},
+				Columns: true,
+			},
+			w.PrintRow{
+				Items: []w.PrintRowPart{
+					w.PrintCell{Name: "Поездки", Detail: "album · путешествия"},
+					w.PrintNum{Text: "8 materials"},
+					w.PrintNum{Text: "yesterday"},
+				},
+				Columns: true,
+			},
+			w.PrintRow{
+				Items: []w.PrintRowPart{
+					w.PrintCell{Name: "Дом", Detail: "album · дом"},
+					w.PrintNum{Text: "5 materials"},
+					w.PrintNum{Text: "11 Dec"},
+				},
+				Columns: true,
+			},
+			w.PrintRubric{Text: "radicale · vps · Альбомы"},
+			w.PrintRow{
+				Items: []w.PrintRowPart{
+					w.PrintCell{Name: "Сканы к сборнику", Detail: "album · работа"},
+					w.PrintNum{Text: "4 materials"},
+					w.PrintNum{Text: "4 Dec"},
+				},
+				Columns: true,
+			},
+			w.PrintRubric{Text: "sftpgo · vps · albums"},
+			w.PrintRow{
+				Items: []w.PrintRowPart{
+					w.PrintCell{Name: "Крым", Detail: "album · путешествия"},
+					w.PrintNum{Text: "6 materials"},
+					w.PrintNum{Text: "5 Dec"},
+				},
+				Columns: true,
+			},
+			w.PrintFoot{Text: "Carrel · albums · 5 albums · captured 2026-08-15 09:41 · 5 of 13 shown"},
+		},
+		Variant: w.PagePrint,
+	}
+}
