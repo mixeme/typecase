@@ -411,7 +411,7 @@ var _ = add(
 		w.List{Rows: []w.ListRow{
 			w.TimeRow{Pick: &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e5"}}, Mark: w.Mark{Colour: "#6B4E7A"}, Time: "09:30", Title: []w.Inline{w.Text("Ревью архитектуры")}, Detail: "Переговорная 1", Badges: []w.Badge{w.Badge{Label: "2 attendees"}}, Source: "radicale · vps · Проекты"},
 			w.TimeRow{Pick: &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e6"}}, Mark: w.Mark{Colour: "#4A6B52"}, Time: "18:00", Title: []w.Inline{w.Text("Забрать документы")}, Detail: "МФЦ, Мясницкая 13", Source: "nextcloud · Личный"},
-			w.TimeRow{Pick: &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "a1"}}, Mark: w.Mark{Colour: "#8C6239"}, Time: "all day", Title: []w.Inline{w.Text("Казань 2026")}, TitleBadge: &w.Badge{Label: "project"}, Detail: "—", Source: "sftpgo · vps · albums"}}},
+			w.TimeRow{Pick: &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "a1"}}, Mark: w.Mark{Colour: "#8C6239"}, Time: "all day", Title: []w.Inline{w.Text("Казань 2026")}, Detail: "—", Badges: []w.Badge{w.Badge{Label: "album"}}, Source: "sftpgo · vps · albums"}}},
 		w.ListGroup{Title: w.Rubric{Text: "Wednesday · 12 August", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
 		w.List{Rows: []w.ListRow{
 			w.TimeRow{Pick: &w.TickBox{Ticked: w.TickedOff, Send: w.Send{Of: "events-sel", Name: "item", Value: "e7"}}, Mark: w.Mark{Colour: "#4A6B52"}, Time: "all day", Title: []w.Inline{w.Text("Поездка в Казань")}, Detail: "—", Badges: []w.Badge{w.Badge{Label: "day 1 of 3"}}, Source: "nextcloud · Личный"}}},
@@ -646,7 +646,7 @@ var _ = add(
 			w.ColumnRow{Mark: w.Mark{Colour: "#4A6B52"}, Cells: []w.ColumnCell{{Column: w.ColumnName, Parts: []w.Inline{w.Strong("Ковал"), w.Text("ёва — правки по обложке.md")}, Icon: "doc"}, {Column: w.ColumnValue, Text: "6 KB"}, {Column: w.ColumnChanged, Text: "2026-07-21 16:02"}, {Column: w.ColumnDetail, Text: "rw"}, {Column: w.ColumnSource, Text: "sftpgo · vps · Files"}}}}},
 		w.ListGroup{Title: w.Rubric{Text: "ALBUMS", Form: w.RubricInline}, Count: &w.Num{Value: 1}},
 		w.List{Rows: []w.ListRow{
-			w.ColumnRow{Mark: w.Mark{Colour: "#8C6239"}, TitleBadge: &w.Badge{Label: "project"}, Cells: []w.ColumnCell{{Column: w.ColumnName, Parts: []w.Inline{w.Text("Казань 2026")}, Icon: "grid"}, {Column: w.ColumnDetail, Text: "12 materials"}, {Column: w.ColumnKind, Text: "album"}, {Column: w.ColumnSource, Text: "sftpgo · vps · albums"}, {Column: w.ColumnDate, Text: "5 Dec"}}}}},
+			w.ColumnRow{Mark: w.Mark{Colour: "#8C6239"}, Cells: []w.ColumnCell{{Column: w.ColumnName, Parts: []w.Inline{w.Text("Казань 2026")}, Icon: "grid"}, {Column: w.ColumnDetail, Text: "12 materials"}, {Column: w.ColumnKind, Text: "album"}, {Column: w.ColumnSource, Text: "sftpgo · vps · albums"}, {Column: w.ColumnDate, Text: "5 Dec"}}}}},
 		w.Msg{Parts: []w.MsgPart{w.Text("Files are found by their names; what is inside them is not searched.")}}}}, "s-find-1", "tc-main"),
 	shell("variant", w.Main{Items: []w.MainPart{
 		w.Head{Title: &w.HeadTitle{Text: "Connections"}, Subs: []w.HeadSub{w.HeadSub{Parts: []w.HeadSubPart{w.Text("Signed in as "), w.Strong("mix"), w.Text(" · 4 servers · 16 collections · 2 subscriptions")}}}, Acts: &w.Acts{Items: []w.ActsPart{w.Button{Label: "Connect account", Icon: "plus", Kind: w.ButtonPrimary}, w.Button{Label: "Subscribe to a feed", Icon: "link"}}}},

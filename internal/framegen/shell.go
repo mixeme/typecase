@@ -987,9 +987,6 @@ func (g *gen) row0(e *El) string {
 		f = append(f, "Date: "+q(lead.Text()))
 		if t := e.Kid("tc-row__title"); t.Has("tc-row__name") {
 			f = append(f, "Icon: "+icon(t.Els()[0]), "Title: "+g.inl(t.Kid("tc-row__words")))
-			if b := t.Kid("tc-badge"); b != nil {
-				f = append(f, "TitleBadge: &"+g.badge(b))
-			}
 		} else {
 			f = append(f, "Title: "+g.inl(t))
 		}

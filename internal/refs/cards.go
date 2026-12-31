@@ -500,7 +500,7 @@ var _ = add(
 		w.DocTable{Head: [][]w.Inline{[]w.Inline{w.Text("Что")}, []w.Inline{w.Text("Кто")}, []w.Inline{w.Text("Когда")}}, Rows: [][][]w.Inline{{[]w.Inline{w.Text("Миграция схемы")}, []w.Inline{w.Text("Виктор")}, []w.Inline{w.Text("до 14.08")}}, {[]w.Inline{w.Text("Письмо пользователям")}, []w.Inline{w.Text("Анна")}, []w.Inline{w.Text("13.08")}}}, Align: []w.DocAlign{w.DocAlignStart, w.DocAlignStart, w.DocAlignCenter}, Switch: w.Seg{Options: []w.SegOption{{Label: "Wrap", On: true}, {Label: "One line"}}, Variant: w.SegCompactSmall}}}}, "s-notes-28", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Related", Items: []w.RubricPart{w.Badge{Label: "2"}}},
-		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Span{Face: w.FaceAccent, Text: "Заметка со встречи 10.08"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· note")}}}, []w.SecItemPart{w.Span{Face: w.FaceAccent, Text: "Казань 2026"}, w.Text(" "), w.Badge{Label: "project"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· album")}}}}}}}, "s-agenda-1", "tc-sec"),
+		w.SecList{Items: [][]w.SecItemPart{[]w.SecItemPart{w.Span{Face: w.FaceAccent, Text: "Заметка со встречи 10.08"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· note")}}}, []w.SecItemPart{w.Span{Face: w.FaceAccent, Text: "Казань 2026"}, w.Text(" "), w.Dim{Parts: []w.Inline{w.Text("· album")}}}}}}}, "s-agenda-1", "tc-sec"),
 	cards("list", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Attachments", Items: []w.RubricPart{w.Badge{Label: "0"}, w.Drop{Trigger: w.Button{Label: "Attach", Menu: true, Icon: "clip", Small: true}, Menu: w.Menu{Items: []w.MenuPart{
 			w.MenuItem{Icon: "upload", File: &w.FileField{Form: "post-attach", Name: "file", Label: "From this computer"}, Label: "From this computer"},

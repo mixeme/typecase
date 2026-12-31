@@ -61,12 +61,16 @@ do, not what the authors did.
   box of the form it names (`Form`) or none and asks again; the tick in the
   head of a table does the same with its rows. Without a script the bar
   stands and the ticks are fields of the form, as before.
-- **A row carries the album's mark** (Carrel's task 345) — `TitleBadge` on
-  `TimeRow` and `FindRow`, as `FaceRow`, `DueRow` and `ColumnRow` already had:
-  a mark beside the name of a record that is not doable, its word comes with
-  the server (the owner's decision of 25.12.2026 calls it «project»). The
-  agenda, the person's timeline, the search results and «Related to» show the
-  album so — with no done tick in the row (an album is assembled, not done).
+- **A row carries the album's mark** (Carrel's task 345; the owner's
+  decision of 31.12.2026 dropped the name's badge of 25.12.2026 as
+  redundant) — the record that is not doable but assembled is marked by its
+  kind: the kind's mark beside the name and its word in the kind cell
+  («album», the word comes with the server); in the agenda the word stands as
+  one of the row's badges. `TimeRow` and `FindRow` carry no `TitleBadge` —
+  the name's badge stays where it names a folded duplicate («linked ×3»:
+  `FaceRow`, `ExcerptRow`, `DueRow`, `ColumnRow`, `PhoneRow`). The agenda,
+  the person's timeline, the search results and «Related to» show the album
+  so — with no done tick in the row (an album is assembled, not done).
 - **A row of chosen columns carries its own «⋯»** (Carrel's task 344) — `More`
   (`*Button`) on `ColumnRow`, printed at the row's end in its own place, like
   the clip of a letter — not one of the chosen columns. A row with it is not a

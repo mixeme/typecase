@@ -232,8 +232,7 @@ func Find1() Screen {
 					w.List{
 						Rows: []w.ListRow{
 							w.ColumnRow{
-								Mark:       w.Mark{Colour: "#8C6239"},
-								TitleBadge: &w.Badge{Label: "project"},
+								Mark: w.Mark{Colour: "#8C6239"},
 								Cells: []w.ColumnCell{
 									{Column: w.ColumnName, Parts: []w.Inline{w.Text("Казань 2026")}, Icon: "grid"},
 									{Column: w.ColumnDetail, Text: "12 materials"},

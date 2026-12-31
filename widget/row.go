@@ -150,7 +150,7 @@ func inset(kind string, on bool) string {
 // TimeRow — tc-row
 //
 // Роль. Строка со временем: событие дня, приглашение, запись журнала.
-// Вход. TimeRow{Mark, Pick, Time, Title, Strong, TitleBadge, Detail, Badges, Source, On, Past, Inset, Single, Href, Page}.
+// Вход. TimeRow{Mark, Pick, Time, Title, Strong, Detail, Badges, Source, On, Past, Inset, Single, Href, Page}.
 // Состояния. plain | on | sel | caption | past | inset | found.
 // Инварианты. Колонки строки — её тип: у строки времени нет аватара и срока; метка источника — первой; строка печатает фрагмент своего кадра.
 // Поведение. Нажатие открывает запись; стрелки ходят по строкам списка; с Page, где ширина не рисует панель, нажатие ведёт на страницу записи (задача Carrel 290). С Pick строка отмечается для операций над выбранным: её флажок — поле формы выделения, а название становится ссылкой (задача Carrel 342).
@@ -166,11 +166,7 @@ type TimeRow struct {
 	Time   string
 	Title  []Inline
 	Strong bool // not seen yet
-	// TitleBadge stands after the name — the album's mark among the events
-	// (Carrel's task 345): a mark of a record that is not doable, its word
-	// comes with the server.
-	TitleBadge *Badge
-	Detail     string
+	Detail string
 	// Badges are the event's badges by importance — its status, attendees,
 	// repeat; the row shows those that fit whole, two side by side.
 	Badges []Badge
@@ -195,7 +191,7 @@ func (r TimeRow) html(m mix) string {
 	s.WriteString(tick)
 	s.WriteString(r.Mark.html(nil))
 	s.WriteString(cell(r.Time, "tc-mono", "tc-row__lead"))
-	s.WriteString(rowTitle(r.Pick, r.Href, r.Page, r.Title, r.Strong, r.TitleBadge))
+	s.WriteString(rowTitle(r.Pick, r.Href, r.Page, r.Title, r.Strong, nil))
 	s.WriteString(cell(r.Detail, "tc-row__excerpt", "tc-row__detail"))
 	s.WriteString(badgesCell("tc-row__cell tc-row__caption", r.Badges))
 	s.WriteString(source(r.Source, "", nil, r.Single))
@@ -280,7 +276,7 @@ func (r FaceRow) html(m mix) string {
 // FindRow — tc-row
 //
 // Роль. Найденная запись: дата, название, строка с найденным, что это и где лежит.
-// Вход. FindRow{Ticked, Send, Drag, On, Mark, Date, Icon, Title, TitleBadge, Detail, What, Source, Href}.
+// Вход. FindRow{Ticked, Send, Drag, On, Mark, Date, Icon, Title, Detail, What, Source, Href}.
 // Состояния. plain | on | found.
 // Инварианты. Колонки строки — её тип; найденное выделено акцентом внутри строки, а не отдельной колонкой; строка печатает фрагмент своего кадра.
 // Поведение. Нажатие открывает запись.
@@ -293,33 +289,25 @@ type FindRow struct {
 	// Drag puts a drag handle before the row's tick: the row can be pulled
 	// into place, as a Columns menu item (компонент 42) — the order of the
 	// rows is what the form sends.
-	Drag  bool
-	On    bool // the row is chosen
-	Mark  Mark
-	Date  string
-	Icon  Icon // the kind's mark beside the name (the owner, 09.12.2026)
-	Title []Inline
-	// TitleBadge stands after the name — the album's mark among the records
-	// of a person's timeline (Carrel's task 345); its word comes with the
-	// server.
-	TitleBadge *Badge
-	Detail     []Inline
-	What       string // what kind of record it is
-	Source     string
-	Href       string // the row is a link to its record; a row with a tick is not one
+	Drag   bool
+	On     bool // the row is chosen
+	Mark   Mark
+	Date   string
+	Icon   Icon // the kind's mark beside the name (the owner, 09.12.2026)
+	Title  []Inline
+	Detail []Inline
+	What   string // what kind of record it is
+	Source string
+	Href   string // the row is a link to its record; a row with a tick is not one
 }
 
 // Render prints the row.
 func (r FindRow) Render() string { return r.html(nil) }
 
 func (r FindRow) html(m mix) string {
-	name := title(r.Title, false, r.TitleBadge)
+	name := title(r.Title, false, nil)
 	if r.Icon != "" {
-		name = `<span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24">` + r.Icon.use() + `</svg><span class="tc-row__words">` + inlines(r.Title) + `</span>`
-		if r.TitleBadge != nil {
-			name += ` ` + r.TitleBadge.html(nil)
-		}
-		name += `</span>`
+		name = `<span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24">` + r.Icon.use() + `</svg><span class="tc-row__words">` + inlines(r.Title) + `</span></span>`
 	}
 	tag, href := rowTag(r.Href), r.Href
 	tick := ""
