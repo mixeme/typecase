@@ -8,6 +8,17 @@ do, not what the authors did.
 
 ### Added
 
+- **A layer's exit and the screen-change mark** (Carrel's task 340; the
+  «Движение» rule of §1): a layer plays its exit before it goes — twice
+  shorter than the entrance (sheet 90 ms, menu and scrim 70 ms, the rail
+  panel 100 ms) — and the live layer takes it away at the end of the
+  exit; with `prefers-reduced-motion` it goes at once. The classes
+  `tc-fade-out`, `tc-drop-out` and `tc-slide-out` play the exits. A
+  screen change is marked with `tc-fade-in` on the zone's new content —
+  the live layer puts it on what a `data-tc-swap` link swaps in (the
+  contract with the client); a form's answer is data and stands still.
+  All of it dies with `prefers-reduced-motion`.
+
 - **Motion in the interface** (§1 «Движение», the owner, 23.12.2026:
   «Согласен») — a layer speaks by the movement of its kind: a sheet and
   the mailbox panel arrive (180–200 ms, `ease-out`, from the top and from

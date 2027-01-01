@@ -35,7 +35,7 @@ func TestSheetOverOpenRail(t *testing.T) {
 	var open, after, seen string
 	if err := h.Run(url, 820, 700,
 		chromedp.Click(`.tc-shell__rail .tc-nav__item[aria-current="page"]`, chromedp.ByQuery), chromedp.Evaluate(state, &open),
-		chromedp.Click(`.tc-railfoot .tc-btn`, chromedp.ByQuery), chromedp.Evaluate(state, &after), chromedp.Evaluate(top, &seen)); err != nil {
+		chromedp.Click(`.tc-railfoot .tc-btn`, chromedp.ByQuery), untilJS(`!document.querySelector(".tc-shell__body").hasAttribute("data-tc-rail-open")`), chromedp.Evaluate(state, &after), chromedp.Evaluate(top, &seen)); err != nil {
 		t.Fatal(err)
 	}
 	if open != "true false" || after != "false true" || seen != "sheet" {

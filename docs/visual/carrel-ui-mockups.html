@@ -908,19 +908,29 @@ label.tc-tree__row{cursor:pointer}
 .tc-menu.is-pop[data-tc-side="end"]{left:auto;right:0}
 /* Движение (§1 «Движение», владелец 23.12.2026): лист и панель ящика въезжают, меню проявляется;
    данные не движутся; prefers-reduced-motion снимает всё. Выход слоя короче входа и играет до его
-   ухода — это работа живого слоя. */
+   ухода — это работа живого слоя (классы tc-fade-out, tc-drop-out, tc-slide-out ставит скрипт и
+   убирает слой после конца). Смена экрана помечается классом tc-fade-in на новом содержимом зоны —
+   это контракт клиента (задача Carrel 340). */
 @media (prefers-reduced-motion: no-preference){
   .tc-scrim{animation:tc-fade-in 140ms ease-out}
   .tc-sheet{animation:tc-drop-in 180ms ease-out}
   .tc-menu.is-pop{animation:tc-fade-in 140ms ease-out}
   .tc-shell__body[data-tc-rail-open] > .tc-shell__rail{animation:tc-slide-in 200ms ease-out}
   .tc-btn,.tc-row,.tc-tickrow,.tc-tree__row{transition:background-color 90ms ease,border-color 90ms ease,color 90ms ease}
+  .tc-fade-in{animation:tc-fade-in 140ms ease-out}
+  .tc-fade-out{animation:tc-fade-out 70ms ease-in forwards}
+  .tc-drop-out{animation:tc-drop-out 90ms ease-in forwards}
+  .tc-slide-out{animation:tc-slide-out 100ms ease-in forwards}
 }
 @keyframes tc-fade-in{from{opacity:0}}
 @keyframes tc-drop-in{from{opacity:0;transform:translateY(-8px)}}
 @keyframes tc-slide-in{from{opacity:0;transform:translateX(-16px)}}
+@keyframes tc-fade-out{to{opacity:0}}
+@keyframes tc-drop-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes tc-slide-out{to{opacity:0;transform:translateX(-16px)}}
 @media (prefers-reduced-motion: reduce){
   .tc-scrim,.tc-sheet,.tc-menu.is-pop,.tc-shell__body[data-tc-rail-open] > .tc-shell__rail{animation:none}
+  .tc-fade-in,.tc-fade-out,.tc-drop-out,.tc-slide-out{animation:none}
   .tc-btn,.tc-row,.tc-tickrow,.tc-tree__row{transition:none}
 }
 .tc-menu.is-pop[data-tc-side="start"]{left:0;right:auto}

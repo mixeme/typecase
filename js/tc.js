@@ -32,6 +32,54 @@
 		return !el.hidden && el.style.display !== "none" && el.getClientRects().length > 0;
 	}
 
+	// The layer's exit (§1 «Движение», задача Carrel 340): the class plays
+	// it in half the entrance and done runs at its end — the layer goes after
+	// its exit. Without motion (prefers-reduced-motion) it goes at once.
+	function reduced() {
+		return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	}
+
+	function out(pairs, done) {
+		if (!pairs.length || reduced()) {
+			done();
+			return;
+		}
+		var left = pairs.length;
+		var cancelled = false;
+		var cancel = function () {
+			if (cancelled) return;
+			cancelled = true;
+			pairs.forEach(function (p) {
+				p[0].classList.remove(p[1]);
+				if (p[0].__tcOut === cancel) delete p[0].__tcOut;
+			});
+		};
+		pairs.forEach(function (p) {
+			var el = p[0], cls = p[1], timer;
+			if (el.__tcOut) el.__tcOut();
+			el.__tcOut = cancel;
+			var end = function (e) {
+				if (cancelled || (e && e.target !== el)) return;
+				clearTimeout(timer);
+				el.removeEventListener("animationend", end);
+				el.classList.remove(cls);
+				if (el.__tcOut === cancel) delete el.__tcOut;
+				if (--left === 0) done();
+			};
+			el.addEventListener("animationend", end);
+			el.classList.remove(cls);
+			void el.offsetWidth;
+			el.classList.add(cls);
+			// A browser that plays nothing still closes the layer.
+			timer = setTimeout(end, 400);
+		});
+	}
+
+	// back drops a pending exit: the layer came back before its end.
+	function back(el) {
+		if (el && el.__tcOut) el.__tcOut();
+	}
+
 	// Data: a mark's colour and a bar's share come as data (Р-18); markup
 	// has no inline style, so the script sets the property the mockup's CSS
 	// reads: [data-tc-colour]{background:var(--tc-colour)}.
@@ -113,6 +161,7 @@
 		var pop = popupOf(trigger);
 		if (!pop) return;
 		closeMenu(false);
+		back(menuIn(pop));
 		var d = holder(pop);
 		if (d) d.open = true;
 		else show(pop);
@@ -134,15 +183,22 @@
 	function closeMenu(restoreFocus) {
 		var t = openTrigger;
 		if (!t) return false;
-		var pop = popupOf(t);
-		if (pop) {
-			var d = holder(pop);
-			if (d) d.open = false;
-			else hide(pop);
-		}
-		t.setAttribute("aria-expanded", "false");
+		// The trigger counts its menu shut as soon as the exit plays (§1
+		// «Движение»): a press on it while the menu goes away reopens it.
 		openTrigger = null;
-		if (restoreFocus) (t.querySelector(".tc-in__add") || t).focus();
+		var pop = popupOf(t);
+		var menu = pop && menuIn(pop);
+		var finish = function () {
+			if (pop) {
+				var d = holder(pop);
+				if (d) d.open = false;
+				else hide(pop);
+			}
+			t.setAttribute("aria-expanded", "false");
+			if (restoreFocus) (t.querySelector(".tc-in__add") || t).focus();
+		};
+		if (menu && menu.classList.contains("is-pop")) out([[menu, "tc-fade-out"]], finish);
+		else finish();
 		return true;
 	}
 
@@ -194,6 +250,7 @@
 		var pop = popupOf(trigger);
 		if (!pop) return;
 		if (openTrigger !== trigger) closeMenu(false);
+		back(menuIn(pop));
 		var d = holder(pop);
 		if (d) d.open = true;
 		else show(pop);
@@ -272,6 +329,7 @@
 	}
 
 	function openLayer(layer, opener) {
+		back(layer);
 		closeRailFor(layer);
 		show(layer);
 		underOverlay(layer, true);
@@ -281,14 +339,24 @@
 	}
 
 	function closeLayer(layer) {
-		hide(layer);
-		underOverlay(layer, false);
-		var body = layer.parentElement;
-		if (layer.classList.contains("tc-side") && body && body.classList.contains("tc-shell__body")) {
-			body.classList.remove("tc-shell__body--side");
+		var finish = function () {
+			hide(layer);
+			underOverlay(layer, false);
+			var body = layer.parentElement;
+			if (layer.classList.contains("tc-side") && body && body.classList.contains("tc-shell__body")) {
+				body.classList.remove("tc-shell__body--side");
+			}
+			var opener = openers.get(layer);
+			if (opener && document.contains(opener)) opener.focus();
+		};
+		var pairs = [];
+		if (layer.classList.contains("tc-scrim")) {
+			pairs.push([layer, "tc-fade-out"]);
+			var sheet = layer.querySelector(".tc-sheet");
+			if (sheet) pairs.push([sheet, "tc-drop-out"]);
 		}
-		var opener = openers.get(layer);
-		if (opener && document.contains(opener)) opener.focus();
+		if (pairs.length) out(pairs, finish);
+		else finish();
 	}
 
 	function openLayers() {
@@ -324,18 +392,27 @@
 	var railOpener = null;
 
 	function openRail(body, on, by) {
-		if (on) body.setAttribute("data-tc-rail-open", "");
-		else body.removeAttribute("data-tc-rail-open");
-		body.querySelectorAll(".tc-shell__rail .tc-nav__all, .tc-shell__rail .tc-nav__item[aria-current]").forEach(function (b) {
-			b.setAttribute("aria-expanded", on ? "true" : "false");
-		});
+		var rail = body.querySelector(".tc-shell__rail");
 		if (on) {
+			back(rail);
+			body.setAttribute("data-tc-rail-open", "");
+			body.querySelectorAll(".tc-shell__rail .tc-nav__all, .tc-shell__rail .tc-nav__item[aria-current]").forEach(function (b) {
+				b.setAttribute("aria-expanded", "true");
+			});
 			railOpener = by;
 			centreChosen(body);
-		} else if (railOpener && document.contains(railOpener)) {
-			railOpener.focus();
-			railOpener = null;
+			return;
 		}
+		out(rail ? [[rail, "tc-slide-out"]] : [], function () {
+			body.removeAttribute("data-tc-rail-open");
+			body.querySelectorAll(".tc-shell__rail .tc-nav__all, .tc-shell__rail .tc-nav__item[aria-current]").forEach(function (b) {
+				b.setAttribute("aria-expanded", "false");
+			});
+			if (railOpener && document.contains(railOpener)) {
+				railOpener.focus();
+				railOpener = null;
+			}
+		});
 	}
 
 	function shellMode(shell) {
@@ -805,7 +882,9 @@
 			var railMode = shellMode(closest(item, ".tc-shell"));
 			if (railMode === "rail" || railMode === "drawer") {
 				e.preventDefault();
-				openRail(railBody, !railBody.hasAttribute("data-tc-rail-open"), item);
+				var rail = railBody.querySelector(".tc-shell__rail");
+			// A rail whose exit plays counts as shut: pressing again reopens it.
+			openRail(railBody, !railBody.hasAttribute("data-tc-rail-open") || !!(rail && rail.__tcOut), item);
 				return;
 			}
 		}

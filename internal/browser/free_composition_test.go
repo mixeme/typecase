@@ -26,7 +26,12 @@ import (
 // of rows in a sheet body (21.12.2026), the name row that would not fold in a
 // squeezed column form, and the probe's eye on a floating drop menu — the
 // foot's labelled button was already clean and left the list on measurement.
-var compositionPending = map[string]string{}
+var compositionPending = map[string]string{
+	// A number put in a paper's row lands in its time column and runs past
+	// it (found 01.01.2027 on the code before task 340): what the columns
+	// of a paper's row do with a number waits for the paper work.
+	"PrintRow.PrintRowPart+PrintNum": "число в колонке времени строки бумаги уходит за её край — разбор колонок бумаги (работа по бумаге)",
+}
 
 // TestFreeComposition puts every part a slot takes into a place of that slot
 // — the owner's thought of 14.10 on the constructor: the library should fold

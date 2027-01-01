@@ -420,6 +420,12 @@
 				if (pairs.some(function (p) { return !p[0] || !p[1]; })) throw new Error("no " + ids.join(" "));
 				pairs.forEach(function (p) {
 					var fresh = document.importNode(p[1], true);
+					// The screen change (§1 «Движение», задача Carrel 340): the
+					// zone's new content appears with tc-fade-in — the class is
+					// the contract with the client; its rule lives in the widgets'
+					// CSS and dies with prefers-reduced-motion. A form's answer is
+					// data, and data stands still.
+					fresh.classList.add("tc-fade-in");
 					p[0].replaceWith(fresh);
 					if (tc.init) tc.init(fresh);
 				});

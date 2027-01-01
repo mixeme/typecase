@@ -1,6 +1,7 @@
 package browser
 
 import (
+	"context"
 	"fmt"
 	"math"
 	"strings"
@@ -273,13 +274,35 @@ func checkTapTarget(h *Harness, url string, width, height int) error {
 
 const keyEscapeJS = `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", bubbles: true }))`
 
+// untilTrue polls the page until the expression turns true: a layer's exit
+// plays before it goes (§1 «Движение», Carrel's task 340).
+func untilTrue(expr string) chromedp.Action {
+	return chromedp.ActionFunc(func(ctx context.Context) error {
+		deadline := time.Now().Add(10 * time.Second)
+		for {
+			var ok bool
+			if err := chromedp.Evaluate("!!("+expr+")", &ok).Do(ctx); err == nil && ok {
+				return nil
+			}
+			if time.Now().After(deadline) {
+				return fmt.Errorf("%s never turned true", expr)
+			}
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			case <-time.After(50 * time.Millisecond):
+			}
+		}
+	})
+}
+
 func checkFocusReturn(h *Harness, url string, width, height int) error {
 	var back bool
 	err := h.Run(url, width, height,
 		chromedp.Click(menuTrigger, chromedp.ByQuery),
 		chromedp.Sleep(80*time.Millisecond),
 		chromedp.Evaluate(keyEscapeJS, nil),
-		chromedp.Sleep(80*time.Millisecond),
+		untilTrue(`document.activeElement === document.querySelector(".tc-drop > .tc-btn")`),
 		chromedp.Evaluate(`document.activeElement === document.querySelector(".tc-drop > .tc-btn")`, &back),
 	)
 	if err != nil {
@@ -300,7 +323,7 @@ func checkEscLayers(h *Harness, url string, width, height int) error {
 	var topShown, bottomShown bool
 	err := h.Run(url, width, height,
 		chromedp.Evaluate(keyEscapeJS, nil),
-		chromedp.Sleep(80*time.Millisecond),
+		untilTrue(`!document.querySelector(".tc-fade-out, .tc-drop-out, .tc-slide-out")`),
 		chromedp.Evaluate(shownJS("top-dialog"), &topShown),
 		chromedp.Evaluate(shownJS("bottom-sheet"), &bottomShown),
 	)

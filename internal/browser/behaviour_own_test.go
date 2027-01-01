@@ -34,6 +34,7 @@ func TestDangerAsks(t *testing.T) {
 		chromedp.Evaluate(shown, &opened),
 		chromedp.Evaluate(`document.getElementById("confirm").contains(document.activeElement)`, &inside),
 		chromedp.KeyEvent("\x1b"),
+		untilJS(`!(`+shown+`)`),
 		chromedp.Evaluate(`!(`+shown+`)`, &closed),
 		chromedp.Evaluate(`document.activeElement === document.querySelector(".tc-danger .tc-btn")`, &back),
 	)
@@ -126,6 +127,7 @@ func TestUserMenuOpens(t *testing.T) {
 		chromedp.Click(`.tc-usermenu`, chromedp.ByQuery),
 		chromedp.Evaluate(shown, &opened),
 		chromedp.KeyEvent("\x1b"),
+		untilJS(`!(`+shown+`)`),
 		chromedp.Evaluate(`!(`+shown+`)`, &closed),
 		chromedp.Evaluate(`document.activeElement === document.querySelector(".tc-usermenu")`, &back),
 	); err != nil {
@@ -165,7 +167,7 @@ func TestOverlayCloseFreesThePage(t *testing.T) {
 		{"Esc", chromedp.KeyEvent("\x1b")},
 	} {
 		var before, after string
-		if err := h.Run(url, 1200, 700, chromedp.Evaluate(state, &before), how.action, chromedp.Evaluate(state, &after)); err != nil {
+		if err := h.Run(url, 1200, 700, chromedp.Evaluate(state, &before), how.action, untilJS(`(`+state+`).startsWith("closed")`), chromedp.Evaluate(state, &after)); err != nil {
 			t.Fatal(err)
 		}
 		if !strings.HasPrefix(before, "open inert blocked") {
@@ -320,7 +322,7 @@ func TestSplitArrowOpensTheRest(t *testing.T) {
 	var opened, closed, back bool
 	if err := h.Run(url, 1200, 600,
 		chromedp.Click(`.tc-split .tc-drop__anchor .tc-btn`, chromedp.ByQuery), chromedp.Evaluate(shown, &opened),
-		chromedp.KeyEvent("\x1b"), chromedp.Evaluate(`!(`+shown+`)`, &closed),
+		chromedp.KeyEvent("\x1b"), untilJS(`!(`+shown+`)`), chromedp.Evaluate(`!(`+shown+`)`, &closed),
 		chromedp.Evaluate(`document.activeElement === document.querySelector(".tc-split .tc-drop__anchor .tc-btn")`, &back)); err != nil {
 		t.Fatal(err)
 	}
@@ -364,7 +366,7 @@ func TestRailOpensAsPanel(t *testing.T) {
 	}
 	if err := h.Run(surl, 390, 700, chromedp.Evaluate(seen, &bottom),
 		chromedp.Click(`.tc-nav__all`, chromedp.ByQuery), chromedp.Evaluate(seen, &open), chromedp.Evaluate(state, &stOpen),
-		chromedp.KeyEvent("\x1b"), chromedp.Evaluate(seen, &closed), chromedp.Evaluate(state, &stClosed)); err != nil {
+		chromedp.KeyEvent("\x1b"), untilJS(`!document.querySelector(".tc-shell__body").hasAttribute("data-tc-rail-open")`), chromedp.Evaluate(seen, &closed), chromedp.Evaluate(state, &stClosed)); err != nil {
 		t.Fatal(err)
 	}
 	if bottom != "Back to app|Connections|Sections" {
@@ -380,7 +382,7 @@ func TestRailOpensAsPanel(t *testing.T) {
 		var before, after, again string
 		if err := h.Run(lurl, width, 700, chromedp.Evaluate(seen, &before),
 			chromedp.Click(`.tc-shell__rail .tc-nav__item[aria-current="page"]`, chromedp.ByQuery), chromedp.Evaluate(seen, &after),
-			chromedp.Click(`.tc-shell__rail .tc-nav__item[aria-current="page"]`, chromedp.ByQuery), chromedp.Evaluate(seen, &again)); err != nil {
+			chromedp.Click(`.tc-shell__rail .tc-nav__item[aria-current="page"]`, chromedp.ByQuery), untilJS(`!document.querySelector(".tc-shell__body").hasAttribute("data-tc-rail-open")`), chromedp.Evaluate(seen, &again)); err != nil {
 			t.Fatal(err)
 		}
 		if strings.Contains(before, "Личный") || !strings.Contains(after, "Личный|Работа") || again != before {

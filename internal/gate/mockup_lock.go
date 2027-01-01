@@ -253,6 +253,23 @@ func scriptFolded(list string) bool {
 	return len(parts) > 0
 }
 
+// scriptMoved says every selector of the list names a class the script
+// sets at the moment of the change (§1 «Движение», Carrel's task 340): a
+// layer's exit or the mark of a screen change — the frames are drawn
+// without the script, so no frame holds them; the browser's checks of the
+// motion (TestLayerExit, TestScreenFades) see these rules at work.
+func scriptMoved(list string) bool {
+	parts := splitSelectors(list)
+	for _, p := range parts {
+		switch strings.TrimSpace(p) {
+		case ".tc-fade-in", ".tc-fade-out", ".tc-drop-out", ".tc-slide-out":
+		default:
+			return false
+		}
+	}
+	return len(parts) > 0
+}
+
 func checkMockupDeadRules(html string) error {
 	product, _, err := mockupSplitCSS(html)
 	if err != nil {
@@ -282,6 +299,9 @@ func checkMockupDeadRules(html string) error {
 		// without the script, so no frame holds them; the browser's checks of
 		// the script see these rules at work.
 		if scriptFolded(r.Selector) {
+			continue
+		}
+		if scriptMoved(r.Selector) {
 			continue
 		}
 		// The phone's rows of a compact list inside a shell or an overlay:

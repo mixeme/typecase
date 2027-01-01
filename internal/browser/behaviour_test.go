@@ -215,6 +215,7 @@ func TestOpensInPlace(t *testing.T) {
 		chromedp.Click(`[data-tc-open="quick"]`, chromedp.ByQuery),
 		chromedp.Evaluate(shown, &opened),
 		chromedp.Evaluate(`document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))`, nil),
+		untilJS(`document.getElementById("quick").hidden`),
 		chromedp.Evaluate(`(() => { const s = document.getElementById("quick"); return s.hidden && s.getClientRects().length === 0; })()`, &closed),
 		chromedp.Evaluate(`document.activeElement === document.querySelector('[data-tc-open="quick"]')`, &back),
 	)
@@ -866,6 +867,7 @@ func TestZonePick(t *testing.T) {
 		chromedp.Evaluate(visibleItems, &left),
 		chromedp.Click(`label:has(> input[value="Asia/Yekaterinburg"])`, chromedp.ByQuery),
 		chromedp.Evaluate(`document.querySelector("details.tc-drop > summary").textContent`, &value),
+		untilJS(`!document.querySelector("details.tc-drop").open`),
 		chromedp.Evaluate(`document.querySelector("details.tc-drop").open`, &open),
 		chromedp.Click(`details.tc-drop > summary`, chromedp.ByQuery),
 		chromedp.Click(`label:has(> input[value="Europe/Moscow"])`, chromedp.ByQuery),
@@ -928,12 +930,14 @@ func TestAttendeesSuggest(t *testing.T) {
 		chromedp.Evaluate(visible, &shown),
 		chromedp.Click(`.tc-drop .tc-menu .tc-menu__item`, chromedp.ByQuery),
 		chromedp.Evaluate(`[...document.querySelectorAll(".tc-in--tags .tc-check__box")].map(b => b.name + "=" + b.value).join("|")`, &added),
+		untilJS(`!document.querySelector(".tc-drop .tc-menu").checkVisibility()`),
 		chromedp.Evaluate(`!document.querySelector(".tc-drop .tc-menu").checkVisibility()`, &gone),
 		chromedp.Click(`label.tc-tag--pill[title="a.kovaleva@example.org"] svg`, chromedp.ByQuery),
 		chromedp.Evaluate(`[...document.querySelectorAll(".tc-in--tags .tc-tag")].map(e => e.textContent.trim()).join("|")`, &after),
 		chromedp.Focus(`.tc-in__add`, chromedp.ByQuery),
 		chromedp.KeyEvent("\r"),
 		chromedp.Evaluate(`location.pathname`, &where),
+		untilJS(`!(document.querySelector(".tc-drop .tc-menu") && document.querySelector(".tc-drop .tc-menu").checkVisibility())`),
 		chromedp.Evaluate(`!!document.querySelector(".tc-drop .tc-menu") && document.querySelector(".tc-drop .tc-menu").checkVisibility()`, &open),
 	); err != nil {
 		t.Fatal(err)
@@ -2568,15 +2572,18 @@ func TestZoneSheet(t *testing.T) {
 		chromedp.Evaluate(`document.querySelector(".tc-sheet input").focus(); true`, nil),
 		chromedp.Evaluate(state, &opened),
 		chromedp.Evaluate(`document.querySelector(".tc-scrim").click(); true`, nil),
+		untilJS(`(`+state+`).startsWith("closed Rename 1")`),
 		chromedp.Evaluate(state, &closed),
 		chromedp.Click(`a.tc-btn`, chromedp.ByQuery),
 		untilJS(`(`+state+`).startsWith("open Rename 2")`),
 		chromedp.Evaluate(state, &again),
 		chromedp.KeyEvent("\x1b"),
+		untilJS(`(`+state+`).startsWith("closed Rename 2")`),
 		chromedp.Evaluate(state, &esc),
 		chromedp.Click(`a.tc-btn`, chromedp.ByQuery),
 		untilJS(`(`+state+`).startsWith("open Rename 3")`),
 		chromedp.Click(`.tc-sheet__foot a.tc-btn`, chromedp.ByQuery),
+		untilJS(`(`+state+`).startsWith("closed Rename 3")`),
 		chromedp.Evaluate(state+` + " " + location.pathname.split("/").pop()`, &cancelled),
 	); err != nil {
 		t.Fatal(err)
@@ -2952,12 +2959,14 @@ func TestShortcuts(t *testing.T) {
 		chromedp.Evaluate(`document.querySelector("#quick input").focus(); __key({key: "s", code: "KeyS", ctrlKey: true}); __sent.join(",")`, &other),
 		chromedp.Evaluate(`__key({key: "Enter", code: "Enter", ctrlKey: true}); __sent.join(",")`, &chord),
 		chromedp.Evaluate(`document.getElementById("quick").click(); document.activeElement.blur(); true`, nil),
+		untilJS(`document.getElementById("quick").hidden`),
 		chromedp.KeyEvent("/"),
 		chromedp.Evaluate(`__at()`, &slash),
 		chromedp.Evaluate(`document.activeElement.blur(); true`, nil),
 		chromedp.KeyEvent("?"),
 		chromedp.Evaluate(`__open("keys")`, &keys),
 		chromedp.KeyEvent("\x1b"),
+		untilJS(`__open("keys") === "closed"`),
 		chromedp.Evaluate(`__open("keys")`, &keysEsc),
 		chromedp.Evaluate(`document.querySelector("#fb input").focus(); __key({key: "ы", code: "KeyS", ctrlKey: true}); __sent.join(",")`, &own),
 		chromedp.Evaluate(`document.activeElement.blur(); __key({key: "s", code: "KeyS", ctrlKey: true}); __sent.join(",")`, &first),
@@ -3962,5 +3971,107 @@ func TestRowPick(t *testing.T) {
 	}
 	if got != "1 selected | t1 | ?item=t1 | 2/0 | kept" {
 		t.Errorf("a press on the tick: %s; want the selection asked", got)
+	}
+}
+
+// TestLayerExit (§1 «Движение», Carrel's task 340): closing a layer plays
+// its exit first — in half the entrance — and the layer goes after it: the
+// scrim fades out (70 ms) while the sheet drops out (90 ms), a pop menu
+// fades out and shuts at the end; the exit classes leave with the layer.
+// Without motion (prefers-reduced-motion) the layer goes at once.
+func TestLayerExit(t *testing.T) {
+	needChrome(t)
+	h := browser.NewHarness(t)
+	sheet := w.Scrim{ID: "ask", Closed: true, Content: w.Sheet{Title: "Rename", Action: "/x", Body: []w.SheetPart{w.Field{Label: "Name", Parts: []w.FieldPart{w.Input{Name: "name", Value: "a.txt"}}}},
+		Foot: []w.SheetFootPart{w.Button{Label: "Cancel", Href: "/back", Closes: true}}}}
+	drop := w.Drop{Trigger: w.Button{Icon: "dots", Title: "More"}, Menu: w.Menu{Items: []w.MenuPart{w.MenuItem{Label: "Export", Href: "/x"}}, Pop: w.MenuUnder}}
+	body := `<div class="tc-root">` + drop.Render() + w.Button{Label: "Rename", Href: "#ask"}.Render() + sheet.Render() + `</div>`
+	url := h.RegisterPage("layer-exit", browser.PageHTML(body, ""))
+	// The stub pins the motion preference: the harness's browser says what
+	// it likes, and the exit must play when the reader's setting is motion.
+	const motion = `(() => { window.matchMedia = () => ({ matches: false }); return true })()`
+	const watch = `(() => {
+		window.__scrim = []; window.__menu = [];
+		const take = () => {
+			const s = document.querySelector(".tc-scrim");
+			if (s) {
+				const sh = s.querySelector(".tc-sheet");
+				window.__scrim.push([s.classList.contains("tc-fade-out") ? "scrim-out" : "-", sh && sh.classList.contains("tc-drop-out") ? "sheet-out" : "-", s.hidden ? "hidden" : "up"].join(" "));
+			}
+			const d = document.querySelector("details.tc-drop");
+			if (d) {
+				const m = d.querySelector(".tc-menu");
+				window.__menu.push([m && m.classList.contains("tc-fade-out") ? "menu-out" : "-", d.open ? "open" : "shut"].join(" "));
+			}
+		};
+		new MutationObserver(take).observe(document.body, { subtree: true, attributes: true, childList: true });
+		return true;
+	})()`
+	var scrim, menu, opened string
+	if err := h.Run(url, 900, 600,
+		chromedp.Evaluate(motion, nil),
+		chromedp.Evaluate(watch, nil),
+		chromedp.Click(`details.tc-drop > summary`, chromedp.ByQuery),
+		chromedp.Evaluate(`document.querySelector("details.tc-drop").open + "/" + document.querySelector("details.tc-drop .tc-menu").hidden`, &opened),
+		chromedp.KeyEvent("\x1b"),
+		untilJS(`document.querySelector("details.tc-drop").open === false`),
+		chromedp.Click(`a.tc-btn[href="#ask"]`, chromedp.ByQuery),
+		untilJS(`!document.querySelector(".tc-scrim").hidden`),
+		chromedp.Click(`.tc-sheet__foot a.tc-btn`, chromedp.ByQuery),
+		untilJS(`document.querySelector(".tc-scrim").hidden`),
+		chromedp.Evaluate(`window.__scrim.join("|")`, &scrim),
+		chromedp.Evaluate(`window.__menu.join("|")`, &menu),
+	); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(scrim, "scrim-out sheet-out up") || !strings.HasSuffix(scrim, "- - hidden") {
+		t.Errorf("the sheet's close: %s; want the scrim fading out and the sheet dropping out first, the layer gone after", scrim)
+	}
+	if !strings.Contains(menu, "menu-out open") || !strings.HasSuffix(menu, "- shut") {
+		t.Errorf("the menu's close (opened as %q): %s; want the exit playing while it stands, shut after", opened, menu)
+	}
+	// Without motion the layer goes at once (prefers-reduced-motion).
+	const still = `(() => { window.matchMedia = () => ({ matches: true }); return true })()`
+	var quick bool
+	if err := h.Run(url, 900, 600,
+		chromedp.Evaluate(still, nil),
+		chromedp.Click(`a.tc-btn[href="#ask"]`, chromedp.ByQuery),
+		untilJS(`!document.querySelector(".tc-scrim").hidden`),
+		chromedp.Click(`.tc-sheet__foot a.tc-btn`, chromedp.ByQuery),
+		chromedp.Evaluate(`document.querySelector(".tc-scrim").hidden`, &quick),
+	); err != nil {
+		t.Fatal(err)
+	}
+	if !quick {
+		t.Errorf("with prefers-reduced-motion: the layer still up after its close; want it gone at once")
+	}
+}
+
+// TestScreenFades (§1 «Движение», Carrel's task 340): a screen change
+// brings the zone's new content with tc-fade-in — the class is the contract
+// with the client, and its rule dies with prefers-reduced-motion.
+func TestScreenFades(t *testing.T) {
+	needChrome(t)
+	h := browser.NewHarness(t)
+	page := func(text, other string) string {
+		return `<div class="tc-root"><div class="tc-main" id="note-main">` +
+			w.Button{Label: "Source", Href: other, Swap: "note-main"}.Render() + `<p class="text">` + text + `</p></div></div>`
+	}
+	read := h.RegisterPage("fade-read", "")
+	full := h.RegisterPage("fade-full", "")
+	h.RegisterPage("fade-read", browser.PageHTML(page("narrow", full), ""))
+	h.RegisterPage("fade-full", browser.PageHTML(page("wide", read), ""))
+	var marked bool
+	var text string
+	if err := h.Run(full, 900, 600,
+		chromedp.Click(`a.tc-btn`, chromedp.ByQuery),
+		untilJS(`document.querySelector(".text").textContent === "narrow"`),
+		chromedp.Evaluate(`document.getElementById("note-main").classList.contains("tc-fade-in")`, &marked),
+		chromedp.Evaluate(`document.querySelector(".text").textContent`, &text),
+	); err != nil {
+		t.Fatal(err)
+	}
+	if !marked || text != "narrow" {
+		t.Errorf("the swapped page: mark %v, text %q; want the new content marked tc-fade-in", marked, text)
 	}
 }
