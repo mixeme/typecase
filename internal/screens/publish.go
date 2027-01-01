@@ -2804,16 +2804,18 @@ func Publish3() Screen {
 									Rows: []w.ListRow{
 										w.LinkedRow{
 											Mark:   w.Mark{Colour: "#4A6B52"},
+											Date:   "10 Aug",
 											Icon:   "cal",
 											Title:  "Синк-ап по релизу",
-											Detail: "10 Aug · attendee · accepted",
+											Detail: "attendee · accepted",
 											Href:   "/app/calendar/nextcloud/lichnyj/aa01",
 										},
 										w.LinkedRow{
 											Mark:   w.Mark{Colour: "#3F6E8C"},
+											Date:   "04 Aug",
 											Icon:   "task",
 											Title:  "Согласовать обложку",
-											Detail: "04 Aug · organiser · done",
+											Detail: "organiser · done",
 											Href:   "/app/tasks/nextcloud/rabota/b9d3",
 										},
 									},

@@ -332,15 +332,16 @@ func (r FindRow) html(m mix) string {
 // LinkedRow — tc-row
 //
 // Роль. Связанная запись в карточке: запись другого рода, где встречается тот же человек.
-// Вход. LinkedRow{Mark, Icon, Title, Detail, Href}.
+// Вход. LinkedRow{Mark, Date, Icon, Title, Detail, Href}.
 // Состояния. plain.
-// Инварианты. Колонки строки — её тип: значок рода записи на месте даты; строка печатает фрагмент своего кадра.
+// Инварианты. Колонки строки — её тип: дата — колонкой слева, значок рода записи — у имени (владелец 01.01.2027: зазор между меткой и заголовком); строка печатает фрагмент своего кадра.
 // Поведение. Нажатие открывает запись.
 // Эталон. кадр `s-contacts-6`, фрагмент `.tc-row`.
 // Содержимое. Метка, значок рода записи, название, когда и в какой роли.
 // Чего нет. Источника: запись лежит там же, где карточка, или это сказано в строке.
 type LinkedRow struct {
 	Mark   Mark
+	Date   string
 	Icon   Icon
 	Title  string
 	Detail string
@@ -351,9 +352,12 @@ type LinkedRow struct {
 func (r LinkedRow) Render() string { return r.html(nil) }
 
 func (r LinkedRow) html(m mix) string {
+	name := cell(r.Title, "tc-row__title")
+	if r.Icon != "" {
+		name = `<span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24">` + r.Icon.use() + `</svg><span class="tc-row__words">` + esc(r.Title) + `</span></span>`
+	}
 	return `<` + rowTag(r.Href) + class(m, "tc-row", "tc-row--find") + attr("href", r.Href) + `>` + r.Mark.html(nil) +
-		`<svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" class="tc-row__lead">` + r.Icon.use() + `</svg>` +
-		cell(r.Title, "tc-row__title") + cell(r.Detail, "tc-row__cell", "tc-row__detail") + `</` + rowTag(r.Href) + `>`
+		cell(r.Date, "tc-mono", "tc-row__lead") + name + cell(r.Detail, "tc-row__cell", "tc-row__detail") + `</` + rowTag(r.Href) + `>`
 }
 
 // ExcerptRow — tc-row

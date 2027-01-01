@@ -443,8 +443,8 @@ var _ = add(
 	cards("acts", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Timeline", Items: []w.RubricPart{w.Mono{Text: "10", Variant: w.MonoTight}}},
 		w.List{Rows: []w.ListRow{
-			w.LinkedRow{Mark: w.Mark{Colour: "#4A6B52"}, Icon: "cal", Title: "Синк-ап по релизу", Detail: "10 Aug · attendee · accepted", Href: "/app/calendar/nextcloud/lichnyj/aa01"},
-			w.LinkedRow{Mark: w.Mark{Colour: "#3F6E8C"}, Icon: "task", Title: "Согласовать обложку", Detail: "04 Aug · organiser · done", Href: "/app/tasks/nextcloud/rabota/b9d3"}}},
+			w.LinkedRow{Mark: w.Mark{Colour: "#4A6B52"}, Date: "10 Aug", Icon: "cal", Title: "Синк-ап по релизу", Detail: "attendee · accepted", Href: "/app/calendar/nextcloud/lichnyj/aa01"},
+			w.LinkedRow{Mark: w.Mark{Colour: "#3F6E8C"}, Date: "04 Aug", Icon: "task", Title: "Согласовать обложку", Detail: "organiser · done", Href: "/app/tasks/nextcloud/rabota/b9d3"}}},
 		w.SecActs{Items: []w.Button{w.Button{Label: "Open the Timeline", Icon: "all"}}}}}, "s-contacts-16", "tc-sec"),
 	cards("mail", w.Sec{Items: []w.SecPart{
 		w.Rubric{Text: "Attached", Items: []w.RubricPart{w.Num{Value: 2}}, Variant: w.RubricRow},

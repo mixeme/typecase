@@ -980,8 +980,11 @@ func (g *gen) row0(e *El) string {
 			}
 		}
 		f = append(f, "Mark: "+g.mark(els[at]))
-		if lead.Tag == "svg" {
-			f = append(f, "Icon: "+icon(lead), "Title: "+text("tc-row__title"), "Detail: "+text("tc-row__detail"))
+		if e.Kid("tc-row__caption") == nil {
+			// LinkedRow: the date leads and the kind's mark sits beside the
+			// name (the owner, 01.01.2027).
+			t := e.Kid("tc-row__title")
+			f = append(f, "Date: "+q(lead.Text()), "Icon: "+icon(t.Els()[0]), "Title: "+q(t.Kid("tc-row__words").Text()), "Detail: "+text("tc-row__detail"))
 			return "w.LinkedRow{" + join(f, ", ") + "}"
 		}
 		f = append(f, "Date: "+q(lead.Text()))
