@@ -2546,7 +2546,7 @@ func Notes30() Screen {
 		Body: w.ShellBody{
 			Rail: []w.RailPart{
 				w.Nav{Items: []w.NavItem{
-					{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}},
+					{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}, Fold: true},
 				w.RailSec{
 					Items: []w.RailSecPart{
 						w.Rubric{Text: "nextcloud"},

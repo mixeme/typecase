@@ -9,6 +9,8 @@ func shell(state string, fixture Renderer, frame, class string) Entry {
 var _ = add(
 	shell("back", w.Nav{Items: []w.NavItem{
 		{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}}, "s-contacts-27", "tc-nav"),
+	shell("back-folded", w.Nav{Items: []w.NavItem{
+		{Icon: "back", Label: "Back to list", Short: "Back", Href: "#"}}, Fold: true}, "s-contacts-16", "tc-nav"),
 	// tc-brand
 	shell("logo", w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}}, "shell-1", "tc-brand"),
 	shell("title", w.Brand{Title: "Combined calendar"}, "phone-1", "tc-brand"),
