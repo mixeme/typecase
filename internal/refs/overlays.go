@@ -13,11 +13,10 @@ var _ = add(
 	overlay("plain", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Label: "sftpgo · vps", On: true, Href: "/app/albums/new?in=folder&on=sftpgo", Swap: "new-album-sheet"},
 		w.MenuItem{Label: "nextcloud", Href: "/app/albums/new?in=folder&on=nextcloud", Swap: "new-album-sheet"},
-		w.MenuItem{Label: "davloom", Reason: "davloom is off on this instance.", Href: "#"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}, "s-album-24", "tc-menu"),
+		w.MenuItem{Label: "webdav · nas", Reason: "webdav · nas did not answer.", Href: "#"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}, "s-album-24", "tc-menu"),
 	overlay("plain", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Label: "nextcloud", On: true, Href: "/app/albums/new?in=list&on=nextcloud", Swap: "new-album-sheet"},
-		w.MenuItem{Label: "radicale · vps", Href: "/app/albums/new?in=list&on=radicale", Swap: "new-album-sheet"},
-		w.MenuItem{Label: "davloom", Reason: "davloom is off on this instance.", Href: "#"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}, "s-album-4", "tc-menu"),
+		w.MenuItem{Label: "radicale · vps", Href: "/app/albums/new?in=list&on=radicale", Swap: "new-album-sheet"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}, "s-album-4", "tc-menu"),
 	overlay("disabled", w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Icon: "plus", Label: "New folder"},
 		w.MenuItem{Icon: "download", Label: "Download as .zip"},
@@ -1068,8 +1067,7 @@ var _ = add(
 			w.FindRow{Ticked: w.TickOf(w.TickedOff), Send: w.Send{Name: "add", Value: "smeta"}, Mark: w.Mark{Colour: "#4A6B52"}, Date: "8 Jul", Icon: "doc", Title: []w.Inline{w.Text("смета.pdf")}, Detail: []w.Inline{w.Text("1.2 MB · 2026-07")}, What: "file", Source: "sftpgo · vps · Files"}}}}}}, Foot: []w.SheetFootPart{w.Button{Label: "Add 2", Kind: w.ButtonPrimary, Submit: true}, w.Kbd{Keys: "Enter"}, w.Line{Items: []w.LinePart{w.Button{Label: "Cancel", Href: "#"}, w.Kbd{Keys: "Esc"}}, Gap: w.LineGapNormal, Place: w.Pushed}}, Width: w.SheetWidth900}, "s-album-9", "tc-sheet"),
 	overlay("fields", w.Sheet{ID: "new-album-sheet", Action: "/app/albums/new", Icon: "plus", Title: "New album", Head: []w.SheetHeadPart{w.Drop{Trigger: w.Pick{Value: "nextcloud", Label: "Connection", Variant: w.PickT12W240}, Menu: w.Menu{Items: []w.MenuPart{
 		w.MenuItem{Label: "nextcloud", On: true, Href: "/app/albums/new?in=list&on=nextcloud", Swap: "new-album-sheet"},
-		w.MenuItem{Label: "radicale · vps", Href: "/app/albums/new?in=list&on=radicale", Swap: "new-album-sheet"},
-		w.MenuItem{Label: "davloom", Reason: "davloom is off on this instance.", Href: "#"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}, Place: w.Pushed}}, Body: []w.SheetPart{
+		w.MenuItem{Label: "radicale · vps", Href: "/app/albums/new?in=list&on=radicale", Swap: "new-album-sheet"}}, Width: w.MenuWidth290, Pop: w.MenuUnderEnd}, Place: w.Pushed}}, Body: []w.SheetPart{
 		w.Field{Label: "Where to keep it", Parts: []w.FieldPart{w.Seg{Options: []w.SegOption{{Label: "In a CalDAV collection", Href: "/app/albums/new?in=list", On: true}, {Label: "In a folder on WebDAV", Href: "/app/albums/new?in=folder"}}, Variant: w.SegStart, Swap: "new-album-sheet"}}, Width: w.FieldW100},
 		w.Rubric{Text: "In which collection"},
 		w.Tree{Rows: []w.TreeRow{
