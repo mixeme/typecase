@@ -4886,3 +4886,584 @@ func Mailbox42() Screen {
 		},
 	}
 }
+
+// Mailbox44 is frame «Почта · перемещение папки» (s-mailbox-44).
+func Mailbox44() Screen {
+	return w.Shell{
+		Top: &w.Top{
+			Brand:  w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}},
+			Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}},
+			Actions: []w.TopAction{
+				w.Split{
+					Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary},
+					More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+				},
+				w.Button{Label: "2 min ago", Icon: "refresh"},
+				w.UserMenu{Name: "mix"},
+			},
+		},
+		Body: w.Overlay{
+			Body: w.OverlayBody{
+				Rail: []w.OverlayRailPart{
+					w.Nav{
+						Items: []w.NavItem{
+							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+							{Icon: "file", Label: "Files", Href: "#"},
+							{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
+							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+						},
+						On:   6,
+						Fold: true,
+					},
+					w.RailSec{
+						Items: []w.RailSecPart{
+							w.Rubric{
+								Text: "",
+								Items: []w.RubricPart{
+									w.Line{
+										Items: []w.LinePart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11}, w.Text("home")},
+										Gap:   w.LineGapNormal,
+									},
+								},
+							},
+							w.Tree{
+								Rows: []w.TreeRow{
+									{Icon: "inbox", Label: "Inbox", Count: &w.Num{Value: 12}},
+									{Icon: "pencil", Label: "Drafts", Count: &w.Num{Value: 1}},
+									{Icon: "send", Label: "Sent"},
+									{Icon: "archive", Label: "Archive"},
+									{Icon: "spam", Label: "Spam", Count: &w.Num{Value: 3}},
+									{Icon: "trash", Label: "Trash"},
+									{Icon: "file", Label: "Рассылки"},
+									{Icon: "file", Label: "Стройка", Count: &w.Num{Value: 2}},
+								},
+								On:      8,
+								Variant: w.TreePadded,
+							},
+						},
+					},
+					w.RailSec{
+						Items: []w.RailSecPart{
+							w.Rubric{
+								Text: "",
+								Items: []w.RubricPart{
+									w.Line{
+										Items: []w.LinePart{w.Mark{Colour: "#3F6E8C", Size: w.MarkH11}, w.Text("office")},
+										Gap:   w.LineGapNormal,
+									},
+								},
+							},
+						},
+						Failed: "no reply · 8 s",
+						Why:    "mail.office.example:993 did not answer in 8 s. Other mailboxes and the rest of Carrel work.",
+						Retry:  &w.Button{Label: "Retry", Href: "?retry=office"},
+					},
+					w.RailFoot{
+						Items: []w.RailFootPart{
+							w.Button{Icon: "plus", Title: "New folder"},
+							w.Button{Icon: "mail", Title: "Connect a mailbox"},
+							w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+						},
+						About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
+					},
+				},
+				Main: w.Main{
+					Items: []w.MainPart{
+						w.Head{
+							Title: &w.HeadTitle{Text: "Стройка"},
+							Subs: []w.HeadSub{
+								w.HeadSub{
+									Parts: []w.HeadSubPart{
+										w.Text("home · "),
+										w.Mono{Text: "mix@home.example"},
+										w.Text(" · 2 letters · 2 unread · newest first"),
+									},
+								},
+							},
+							Acts: &w.Acts{Items: []w.ActsPart{w.Button{Label: "Write", Icon: "pencil", Kind: w.ButtonPrimary}}},
+						},
+						w.Bar{
+							Items: []w.BarPart{
+								w.Mono{Text: "Tick letters to act on them", Variant: w.MonoMuted},
+								w.BarSep{},
+								w.Button{Folds: true, Label: "Read", Icon: "mailopen", Title: "Mark as read", Secondary: true},
+								w.Button{Folds: true, Label: "Unread", Icon: "mail", Title: "Mark as unread", Secondary: true},
+								w.Button{Folds: true, Label: "Important", Icon: "flag", Title: "Mark as important", Secondary: true},
+								w.Button{Folds: true, Label: "Move to", Menu: true, Icon: "move", Title: "Move to"},
+								w.Button{Folds: true, Label: "Archive", Icon: "archive", Title: "Archive"},
+								w.Button{Folds: true, Label: "Spam", Icon: "spam", Title: "Spam", Secondary: true},
+								w.Button{Folds: true, Label: "Trash", Icon: "trash", Title: "Move to Trash"},
+								w.Drop{
+									Open:    true,
+									Trigger: w.Button{Icon: "dots", Title: "More"},
+									More:    true,
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{Icon: "mailopen", Label: "Mark as read"},
+											w.MenuItem{Icon: "mail", Label: "Mark as unread"},
+											w.MenuItem{Icon: "flag", Label: "Mark as important"},
+											w.MenuItem{Icon: "spam", Label: "Spam"},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnderEnd,
+									},
+								},
+							},
+							Count: &w.BarCount{Text: "0 selected"},
+							Right: &w.BarRight{
+								Items: []w.BarPart{
+									w.Button{
+										Folds:      true,
+										Label:      "Select all",
+										Icon:       "selectall",
+										Small:      true,
+										Title:      "Select all",
+										ScriptOnly: true,
+									},
+								},
+							},
+							Variant:  w.BarSelection,
+							NoScript: true,
+						},
+						w.List{
+							Rows: []w.ListRow{
+								w.MailRow{
+									Ticked: w.TickedOff,
+									Unread: true,
+									From:   "petr@example.org",
+									Topic:  "Этап 1",
+									Start:  "Смета.",
+									Bytes:  "72 B",
+									Date:   "2026-09-20 12:00",
+								},
+								w.MailRow{
+									Ticked: w.TickedOff,
+									Unread: true,
+									From:   "petr@example.org",
+									Topic:  "Этап 0",
+									Start:  "Смета.",
+									Bytes:  "72 B",
+									Date:   "2026-09-20 12:00",
+								},
+							},
+						},
+					},
+				},
+				Height: w.ShellHeight560,
+			},
+			Scrim: w.Scrim{
+				Content: w.Sheet{
+					ID:     "mail-move-sheet",
+					Action: "/app/mail/move?mailbox=home&folder=stroyka",
+					Icon:   "move",
+					Title:  "Move folder",
+					Head: []w.SheetHeadPart{
+						w.Dim{
+							Parts:   []w.Inline{w.Text("from home / Стройка")},
+							Size:    w.Dim11_5,
+							Variant: w.DimWrap,
+							Place:   w.Pushed,
+						},
+					},
+					Body: []w.SheetPart{
+						w.Rubric{Text: "Where to put it"},
+						w.Tree{
+							Rows: []w.TreeRow{
+								{
+									Icon:  "mail",
+									Label: "home",
+									Send:  w.Send{Name: "to", Value: "home", One: true},
+									Href:  "/app/mail/move?mailbox=home&folder=stroyka&to=home",
+									Swap:  "mail-move-sheet",
+									Trail: w.TreeNote{Text: "top level"},
+								},
+								{
+									Icon:   "inbox",
+									Label:  "Inbox",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/inbox", One: true},
+									Href:   "/app/mail/move?mailbox=home&folder=stroyka&to=home/inbox",
+									Swap:   "mail-move-sheet",
+								},
+								{
+									Icon:   "pencil",
+									Label:  "Drafts",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/drafts", One: true},
+									Href:   "/app/mail/move?mailbox=home&folder=stroyka&to=home/drafts",
+									Swap:   "mail-move-sheet",
+								},
+								{
+									Icon:   "send",
+									Label:  "Sent",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/sent", One: true},
+									Href:   "/app/mail/move?mailbox=home&folder=stroyka&to=home/sent",
+									Swap:   "mail-move-sheet",
+								},
+								{
+									Icon:   "archive",
+									Label:  "Archive",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/archive", One: true},
+									Href:   "/app/mail/move?mailbox=home&folder=stroyka&to=home/archive",
+									Swap:   "mail-move-sheet",
+								},
+								{
+									Icon:   "spam",
+									Label:  "Spam",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/spam", One: true},
+									Href:   "/app/mail/move?mailbox=home&folder=stroyka&to=home/spam",
+									Swap:   "mail-move-sheet",
+								},
+								{
+									Icon:   "trash",
+									Label:  "Trash",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/trash", One: true},
+									Href:   "/app/mail/move?mailbox=home&folder=stroyka&to=home/trash",
+									Swap:   "mail-move-sheet",
+								},
+								{
+									Icon:   "file",
+									Label:  "Рассылки",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/rassylki", One: true},
+									Href:   "/app/mail/move?mailbox=home&folder=stroyka&to=home/rassylki",
+									Swap:   "mail-move-sheet",
+								},
+								{
+									Icon:        "file",
+									Label:       "Стройка",
+									Indent:      w.TreeLevel22,
+									Unavailable: true,
+									Send:        w.Send{Name: "to", Value: "home/stroyka", One: true},
+									Trail:       w.Badge{Label: "this folder"},
+								},
+								{
+									Icon:        "mail",
+									Label:       "office",
+									Unavailable: true,
+									Send:        w.Send{Name: "to", Value: "office", One: true},
+									Trail:       w.Badge{Label: "no reply · 8 s"},
+								},
+							},
+							On: 8,
+						},
+						w.Msg{
+							Parts: []w.MsgPart{
+								w.Text("Letters and folders inside go with it. Into another mailbox they arrive there before they leave this one."),
+							},
+							Space: w.MsgFlushTop2,
+						},
+					},
+					Foot: []w.SheetFootPart{
+						w.Button{Label: "Move", Kind: w.ButtonPrimary, Submit: true},
+						w.Kbd{Keys: "Enter"},
+						w.Button{Label: "Open the folder", Name: "open", Value: "1", Submit: true, NoScript: true},
+						w.Line{
+							Items: []w.LinePart{w.Button{Label: "Cancel", Href: "/app/mail/home/stroyka"}, w.Kbd{Keys: "Esc"}},
+							Gap:   w.LineGapNormal,
+							Place: w.Pushed,
+						},
+					},
+					Width: w.SheetWidth520,
+				},
+				Pad: w.ScrimPad26,
+			},
+		},
+	}
+}
+
+// Mailbox45 is frame «Почта · копирование папки» (s-mailbox-45).
+func Mailbox45() Screen {
+	return w.Shell{
+		Top: &w.Top{
+			Brand:  w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}},
+			Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}},
+			Actions: []w.TopAction{
+				w.Split{
+					Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary},
+					More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+				},
+				w.Button{Label: "2 min ago", Icon: "refresh"},
+				w.UserMenu{Name: "mix"},
+			},
+		},
+		Body: w.Overlay{
+			Body: w.OverlayBody{
+				Rail: []w.OverlayRailPart{
+					w.Nav{
+						Items: []w.NavItem{
+							{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+							{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+							{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+							{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+							{Icon: "file", Label: "Files", Href: "#"},
+							{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+							{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
+							{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+						},
+						On:   6,
+						Fold: true,
+					},
+					w.RailSec{
+						Items: []w.RailSecPart{
+							w.Rubric{
+								Text: "",
+								Items: []w.RubricPart{
+									w.Line{
+										Items: []w.LinePart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11}, w.Text("home")},
+										Gap:   w.LineGapNormal,
+									},
+								},
+							},
+							w.Tree{
+								Rows: []w.TreeRow{
+									{Icon: "inbox", Label: "Inbox", Count: &w.Num{Value: 12}},
+									{Icon: "pencil", Label: "Drafts", Count: &w.Num{Value: 1}},
+									{Icon: "send", Label: "Sent"},
+									{Icon: "archive", Label: "Archive"},
+									{Icon: "spam", Label: "Spam", Count: &w.Num{Value: 3}},
+									{Icon: "trash", Label: "Trash"},
+									{Icon: "file", Label: "Рассылки"},
+									{Icon: "file", Label: "Стройка", Count: &w.Num{Value: 2}},
+								},
+								On:      8,
+								Variant: w.TreePadded,
+							},
+						},
+					},
+					w.RailSec{
+						Items: []w.RailSecPart{
+							w.Rubric{
+								Text: "",
+								Items: []w.RubricPart{
+									w.Line{
+										Items: []w.LinePart{w.Mark{Colour: "#3F6E8C", Size: w.MarkH11}, w.Text("office")},
+										Gap:   w.LineGapNormal,
+									},
+								},
+							},
+						},
+						Failed: "no reply · 8 s",
+						Why:    "mail.office.example:993 did not answer in 8 s. Other mailboxes and the rest of Carrel work.",
+						Retry:  &w.Button{Label: "Retry", Href: "?retry=office"},
+					},
+					w.RailFoot{
+						Items: []w.RailFootPart{
+							w.Button{Icon: "plus", Title: "New folder"},
+							w.Button{Icon: "mail", Title: "Connect a mailbox"},
+							w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+						},
+						About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
+					},
+				},
+				Main: w.Main{
+					Items: []w.MainPart{
+						w.Head{
+							Title: &w.HeadTitle{Text: "Стройка"},
+							Subs: []w.HeadSub{
+								w.HeadSub{
+									Parts: []w.HeadSubPart{
+										w.Text("home · "),
+										w.Mono{Text: "mix@home.example"},
+										w.Text(" · 2 letters · 2 unread · newest first"),
+									},
+								},
+							},
+							Acts: &w.Acts{Items: []w.ActsPart{w.Button{Label: "Write", Icon: "pencil", Kind: w.ButtonPrimary}}},
+						},
+						w.Bar{
+							Items: []w.BarPart{
+								w.Mono{Text: "Tick letters to act on them", Variant: w.MonoMuted},
+								w.BarSep{},
+								w.Button{Folds: true, Label: "Read", Icon: "mailopen", Title: "Mark as read", Secondary: true},
+								w.Button{Folds: true, Label: "Unread", Icon: "mail", Title: "Mark as unread", Secondary: true},
+								w.Button{Folds: true, Label: "Important", Icon: "flag", Title: "Mark as important", Secondary: true},
+								w.Button{Folds: true, Label: "Move to", Menu: true, Icon: "dup", Title: "Move to"},
+								w.Button{Folds: true, Label: "Archive", Icon: "archive", Title: "Archive"},
+								w.Button{Folds: true, Label: "Spam", Icon: "spam", Title: "Spam", Secondary: true},
+								w.Button{Folds: true, Label: "Trash", Icon: "trash", Title: "Move to Trash"},
+								w.Drop{
+									Open:    true,
+									Trigger: w.Button{Icon: "dots", Title: "More"},
+									More:    true,
+									Menu: w.Menu{
+										Items: []w.MenuPart{
+											w.MenuItem{Icon: "mailopen", Label: "Mark as read"},
+											w.MenuItem{Icon: "mail", Label: "Mark as unread"},
+											w.MenuItem{Icon: "flag", Label: "Mark as important"},
+											w.MenuItem{Icon: "spam", Label: "Spam"},
+										},
+										Width: w.MenuWidth212,
+										Pop:   w.MenuUnderEnd,
+									},
+								},
+							},
+							Count: &w.BarCount{Text: "0 selected"},
+							Right: &w.BarRight{
+								Items: []w.BarPart{
+									w.Button{
+										Folds:      true,
+										Label:      "Select all",
+										Icon:       "selectall",
+										Small:      true,
+										Title:      "Select all",
+										ScriptOnly: true,
+									},
+								},
+							},
+							Variant:  w.BarSelection,
+							NoScript: true,
+						},
+						w.List{
+							Rows: []w.ListRow{
+								w.MailRow{
+									Ticked: w.TickedOff,
+									Unread: true,
+									From:   "petr@example.org",
+									Topic:  "Этап 1",
+									Start:  "Смета.",
+									Bytes:  "72 B",
+									Date:   "2026-09-20 12:00",
+								},
+								w.MailRow{
+									Ticked: w.TickedOff,
+									Unread: true,
+									From:   "petr@example.org",
+									Topic:  "Этап 0",
+									Start:  "Смета.",
+									Bytes:  "72 B",
+									Date:   "2026-09-20 12:00",
+								},
+							},
+						},
+					},
+				},
+				Height: w.ShellHeight560,
+			},
+			Scrim: w.Scrim{
+				Content: w.Sheet{
+					ID:     "mail-copy-sheet",
+					Action: "/app/mail/copy?mailbox=home&folder=stroyka",
+					Icon:   "dup",
+					Title:  "Copy folder",
+					Head: []w.SheetHeadPart{
+						w.Dim{
+							Parts:   []w.Inline{w.Text("from home / Стройка")},
+							Size:    w.Dim11_5,
+							Variant: w.DimWrap,
+							Place:   w.Pushed,
+						},
+					},
+					Body: []w.SheetPart{
+						w.Rubric{Text: "Where to put it"},
+						w.Tree{
+							Rows: []w.TreeRow{
+								{
+									Icon:  "mail",
+									Label: "home",
+									Send:  w.Send{Name: "to", Value: "home", One: true},
+									Href:  "/app/mail/copy?mailbox=home&folder=stroyka&to=home",
+									Swap:  "mail-copy-sheet",
+									Trail: w.TreeNote{Text: "top level"},
+								},
+								{
+									Icon:   "inbox",
+									Label:  "Inbox",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/inbox", One: true},
+									Href:   "/app/mail/copy?mailbox=home&folder=stroyka&to=home/inbox",
+									Swap:   "mail-copy-sheet",
+								},
+								{
+									Icon:   "pencil",
+									Label:  "Drafts",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/drafts", One: true},
+									Href:   "/app/mail/copy?mailbox=home&folder=stroyka&to=home/drafts",
+									Swap:   "mail-copy-sheet",
+								},
+								{
+									Icon:   "send",
+									Label:  "Sent",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/sent", One: true},
+									Href:   "/app/mail/copy?mailbox=home&folder=stroyka&to=home/sent",
+									Swap:   "mail-copy-sheet",
+								},
+								{
+									Icon:   "archive",
+									Label:  "Archive",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/archive", One: true},
+									Href:   "/app/mail/copy?mailbox=home&folder=stroyka&to=home/archive",
+									Swap:   "mail-copy-sheet",
+								},
+								{
+									Icon:   "spam",
+									Label:  "Spam",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/spam", One: true},
+									Href:   "/app/mail/copy?mailbox=home&folder=stroyka&to=home/spam",
+									Swap:   "mail-copy-sheet",
+								},
+								{
+									Icon:   "trash",
+									Label:  "Trash",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/trash", One: true},
+									Href:   "/app/mail/copy?mailbox=home&folder=stroyka&to=home/trash",
+									Swap:   "mail-copy-sheet",
+								},
+								{
+									Icon:   "file",
+									Label:  "Рассылки",
+									Indent: w.TreeLevel22,
+									Send:   w.Send{Name: "to", Value: "home/rassylki", One: true},
+									Href:   "/app/mail/copy?mailbox=home&folder=stroyka&to=home/rassylki",
+									Swap:   "mail-copy-sheet",
+								},
+								{
+									Icon:        "file",
+									Label:       "Стройка",
+									Indent:      w.TreeLevel22,
+									Unavailable: true,
+									Send:        w.Send{Name: "to", Value: "home/stroyka", One: true},
+									Trail:       w.Badge{Label: "this folder"},
+								},
+								{
+									Icon:        "mail",
+									Label:       "office",
+									Unavailable: true,
+									Send:        w.Send{Name: "to", Value: "office", One: true},
+									Trail:       w.Badge{Label: "no reply · 8 s"},
+								},
+							},
+							On: 8,
+						},
+						w.Msg{Parts: []w.MsgPart{w.Text("Letters and folders inside are copied with it.")}, Space: w.MsgFlushTop2},
+					},
+					Foot: []w.SheetFootPart{
+						w.Button{Label: "Copy", Kind: w.ButtonPrimary, Submit: true},
+						w.Kbd{Keys: "Enter"},
+						w.Button{Label: "Open the folder", Name: "open", Value: "1", Submit: true, NoScript: true},
+						w.Line{
+							Items: []w.LinePart{w.Button{Label: "Cancel", Href: "/app/mail/home/stroyka"}, w.Kbd{Keys: "Esc"}},
+							Gap:   w.LineGapNormal,
+							Place: w.Pushed,
+						},
+					},
+					Width: w.SheetWidth520,
+				},
+				Pad: w.ScrimPad26,
+			},
+		},
+	}
+}

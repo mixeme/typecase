@@ -63,6 +63,30 @@ var _ = add(
 	rows("error", w.TickRow{Mark: w.Mark{Colour: "#9A9280"}, Label: "Общий", Href: "/app/calendar/baikal/obshchii", Error: true}, "phone-2", "tc-tickrow"),
 
 	// tc-tree
+	rows("opened", w.Tree{Rows: []w.TreeRow{
+		{Icon: "mail", Label: "home", Send: w.Send{Name: "to", Value: "home", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home", Swap: "mail-move-sheet", Trail: w.TreeNote{Text: "top level"}},
+		{Icon: "inbox", Label: "Inbox", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/inbox", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/inbox", Swap: "mail-move-sheet"},
+		{Icon: "pencil", Label: "Drafts", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/drafts", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/drafts", Swap: "mail-move-sheet"},
+		{Icon: "send", Label: "Sent", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/sent", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/sent", Swap: "mail-move-sheet"},
+		{Icon: "archive", Label: "Archive", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/archive", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/archive", Swap: "mail-move-sheet"},
+		{Icon: "spam", Label: "Spam", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/spam", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/spam", Swap: "mail-move-sheet"},
+		{Icon: "trash", Label: "Trash", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/trash", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/trash", Swap: "mail-move-sheet"},
+		{Icon: "file", Label: "Рассылки", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/rassylki", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/rassylki", Swap: "mail-move-sheet"},
+		{Icon: "file", Label: "Книжная ярмарка", Indent: w.TreeLevel40, Send: w.Send{Name: "to", Value: "home/rassylki/knizhnaya", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/rassylki/knizhnaya", Swap: "mail-move-sheet"},
+		{Icon: "file", Label: "Слово", Indent: w.TreeLevel40, Send: w.Send{Name: "to", Value: "home/rassylki/slovo", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/rassylki/slovo", Swap: "mail-move-sheet"},
+		{Icon: "file", Label: "Стройка", Indent: w.TreeLevel22, Unavailable: true, Send: w.Send{Name: "to", Value: "home/stroyka", One: true}, Trail: w.Badge{Label: "this folder"}},
+		{Icon: "mail", Label: "office", Unavailable: true, Send: w.Send{Name: "to", Value: "office", One: true}, Trail: w.Badge{Label: "no reply · 8 s"}}}, On: 8}, "s-mailbox-48", "tc-tree"),
+	rows("empty", w.Tree{Rows: []w.TreeRow{
+		{Icon: "mail", Label: "home", Send: w.Send{Name: "to", Value: "home", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home", Swap: "mail-move-sheet", Trail: w.TreeNote{Text: "top level"}},
+		{Icon: "inbox", Label: "Inbox", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/inbox", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/inbox", Swap: "mail-move-sheet"},
+		{Icon: "pencil", Label: "Drafts", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/drafts", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/drafts", Swap: "mail-move-sheet"},
+		{Icon: "send", Label: "Sent", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/sent", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/sent", Swap: "mail-move-sheet"},
+		{Icon: "archive", Label: "Archive", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/archive", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/archive", Swap: "mail-move-sheet"},
+		{Icon: "spam", Label: "Spam", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/spam", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/spam", Swap: "mail-move-sheet"},
+		{Icon: "trash", Label: "Trash", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/trash", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/trash", Swap: "mail-move-sheet"},
+		{Icon: "file", Label: "Рассылки", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/rassylki", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/rassylki", Swap: "mail-move-sheet"},
+		{Icon: "file", Label: "Стройка", Indent: w.TreeLevel22, Unavailable: true, Send: w.Send{Name: "to", Value: "home/stroyka", One: true}, Trail: w.Badge{Label: "this folder"}},
+		{Icon: "mail", Label: "office", Unavailable: true, Send: w.Send{Name: "to", Value: "office", One: true}, Trail: w.Badge{Label: "no reply · 8 s"}}}}, "s-mailbox-46", "tc-tree"),
 	rows("folders", w.Tree{Rows: []w.TreeRow{
 		{Icon: "file", Label: "Documents", Send: w.Send{Name: "into", Value: "sftpgo/documents", One: true}, Href: "/app/albums/new?on=sftpgo&into=sftpgo/documents", Swap: "new-album-sheet"},
 		{Icon: "file", Label: "albums", Indent: w.TreeLevel22, Send: w.Send{Name: "into", Value: "sftpgo/documents/albums", One: true}, Href: "/app/albums/new?on=sftpgo&into=sftpgo/documents/albums", Swap: "new-album-sheet"},
