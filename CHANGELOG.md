@@ -8,6 +8,11 @@ do, not what the authors did.
 
 ### Added
 
+- **`Notices` is a `SheetPart`** — a sheet's body holds the notices zone under
+  its head: the connection sheet answers «Test only» there — the outcome and
+  the journal of the steps, nothing saved until Connect (Carrel's task 282,
+  the frame `s-profile-42`).
+
 - **A layer's exit and the screen-change mark** (Carrel's task 340; the
   «Движение» rule of §1): a layer plays its exit before it goes — twice
   shorter than the entrance (sheet 90 ms, menu and scrim 70 ms, the rail

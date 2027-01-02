@@ -62,8 +62,8 @@ func TestCompositions(t *testing.T) {
 			t.Errorf("%s: %v", c, err)
 		}
 	}
-	if len(comps) != 796 || len(slots) != 103 {
-		t.Errorf("%d compositions in %d slots; want 796 in 103", len(comps), len(slots))
+	if len(comps) != 797 || len(slots) != 103 {
+		t.Errorf("%d compositions in %d slots; want 797 in 103", len(comps), len(slots))
 	}
 	t.Logf("%d compositions in %d slots", len(comps), len(slots))
 }
