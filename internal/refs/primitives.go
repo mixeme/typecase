@@ -41,6 +41,7 @@ func primitive(state string, fixture Renderer, frame, class string) Entry {
 
 var _ = add(
 	// tc-btn — every form of the button.
+	primitive("nojs", w.Button{Folds: true, Label: "Select all", Icon: "selectall", Small: true, Href: "/app/contacts?select=c1&select=c2&select=c3&select=c4&select=c5&select=c6&select=c7"}, "s-contacts-39", "tc-btn"),
 	primitive("variant-danger", w.Button{Label: "Revoke", Kind: w.ButtonDanger, Variant: w.ButtonSelfStart}, "s-plan-1", "tc-btn"),
 	primitive("variant-icon", w.Button{Label: "Download profile", Icon: "download", Variant: w.ButtonSelfStart}, "s-plan-1", "tc-btn"),
 	primitive("with-content", w.Button{Folds: true, Label: "Export", Icon: "export", Title: "Export", Form: "contacts-sel", Name: "op", Value: "export", Aside: &w.Mono{Text: ".vcf", Variant: w.Mono11}}, "s-contacts-39", "tc-btn"),
