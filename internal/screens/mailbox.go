@@ -5070,7 +5070,10 @@ func Mailbox44() Screen {
 						},
 					},
 					Body: []w.SheetPart{
-						w.Rubric{Text: "Where to put it"},
+						w.Rubric{
+							Text:  "Where to put it",
+							Items: []w.RubricPart{w.Button{Label: "New folder", Icon: "plus", Small: true}},
+						},
 						w.Tree{
 							Rows: []w.TreeRow{
 								{
@@ -5363,7 +5366,10 @@ func Mailbox45() Screen {
 						},
 					},
 					Body: []w.SheetPart{
-						w.Rubric{Text: "Where to put it"},
+						w.Rubric{
+							Text:  "Where to put it",
+							Items: []w.RubricPart{w.Button{Label: "New folder", Icon: "plus", Small: true}},
+						},
 						w.Tree{
 							Rows: []w.TreeRow{
 								{
