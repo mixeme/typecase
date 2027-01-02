@@ -2499,6 +2499,32 @@ func Contacts6() Screen {
 									},
 									{
 										Title: w.Rubric{
+											Text:  "Mentions",
+											Items: []w.RubricPart{w.Badge{Label: "8"}, w.Button{Label: "Open mentions", Icon: "con", Small: true}},
+										},
+										Items: []w.DocmetaPart{
+											w.SecHint{Text: "Where they are named, not where they take part — the timeline has that."},
+											w.DocRefs{
+												Items: []w.DocRef{
+													{Name: "Артём Белов", Href: "#", What: w.Dim{Parts: []w.Inline{w.Text("· names them as colleague")}}},
+													{
+														Name: "Заметка со встречи 10.08",
+														Href: "#",
+														What: w.Dim{Parts: []w.Inline{w.Text("· note · @ in the text")}},
+													},
+												},
+											},
+										},
+									},
+									{
+										Title: w.Rubric{
+											Text:  "More fields",
+											Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Show", Small: true}},
+										},
+										Items: []w.DocmetaPart{w.SecHint{Text: "Related ×2 · Nickname"}},
+									},
+									{
+										Title: w.Rubric{
 											Text:  "Kept as the server sent them",
 											Items: []w.RubricPart{w.Badge{Label: "3"}, w.Button{Label: "Show", Small: true}},
 										},

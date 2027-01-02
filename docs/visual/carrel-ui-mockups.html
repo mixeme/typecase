@@ -5106,7 +5106,7 @@ label.tc-field__swatch{position:relative;cursor:pointer}
     </form></div></div>
   </div>
 </div>
-<figcaption>Кадр выбирается перетаскиванием, масштаб — ползунком, поворот — четырьмя кнопками; рамка показывает, что увидят другие клиенты. На узком экране (U-9) ползунок остаётся, а перетаскивание заменяется центральным кадром: попасть пальцем в нужную точку снимка вслепую нельзя. Страница — форма: кадр (зум и сдвиг) уходит скрытыми полями, поворот — отметкой, Save photo — <code>?op=crop</code>, Remove photo — <code>?op=remove</code>, Cancel — ссылка на правку. Без сценария кадр уходит таким, каким его нарисовал сервер; двигать и масштабировать — сценарием.</figcaption>
+<figcaption>Кадр выбирается перетаскиванием, масштаб — ползунком, поворот — четырьмя кнопками; рамка показывает, что увидят другие клиенты. На узком экране (U-9) ползунок остаётся, а перетаскивание заменяется центральным кадром: попасть пальцем в нужную точку снимка вслепую нельзя. Страница — форма: кадр (зум и сдвиг) уходит скрытыми полями, поворот — отметкой, Save photo — <code>?op=crop</code>, Remove photo — <code>?op=remove</code>, Cancel — ссылка на правку. Без сценария кадр уходит таким, каким его нарисовал сервер; двигать и масштабировать — сценарием. Врезка упоминаний и строка «More fields» стоят всегда — как в <code>mentions-1</code>; число и первые строки врезки приходят, когда поиск упоминаний этой сессии уже шёл.</figcaption>
 </figure>
 
 <h3 id="card">Карточка человека: то, что он сообщил о себе</h3>
@@ -5211,6 +5211,18 @@ label.tc-field__swatch{position:relative;cursor:pointer}
                 <span class="tc-stack__item"><a class="tc-dim--accent" href="#">Синк-ап по релизу</a> <span class="tc-dim">· event · 10 Aug</span></span>
                 <span class="tc-stack__item"><a class="tc-dim--accent" href="#">Согласовать обложку</a> <span class="tc-dim">· event · 04 Aug</span></span>
               </div>
+            </div>
+            <div class="tc-docmeta__sec">
+              <div class="tc-rubric">Mentions <span class="tc-badge">8</span> <button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg>Open mentions</button></div>
+              <div class="tc-field__hint">Where they are named, not where they take part — the timeline has that.</div>
+              <div class="tc-stack tc-stack--tight tc-line__text">
+                <span class="tc-stack__item"><a class="tc-dim--accent" href="#">Артём Белов</a> <span class="tc-dim">· names them as colleague</span></span>
+                <span class="tc-stack__item"><a class="tc-dim--accent" href="#">Заметка со встречи 10.08</a> <span class="tc-dim">· note · @ in the text</span></span>
+              </div>
+            </div>
+            <div class="tc-docmeta__sec">
+              <div class="tc-rubric">More fields <span class="tc-badge">3</span> <button class="tc-btn is-sm" type="button">Show</button></div>
+              <div class="tc-field__hint">Related ×2 · Nickname</div>
             </div>
             <div class="tc-docmeta__sec">
               <div class="tc-rubric">Kept as the server sent them <span class="tc-badge">3</span> <button class="tc-btn is-sm" type="button">Show</button></div>
@@ -30922,9 +30934,9 @@ The account itself stays: same login, role and confirmed address, the same first
             </div>
             <div class="tc-docmeta__sec">
               <div class="tc-rubric">Mentions <span class="tc-badge">8</span> <button class="tc-btn is-sm" type="button"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg>Open mentions</button></div>
-                                          <div class="tc-field__hint">Where she is named, not where she takes part — the timeline has that.</div>
+                                          <div class="tc-field__hint">Where they are named, not where they take part — the timeline has that.</div>
               <div class="tc-stack tc-stack--tight tc-line__text">
-                <span class="tc-stack__item"><a class="tc-dim--accent" href="#">Артём Белов</a> <span class="tc-dim">· names her as colleague</span></span>
+                <span class="tc-stack__item"><a class="tc-dim--accent" href="#">Артём Белов</a> <span class="tc-dim">· names them as colleague</span></span>
                 <span class="tc-stack__item"><a class="tc-dim--accent" href="#">Заметка со встречи 10.08</a> <span class="tc-dim">· note · @ in the text</span></span>
               </div>
             </div>
@@ -30948,7 +30960,7 @@ Read  2 min ago · not changed on server</div>
       </div>
     </div>
   </div></div>
-<figcaption><b>Врезка упоминаний устроена как врезка хронологии</b>: рубрика с числом, последние записи строками и кнопка на свой экран — упоминания и хронология компаньоны, и стоят они рядом в колонке карточки. «Артём Белов · names her as colleague» — из чужой карточки, «Заметка со встречи 10.08 · @ in the text» — из записи; <b>в хронологии совпадений по имени нет</b> — там только то, где человек участник. <b>Редкие поля и свои связи свёрнуты в «More fields»</b>: связи (<code>RELATED</code>), прозвище, годовщина, пол, язык, часовой пояс, координаты, роль; подсказка называет, что внутри. Раскрытый блок — кадр ниже. Входящие связи видны в упоминаниях, только чтение. Карточка — содержимое экрана: телефоны ссылками <code>tel:</code>, почта <code>mailto:</code>, у поля с выбором при объединении — значок «linked»; данные — свои коллекции (Р-58).</figcaption>
+<figcaption><b>Врезка упоминаний устроена как врезка хронологии</b>: рубрика с числом, последние записи строками и кнопка на свой экран — упоминания и хронология компаньоны, и стоят они рядом в колонке карточки. «Артём Белов · names them as colleague» — из чужой карточки, «Заметка со встречи 10.08 · @ in the text» — из записи; <b>в хронологии совпадений по имени нет</b> — там только то, где человек участник. <b>Редкие поля и свои связи свёрнуты в «More fields»</b>: связи (<code>RELATED</code>), прозвище, годовщина, пол, язык, часовой пояс, координаты, роль; подсказка называет, что внутри. Раскрытый блок — кадр ниже. Входящие связи видны в упоминаниях, только чтение. Карточка — содержимое экрана: телефоны ссылками <code>tel:</code>, почта <code>mailto:</code>, у поля с выбором при объединении — значок «linked»; данные — свои коллекции (Р-58).</figcaption>
 </figure>
 
 <figure>
@@ -31012,7 +31024,7 @@ Read  2 min ago · not changed on server</div>
             <div class="tc-head__text">
               <div class="tc-rubric tc-rubric--bot2">Mentions</div>
               <div class="tc-head__title">Анна Ковалёва</div>
-              <div class="tc-head__sub">Where she is named, not where she takes part · the timeline has that</div>
+              <div class="tc-head__sub">Where they are named, not where they take part · the timeline has that</div>
             </div>
           </div>
           <div class="tc-acts">
@@ -31032,17 +31044,17 @@ Read  2 min ago · not changed on server</div>
         <div class="tc-list">
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#6B4E7A"></span><span class="tc-mono tc-row__lead">—</span>
-            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Артём Белов</span></span><span class="tc-row__excerpt tc-row__detail">names her as colleague</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Артём Белов</span></span><span class="tc-row__excerpt tc-row__detail">names them as colleague</span>
             <span class="tc-row__cell tc-row__caption">contact</span><span class="tc-row__cell tc-row__source">radicale · vps · Команда</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">—</span>
-            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Пётр Ковалёв</span></span><span class="tc-row__excerpt tc-row__detail">names her as spouse</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Пётр Ковалёв</span></span><span class="tc-row__excerpt tc-row__detail">names them as spouse</span>
             <span class="tc-row__cell tc-row__caption">contact</span><span class="tc-row__cell tc-row__source">nextcloud · Контакты</span>
           </div>
           <div class="tc-row tc-row--find">
             <span class="tc-mark" data-tc-colour="#4A6B52"></span><span class="tc-mono tc-row__lead">—</span>
-            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Редакция «Слово»</span></span><span class="tc-row__excerpt tc-row__detail">lists her as a member</span>
+            <span class="tc-row__title tc-row__name"><svg viewBox="0 0 24 24"><use href="#i-con"/></svg><span class="tc-row__words">Редакция «Слово»</span></span><span class="tc-row__excerpt tc-row__detail">lists them as a member</span>
             <span class="tc-row__cell tc-row__caption">group</span><span class="tc-row__cell tc-row__source">nextcloud · Контакты</span>
           </div>
         </div>
@@ -31115,11 +31127,11 @@ Read  2 min ago</div>
     </div>
   </div>
 </div>
-<figcaption><b>Две группы, потому что это два разных факта.</b> «In other cards» — другая карточка называет её через <code>RELATED</code> или числит в группе через <code>MEMBER</code>; строка говорит, кем называет, с точки зрения той карточки. «Named with @» — текст записи со ссылкой на её карточку; в строке фрагмент вокруг упоминания. «Синк-ап по релизу» стоит и здесь, и в хронологии: там она участница, здесь её назвали в описании. Ищем по ссылке карточки, а не по имени, поэтому полоса опроса её показывает. «Write a note» открывает заметку, где <code>@Анна Ковалёва</code> уже стоит в тексте. Строка группы («lists her as a member») ведёт на карточку группы; показ участников группы — отдельная функция-кандидат «Группы». Связь на карточку, которой в отмеченных книгах нет, — кадры ниже.<br><br><b>Экран устроен как хронология</b>: тот же маршрут с <code>mentions</code>, «Back to list», тот же Columns (Title всегда, Date, Kind, Source) и карточка справа — как контекст, а не второй экран: закрыли её, список не изменился. Полоса держит род записей и Columns; диапазон дат и фильтр по слову ей не нужны — в «In other cards» даты нет, а словами ищет поиск из шапки. <b>Архив помечен у источника «no links»</b>: он отдаёт vCard 3.0 и не хранит связи между карточками, искать их там неоткуда, а <code>@</code> в его записях ищутся.</figcaption>
+<figcaption><b>Две группы, потому что это два разных факта.</b> «In other cards» — другая карточка называет её через <code>RELATED</code> или числит в группе через <code>MEMBER</code>; строка говорит, кем называет, с точки зрения той карточки. «Named with @» — текст записи со ссылкой на её карточку; в строке фрагмент вокруг упоминания. «Синк-ап по релизу» стоит и здесь, и в хронологии: там она участница, здесь её назвали в описании. Ищем по ссылке карточки, а не по имени, поэтому полоса опроса её показывает. «Write a note» открывает заметку, где <code>@Анна Ковалёва</code> уже стоит в тексте. Строка группы («lists them as a member») ведёт на карточку группы; показ участников группы — отдельная функция-кандидат «Группы». Связь на карточку, которой в отмеченных книгах нет, — кадры ниже.<br><br><b>Экран устроен как хронология</b>: тот же маршрут с <code>mentions</code>, «Back to list», тот же Columns (Title всегда, Date, Kind, Source) и карточка справа — как контекст, а не второй экран: закрыли её, список не изменился. Полоса держит род записей и Columns; диапазон дат и фильтр по слову ей не нужны — в «In other cards» даты нет, а словами ищет поиск из шапки. <b>Архив помечен у источника «no links»</b>: он отдаёт vCard 3.0 и не хранит связи между карточками, искать их там неоткуда, а <code>@</code> в его записях ищутся.</figcaption>
 </figure>
 
 <figure>
-<div class="frame" data-frame="mentions-3">
+<div class="frame" data-frame="mentions-3" data-part="suggest">
   <div class="frame-label"><span>Ввод @ · подсказка людей</span><span class="frag">отложена</span><i>тело заметки, описание события и задачи, заметка карточки</i></div>
   <div class="tc-root tc-root--on-surface tc-root--pad18-20">
   <div class="tc-field tc-field--w100"><label>Text</label>
@@ -31130,7 +31142,7 @@ Read  2 min ago</div>
   </div></div>
   </div>
 </div>
-<figcaption>Подсказка — то же меню, что у «Related to», только люди. Выбор ставит в текст <code>@Анна Ковалёва</code> и прячет рядом ссылку на её карточку. Два Ковалёва различаются книгой, из которой пришли. В продукте меню встаёт у курсора, а не под полем: неподвижная разметка кадра этого не рисует.</figcaption>
+<figcaption>Подсказка — то же меню, что у «Related to», только люди. Выбор ставит в текст <code>@Анна Ковалёва</code> и прячет рядом ссылку на её карточку. Два Ковалёва различаются книгой, из которой пришли. В продукте меню встаёт у курсора, а не под полем: неподвижная разметка кадра этого не рисует. Виджет — <code>Area</code> с полем <code>Suggest</code>, как <code>TagInput.Add.Suggest</code>: живой слой спрашивает <code>Suggest?q=…</code> и получает имя, UID и книгу человека (<code>/app/contacts/suggest</code> отдаёт строку на адрес и UID не несёт — нужен вариант с UID и книгой, по отмеченным книгам); выбор ставит в текст <code>@[Имя](urn:uuid:…)</code>.</figcaption>
 </figure>
 
 <figure>
@@ -31149,14 +31161,14 @@ Read  2 min ago</div>
   <div class="frame-label"><span>Упоминаний нет · и где не искали</span><span class="frag">отложена</span><i>пусто — не то же, что «не знаем»</i></div>
   <div class="tc-root tc-root--on-surface tc-root--flat tc-root--col">
   <div class="tc-runbar"><span class="tc-dot--danger"></span><span class="tc-say"><span class="tc-say__full">Searched · 6 of 7 answered · 0 records ·</span><span class="tc-say__short">6 of 7 · 0 records ·</span></span><details class="tc-drop"><summary class="tc-btn is-sm is-danger">1 failed<svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary><div class="tc-menu is-pop is-right tc-menu--w420"><div class="tc-menu__refusal"><span class="tc-mark tc-mark--h11" data-tc-colour="#9A9280"></span><span class="tc-menu__what"><span class="tc-menu__source">baikal · Общий</span><span class="tc-menu__answer">PROPFIND /dav.php/calendars/mix/ → 401 Unauthorized: the saved password was refused. Open Connections to update it.</span></span><button class="tc-btn is-sm" type="button">Retry</button></div></div></details><span class="tc-mono tc-push">2 min ago</span></div>
-  <div class="tc-empty tc-empty--max580">No mentions. Type @ in a note, an event, a task or a card's note to name her.</div>
+  <div class="tc-empty tc-empty--max580">No mentions. Type @ in a note, an event, a task or a card's note to name them.</div>
   </div>
 </div>
 <figcaption><b>Пусто — не то же, что «не знаем».</b> Шесть источников ответили и ничего не нашли; седьмой не ответил, и об этом сказала полоса («1 failed»), а не ноль. Сервер, который отдаёт vCard 3.0 и теряет <code>RELATED</code>, помечен у источника «no links»: связей там не может быть, а не «нет». Упоминания через <code>@</code> в его записях при этом ищутся. Слова — две фразы в колонке 580, как пустые слова почты.</figcaption>
 </figure>
 
 <figure style="flex:1 1 420px">
-  <div class="frame" data-frame="mentions-6">
+  <div class="frame" data-frame="mentions-6" data-part="expanded">
   <div class="frame-label"><span>Карточка · More fields</span><span class="frag">отложена</span><i>раскрытый блок</i></div>
   <div class="tc-root tc-shell">
     <div class="tc-shell__body tc-shell__body--no-rail"><div class="tc-main">
@@ -31176,7 +31188,7 @@ Read  2 min ago</div>
 </figure>
 
 <figure style="flex:1 1 100%">
-  <div class="frame" data-frame="mentions-7">
+  <div class="frame" data-frame="mentions-7" data-part="unfolded">
   <div class="frame-label"><span>Контакт · правка · More fields</span><span class="frag">отложена</span><i>раскрытый блок формы</i></div>
     <div class="tc-root tc-shell">
       <div class="tc-shell__body tc-shell__body--no-rail"><div class="tc-main">
@@ -31216,11 +31228,11 @@ Read  2 min ago</div>
       </div></div>
     </div>
 </div>
-<figcaption>Свои связи карточки правятся здесь, отдельным блоком: вид из списка RFC 6350 и человек — той же подсказкой людей, что у <code>@</code>; связь на карточку, которой нет, можно убрать или перевыбрать, вид чужого клиента стоит как есть. <b>Свёрток формы держит пустые поля</b> («Show 7 empty fields») — они раскрыты здесь: пол, язык, часовой пояс, роль, годовщина, координаты, сайты; заполненные редкие поля (прозвище) живут в строке имени; координаты — среди пустых полей свёртка.</figcaption>
+<figcaption>Свои связи карточки правятся здесь, отдельным блоком: вид из списка RFC 6350 и человек — той же подсказкой людей, что у <code>@</code>; связь на карточку, которой нет, можно убрать или перевыбрать, вид чужого клиента стоит как есть. <b>Свёрток формы держит пустые поля</b> («Show 7 empty fields») — они раскрыты здесь: пол, язык, часовой пояс, роль, годовщина, координаты, сайты; заполненные редкие поля (прозвище) живут в строке имени; координаты — среди пустых полей свёртка. Блок Related вне свёртка стоит, только когда связи есть; у карточки без связей его нет и «Add related» уходит в свёрток «Show N empty fields», как «Add website» и «Add address».</figcaption>
 </figure>
 
 <figure style="flex:0 1 220px">
-  <div class="frame" data-frame="mentions-8">
+  <div class="frame" data-frame="mentions-8" data-part="kind">
     <div class="frame-label"><span>Вид связи</span><span class="frag">отложена</span><i>список поля Kind</i></div>
     <div class="tc-root tc-root--on-bg tc-root--pad14">
       <div class="tc-menu">
