@@ -4887,6 +4887,189 @@ func Mailbox42() Screen {
 	}
 }
 
+// Mailbox49 is frame «Почта · удаление папки · отказ» (s-mailbox-49).
+func Mailbox49() Screen {
+	return w.Shell{
+		Top: &w.Top{
+			Brand:  w.Brand{Logo: &w.Logo{Label: "Carrel", ViewBox: "4.79 -31.36 291.08 116.63"}},
+			Search: &w.Search{Query: w.Query{Placeholder: "Search everything…", Label: "Search everything…"}},
+			Actions: []w.TopAction{
+				w.Split{
+					Main: w.Button{Label: "New note", Icon: "quill", Kind: w.ButtonPrimary},
+					More: w.Button{Icon: "chev", Kind: w.ButtonPrimary, Title: "More to create"},
+				},
+				w.Button{Label: "2 min ago", Icon: "refresh"},
+				w.UserMenu{Name: "mix"},
+			},
+		},
+		Body: w.ShellBody{
+			Rail: []w.RailPart{
+				w.Nav{
+					Items: []w.NavItem{
+						{Icon: "con", Label: "Contacts", Count: &w.Num{Value: 8}, Href: "#"},
+						{Icon: "cal", Label: "Events", Count: &w.Num{Value: 10}, Href: "#"},
+						{Icon: "task", Label: "Tasks", Count: &w.Num{Value: 2}, Href: "#"},
+						{Icon: "note", Label: "Notes", Count: &w.Num{Value: 5}, Href: "#"},
+						{Icon: "file", Label: "Files", Href: "#"},
+						{Icon: "mail", Label: "Mail", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "grid", Label: "Albums", Count: &w.Num{Value: 12}, Href: "#"},
+						{Icon: "dup", Label: "Duplicates", Count: &w.Num{Value: 2}, Href: "#"},
+					},
+					On:   6,
+					Fold: true,
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{
+							Text: "",
+							Items: []w.RubricPart{
+								w.Line{
+									Items: []w.LinePart{w.Mark{Colour: "#A05A2C", Size: w.MarkH11}, w.Text("home")},
+									Gap:   w.LineGapNormal,
+								},
+							},
+						},
+						w.Tree{
+							Rows: []w.TreeRow{
+								{Icon: "inbox", Label: "Inbox", Count: &w.Num{Value: 12}},
+								{Icon: "pencil", Label: "Drafts", Count: &w.Num{Value: 1}},
+								{Icon: "send", Label: "Sent"},
+								{Icon: "archive", Label: "Archive"},
+								{Icon: "spam", Label: "Spam", Count: &w.Num{Value: 3}},
+								{Icon: "trash", Label: "Trash"},
+								{Icon: "file", Label: "Рассылки", Count: &w.Num{Value: 2}},
+								{Icon: "file", Label: "Книжная ярмарка", Indent: w.TreeLevel22},
+								{Icon: "file", Label: "Слово", Indent: w.TreeLevel22},
+								{Icon: "file", Label: "Стройка", Count: &w.Num{Value: 2}},
+							},
+							On:      7,
+							Variant: w.TreePadded,
+						},
+					},
+				},
+				w.RailSec{
+					Items: []w.RailSecPart{
+						w.Rubric{
+							Text: "",
+							Items: []w.RubricPart{
+								w.Line{
+									Items: []w.LinePart{w.Mark{Colour: "#3F6E8C", Size: w.MarkH11}, w.Text("office")},
+									Gap:   w.LineGapNormal,
+								},
+							},
+						},
+					},
+					Failed: "no reply · 8 s",
+					Why:    "mail.office.example:993 did not answer in 8 s. Other mailboxes and the rest of Carrel work.",
+					Retry:  &w.Button{Label: "Retry", Href: "?retry=office"},
+				},
+				w.RailFoot{
+					Items: []w.RailFootPart{
+						w.Button{Icon: "plus", Title: "New folder"},
+						w.Button{Icon: "mail", Title: "Connect a mailbox"},
+						w.Emblem{Symbol: "davloom", Title: "davloom · running · 3 devices"},
+					},
+					About: &w.About{Name: "Carrel", Build: w.Mono{Text: "0.0.1 · 786949a"}, Href: "#rest"},
+				},
+			},
+			Main: w.Main{
+				Items: []w.MainPart{
+					w.Head{
+						Title: &w.HeadTitle{Text: "Рассылки"},
+						Subs: []w.HeadSub{
+							w.HeadSub{
+								Parts: []w.HeadSubPart{
+									w.Text("home · "),
+									w.Mono{Text: "mix@home.example"},
+									w.Text(" · 2 letters · 1 unread · newest first"),
+								},
+							},
+						},
+						Acts: &w.Acts{Items: []w.ActsPart{w.Button{Label: "Write", Icon: "pencil", Kind: w.ButtonPrimary}}},
+					},
+					w.Notices{
+						Items: []w.NoticesPart{
+							w.Msg{
+								Parts: []w.MsgPart{
+									w.Strong("Рассылки: not deleted."),
+									w.Text(" The folder has folders inside it, so it was not deleted. Delete the folders inside it first."),
+								},
+								Tone: w.MsgAlert,
+							},
+						},
+						Zone: "mail-new",
+					},
+					w.Bar{
+						Items: []w.BarPart{
+							w.Mono{Text: "Tick letters to act on them", Variant: w.MonoMuted},
+							w.BarSep{},
+							w.Button{Folds: true, Label: "Read", Icon: "mailopen", Title: "Mark as read", Secondary: true},
+							w.Button{Folds: true, Label: "Unread", Icon: "mail", Title: "Mark as unread", Secondary: true},
+							w.Button{Folds: true, Label: "Important", Icon: "flag", Title: "Mark as important", Secondary: true},
+							w.Button{Folds: true, Label: "Move to", Menu: true, Icon: "move", Title: "Move to"},
+							w.Button{Folds: true, Label: "Archive", Icon: "archive", Title: "Archive"},
+							w.Button{Folds: true, Label: "Spam", Icon: "spam", Title: "Spam", Secondary: true},
+							w.Button{Folds: true, Label: "Trash", Icon: "trash", Title: "Move to Trash"},
+							w.Drop{
+								Open:    true,
+								Trigger: w.Button{Icon: "dots", Title: "More"},
+								More:    true,
+								Menu: w.Menu{
+									Items: []w.MenuPart{
+										w.MenuItem{Icon: "mailopen", Label: "Mark as read"},
+										w.MenuItem{Icon: "mail", Label: "Mark as unread"},
+										w.MenuItem{Icon: "flag", Label: "Mark as important"},
+										w.MenuItem{Icon: "spam", Label: "Spam"},
+									},
+									Width: w.MenuWidth212,
+									Pop:   w.MenuUnderEnd,
+								},
+							},
+						},
+						Count: &w.BarCount{Text: "0 selected"},
+						Right: &w.BarRight{
+							Items: []w.BarPart{
+								w.Button{
+									Folds:      true,
+									Label:      "Select all",
+									Icon:       "selectall",
+									Small:      true,
+									Title:      "Select all",
+									ScriptOnly: true,
+								},
+							},
+						},
+						Variant:  w.BarSelection,
+						NoScript: true,
+					},
+					w.List{
+						Rows: []w.ListRow{
+							w.MailRow{
+								Ticked: w.TickedOff,
+								Unread: true,
+								From:   "yarmarka@example.org",
+								Topic:  "Весенняя ярмарка",
+								Start:  "Анонс и программа.",
+								Bytes:  "4 KB",
+								Date:   "2026-09-20 09:30",
+							},
+							w.MailRow{
+								Ticked: w.TickedOff,
+								Unread: true,
+								From:   "slovo@example.org",
+								Topic:  "Выпуск 12",
+								Start:  "Подборка материалов.",
+								Bytes:  "6 KB",
+								Date:   "2026-09-19 18:00",
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
 // Mailbox44 is frame «Почта · перемещение папки» (s-mailbox-44).
 func Mailbox44() Screen {
 	return w.Shell{

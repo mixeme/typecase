@@ -63,6 +63,17 @@ var _ = add(
 	rows("error", w.TickRow{Mark: w.Mark{Colour: "#9A9280"}, Label: "Общий", Href: "/app/calendar/baikal/obshchii", Error: true}, "phone-2", "tc-tickrow"),
 
 	// tc-tree
+	rows("expanded", w.Tree{Rows: []w.TreeRow{
+		{Icon: "inbox", Label: "Inbox", Count: &w.Num{Value: 12}},
+		{Icon: "pencil", Label: "Drafts", Count: &w.Num{Value: 1}},
+		{Icon: "send", Label: "Sent"},
+		{Icon: "archive", Label: "Archive"},
+		{Icon: "spam", Label: "Spam", Count: &w.Num{Value: 3}},
+		{Icon: "trash", Label: "Trash"},
+		{Icon: "file", Label: "Рассылки", Count: &w.Num{Value: 2}},
+		{Icon: "file", Label: "Книжная ярмарка", Indent: w.TreeLevel22},
+		{Icon: "file", Label: "Слово", Indent: w.TreeLevel22},
+		{Icon: "file", Label: "Стройка", Count: &w.Num{Value: 2}}}, On: 7, Variant: w.TreePadded}, "s-mailbox-49", "tc-tree"),
 	rows("opened", w.Tree{Rows: []w.TreeRow{
 		{Icon: "mail", Label: "home", Send: w.Send{Name: "to", Value: "home", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home", Swap: "mail-move-sheet", Trail: w.TreeNote{Text: "top level"}},
 		{Icon: "inbox", Label: "Inbox", Indent: w.TreeLevel22, Send: w.Send{Name: "to", Value: "home/inbox", One: true}, Href: "/app/mail/move?mailbox=home&folder=stroyka&to=home/inbox", Swap: "mail-move-sheet"},
